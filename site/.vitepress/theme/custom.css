@@ -1,0 +1,59 @@
+:root {
+  /* NVIDIA green, darkened for text contrast on a light background. */
+  --vp-c-brand-1: #4a7a00;
+  --vp-c-brand-2: #5c9400;
+  --vp-c-brand-3: #6aa800;
+  --vp-c-brand-soft: rgba(118, 185, 0, 0.14);
+}
+
+.dark {
+  --vp-c-brand-1: #9ad82a;
+  --vp-c-brand-2: #86c81a;
+  --vp-c-brand-3: #5c9400;
+  --vp-c-brand-soft: rgba(118, 185, 0, 0.16);
+}
+
+/* The catalog pages are mostly wide tables, so let the content column use the available width. */
+.catalog-page .VPDoc .container,
+.catalog-page .VPDoc.has-aside .content-container {
+  max-width: none;
+}
+
+.vp-doc table {
+  font-size: 14px;
+}
+
+.vp-doc th {
+  white-space: nowrap;
+}
+
+.vp-doc img {
+  display: inline-block;
+}
+
+.mermaid-diagram {
+  margin: 16px 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+/* Mermaid sizes each node from its own text metrics, so prose spacing must not leak in. */
+.mermaid-diagram p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.mermaid-source {
+  margin: 16px 0;
+  padding: 16px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--vp-code-block-bg);
+  font-size: 13px;
+}
+
+/* Korean wraps between words, not inside them. */
+:lang(ko) .vp-doc {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}

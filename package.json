@@ -1,0 +1,20 @@
+{
+  "name": "awesome-nvidia-physical-ai-site",
+  "private": true,
+  "type": "module",
+  "description": "GitHub Pages site generated from the Awesome NVIDIA Physical AI catalog",
+  "scripts": {
+    "generate": "node scripts/build-site.mjs",
+    "dev": "npm run generate && vitepress dev site",
+    "build": "npm run generate && vitepress build site",
+    "preview": "vitepress preview site"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "github-slugger": "^2.0.0",
+    "mermaid": "^12.3.0",
+    "vitepress": "^1.6.4"
+  }
+}

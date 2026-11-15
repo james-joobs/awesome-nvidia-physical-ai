@@ -8,7 +8,7 @@ CDF Auto Labeling composes annotation tasks over images and videos. Its runner e
 
 ![NVIDIA CDF Auto Labeling workspace architecture](https://raw.githubusercontent.com/NVIDIA/cdf-auto-labeling/main/docs/assets/architecture_diagram_cdf_ual.png)
 
-The runner calls services that wrap task packages. Detection and tracking, captioning, visual QA, grounding and training export each read or write artifacts according to the scene contract. A JSONL DataEntry identifies the sample by id, its media by media_path and its DAFT scene directory by data_path. The scene can preserve source media in sidecars/raw.<ext> and pass transformed media between stages through sidecars/active.<ext>. [Services overview](https://github.com/NVIDIA/cdf-auto-labeling/blob/main/docs/developer/architecture/services-overview.md) · [Artifact contract](https://github.com/NVIDIA/cdf-auto-labeling/blob/main/docs/developer/architecture/artifact-contract.md)
+The runner calls services that wrap task packages. Detection and tracking, captioning, visual QA, grounding and training export each read or write artifacts according to the scene contract. A JSONL DataEntry identifies the sample by id, its media by media_path and its DAFT scene directory by data_path. The scene can preserve source media in `sidecars/raw.<ext>` and pass transformed media between stages through `sidecars/active.<ext>`. [Services overview](https://github.com/NVIDIA/cdf-auto-labeling/blob/main/docs/developer/architecture/services-overview.md) · [Artifact contract](https://github.com/NVIDIA/cdf-auto-labeling/blob/main/docs/developer/architecture/artifact-contract.md)
 
 ```json
 {"id":"warehouse-clip-17","media_path":"/data/clip17.mp4","data_path":"/output/warehouse-clip-17"}

@@ -8,7 +8,7 @@ CDF Auto Labeling은 이미지와 영상에 적용할 주석 작업을 조합한
 
 ![NVIDIA CDF Auto Labeling 워크스페이스 구성도](https://raw.githubusercontent.com/NVIDIA/cdf-auto-labeling/main/docs/assets/architecture_diagram_cdf_ual.png)
 
-실행기가 서비스를 호출하면 서비스는 작업 패키지를 실행한다. 탐지·추적, 캡션, 시각 질의응답, 그라운딩, 학습 내보내기는 각각 장면 파일 규격에 맞춰 결과를 남긴다. JSONL의 DataEntry는 id로 샘플을, media_path로 원본을, data_path로 DAFT 장면 경로를 지정한다. 장면 디렉터리의 sidecars/raw.<ext>에는 원본을 보존할 수 있고, sidecars/active.<ext>에는 다음 단계에서 사용할 변환 미디어가 들어갈 수 있다. [서비스 개요](https://github.com/NVIDIA/cdf-auto-labeling/blob/main/docs/developer/architecture/services-overview.md) · [아티팩트 규격](https://github.com/NVIDIA/cdf-auto-labeling/blob/main/docs/developer/architecture/artifact-contract.md)
+실행기가 서비스를 호출하면 서비스는 작업 패키지를 실행한다. 탐지·추적, 캡션, 시각 질의응답, 그라운딩, 학습 내보내기는 각각 장면 파일 규격에 맞춰 결과를 남긴다. JSONL의 DataEntry는 id로 샘플을, media_path로 원본을, data_path로 DAFT 장면 경로를 지정한다. 장면 디렉터리의 `sidecars/raw.<ext>`에는 원본을 보존할 수 있고, `sidecars/active.<ext>`에는 다음 단계에서 사용할 변환 미디어가 들어갈 수 있다. [서비스 개요](https://github.com/NVIDIA/cdf-auto-labeling/blob/main/docs/developer/architecture/services-overview.md) · [아티팩트 규격](https://github.com/NVIDIA/cdf-auto-labeling/blob/main/docs/developer/architecture/artifact-contract.md)
 
 ```json
 {"id":"warehouse-clip-17","media_path":"/data/clip17.mp4","data_path":"/output/warehouse-clip-17"}
