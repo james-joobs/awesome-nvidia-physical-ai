@@ -8,6 +8,7 @@ import ThemeSelect from '../components/ThemeSelect.astro';
 import TopicMenu from '../components/TopicMenu.astro';
 import { copy, languages, pageUrl, catalogs, repository, repositoryFile } from '../lib/catalog.mjs';
 import { heroImage } from '../lib/assets.mjs';
+import { industryCopy, industryRoute } from '../lib/industry.mjs';
 import { showcaseCopy } from '../lib/showcase.mjs';
 import { topicForPage } from '../lib/topics.mjs';
 
@@ -103,6 +104,7 @@ const activeTopic = page.startsWith('topics/') || Boolean(topicForPage(page));
         <div><span lang="en">{brand}</span><p>{labels.community}</p></div>
         <div class="footer-links">
           <a href={pageUrl(locale, 'showcase')}>{showcaseCopy[locale].nav}</a>
+          <a href={pageUrl(locale, industryRoute)}>{industryCopy[locale].title}</a>
           <a href={`${pageUrl(locale)}#ecosystem`}>{labels.ecosystem}</a>
           <a href={`${pageUrl(locale)}#models`}>{labels.models}</a>
           <a href={repositoryFile(catalogs[locale].file)}>{labels.catalog} <Icon name="external" size={16} /></a>

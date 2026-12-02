@@ -14,7 +14,7 @@
 
 [🧪 **첫 실습**](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/labs/gr00t-placement/#first-exercise) · [📖 **학습 경로**](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/#workflows) · [**동작 원리**](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/learn/principles/) · [🎬 **분야별 갤러리**](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/topics/)
 
-[GitHub Pages](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/) · [사이트 둘러보기 영상](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/tour/) · [실습 코드](labs/README.ko.md) · [도구 카탈로그](CATALOG.ko.md)
+[GitHub Pages](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/) · [사이트 둘러보기 영상](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/tour/) · [실습 코드](labs/README.ko.md) · [도구 카탈로그](CATALOG.ko.md) · [산업 적용 사례](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/industry-cases/)
 
 </div>
 
@@ -25,6 +25,12 @@
 `Isaac Sim` · `PhysX` · `GR00T` · `Replicator` · `cuRobo` · `AutoData`
 
 [전체 영상 보기](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/showcase/) · [실습 흐름 직접 체험하기](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/#repo-tour)
+
+## 기업은 피지컬 AI를 어떻게 쓰나요?
+
+**산업 적용 사례 62건**에서 기업이 어떤 작업에 NVIDIA 기술을 쓰고 어디까지 적용했는지 공식 자료와 함께 확인할 수 있습니다. [Bosch의 레벨 4 지원 차량용 컴퓨터](docs/ko/industry-cases.md#bosch-hyperion), [Porsche의 주행 장면 재검증](docs/ko/industry-cases.md#porsche-av-data-flywheel), [Siemens의 합성 기판 검사 데이터](docs/ko/industry-cases.md#siemens-pcb-inspection), [LG의 GR00T 기반 현장 시험](docs/ko/industry-cases.md#lg-cloid-tennessee)부터 살펴보세요.
+
+[GitHub에서 목록 보기](docs/ko/industry-cases.md) · [Pages에서 기업·기술·적용 단계로 찾기](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/industry-cases/#browse)
 
 ## 동작 원리부터 실습까지
 

@@ -1,20 +1,26 @@
 ---
 import Icon from './Icon.astro';
 import { catalogSearchUrl, pageUrl } from '../lib/catalog.mjs';
+import { industryCopy, industryRoute } from '../lib/industry.mjs';
 import { topics, topicsCopy } from '../lib/topics.mjs';
 
 const { locale, page, activeTopic } = Astro.props;
 const labels = topicsCopy[locale];
 ---
 <details class="topic-menu">
-  <summary class:list={[{ 'topic-active': page === 'topics' || activeTopic }]}>
+  <summary class:list={[{ 'topic-active': page === 'topics' || activeTopic || page.startsWith(industryRoute) }]}>
     <Icon name="menu" size={16} /><span>{labels.nav}</span><Icon name="chevron" size={14} />
   </summary>
   <div class="topic-dropdown">
     <div class="shell topic-menu-content">
-      <a class="topic-all" href={pageUrl(locale, 'topics')} aria-current={page === 'topics' ? 'page' : undefined}>
-        {labels.browse}<Icon name="right" size={17} />
-      </a>
+      <div class="topic-quicklinks">
+        <a class="topic-all" href={pageUrl(locale, 'topics')} aria-current={page === 'topics' ? 'page' : undefined}>
+          {labels.browse}<Icon name="right" size={17} />
+        </a>
+        <a class="topic-all" href={pageUrl(locale, industryRoute)} aria-current={page === industryRoute ? 'page' : undefined}>
+          {industryCopy[locale].title}<Icon name="right" size={17} />
+        </a>
+      </div>
       <ul class="topic-columns">
         {topics.map((topic) => (
           <li>
@@ -64,6 +70,7 @@ const labels = topicsCopy[locale];
     background: var(--bg); border-bottom: 1px solid var(--edge); box-shadow: 0 14px 28px var(--shadow);
   }
   .topic-menu-content { padding-block: 12px 22px; }
+  .topic-quicklinks { display: flex; flex-wrap: wrap; gap: 0 20px; }
   .topic-dropdown .topic-all { color: var(--accent); font-weight: 680; gap: 8px; }
   .topic-columns, .topic-stacks { list-style: none; margin: 0; padding: 0; }
   .topic-columns { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 18px; }

@@ -14,7 +14,7 @@ Explore robotics, physics engines, world models and autonomous driving through r
 
 [🧪 **First exercise**](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/gr00t-placement/#first-exercise) · [📖 **Learning paths**](https://james-joobs.github.io/awesome-nvidia-physical-ai/#workflows) · [**How the tools work**](https://james-joobs.github.io/awesome-nvidia-physical-ai/learn/principles/) · [🎬 **Lab gallery by topic**](https://james-joobs.github.io/awesome-nvidia-physical-ai/topics/)
 
-[GitHub Pages](https://james-joobs.github.io/awesome-nvidia-physical-ai/) · [Site tour video](https://james-joobs.github.io/awesome-nvidia-physical-ai/tour/) · [Lab code](labs/README.md) · [Tool catalog](CATALOG.md)
+[GitHub Pages](https://james-joobs.github.io/awesome-nvidia-physical-ai/) · [Site tour video](https://james-joobs.github.io/awesome-nvidia-physical-ai/tour/) · [Lab code](labs/README.md) · [Tool catalog](CATALOG.md) · [Industry cases](https://james-joobs.github.io/awesome-nvidia-physical-ai/industry-cases/)
 
 </div>
 
@@ -25,6 +25,12 @@ Explore robotics, physics engines, world models and autonomous driving through r
 `Isaac Sim` · `PhysX` · `GR00T` · `Replicator` · `cuRobo` · `AutoData`
 
 [Watch the full video gallery](https://james-joobs.github.io/awesome-nvidia-physical-ai/showcase/) · [Try the interactive walkthrough](https://james-joobs.github.io/awesome-nvidia-physical-ai/#repo-tour)
+
+## How companies use Physical AI
+
+Browse **62 industry cases** with official sources and documented deployment stages. Start with [Bosch’s L4-ready vehicle computer](docs/en/industry-cases.md#bosch-hyperion), [Porsche’s driving data flywheel](docs/en/industry-cases.md#porsche-av-data-flywheel), [Siemens’ synthetic PCB inspection data](docs/en/industry-cases.md#siemens-pcb-inspection), or [LG’s GR00T factory trial](docs/en/industry-cases.md#lg-cloid-tennessee).
+
+[Browse on GitHub](docs/en/industry-cases.md) · [Search by company, technology or stage on Pages](https://james-joobs.github.io/awesome-nvidia-physical-ai/industry-cases/#browse)
 
 ## From tool concepts to labs
 

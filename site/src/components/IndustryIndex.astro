@@ -1,0 +1,201 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import IndustryFeature from './IndustryFeature.astro';
+import { pageUrl, repositoryFile } from '../lib/catalog.mjs';
+import { featuredIndustryCases, industryCases } from '../lib/industry-content.mjs';
+import { caseRoute, industryCopy, industryFields, industryRoute, industryStages } from '../lib/industry.mjs';
+
+const { locale } = Astro.props;
+const labels = industryCopy[locale];
+const fields = new Map(industryFields.map((field) => [field.id, field[locale]]));
+const countLabel = labels.count.replace('{count}', String(industryCases.length));
+---
+<Base locale={locale} page={industryRoute} title={labels.title} description={labels.description}>
+  <header class="hub-band">
+    <div class="shell archive-head">
+      <h1>{labels.title}</h1>
+      <p>{labels.description}</p>
+      <a class="plain-link" href={repositoryFile(`docs/${locale}/industry-cases.md`)}>{labels.original}<Icon name="external" size={16} /></a>
+    </div>
+  </header>
+
+  <div class="shell industry-archive" id="browse" data-case-archive>
+    <form class="case-filters" role="search" aria-label={labels.searchCases} data-case-filters hidden>
+      <label class="query">{labels.query}
+        <input type="search" name="q" placeholder={labels.placeholder} autocomplete="off" />
+      </label>
+      <label>{labels.field}
+        <select name="field">
+          <option value="">{labels.allFields}</option>
+          {industryFields.map((field) => <option value={field.id}>{field[locale]}</option>)}
+        </select>
+      </label>
+      <label>{labels.stage}
+        <select name="stage">
+          <option value="">{labels.allStages}</option>
+          {Object.entries(industryStages).map(([stage, names]) => <option value={stage}>{names[locale]}</option>)}
+        </select>
+      </label>
+      <button type="button" data-clear disabled>{labels.clear}</button>
+    </form>
+    <section class="industry-featured" aria-labelledby="case-featured" data-case-featured>
+      <h2 id="case-featured">{labels.featured}</h2>
+      <div class="industry-feature-grid">
+        {featuredIndustryCases.map((entry) => <IndustryFeature locale={locale} entry={entry} />)}
+      </div>
+    </section>
+    <section aria-labelledby="all-cases">
+      <div class="results-head">
+        <h2 id="all-cases">{labels.allCases}</h2>
+        <p role="status" data-case-count={labels.count}>{countLabel}</p>
+      </div>
+      <p class="case-empty" data-case-empty hidden>{labels.none}</p>
+      <ul class="archive-grid" data-case-list role="list">
+        {industryCases.map((entry) => {
+          const data = entry[locale];
+          return (
+            <li data-case data-title={data.title} data-field={entry.field} data-stage={entry.stage} data-search={entry.search}>
+              <article>
+                <p class="case-context"><span>{fields.get(entry.field)}</span><span>{industryStages[entry.stage][locale]}</span></p>
+                <p class="case-company">{data.company}</p>
+                <h3><a href={pageUrl(locale, caseRoute(entry.id))}>{data.title}</a></h3>
+                <p class="case-summary">{data.summary}</p>
+                <p class="case-tools">{entry.tools.join(' · ')}</p>
+              </article>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { prepareCatalogSearch, searchCatalog } from '../lib/catalog-search.mjs';
+
+  const archive = document.querySelector<HTMLElement>('[data-case-archive]')!;
+  const form = archive.querySelector<HTMLFormElement>('[data-case-filters]')!;
+  const list = archive.querySelector<HTMLUListElement>('[data-case-list]')!;
+  const count = archive.querySelector<HTMLElement>('[data-case-count]')!;
+  const empty = archive.querySelector<HTMLElement>('[data-case-empty]')!;
+  const clear = form.querySelector<HTMLButtonElement>('[data-clear]')!;
+  const query = form.querySelector<HTMLInputElement>('input[name="q"]')!;
+  const field = form.querySelector<HTMLSelectElement>('select[name="field"]')!;
+  const stage = form.querySelector<HTMLSelectElement>('select[name="stage"]')!;
+  const featured = archive.querySelector<HTMLElement>('[data-case-featured]')!;
+  const languageSwitch = document.querySelector<HTMLAnchorElement>('[data-language-switch]');
+  const entries = [...list.querySelectorAll<HTMLLIElement>('[data-case]')].map((element) => ({
+    element, ...prepareCatalogSearch(element.dataset.title!, element.dataset.search!),
+  }));
+
+  function restoreControls() {
+    const params = new URLSearchParams(location.search);
+    query.value = params.get('q') ?? '';
+    for (const select of [field, stage]) {
+      select.value = params.get(select.name) ?? '';
+      if (select.selectedIndex < 0) select.value = '';
+    }
+  }
+
+  function update() {
+    const value = query.value.trim();
+    const selected = entries.filter(({ element }) =>
+      (!field.value || element.dataset.field === field.value) &&
+      (!stage.value || element.dataset.stage === stage.value)
+    );
+    const { matches } = searchCatalog(selected, value);
+    list.replaceChildren(...matches.map(({ element }) => element));
+    count.textContent = count.dataset.caseCount!.replace('{count}', String(matches.length));
+    empty.hidden = matches.length !== 0;
+    clear.disabled = !(value || field.value || stage.value);
+    featured.hidden = !clear.disabled;
+
+    const url = new URL(location.href);
+    for (const control of [query, field, stage]) {
+      const input = control.value.trim();
+      if (input) url.searchParams.set(control.name, input);
+      else url.searchParams.delete(control.name);
+    }
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+    if (languageSwitch) languageSwitch.search = url.search;
+  }
+
+  query.addEventListener('input', (event) => {
+    if (!(event instanceof InputEvent && event.isComposing)) update();
+  });
+  query.addEventListener('compositionend', update);
+  form.addEventListener('change', update);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    update();
+  });
+  clear.addEventListener('click', () => {
+    form.reset();
+    update();
+    query.focus();
+  });
+  window.addEventListener('popstate', () => {
+    restoreControls();
+    update();
+  });
+  form.hidden = false;
+  restoreControls();
+  update();
+</script>
+
+<style>
+  .archive-head { padding-block: clamp(30px, 5vw, 60px) 32px; }
+  .archive-head h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.045em; line-height: 1.15; }
+  .archive-head p { max-width: 62ch; margin-block: 12px; color: var(--prose-text); line-height: 1.65; }
+  .archive-head .plain-link { min-height: 42px; }
+  .industry-featured { margin-block: 10px 30px; }
+  .industry-feature-grid, .archive-grid { display: grid; gap: 16px; }
+  .industry-feature-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 14px; }
+  .industry-archive { padding-block: 22px 54px; }
+  .results-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+  .results-head p { color: var(--muted); font-size: .875rem; }
+  .case-filters {
+    display: grid; grid-template-columns: minmax(200px, 1fr) minmax(150px, .42fr) minmax(145px, .4fr) auto;
+    align-items: end; gap: 12px; margin-block: 0 22px; padding: 14px;
+    border: 1px solid var(--edge); background: var(--surface);
+  }
+  .case-filters[hidden] { display: none; }
+  .case-filters label { display: grid; gap: 5px; min-width: 0; font-size: .85rem; font-weight: 620; }
+  .case-filters :is(input, select, button) {
+    min-height: 44px; min-width: 0; border: 1px solid var(--field-edge); border-radius: 4px;
+    background: var(--bg); color: var(--text); padding: 6px 10px; font: inherit;
+  }
+  .case-filters input { font-size: 1rem; }
+  .case-filters button { cursor: pointer; }
+  .case-filters button:disabled { opacity: .65; cursor: default; }
+  .archive-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 16px 0 0; padding: 0; }
+  .archive-grid article {
+    height: 100%; display: flex; flex-direction: column; gap: 7px; padding: 16px;
+    border: 1px solid var(--edge); background: var(--bg);
+    overflow-wrap: anywhere;
+  }
+  .archive-grid article:focus-within { border-color: var(--accent); }
+  .archive-grid h3 { font-size: 1.07rem; line-height: 1.35; }
+  .archive-grid h3 a { text-decoration-color: var(--brand-green); text-underline-offset: 3px; }
+  .archive-grid h3 a:hover { color: var(--accent); }
+  .case-context { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; color: var(--muted); font-size: .75rem; }
+  .case-context span:last-child { color: var(--accent); font-weight: 650; }
+  .case-company { font-size: .84rem; font-weight: 650; line-height: 1.45; }
+  .case-summary { color: var(--prose-text); font-size: .9rem; line-height: 1.55; }
+  .case-tools { margin-top: auto; padding-top: 6px; color: var(--muted); font-size: .81rem; }
+  .case-empty { color: var(--muted); }
+  :lang(ko) :is(.archive-head, .industry-archive) { word-break: keep-all; overflow-wrap: anywhere; }
+  @media (max-width: 980px) {
+    .industry-feature-grid, .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .case-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .query { grid-column: 1 / -1; }
+    .case-filters button { justify-self: start; }
+  }
+  @media (max-width: 500px) {
+    .archive-grid { grid-template-columns: minmax(0, 1fr); }
+    .industry-feature-grid { gap: 10px; }
+  }
+</style>

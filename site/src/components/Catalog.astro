@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 import { catalogCopy, catalogFields } from '../lib/catalog-filters.mjs';
 import { catalogs, copy, pageUrl, repositoryFile } from '../lib/catalog.mjs';
 import { catalogEntries } from '../lib/markdown.mjs';
+import { industryCopy, industryRoute } from '../lib/industry.mjs';
 import { toolGuides } from '../lib/tool-guides.mjs';
 import { topicGuides } from '../lib/topics.mjs';
 import '../styles/catalog.css';
@@ -44,6 +45,9 @@ const featured = ['isaac-sim', 'isaac-lab', 'newton', 'nvidia-warp', 'openusd', 
             <a href="#featured">{labels.featured}</a>
             <a href="#projects">{labels.allProjects}</a>
           </nav>
+          <a class="plain-link catalog-cases" data-industry-search href={pageUrl(locale, industryRoute)}>
+            {industryCopy[locale].searchCases} <Icon name="right" size={16} />
+          </a>
         </div>
       </div>
 
@@ -130,6 +134,7 @@ const featured = ['isaac-sim', 'isaac-lab', 'newton', 'nvidia-warp', 'openusd', 
   const more = catalog.querySelector<HTMLButtonElement>('[data-more]')!;
   const reset = catalog.querySelector<HTMLButtonElement>('[data-reset]')!;
   const switchLink = document.querySelector<HTMLAnchorElement>('[data-language-switch]');
+  const caseLink = form.querySelector<HTMLAnchorElement>('[data-industry-search]')!;
   const search = form.querySelector<HTMLInputElement>('input[name="q"]')!;
   const sort = form.querySelector<HTMLSelectElement>('select[name="sort"]')!;
   const filterToggle = form.querySelector<HTMLButtonElement>('[data-filter-toggle]')!;
@@ -177,6 +182,10 @@ const featured = ['isaac-sim', 'isaac-lab', 'newton', 'nvidia-warp', 'openusd', 
       switchLink.search = url.search;
       switchLink.hash = url.hash;
     }
+    const caseUrl = new URL(caseLink.href);
+    if (search.value.trim()) caseUrl.searchParams.set('q', search.value.trim());
+    else caseUrl.searchParams.delete('q');
+    caseLink.href = caseUrl.href;
     window.clearTimeout(urlTimer);
     const replace = () => {
       if (url.href !== location.href) history.replaceState(history.state, '', url);
@@ -289,3 +298,11 @@ const featured = ['isaac-sim', 'isaac-lab', 'newton', 'nvidia-warp', 'openusd', 
   update();
   for (const control of catalog.querySelectorAll<HTMLElement>('[data-catalog-controls]')) control.hidden = false;
 </script>
+
+<style>
+  .catalog-browse-inner { grid-template-areas: "heading search" "views cases"; }
+  .catalog-cases { grid-area: cases; justify-self: start; min-height: 44px; font-size: .88rem; }
+  @media (max-width: 570px) {
+    .catalog-browse-inner { grid-template-areas: "search" "cases" "heading" "views"; }
+  }
+</style>

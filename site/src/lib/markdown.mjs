@@ -169,6 +169,10 @@ export function renderGuide(locale, sourcePath, sectionIds, theoryId) {
   };
 }
 
+export function renderIndustryBody(locale, sourcePath, body) {
+  return markdown.render(body, { locale, sourcePath, tableLabel: copy[locale].referenceTable });
+}
+
 function parseCatalog(locale) {
   const { file } = catalogs[locale];
   const env = { locale, sourcePath: file, tableLabel: copy[locale].modelTable };

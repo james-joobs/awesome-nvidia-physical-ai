@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import { pageUrl } from '../lib/catalog.mjs';
+import { caseRoute, industryStages } from '../lib/industry.mjs';
+
+const { locale, entry } = Astro.props;
+const data = entry[locale];
+const href = pageUrl(locale, caseRoute(entry.id));
+---
+<article class="industry-feature">
+  {data.image && <figure>
+    <a href={href} tabindex="-1" aria-hidden="true" class:list={['feature-media', { 'product-photo': entry.id === 'bosch-hyperion' }]}>
+      <img src={pageUrl('en') + data.image.path} alt="" loading="lazy" decoding="async" />
+    </a>
+    <figcaption>{data.image.credit}</figcaption>
+  </figure>}
+  <div class="feature-copy">
+    <p class="feature-company">{data.company}</p>
+    <h3><a href={href}>{data.title}<Icon name="right" size={16} /></a></h3>
+    <p class="feature-stage">{industryStages[entry.stage][locale]}</p>
+  </div>
+</article>
+
+<style>
+  .industry-feature {
+    display: flex; flex-direction: column; min-width: 0;
+    border: 1px solid var(--edge); background: var(--bg);
+  }
+  .industry-feature:focus-within { border-color: var(--accent); }
+  figure { margin: 0; }
+  figcaption { border-bottom: 1px solid var(--edge); padding: 5px 10px; color: var(--muted); font-size: .73rem; }
+  .feature-media {
+    aspect-ratio: 16 / 9; display: block; overflow: hidden;
+    background: var(--media-bg);
+  }
+  .feature-media img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .product-photo { background: #fff; }
+  .product-photo img { object-fit: contain; }
+  .feature-copy { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 16px; }
+  .feature-company { color: var(--muted); font-size: .8rem; font-weight: 650; }
+  .feature-copy h3 { font-size: 1.08rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .feature-copy h3 a { text-decoration: none; }
+  .feature-copy h3 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .feature-copy h3 :global(svg) { margin-inline-start: 5px; vertical-align: -3px; color: var(--accent); }
+  .feature-stage { margin-top: auto; padding-top: 4px; color: var(--accent); font-size: .8rem; font-weight: 620; }
+  :lang(ko) .feature-copy { word-break: keep-all; overflow-wrap: anywhere; }
+</style>

@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import ToolTags from './ToolTags.astro';
+import { catalogSearchUrl, pageUrl, repositoryFile } from '../lib/catalog.mjs';
+import { industryCases } from '../lib/industry-content.mjs';
+import { caseRoute, industryCopy, industryFields, industryRoute, industryStages } from '../lib/industry.mjs';
+import { renderIndustryBody } from '../lib/markdown.mjs';
+
+const { locale, entry } = Astro.props;
+const cases = industryCopy[locale];
+const data = entry[locale];
+const field = industryFields.find((item) => item.id === entry.field);
+const browse = pageUrl(locale, industryRoute);
+const fieldUrl = `${browse}?field=${entry.field}#browse`;
+const source = repositoryFile(data.sourcePath) + '#' + entry.id;
+const imageUrl = data.image && pageUrl('en') + data.image.path;
+const creditUrl = data.image?.creditUrl.startsWith('https://')
+  ? data.image.creditUrl
+  : data.image && pageUrl(locale, data.image.creditUrl.replace(/\.md$/, ''));
+const body = renderIndustryBody(locale, data.sourcePath, data.body);
+const related = industryCases.filter((item) => item.field === entry.field && item.id !== entry.id).slice(0, 3);
+---
+<Base locale={locale} page={caseRoute(entry.id)} title={data.title} description={data.summary} socialImage={imageUrl}>
+  <header class="hub-band">
+    <div class="shell article-head">
+      <nav class="case-crumbs" aria-label={cases.title}>
+        <a href={browse}>{cases.title}</a>
+        <span aria-hidden="true">/</span>
+        <a href={fieldUrl}>{field[locale]}</a>
+      </nav>
+      <p class="company">{data.company}</p>
+      <h1>{data.title}</h1>
+      <p class="lead">{data.summary}</p>
+    </div>
+  </header>
+  <div class="shell case-layout">
+    <article class="case-main">
+      {data.image && <figure class:list={['case-figure', { 'product-photo': entry.id === 'bosch-hyperion' }]}>
+        <img src={imageUrl} alt={data.image.alt} decoding="async" />
+        <figcaption><a href={creditUrl}>{data.image.credit}</a></figcaption>
+      </figure>}
+      <div class="case-evidence">
+        <h2>{cases.evidence}</h2>
+        <p><strong>{industryStages[entry.stage][locale]}</strong></p>
+        <p>{data.scope}</p>
+      </div>
+      <div class="prose case-body" set:html={body} />
+    </article>
+
+    <aside class="case-aside">
+      <h2>{cases.tools}</h2>
+      <ToolTags tags={entry.tools} label={cases.tools} />
+      <a class="plain-link" href={catalogSearchUrl(locale, entry.tools[0])}>{cases.viewTool}<Icon name="right" size={16} /></a>
+      <a class="plain-link" href={source}>{cases.original}<Icon name="external" size={16} /></a>
+      <nav aria-label={cases.more}>
+        <h2>{cases.more}</h2>
+        <ul role="list">
+          {related.map((item) => <li><a href={pageUrl(locale, caseRoute(item.id))}>{item[locale].title}</a></li>)}
+        </ul>
+        <a class="plain-link" href={fieldUrl}>{field[locale]}<Icon name="right" size={16} /></a>
+      </nav>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .article-head { padding-block: 25px clamp(28px, 5vw, 52px); }
+  .case-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--muted); font-size: .86rem; }
+  .case-crumbs a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+  .case-crumbs a:hover { color: var(--accent); }
+  .company { margin-block: 8px; color: var(--accent); font-size: .92rem; font-weight: 650; }
+  .article-head h1 { max-width: 27ch; margin: 0; font-size: clamp(1.9rem, 4.2vw, 3.2rem); letter-spacing: -.045em; line-height: 1.16; }
+  .lead { max-width: 72ch; margin-top: 15px; color: var(--prose-text); font-size: clamp(1rem, 1.65vw, 1.18rem); line-height: 1.65; }
+  .case-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, .34fr); gap: clamp(24px, 5vw, 62px); align-items: start; padding-block: 29px 62px; }
+  .case-main { min-width: 0; }
+  .case-figure { margin: 0 0 22px; border: 1px solid var(--edge); background: var(--surface); }
+  .case-figure img { display: block; width: 100%; max-height: 480px; aspect-ratio: 16 / 9; object-fit: contain; background: var(--media-bg); }
+  .case-figure.product-photo img { background: #fff; }
+  .case-figure figcaption { padding: 9px 12px; color: var(--muted); font-size: .82rem; }
+  .case-figure a { text-underline-offset: 3px; }
+  .case-evidence {
+    display: grid; gap: 5px; padding: 15px 16px; margin-bottom: 22px;
+    border: 1px solid var(--edge); border-inline-start: 3px solid var(--brand-green); background: var(--accent-tint);
+    color: var(--prose-text); line-height: 1.55;
+  }
+  .case-evidence h2 { font-size: .85rem; }
+  .case-evidence strong { color: var(--accent); font-size: .9rem; }
+  .case-body :global(h2:first-child) { margin-top: 0; }
+  .case-body :global(ol) {
+    list-style-position: inside; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+    gap: 8px; padding: 0; max-width: none;
+  }
+  .case-body :global(ol > li) { margin: 0; border: 1px solid var(--edge); border-top: 2px solid var(--brand-green); background: var(--surface); padding: 10px; font-size: .9rem; }
+  .case-body :global(ol > li::marker) { color: var(--accent); font-weight: 650; }
+  .case-aside {
+    position: sticky; top: calc(var(--header-height, 74px) + 14px); min-width: 0;
+    border: 1px solid var(--edge); background: var(--surface); padding: 16px;
+    display: grid; gap: 8px; overflow-wrap: anywhere;
+  }
+  .case-aside h2 { font-size: .95rem; margin-bottom: 3px; }
+  .case-aside .plain-link { min-height: 36px; font-size: .85rem; }
+  .case-aside nav { border-top: 1px solid var(--edge); margin-top: 4px; padding-top: 13px; }
+  .case-aside nav ul { list-style: none; padding: 0; margin: 0; }
+  .case-aside nav li a { display: block; padding-block: 8px; font-size: .86rem; line-height: 1.4; text-underline-offset: 3px; }
+  .case-aside nav li a:hover { color: var(--accent); }
+  :lang(ko) :is(.article-head, .case-layout) { word-break: keep-all; overflow-wrap: anywhere; }
+  @media (max-width: 720px) {
+    .case-layout { grid-template-columns: minmax(0, 1fr); }
+    .case-aside { position: static; }
+    .case-aside nav li a { min-height: 44px; }
+  }
+</style>

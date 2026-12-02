@@ -6,6 +6,7 @@ import ShowcaseVideo from './ShowcaseVideo.astro';
 import { maps } from '../lib/assets.mjs';
 import { copy, modelGuide, pageUrl, repositoryFile } from '../lib/catalog.mjs';
 import { homeCopy } from '../lib/home.mjs';
+import { industryCopy, industryRoute } from '../lib/industry.mjs';
 import { courses, courseRoute, firstExerciseRoute, learningCopy, lessonUrl, onboardingGuides, workbenchRecordingRoute } from '../lib/learning.mjs';
 import { principleGuideCount, principlesCopy, principlesRoute } from '../lib/principles.mjs';
 import { clips, featured } from '../lib/showcase.mjs';
@@ -42,6 +43,7 @@ const showcase = pageUrl(locale, 'showcase');
         <div class="hero-links">
           <a href={theoryUrl} class="plain-link">{principles.all(principleGuideCount)}<Icon name="right" size={17} /></a>
           <a href={pageUrl(locale, 'tour')} class="plain-link">{home.siteTour}<Icon name="right" size={17} /></a>
+          <a href={pageUrl(locale, industryRoute)} class="plain-link">{industryCopy[locale].title}<Icon name="right" size={17} /></a>
         </div>
       </div>
       <figure class="home-video">
@@ -140,6 +142,7 @@ const showcase = pageUrl(locale, 'showcase');
         <nav class="hub-views" aria-label={home.exploreTitle}>
           <a href="#topics" aria-current="location">{topicsCopy[locale].nav}</a>
           <a href={theoryUrl}>{principles.nav}</a>
+          <a href={pageUrl(locale, industryRoute)}>{industryCopy[locale].title}</a>
         </nav>
       </div>
     </div>
