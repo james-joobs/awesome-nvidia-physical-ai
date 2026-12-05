@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import RealityHighresViewer from './RealityHighresViewer.astro';
+import FrankfurtFrames from './FrankfurtFrames.astro';
 import LessonLanding from './LessonLanding.astro';
 import LessonPreview from './LessonPreview.astro';
 import LessonTheory from './LessonTheory.astro';
 import { cubeScene } from '../lib/assets.mjs';
 import { catalogSearchUrl, copy, modelGuide, pageUrl, repositoryFile, workflows } from '../lib/catalog.mjs';
-import { courseRoute, onboardingGuides, workbenchRoute } from '../lib/learning.mjs';
+import { courseRoute, frankfurtGuide, onboardingGuides, workbenchRoute } from '../lib/learning.mjs';
 import { lessonFlows } from '../lib/lesson-flows.mjs';
 import { renderGuide, renderModelList } from '../lib/markdown.mjs';
 import { principlesCopy, principlesRoute } from '../lib/principles.mjs';
@@ -16,7 +18,8 @@ const { locale, page, guide, sourcePath, parent } = Astro.props;
 const labels = copy[locale];
 const entry = guide[locale];
 const flow = guide.flow ?? lessonFlows[page.split('/').at(-1)];
-const { headings, html, theory } = renderGuide(locale, sourcePath, guide.sections, flow && guide.sections[0]);
+const sections = guide.sections;
+const { headings, html, theory } = renderGuide(locale, sourcePath, sections, flow && sections[0]);
 const isCube = guide.slug === 'isaac-sim-first-cube';
 const isWorkbench = page === workbenchRoute;
 const isSetup = page.startsWith('onboarding/');
@@ -29,6 +32,7 @@ const media = topic?.entries.find((item) => item.page === page);
 const isReference = Boolean(guide.source) || isModels;
 const topicLabels = topicsCopy[locale];
 const ko = locale === 'ko';
+const frankfurt = page === frankfurtGuide.page;
 const caption = media?.credit ? topicLabels.officialMedia : topicLabels.capturedMedia;
 const start = guide.flow ? headings[0] : headings.find(({ id }) => id !== 'implementation');
 const startLabel = isWorkbench ? (ko ? 'GPU 없이 시작하기' : 'Start without a GPU') : start.label;
@@ -71,6 +75,7 @@ const preparation = isWorkbench
         </a>
       )}
       <a class="plain-link" href={repositoryFile(sourcePath)}>{labels.source} <Icon name="external" size={17} /></a>
+      {frankfurt && <a class="plain-link" href="#inspect-data">{ko ? '코드로 따라 하기' : 'Follow the code'} <Icon name="down" size={16} /></a>}
       {isWorkbench && (
         <a class="plain-link" href={catalogSearchUrl(locale, 'Replicator')}>
           {ko ? '카탈로그에서 Replicator 보기' : 'Replicator in the catalog'} <Icon name="right" size={17} />
@@ -82,7 +87,8 @@ const preparation = isWorkbench
         </a>
       )}
     </Fragment>
-    {media && <LessonPreview slot="preview" image={media.image} alt={media[locale].alt} fit={media.fit}
+    {frankfurt && <div slot="preview"><RealityHighresViewer locale={locale} compact /></div>}
+    {media && !frankfurt && <LessonPreview slot="preview" image={media.image} alt={media[locale].alt} fit={media.fit}
       caption={caption} href={media.credit?.url} label={media.credit?.label} external />}
     {(isSetup || sectionViews.length > 0) && (
       <div slot="navigation" class="hub-band">
@@ -102,7 +108,9 @@ const preparation = isWorkbench
         )}
       </div>
     )}
-    {theory && <LessonTheory locale={locale} page={page} flow={flow} theory={theory} showPixels={isWorkbench} />}
+    {theory && <LessonTheory locale={locale} page={page} flow={flow} theory={theory} showPixels={isWorkbench} flowAfter={frankfurt}>
+      {frankfurt && <FrankfurtFrames locale={locale} />}
+    </LessonTheory>}
     <div class:list={['prose', { 'setup-steps': isSetup }]} set:html={html} />
     {models && (
       <section class="prose model-list" id="comparison-table" aria-labelledby="comparison-heading">

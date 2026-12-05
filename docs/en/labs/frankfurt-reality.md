@@ -2,35 +2,17 @@
 
 [한국어](../../ko/labs/frankfurt-reality.md)
 
-## Start in the browser
+## See the RGB photos that captured the intersection
 
-1. Open the [Frankfurt 3D demo](nurec-rgb-reality.md#frankfurt-3d), choose **Tram and intersections**, then press **Start 3D**. The small **RGB tracking inset** shows what the selected camera actually saw while the Volvo follows the recorded route.
-2. Select **Camera RGB → Front**. Compare **0.0 s** and **2.0 s**. The tram moves left and grows in the image while its ID stays **#2**.
-3. At the same time, switch to **Rear**, then **3D cameras**. The camera changes and the timeline stays put. In **Free orbit**, drag to see the reconstructed lane from a new angle.
+The tram route spans 19.5 seconds. Six vehicle-mounted cameras supply one set of photos every half second, for **240 RGB photos across 40 timestamps**. The original photos are 3504 × 2272 pixels. The Volvo in the 3D view is a reference model placed along the driven route. The green tram in the front-camera photo was recorded on location.
 
-![Real front-camera frames at 0.0 and 2.0 seconds, with the same detection track #2 on the tram](../../../assets/lessons/frankfurt-reality/tram-track.webp)
+![Front camera at 0.0 and 2.0 seconds, with track ID 2 marking the same tram](../../../assets/lessons/frankfurt-reality/tram-track.webp)
 
-The source footage is sampled every 0.5 seconds in this route. In 3D, the camera interpolates between recorded poses as you scrub or play. Check the [28-second walkthrough](nurec-rgb-reality.md#reality-kitscenes-surround) for all three routes.
+The tram moves left and grows in the photo while its track ID stays **2**. [Watch the three reconstructed routes](nurec-rgb-reality.md#reality-kitscenes-surround).
 
-## How the demo works
+## Track the tram with Python
 
-**Cameras and poses.** Each time has six synchronized RGB images. The supplied intrinsics `K` describe the focal lengths and optical center. Mask2Former labels pixels so moving objects, sky, and the visible recording vehicle can be screened out of feature matches. LoMa-B matches stable details across images. COLMAP estimates a camera pose and sparse 3D points, then bundle adjustment refines them by reducing the distance between observed and reprojected points in pixels.
-
-**Three layers make one road.** The road mask and recovered cameras let us project color from several photos onto a shared surface. Blending those observations yields `ground.webp`, which keeps lane paint readable. Observed sky pixels form the directional `sky.webp` panorama. gsplat fits the static surroundings, such as facades and trees. We convert the Gaussians to `scene.spz` for the browser. The avenue uses denser input sampling and a pass that removes floating Gaussians above the driven lane.
-
-**Real traffic and the Volvo.** RT-DETR predicts a box, class, and confidence for each sampled RGB image. The tracker compares box motion and crop color across frames in each camera. It groups overlapping bus and train detections of the tram so it has one ID. The browser draws the boxes over the matching recorded image. A long occlusion or a different camera can give a vehicle a new ID. Separately, the added Volvo reference mesh follows the recorded ego route. Its four tire contact points are computed from mesh vertices and aligned to the rendered road height.
-
-| Route | Samples × cameras | Duration |
-| --- | ---: | ---: |
-| Downtown bridge | 25 × 6 = 150 | 7.2 s |
-| Tram and intersections | 40 × 6 = 240 | 19.5 s |
-| Tree-lined avenue | 91 × 6 = 546 | 27.0 s |
-
-The inputs are RGB and camera intrinsics. The route consists of estimated poses with a scene-relative scale. The three routes use [KITScenes Multimodal](https://kitscenes.org/multimodal/) RGB from the [Voxel51 public sample](https://huggingface.co/datasets/Voxel51/kitscenes-multimodal), under CC BY-NC 4.0 and KITScenes terms. [Data and Volvo credits](https://james-joobs.github.io/awesome-nvidia-physical-ai/showcase/reality-kitscenes/ATTRIBUTION.txt).
-
-## Inspect the saved data without a GPU
-
-Use Python 3 and curl in a terminal. This example downloads a small JSON file and reads the same two boxes you saw on screen. The index for `times` also indexes the frames under each camera in `cameras`.
+Open a terminal on macOS or Linux and paste the full block. Python 3 and curl download the saved tracking data and read the tram’s box in the two front-camera photos. The index for `times` also indexes the frames under each camera in `cameras`.
 
 ```bash
 python3 - <<'PYTHON'
@@ -52,7 +34,23 @@ for t in (0.0, 2.0):
 PYTHON
 ```
 
-The first row should show ID `2`, class `transit`, box `[327, 204, 395, 307]` in pixels, and confidence `0.57`. In the JSON the four numbers are fractions of the frame width or height, in the order **left, top, right, bottom**. For example, `0.4253 × 768 ≈ 327` places the left edge 327 pixels from the left side. The score is a detector confidence. Compare the two rows to see the box move while the ID stays fixed.
+The first row should show ID `2`, class `transit`, box `[327, 204, 395, 307]` in pixels, and confidence `0.57`. In the JSON the four numbers are fractions of the frame width or height, in the order **left, top, right, bottom**. For example, `0.4253 × 768 ≈ 327` places the left edge 327 pixels from the left side. The score is a detector confidence. At 2.0 seconds the same track has box `[229, 188, 328, 329]`. Its left edge shifts from 327 to 229 pixels, matching the movement you saw in the photos.
+
+## How the demo works
+
+**Cameras and poses.** Each time has six synchronized RGB images. The supplied intrinsics `K` describe the focal lengths and optical center. Mask2Former labels pixels so moving objects, sky, and the visible recording vehicle can be screened out of feature matches. LoMa-B matches stable details across images. COLMAP estimates a camera pose and sparse 3D points, then bundle adjustment refines them by reducing the distance between observed and reprojected points in pixels.
+
+**Three layers make one road.** The road mask and recovered cameras let us project color from several photos onto a shared surface. Blending those observations yields `ground.webp`, which keeps lane paint readable. Observed sky pixels form the directional `sky.webp` panorama. gsplat fits the static surroundings, such as facades and trees. We convert the Gaussians to `scene.spz` for the browser. The avenue uses denser input sampling and a pass that removes floating Gaussians above the driven lane.
+
+**Real traffic and the Volvo.** RT-DETR predicts a box, class, and confidence for each sampled RGB image. The tracker compares box motion and crop color across frames in each camera. It groups overlapping bus and train detections of the tram so it has one ID. The browser draws the boxes over the matching recorded image. A long occlusion or a different camera can give a vehicle a new ID. Separately, the added Volvo reference mesh follows the recorded ego route. Its four tire contact points are computed from mesh vertices and aligned to the rendered road height.
+
+| Route | Samples × cameras | Duration |
+| --- | ---: | ---: |
+| Downtown bridge | 25 × 6 = 150 | 7.2 s |
+| Tram and intersections | 40 × 6 = 240 | 19.5 s |
+| Tree-lined avenue | 91 × 6 = 546 | 27.0 s |
+
+The inputs are RGB and camera intrinsics. The route consists of estimated poses with a scene-relative scale. The three routes use [KITScenes Multimodal](https://kitscenes.org/multimodal/) RGB from the [Voxel51 public sample](https://huggingface.co/datasets/Voxel51/kitscenes-multimodal), under CC BY-NC 4.0 and KITScenes terms. [Data and Volvo credits](https://james-joobs.github.io/awesome-nvidia-physical-ai/showcase/reality-kitscenes/ATTRIBUTION.txt).
 
 ## Prepare an RTX machine
 
@@ -82,9 +80,9 @@ python -c 'import torch; print(torch.cuda.is_available(), torch.version.cuda)'
 
 Run the remaining blocks in the same terminal, from the repository directory. If you already cloned it, enter that checkout and start at the environment setup. If the CUDA check prints `False`, fix the driver or PyTorch installation first. Set `CUDA_HOME` to the toolkit directory shown on your machine if it differs.
 
-## Rebuild the 7.2-second bridge
+## Rebuild the tram intersection on RTX
 
-**1. Download RGB and recover the cameras.** The pinned dataset revision keeps the example aligned with the published sample. The default picks 25 timestamps across six cameras and downloads those images and their intrinsics. COLMAP should report 150 registered views.
+**1. Download RGB and recover the cameras.** The pinned dataset revision keeps the example aligned with the published sample. The command selects 40 timestamps across six cameras and downloads the 240 photos and their intrinsics. COLMAP should report 240 registered views.
 
 ```bash
 export FRANKFURT_CODE=labs/nurec-rgb-reality/road/highres
@@ -92,6 +90,7 @@ export FRANKFURT_WORK="$(mktemp -d)"
 printf '%s\n' "$FRANKFURT_WORK"
 
 python "$FRANKFURT_CODE/fetch_kit.py" --out "$FRANKFURT_WORK/data" \
+  --scene 03ed2585-0729-92ad-98af-fdd9ac1c3a80 --first 2 --last 197 --stride 5 \
   --revision e6cdac8eb56b2a8ee329cd31b16800cda53ef3e0
 python "$FRANKFURT_CODE/reconstruct.py" --input "$FRANKFURT_WORK/data" \
   --output "$FRANKFURT_WORK/sfm"
@@ -101,10 +100,10 @@ python "$FRANKFURT_CODE/reconstruct.py" --input "$FRANKFURT_WORK/data" \
 
 ```bash
 python "$FRANKFURT_CODE/train.py" --input "$FRANKFURT_WORK/data" \
-  --sfm "$FRANKFURT_WORK/sfm" --output "$FRANKFURT_WORK/fit"
+  --sfm "$FRANKFURT_WORK/sfm" --steps 10500 --output "$FRANKFURT_WORK/fit"
 ```
 
-**3. Assemble the road and track the recorded traffic.** Convert the Gaussians to SPZ for the viewer. Export the road texture and six synchronized camera streams, run RT-DETR and link the boxes, then fill small texture gaps beneath the Volvo on this bridge.
+**3. Assemble the road and track the recorded traffic.** Convert the Gaussians to SPZ for the viewer. Export the road texture and six synchronized camera streams, then run RT-DETR and link the detected boxes into tracks.
 
 ```bash
 export FRANKFURT_ROAD="$FRANKFURT_WORK/browser/road"
@@ -115,28 +114,30 @@ python "$FRANKFURT_CODE/package.py" --input "$FRANKFURT_WORK/data" \
 python "$FRANKFURT_CODE/surround.py" --input "$FRANKFURT_WORK/data" \
   --sfm "$FRANKFURT_WORK/sfm" --fit "$FRANKFURT_WORK/fit" --output "$FRANKFURT_ROAD"
 python "$FRANKFURT_CODE/track_rgb.py" "$FRANKFURT_ROAD"
-python "$FRANKFURT_CODE/fill_contact_gaps.py" "$FRANKFURT_ROAD"
 ```
 
 ## Check your result and open it locally
 
 ```bash
-python "$FRANKFURT_CODE/check.py" --package "$FRANKFURT_ROAD" --route bridge
+python "$FRANKFURT_CODE/check.py" --package "$FRANKFURT_ROAD" --route tram
 ```
 
-Look for `KITSCENES_NOVEL_VIEW_OK: bridge, 150 registered camera views, 7.2 seconds`. The check covers asset hashes, camera and RGB alignment, box bounds, and repeated track IDs. The published bridge fit registered 150 views with roughly 1 px of mean reprojection error. That figure is measured on the fit's feature matches.
+Look for `KITSCENES_NOVEL_VIEW_OK: tram, 240 registered camera views, 19.5 seconds`. The check covers asset hashes, camera and RGB alignment, box bounds, and repeated track IDs. The published tram fit registered 240 views with roughly 1 px of mean reprojection error. That figure is measured on the fit's feature matches.
 
-Build the static site, then run a local preview. This serves your new package for the bridge while using the existing viewer and controls.
+Build the static site, copy your tram package into the corresponding route directory, and start the local preview.
 
 ```bash
 npm --prefix site ci
 npm --prefix site run build
-python "$FRANKFURT_CODE/preview.py" --package "$FRANKFURT_ROAD"
+cp -R "$FRANKFURT_ROAD/." site/dist/showcase/reality-kitscenes/tram/road/
+mkdir -p "$FRANKFURT_WORK/preview"
+ln -sfn "$PWD/site/dist" "$FRANKFURT_WORK/preview/awesome-nvidia-physical-ai"
+python -m http.server 8128 --bind 127.0.0.1 --directory "$FRANKFURT_WORK/preview"
 ```
 
-Open one of the printed localhost links, choose **Downtown bridge**, and press **Start 3D**. Play part of the route, switch to **Camera RGB**, and check that rear and side photos change with the timeline. Use **Free orbit** to see the Volvo tires on the road. Stop the preview with **Ctrl+C**.
+Open `http://127.0.0.1:8128/awesome-nvidia-physical-ai/labs/nurec-rgb-reality/#frankfurt-3d`, choose **Tram and intersections**, and press **Start 3D**. Play part of the route, switch to **Camera RGB**, and check that rear and side photos change with the timeline. Use **Free orbit** to see the Volvo tires on the road. Stop the preview with **Ctrl+C**.
 
-If the preview runs over SSH, forward port 8128 in a second local terminal before opening the printed address. Replace `user@gpu-host` with your SSH login.
+If the preview runs over SSH, forward port 8128 in a second local terminal before opening the address above. Replace `user@gpu-host` with your SSH login.
 
 ```bash
 ssh -N -L 8128:127.0.0.1:8128 user@gpu-host

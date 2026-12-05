@@ -2,15 +2,14 @@
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import RepoTour from './RepoTour.astro';
-import ShowcaseVideo from './ShowcaseVideo.astro';
+import FrankfurtHome from './FrankfurtHome.astro';
 import { maps } from '../lib/assets.mjs';
 import { copy, modelGuide, pageUrl, repositoryFile } from '../lib/catalog.mjs';
 import { homeCopy } from '../lib/home.mjs';
 import { industryCopy, industryRoute } from '../lib/industry.mjs';
 import { courses, courseRoute, firstExerciseRoute, learningCopy, lessonUrl, onboardingGuides, workbenchRecordingRoute } from '../lib/learning.mjs';
-import { principleGuideCount, principlesCopy, principlesRoute } from '../lib/principles.mjs';
-import { clips, featured } from '../lib/showcase.mjs';
-import { focusTopics, topicForPage, topics, topicsCopy } from '../lib/topics.mjs';
+import { principlesCopy, principlesRoute } from '../lib/principles.mjs';
+import { focusTopics, topicForPage, topicsCopy } from '../lib/topics.mjs';
 
 const { locale } = Astro.props;
 const labels = copy[locale];
@@ -19,9 +18,7 @@ const learning = learningCopy[locale];
 const principles = principlesCopy[locale];
 const theoryUrl = pageUrl(locale, principlesRoute);
 const map = maps[locale];
-const demo = clips.find(({ id }) => id === 'gr00t-placement');
 const browserLab = lessonUrl(locale, firstExerciseRoute);
-const firstPath = courses.find(({ slug }) => slug === 'simulation-data');
 const labIndex = locale === 'ko' ? 'labs/README.ko.md' : 'labs/README.md';
 const materials = [
   { title: home.codeTitle, description: home.codeDescription, icon: 'file', url: repositoryFile(labIndex), linkIcon: 'external' },
@@ -30,49 +27,10 @@ const materials = [
 const showcase = pageUrl(locale, 'showcase');
 ---
 <Base locale={locale} description={home.description}>
-  <div class="hero-band">
-    <section class="hero shell" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="hero-audience">{learning.audience}</p>
-        <h1 id="hero-title">{labels.heroTitle}<br /><em>{labels.heroAccent}</em></h1>
-        <p class="hero-description">{home.description}</p>
-        <div class="hero-actions">
-          <a href={browserLab} class="button button-primary">{learning.firstExercise}<Icon name="right" size={18} /></a>
-          <a href="#focus-areas" class="button button-secondary">{home.focusAction}<Icon name="down" size={17} /></a>
-        </div>
-        <div class="hero-links">
-          <a href={theoryUrl} class="plain-link">{principles.all(principleGuideCount)}<Icon name="right" size={17} /></a>
-          <a href={pageUrl(locale, 'tour')} class="plain-link">{home.siteTour}<Icon name="right" size={17} /></a>
-          <a href={pageUrl(locale, industryRoute)} class="plain-link">{industryCopy[locale].title}<Icon name="right" size={17} /></a>
-        </div>
-      </div>
-      <figure class="home-video">
-        <ShowcaseVideo locale={locale} clip={demo} title={demo[locale].title} eager />
-        <figcaption>
-          <a href={browserLab}>{demo[locale].title}</a>
-          <span>Isaac Sim GUI · RTX 5090</span>
-        </figcaption>
-      </figure>
-    </section>
-    <nav class="shell journey" aria-label={home.journey}>
-      <ol role="list">
-        {firstPath.lessons.map((lesson, index) => {
-          const [title, description] = home.stages[lesson.mode] ?? lesson[locale];
-          return (
-            <li>
-              <a href={lessonUrl(locale, lesson.route)}>
-                <span class="stage-number" aria-hidden="true">{index + 1}</span>
-                <span class="stage-copy"><strong>{title}</strong><span>{description}</span></span>
-                <Icon name="right" size={17} />
-              </a>
-            </li>
-          );
-        })}
-      </ol>
-    </nav>
-  </div>
+  <FrankfurtHome locale={locale} />
 
   <section class="shell landing-section focus-section" id="focus-areas" aria-labelledby="focus-heading">
+    <span id="topics"></span>
     <div class="section-head landing-heading">
       <div><h2 id="focus-heading">{home.focusTitle}</h2><p>{home.focusIntro}</p></div>
       <a class="plain-link" href={showcase + '#four-domain-grid'}>{locale === 'ko' ? '네 분야 실행 영상' : 'Watch four fields in action'}</a>
@@ -100,6 +58,12 @@ const showcase = pageUrl(locale, 'showcase');
         );
       })}
     </div>
+    <nav class="more-labs" aria-label={locale === 'ko' ? '실습과 자료 더 보기' : 'More labs and resources'}>
+      <a class="plain-link" href={browserLab}>{locale === 'ko' ? 'GR00T 첫 실습' : 'Try the GR00T lab'} <Icon name="right" size={16} /></a>
+      <a class="plain-link" href={showcase}>{learning.galleryLink} <Icon name="right" size={16} /></a>
+      <a class="plain-link" href={pageUrl(locale, industryRoute)}>{industryCopy[locale].title} <Icon name="right" size={16} /></a>
+      <a class="plain-link" href={pageUrl(locale, 'tour')}>{home.siteTour} <Icon name="right" size={16} /></a>
+    </nav>
     <a class="plain-link focus-more" href={pageUrl(locale, 'topics/synthetic-data')}>{home.focusMore}</a>
   </section>
 
@@ -130,44 +94,6 @@ const showcase = pageUrl(locale, 'showcase');
           </article>
         );
       })}
-    </div>
-  </section>
-
-  <section class="home-discovery" id="topics" aria-labelledby="topics-heading">
-    <div class="hub-band">
-      <div class="shell">
-        <div class="section-head discovery-heading">
-          <div><h2 id="topics-heading">{home.exploreTitle}</h2><p>{home.exploreIntro}</p></div>
-        </div>
-        <nav class="hub-views" aria-label={home.exploreTitle}>
-          <a href="#topics" aria-current="location">{topicsCopy[locale].nav}</a>
-          <a href={theoryUrl}>{principles.nav}</a>
-          <a href={pageUrl(locale, industryRoute)}>{industryCopy[locale].title}</a>
-        </nav>
-      </div>
-    </div>
-    <div class="shell discovery-grid">
-      <ul class="topic-list" role="list">
-        {topics.map((topic) => (
-          <li>
-            <a class="hub-entry" href={pageUrl(locale, 'topics/' + topic.slug)}>
-              <span class="topic-copy">
-                <strong>{topic[locale].title}</strong>
-                <span class="hub-summary">{topic[locale].description}</span>
-                <span class="topic-tags">{topic.stacks.slice(0, 3).map((stack) => <span>{stack}</span>)}</span>
-              </span>
-              <Icon name="right" size={17} />
-            </a>
-          </li>
-        ))}
-      </ul>
-      <figure class="home-video discovery-video">
-        <ShowcaseVideo locale={locale} clip={featured} title={learning.galleryTitle} />
-        <figcaption>
-          <a href={showcase}>{learning.galleryLink}<Icon name="right" size={16} /></a>
-          <span>{locale === 'ko' ? '16개 장면' : '16 Isaac Sim scenes'}</span>
-        </figcaption>
-      </figure>
     </div>
   </section>
 
@@ -255,40 +181,14 @@ const showcase = pageUrl(locale, 'showcase');
 </script>
 
 <style>
-  .hero-band {
-    padding-block: clamp(32px, 5vw, 68px) 24px;
-    background: var(--bg);
-    border-bottom: 1px solid var(--edge);
+  .more-labs { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 12px; }
+  .more-labs a { min-height: 44px; }
+  @media (max-width: 715px) {
+    .focus-card { display: grid; grid-template-columns: minmax(85px, 28%) minmax(0, 1fr); }
+    .focus-card .path-cover img { height: 100%; object-fit: cover; }
+    .focus-card .path-copy { padding: 12px; }
+    .focus-card .focus-stacks { display: none; }
   }
-  .hero { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(24px, 4vw, 68px); align-items: center; }
-  .hero-audience { margin-bottom: 15px; color: var(--accent); font-size: .86rem; font-weight: 650; }
-  .hero h1 { font-size: clamp(2.5rem, 5.2vw, 4.5rem); line-height: 1.03; letter-spacing: -.055em; text-wrap: pretty; }
-  .hero h1 em { color: var(--accent); font-style: normal; }
-  :lang(ko) .hero h1 { letter-spacing: -.042em; }
-  .hero-description { max-width: 49ch; margin-block: 16px 22px; color: var(--prose-text); font-size: 1rem; line-height: 1.75; }
-  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
-  .hero-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 4px; }
-  .hero-links a { min-height: 44px; }
-  .hero-actions :global(svg) { flex: none; }
-  .button-secondary { border: 1px solid var(--edge); background: var(--surface); }
-  .button-secondary:hover { border-color: var(--accent); }
-  .home-video { min-width: 0; margin: 0; border: 1px solid var(--edge); border-radius: 12px; overflow: hidden; background: var(--surface); }
-  .home-video figcaption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; min-height: 44px; padding: 0 13px; font-size: .82rem; }
-  .home-video figcaption a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-weight: 650; text-underline-offset: 3px; }
-  .home-video figcaption a:hover { color: var(--accent); }
-  .home-video figcaption span { color: var(--muted); }
-
-  .journey { margin-top: clamp(26px, 4vw, 50px); }
-  .journey ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; margin: 0; list-style: none; border-block: 1px solid var(--edge); }
-  .journey li + li { border-inline-start: 1px solid var(--edge); }
-  .journey a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 11px; height: 100%; padding: 12px 14px; text-decoration: none; }
-  .journey a:hover { background: var(--surface-hover); }
-  .stage-number { display: grid; place-items: center; width: 29px; height: 29px; border: 1px solid var(--edge); border-radius: 50%; color: var(--accent); font-family: var(--display); font-size: .84rem; font-weight: 700; }
-  .stage-copy { display: grid; gap: 3px; }
-  .stage-copy strong { font-size: .93rem; }
-  .stage-copy > span { color: var(--muted); font-size: .8rem; line-height: 1.42; }
-  .journey :global(svg) { color: var(--accent); }
-
   .landing-section { padding-block: clamp(36px, 5vw, 70px); }
   .landing-heading { margin-bottom: clamp(20px, 3vw, 30px); }
   .landing-heading h2 { font-size: clamp(1.75rem, 3.35vw, 2.83rem); }
@@ -323,14 +223,7 @@ const showcase = pageUrl(locale, 'showcase');
   .focus-card .path-copy .focus-availability { margin-top: auto; padding-block: 3px; color: var(--muted); font-size: .875rem; }
   .focus-more { margin-top: 12px; min-height: 44px; }
 
-  .discovery-heading { padding-block: clamp(20px, 4vw, 35px) 0; margin-bottom: 14px; }
-  .discovery-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(18px, 5vw, 64px); align-items: start; padding-block: clamp(22px, 4vw, 42px); }
-  .topic-list, .resource-list { margin: 0; padding: 0; list-style: none; }
-  .topic-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; border-top: 1px solid var(--edge); }
-  .topic-list li { border-bottom: 1px solid var(--edge); }
-  .topic-copy { min-width: 0; }
-  .topic-tags { display: flex; flex-wrap: wrap; gap: 4px 7px; margin-top: 8px; }
-  .topic-tags span { padding: 2px 8px; border: 1px solid var(--field-edge); border-radius: 999px; color: var(--muted); font-size: .73rem; line-height: 1.4; }
+  .resource-list { margin: 0; padding: 0; list-style: none; }
   .resource-list a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 10px; min-height: 58px; text-decoration: none; }
   .resource-list a:hover { background: var(--surface-hover); }
   .resource-list a > span { min-width: 0; }
@@ -355,28 +248,20 @@ const showcase = pageUrl(locale, 'showcase');
   .map-preview > div { padding: 0 16px 16px; }
   .map-preview p { color: var(--muted); line-height: 1.55; }
   .map-preview img { margin-inline: auto; max-height: 720px; object-fit: contain; }
-  :lang(ko) :is(.hero-description, .stage-copy, .landing-heading p, .path-copy, .resource-list, .map-preview p) {
+  :lang(ko) :is(.landing-heading p, .path-copy, .resource-list, .map-preview p) {
     word-break: keep-all; overflow-wrap: anywhere;
   }
 
   @media (max-width: 980px) {
     .focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .discovery-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); }
-    .topic-list { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 870px) {
-    .hero { gap: 22px; }
     .path-cover img { aspect-ratio: 16 / 9; }
     .path-copy { padding-inline: 12px; }
     .resource-columns, .reference-links { gap: 9px; }
   }
   @media (max-width: 715px) {
-    .hero, .journey ol, .path-grid, .focus-grid, .discovery-grid, .resource-columns, .reference-links { grid-template-columns: 1fr; }
-    .hero h1 { font-size: clamp(2.18rem, 8.5vw, 3.7rem); }
-    .hero-description { margin-block: 13px 17px; }
-    .journey li + li { border-inline-start: 0; border-top: 1px solid var(--edge); }
-    .journey a { padding-inline: 6px; }
-    .home-video figcaption span { padding-block-end: 3px; }
+    .path-grid, .focus-grid, .resource-columns, .reference-links { grid-template-columns: 1fr; }
     .path-copy { padding-inline: 14px; }
     .map-preview img { max-height: none; }
   }

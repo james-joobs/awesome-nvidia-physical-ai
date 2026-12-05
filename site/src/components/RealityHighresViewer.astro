@@ -2,8 +2,15 @@
 import { showcaseMedia } from '../lib/showcase.mjs';
 import { pageUrl } from '../lib/catalog.mjs';
 import { frankfurtGuide } from '../lib/learning.mjs';
-const { locale } = Astro.props;
+const { locale, compact = false } = Astro.props;
 const ko = locale === 'ko';
+const compactLabels = ko ? {
+  name: '트램 교차로 3D 뷰어', route: '트램이 지나는 교차로', location: '프랑크푸르트 · 19.5초',
+  start: '3D 시점 바꾸기', video: '시연 영상 보기', credits: 'KITScenes · CC BY-NC 4.0 · 차량 모델 출처',
+} : {
+  name: 'Tram intersection 3D viewer', route: 'Tram intersection', location: 'Frankfurt · 19.5 s',
+  start: 'Explore in 3D', video: 'Watch the demo', credits: 'KITScenes · CC BY-NC 4.0 · Vehicle credits',
+};
 const routes = [
   { id: 'tram', name: ko ? '트램이 지나는 교차로' : 'Tram and intersections', time: '19.5 s', poster: 'reality-kitscenes-surround.jpg' },
   { id: 'avenue', name: ko ? '가로수길과 양방향 차량' : 'Tree-lined avenue', time: '27.0 s', poster: 'reality-kitscenes/avenue/poster.jpg' },
@@ -14,11 +21,12 @@ const views = [
   ['rear', '후방', 'Rear'], ['rear_left', '좌측 후방', 'Rear left'], ['rear_right', '우측 후방', 'Rear right'],
 ];
 ---
-<section id="frankfurt-3d" class="scene" data-hq-viewer data-locale={locale}
+<section id="frankfurt-3d" class:list={['scene', { compact }]} data-hq-viewer data-locale={locale}
   data-hq-base={routes[0].base}
   data-hq-car={showcaseMedia('nurec-rgb-reality/volvo-s90.glb')}
   data-hq-canvas-label={ko ? '프랑크푸르트 도로 3D 뷰어' : 'Frankfurt road 3D viewer'}
-  aria-labelledby="frankfurt-heading">
+  aria-label={compact ? compactLabels.name : undefined} aria-labelledby={compact ? undefined : 'frankfurt-heading'}>
+  {compact ? <div class="scene-caption"><strong>{compactLabels.route}</strong><span>{compactLabels.location}</span></div> : <>
   <h2 id="frankfurt-heading">{ko ? '프랑크푸르트 3D 주행' : 'Drive through Frankfurt in 3D'}</h2>
   <p>{ko ? '세 구간을 달리며 Volvo 추적 시점, 자유 시점, 실제 전·측·후방 카메라를 바꿔 보세요.' : 'Take three routes and switch between a Volvo chase view, free orbit, and the original front, side, and rear camera views.'}</p>
   <p><a href={pageUrl(locale, frankfurtGuide.page)}>{ko ? '구현 원리와 실습 따라 하기' : 'How it works and how to rebuild it'}</a></p>
@@ -28,6 +36,7 @@ const views = [
       <strong>{route.name}</strong><span>{ko ? route.time.replace(' s', '초') : route.time}</span>
     </button>)}
   </div>
+  </>}
   <div class="views" data-hq-views hidden>
     <div role="group" aria-label={ko ? '보기 방식' : 'View mode'}>
       <button type="button" data-hq-mode="chase" aria-pressed="true">{ko ? 'Volvo 추적' : 'Volvo chase'}</button>
@@ -35,7 +44,7 @@ const views = [
       <button type="button" data-hq-mode="calibrated" aria-pressed="false">{ko ? '3D 카메라' : '3D cameras'}</button>
       <button type="button" data-hq-mode="rgb" aria-pressed="false">{ko ? '실사 RGB' : 'Camera RGB'}</button>
       <div class="overlays" data-hq-overlays>
-        <label data-hq-inset-option><input type="checkbox" data-hq-inset checked /> {ko ? '실사 추적 창' : 'RGB tracking inset'}</label>
+        <label data-hq-inset-option><input type="checkbox" data-hq-inset checked={!compact} /> {ko ? '실사 추적 창' : 'RGB tracking inset'}</label>
         <label data-hq-track-option hidden><input type="checkbox" data-hq-track checked /> {ko ? '추적 표시' : 'Show tracks'}</label>
         <label data-hq-route-option>
           <input type="checkbox" data-hq-route-line /> {ko ? '촬영 경로 표시' : 'Show recorded path'}
@@ -47,7 +56,7 @@ const views = [
     </div>
   </div>
   <div class="stage" data-hq-stage>
-    <img class="frame" data-hq-poster src={routes[0].poster} width="1280" height="720" loading="lazy"
+    <img class="frame" data-hq-poster src={routes[0].poster} width="1280" height="720" loading={compact ? 'eager' : 'lazy'}
       alt={ko ? '프랑크푸르트 주행 구간' : 'Frankfurt driving route'} />
     <div class="source" data-hq-source hidden>
       <div class="source-frame" data-hq-source-frame>
@@ -57,8 +66,10 @@ const views = [
       </div>
     </div>
     <div class="start" data-hq-cover>
-      <button type="button" class="button button-primary" data-hq-start>{ko ? '3D 시작' : 'Start 3D'}</button>
+      <button type="button" class="button button-primary" data-hq-start>{compact ? compactLabels.start : ko ? '3D 시작' : 'Start 3D'}</button>
       <p role="status" data-hq-status></p>
+      {compact && <a class="recording" data-hq-fallback hidden href={showcaseMedia('reality-kitscenes-surround.mp4')}>{compactLabels.video}</a>}
+      {compact && <noscript><a class="recording" href={showcaseMedia('reality-kitscenes-surround.mp4')}>{compactLabels.video}</a></noscript>}
     </div>
   </div>
   <div class="controls" data-hq-controls hidden>
@@ -70,11 +81,13 @@ const views = [
   </div>
   <p class="view-note" data-hq-note hidden></p>
   <p class="credit">
+    {compact ? <a href={showcaseMedia('reality-kitscenes/ATTRIBUTION.txt')}>{compactLabels.credits}</a> : <>
     <a href="https://kitscenes.org/multimodal/">KITScenes Multimodal</a> ·
     <a href="https://huggingface.co/datasets/Voxel51/kitscenes-multimodal">Voxel51</a> ·
     <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> ·
     <a href={showcaseMedia('reality-kitscenes/ATTRIBUTION.txt')}>{ko ? '출처와 변경 사항' : 'Credits and changes'}</a> ·
     <a href="#joint-geometry">{ko ? 'PandaSet 비교' : 'PandaSet comparison'}</a>
+    </>}
   </p>
 </section>
 <script>
@@ -82,12 +95,14 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-hq-viewer]')) {
   const q = (name: string) => root.querySelector<HTMLElement>(`[data-hq-${name}]`)!;
   const start = q('start') as HTMLButtonElement;
   const startText = start.textContent;
+  const recording = root.querySelector<HTMLAnchorElement>('[data-hq-fallback]');
   const status = q('status');
   const poster = q('poster') as HTMLImageElement;
   const ko = root.dataset.locale === 'ko';
   let request: AbortController | undefined;
   let dispose: (() => void) | undefined;
-  let previousState: { mode: string; direction: string } | undefined;
+  const initialView = root.classList.contains('compact') ? { mode: 'orbit', direction: 'front' } : undefined;
+  let previousState = initialView;
   type ViewerElement = HTMLElement & { highresViewState?: () => { mode: string; direction: string } };
   const close = () => {
     request?.abort();
@@ -104,8 +119,10 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-hq-viewer]')) {
   const open = async () => {
     const controller = new AbortController();
     request = controller;
+    if (recording) recording.hidden = true;
     start.disabled = true;
     start.textContent = ko ? '불러오는 중…' : 'Loading…';
+    status.textContent = ko ? '도로와 차량 모델을 불러오는 중입니다.' : 'Loading the road and vehicle.';
     try {
       const { mountHighresViewer } = await import('../../../labs/nurec-rgb-reality/road/highres/viewer.js');
       const stop = await mountHighresViewer(root, controller.signal, previousState);
@@ -114,9 +131,11 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-hq-viewer]')) {
       q('cover').hidden = poster.hidden = true;
       q('controls').hidden = q('views').hidden = q('note').hidden = false;
       root.dataset.hqReady = 'true';
+      if (root.classList.contains('compact')) root.querySelector<HTMLElement>('canvas')?.focus({ preventScroll: true });
     } catch (error) {
       if (controller.signal.aborted) return;
       close();
+      if (recording) recording.hidden = false;
       status.textContent = ko ? '장면을 열지 못했습니다. 다시 시도해 주세요.' : 'The scene could not open. Try again.';
       console.error(error);
     }
@@ -133,7 +152,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-hq-viewer]')) {
     for (const item of routes) item.setAttribute('aria-pressed', String(route === item));
     if (reopen) void open();
   });
-  q('close').addEventListener('click', () => { previousState = undefined; close(); start.focus(); });
+  q('close').addEventListener('click', () => { previousState = initialView; close(); start.focus(); });
   window.addEventListener('pagehide', close, {once: true});
 }
 </script>
@@ -174,6 +193,19 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-hq-viewer]')) {
   .timeline input { flex: 1; width: 90px; }
   .timeline output { min-width: 5ch; font-variant-numeric: tabular-nums; }
   .view-note, .credit { margin: .3rem 0; color: var(--muted); font-size: .82rem; }
+  .compact { display: flex; flex-direction: column; min-width: 0; margin: 0; border: 1px solid var(--edge); border-radius: 12px; overflow: clip; background: var(--surface); }
+  .scene-caption { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; padding: 12px 15px; }
+  .scene-caption span, .compact .credit { font-size: .78rem; color: var(--muted); }
+  .compact .stage { order: 1; border: 0; border-radius: 0; aspect-ratio: 16/9; }
+  .compact .start { inset: auto auto 12px 12px; justify-items: start; }
+  .recording { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .7rem; border-radius: 4px; background: var(--bg); color: var(--accent); }
+  .compact .start p { max-width: none; border-radius: 3px; padding: 0 5px; }
+  .compact .views { order: 2; margin: 0; padding: 8px 12px 0; }
+  .compact .controls { order: 3; padding-inline: 12px; }
+  .compact .credit { order: 4; margin: 0; padding: 7px 14px; }
+  .compact .view-note, .compact .overlays, .compact [data-hq-adjust] { display: none; }
+  .compact .controls .timeline { flex-basis: 105px; }
+  .compact .credit a { text-underline-offset: 3px; }
   [hidden] { display: none !important; }
   @media (max-width: 610px) {
     .routes button { flex-basis: 100%; }

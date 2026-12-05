@@ -1,0 +1,67 @@
+---
+import RealityHighresViewer from './RealityHighresViewer.astro';
+import Icon from './Icon.astro';
+import { pageUrl } from '../lib/catalog.mjs';
+import { frankfurtGuide } from '../lib/learning.mjs';
+
+const { locale } = Astro.props;
+const lesson = pageUrl(locale, frankfurtGuide.page);
+const labels = locale === 'ko' ? {
+  subject: 'NVIDIA 피지컬 AI 실습실', topic: '자율주행',
+  title: '프랑크푸르트 도로를', accent: '3D로 둘러보세요',
+  intro: '차량에 달린 카메라 6대가 찍은 교차로입니다. 화면을 드래그해 차선을 다른 각도에서 보고, 실사 RGB로 바꿔 트램을 찾아보세요.',
+  next: '프랑크푸르트 실습 이어가기', rgb: '촬영에 쓴 RGB 보기', code: '코드로 따라 하기',
+} : {
+  subject: 'NVIDIA Physical AI Labs', topic: 'Autonomous driving',
+  title: 'Explore a Frankfurt street', accent: 'in 3D',
+  intro: 'Six vehicle-mounted cameras captured this intersection. Drag to see the lanes from a new angle, then switch to camera RGB to find the tram.',
+  next: 'Continue the Frankfurt lab', rgb: 'See the camera RGB', code: 'Follow the code',
+};
+---
+<section class="feature" aria-labelledby="hero-title">
+  <div class="shell feature-inner">
+    <header>
+      <p class="subject">{labels.subject} <span>/</span> {labels.topic}</p>
+      <h1 id="hero-title">{labels.title}<br /><em>{labels.accent}</em></h1>
+      <p class="intro">{labels.intro}</p>
+    </header>
+    <div class="view"><RealityHighresViewer locale={locale} compact /></div>
+    <nav class="next" aria-label={labels.next}>
+      <a class="button button-primary" data-continue-rgb href={lesson + '#first-look'}>{labels.rgb} <Icon name="right" size={17} /></a>
+      <a class="plain-link" href={lesson + '#inspect-data'}>{labels.code} <Icon name="right" size={16} /></a>
+    </nav>
+  </div>
+</section>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('[data-continue-rgb]');
+  if (link) {
+    const viewer = link.closest('section')?.querySelector<HTMLElement>('[data-hq-viewer]');
+    const time = viewer?.querySelector<HTMLInputElement>('[data-hq-time]');
+    const sync = () => {
+      const url = new URL(link.href);
+      if (viewer?.dataset.hqReady && time) url.searchParams.set('time', time.value);
+      else url.searchParams.delete('time');
+      link.href = url.href;
+    };
+    for (const event of ['click', 'auxclick', 'contextmenu', 'focus']) link.addEventListener(event, sync);
+  }
+</script>
+<style>
+  .feature { border-bottom: 1px solid var(--edge); }
+  .feature-inner { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); grid-template-areas: 'intro view' 'actions view'; align-content: center; gap: 20px clamp(25px,4vw,64px); padding-block: clamp(28px,4vw,58px); }
+  header { grid-area: intro; align-self: end; }
+  .subject { color: var(--accent); font-size: .82rem; font-weight: 650; }
+  .subject span { color: var(--muted); margin-inline: .25em; }
+  h1 { font-size: clamp(2rem,3.5vw,3.65rem); letter-spacing: -.055em; line-height: 1.13; margin: .35em 0; }
+  h1 em { color: var(--accent); font-style: normal; }
+  .intro { max-width: 41ch; color: var(--prose-text); line-height: 1.65; word-break: keep-all; }
+  .view { grid-area: view; align-self: center; min-width: 0; }
+  .next { grid-area: actions; display: flex; align-items: center; align-self: start; flex-wrap: wrap; gap: 0 16px; }
+  .next a { min-height: 44px; }
+  @media (max-width: 760px) {
+    .feature-inner { grid-template-columns: 1fr; grid-template-areas: 'intro' 'view' 'actions'; gap: 15px; padding-block: 22px 18px; }
+    h1 { font-size: clamp(2rem,7.8vw,3rem); }
+    .intro { font-size: .94rem; }
+  }
+</style>

@@ -1,0 +1,89 @@
+---
+import surround from '../../public/showcase/reality-kitscenes/tram/road/surround.json';
+import { showcaseMedia } from '../lib/showcase.mjs';
+
+const { locale } = Astro.props;
+const ko = locale === 'ko';
+const names = ko
+  ? { front_left: '좌측 전방', front: '전방', front_right: '우측 전방', rear_left: '좌측 후방', rear: '후방', rear_right: '우측 후방' }
+  : { front_left: 'Front left', front: 'Front', front_right: 'Front right', rear_left: 'Rear left', rear: 'Rear', rear_right: 'Rear right' };
+const unit = ko ? '초' : ' s';
+const cameraImage = ko ? '카메라 사진' : 'camera frame';
+const root = showcaseMedia('reality-kitscenes/tram/road/');
+const snapshots = surround.frames.map(({ time, rgb }) => ({ time, rgb }));
+---
+<div class="rgb-study" data-rgb-study data-unit={unit} data-image-label={cameraImage} data-base={root} data-frames={JSON.stringify(snapshots)}>
+  <p>{ko
+    ? '전방 사진에서 초록색 트램을 찾아보세요. 촬영 시각을 바꾸면 여섯 방향의 사진이 함께 바뀝니다. 각 사진을 누르면 크게 열립니다.'
+    : 'Find the green tram in the front camera. Change the timestamp to update all six photos together. Select a photo to open it at full preview size.'}</p>
+  <div class="times" role="group" aria-label={ko ? 'RGB 촬영 시각' : 'RGB capture time'} hidden>
+    <label>{ko ? '촬영 시각' : 'Capture time'} <input type="range" min="0" max={snapshots.length - 1} step="1" value="0" aria-valuetext={'0.0' + unit} /> <output>{'0.0' + unit}</output></label>
+    {[0, 2].map(time => <button type="button" data-time={time} aria-pressed={time === 0}>{time.toFixed(1) + unit}</button>)}
+  </div>
+  <div class="frames">
+    {Object.entries(names).map(([camera, label]) => {
+      const url = root + snapshots[0].rgb[camera as keyof typeof names];
+      return <a href={url} data-camera={camera} data-label={label}>
+        <img src={url} width="768" height="498" alt={`0.0${unit} ${label} ${cameraImage}`} loading="lazy" decoding="async" />
+        <span>{label}</span>
+      </a>;
+    })}
+  </div>
+  <p class="caption">KITScenes Multimodal · {ko ? '촬영 해상도' : 'Original'} 3504 × 2272 · {ko ? '미리보기' : 'Preview'} 768 × 498</p>
+  <p class="next-step"><a class="plain-link" href="#inspect-data">{ko ? 'Python으로 트램의 이동 확인하기' : 'Track the tram with Python'} →</a></p>
+  <p class="sources"><a href="https://huggingface.co/datasets/Voxel51/kitscenes-multimodal/tree/e6cdac8eb56b2a8ee329cd31b16800cda53ef3e0">{ko ? '원본 데이터셋' : 'Source dataset'}</a> · <a href={showcaseMedia('reality-kitscenes/ATTRIBUTION.txt')}>{ko ? '출처와 이용 조건' : 'Credits and terms'}</a></p>
+</div>
+<script>
+  for (const study of document.querySelectorAll<HTMLElement>('[data-rgb-study]')) {
+    const frames: { time: number; rgb: Record<string,string> }[] = JSON.parse(study.dataset.frames!);
+    const buttons = study.querySelectorAll<HTMLButtonElement>('button[data-time]');
+    const slider = study.querySelector<HTMLInputElement>('input[type=range]')!;
+    const output = study.querySelector('output')!;
+    const nearest = (time: number) => frames.reduce((best, frame, i) =>
+      Math.abs(frame.time - time) <= Math.abs(frames[best].time - time) ? i : best, 0);
+    const language = document.querySelector<HTMLAnchorElement>('[data-language-switch]');
+    const show = (index: number) => {
+      const frame = frames[index];
+      const label = frame.time.toFixed(1) + study.dataset.unit;
+      if (language) {
+        const url = new URL(language.href);
+        url.searchParams.set('time', String(frame.time));
+        language.href = url.href;
+      }
+      slider.value = String(index);
+      slider.setAttribute('aria-valuetext', label);
+      output.value = label;
+      for (const button of buttons) button.setAttribute('aria-pressed', String(Number(button.dataset.time) === frame.time));
+      for (const link of study.querySelectorAll<HTMLAnchorElement>('[data-camera]')) {
+        const url = study.dataset.base! + frame.rgb[link.dataset.camera!];
+        const image = link.querySelector('img')!;
+        link.href = image.src = url;
+        image.alt = label + ' ' + link.dataset.label + ' ' + study.dataset.imageLabel;
+      }
+    };
+    const time = Number(new URLSearchParams(location.search).get('time'));
+    show(Number.isFinite(time) ? nearest(time) : 0);
+    slider.addEventListener('input', () => show(slider.valueAsNumber));
+    for (const button of buttons) button.addEventListener('click', () => show(nearest(Number(button.dataset.time))));
+    study.querySelector<HTMLElement>('.times')!.hidden = false;
+  }
+</script>
+<style>
+  .rgb-study { margin-block: 12px 20px; }
+  p { line-height: 1.6; word-break: keep-all; }
+  .times { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-block: 9px; }
+  .times label { flex: 1 1 170px; display: flex; align-items: center; gap: 8px; font-size: .85rem; }
+  .times input { flex: 1; width: 60px; min-height: 44px; accent-color: var(--accent-fill); }
+  .times output { min-width: 4ch; font-variant-numeric: tabular-nums; }
+  .times[hidden] { display: none; }
+  .times button { min-height: 44px; padding: 0 16px; border: 1px solid var(--edge); border-radius: 5px; color: var(--text); background: var(--surface); cursor: pointer; font: inherit; }
+  .times button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-tint); font-weight: 650; }
+  .frames { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+  .frames a { position: relative; overflow: hidden; border-radius: 5px; }
+  .frames img { width: 100%; height: auto; display: block; }
+  .frames span { position: absolute; bottom: 4px; left: 4px; background: #111c; color: white; padding: 2px 6px; border-radius: 3px; font-size: .75rem; }
+  .next-step a { min-height: 44px; }
+  .caption, .sources { margin-top: 7px; color: var(--muted); font-size: .82rem; }
+  .sources a { color: var(--accent); text-underline-offset: 3px; }
+  @media (max-width: 520px) { .frames { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+</style>
