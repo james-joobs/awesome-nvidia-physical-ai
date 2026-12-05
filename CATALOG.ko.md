@@ -59,6 +59,13 @@ CAD가 있다면 OpenUSD 장면을 만들어 카메라 데이터에 라벨을 �
 
 ## 최근 업스트림 릴리스
 
+**12월 5일에 확인한 릴리스**
+
+- **NCore 20** · [v20.1.0](https://github.com/NVIDIA/ncore/releases/tag/v20.1.0) · [v20.0.0](https://github.com/NVIDIA/ncore/releases/tag/v20.0.0)에서 Zarr v3와 비동기 센서 읽기를 지원합니다. 최신 안정판에서는 3D 바운딩 박스 추적 기록을 더 빠르게 읽습니다. [Apache-2.0 소스](https://github.com/NVIDIA/ncore/blob/v20.1.0/LICENSE)
+- **NeMo Relay** · [0.11.3](https://github.com/NVIDIA/NeMo-Relay/releases/tag/0.11.3) · 스트리밍 API 오류와 클라이언트 요청 취소를 추적 로그에 반영하는 방식을 개선했습니다. [Apache-2.0 소스](https://github.com/NVIDIA/NeMo-Relay/blob/0.11.3/LICENSE)
+- **NeMo Fabric** · [v0.7.1](https://github.com/NVIDIA/NeMo-Fabric/releases/tag/v0.7.1) · OpenClaw 2026.11.13을 지원합니다. 업그레이드 전에 기존 heartbeat 설정의 호환성을 확인하세요. [Apache-2.0 소스](https://github.com/NVIDIA/NeMo-Fabric/blob/v0.7.1/LICENSE)
+- **LEAPP** · [v0.8.1](https://github.com/nvidia-isaac/leapp/releases/tag/v0.8.1) · PyTorch 정책을 ONNX로 내보낼 때 출력 형태 검사와 수치 차이 진단을 개선했습니다. [Apache-2.0 소스](https://github.com/nvidia-isaac/leapp/blob/v0.8.1/LICENSE)
+
 **선별 업데이트 확인: 2026년 11월 21일.** 아래는 이번 수집에서 새로 확인한 릴리스입니다. 기존 프로젝트는 중복 항목을 만들지 않고 릴리스만 보완했습니다.
 
 - **TensorRT 11.5** · [11월 18일 공개 릴리스](https://github.com/NVIDIA/TensorRT/releases/tag/v11.5)는 ONNX opset 25와 CUDA 13.5 기본 설정을 반영합니다. 플러그인 소스를 빌드하려면 C++20이 필요합니다. 공개 저장소는 [Apache-2.0](https://github.com/NVIDIA/TensorRT/blob/v11.5/LICENSE)이며, 바이너리 SDK의 조건은 별도입니다. [가이드](docs/ko/tensorrt.md)
@@ -119,6 +126,7 @@ CAD가 있다면 OpenUSD 장면을 만들어 카메라 데이터에 라벨을 �
 
 | 이름 | 역할 | 코드 라이선스와 적용 범위 | 최근 커밋 | 공식 링크 | 가이드 |
 |---|---|---|---|---|---|
+| **Alpamayo 2 Edge for Robotics (코드)** | PyTorch 추론, Habitat 폐루프 평가, Unitree G1 미세 조정 예제 | [Apache-2.0](https://github.com/NVlabs/alpamayo2-edge-robotics/blob/43ad0a2734b3ffdf848ef3bb41ceb26019d3aaf8/LICENSE) 코드. [G1 샘플](https://github.com/NVlabs/alpamayo2-edge-robotics/blob/43ad0a2734b3ffdf848ef3bb41ceb26019d3aaf8/data/g1/dataset/LICENSE.txt)은 CC BY-NC-SA 4.0과 원본 데이터 조건 적용 | [2026-12-03](https://github.com/NVlabs/alpamayo2-edge-robotics/commit/43ad0a2734b3ffdf848ef3bb41ceb26019d3aaf8) | [저장소](https://github.com/NVlabs/alpamayo2-edge-robotics) · [NVIDIA 기술 글](https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/) | [모델 비교](docs/ko/robot-foundation-models.md) |
 | **Grana** | 여러 카메라 영상과 작업·하위 작업 설명에서 진행도를 추정하는 보상 모델. 로봇 정책 학습과 MPC의 후보 행동 평가에 활용 | [Apache-2.0](https://github.com/NVlabs/Grana/blob/4cdd66a850070fa691aa3b263b0b0dbc4a83296d/LICENSE); 원본 코드 기준으로 직접 확인. GitHub 자동 판별은 NOASSERTION; 백본·학습 데이터·체크포인트 조건은 별도 | [2026-11-19](https://github.com/NVlabs/Grana/commit/4cdd66a850070fa691aa3b263b0b0dbc4a83296d) | [저장소](https://github.com/NVlabs/Grana) | [연구 아카이브](docs/ko/robot-foundation-models.md#recent-world-action-research) |
 | **Isaac Lab** | 강화·모방학습 및 로봇 학습 환경 | [BSD-3-Clause](https://github.com/isaac-sim/IsaacLab/blob/7bca8097a5ed27c26744686c84355d1786769e81/LICENSE); 선택한 백엔드와 의존성은 별도 조건 | [2026-11-30](https://github.com/isaac-sim/IsaacLab/commit/05e3a7dc46dce08a2e61511cf5ef358a5ffd4c2d) | [저장소](https://github.com/isaac-sim/IsaacLab) | [상세 보기](docs/ko/isaac-lab.md) |
 | **Isaac Lab-Arena** | 조합 가능한 로봇 작업 환경과 정책 평가 | [Apache-2.0](https://github.com/isaac-sim/IsaacLab-Arena/blob/b724395e2a0c5963757021003aeb664c84a10e90/LICENSE.md); Isaac Sim 등 의존성 별도 | [2026-11-30](https://github.com/isaac-sim/IsaacLab-Arena/commit/0e4283bce641b0163551f374a57c09ba5e67542b) | [저장소](https://github.com/isaac-sim/IsaacLab-Arena) | [상세 보기](docs/ko/isaac-lab-arena.md) |
@@ -239,7 +247,7 @@ NeMo 도구는 데이터 준비, 모델 후학습과 에이전트 운영에 쓰�
 | 항목 | 역할 | 공개 및 이용 조건 | 공식 출처 | 상세 설명 |
 |---|---|---|---|---|
 | **SimReady Foundation** | OpenUSD 자산 프로파일·규격·검증 도구 및 예제 | NVIDIA 작성 콘텐츠 Apache-2.0; 제3자 자산은 별도 라이선스 | [GitHub](https://github.com/NVIDIA/simready-foundation) | [상세 보기](docs/ko/simready-foundation.md) |
-| **SimReady Central Library** | NVIDIA와 다른 소유자의 시뮬레이션 자산 검색·탐색 | 공개 탐색 가능; 자산별 라이선스가 다르며 비상업용 자산도 포함 | [Hugging Face Space](https://huggingface.co/spaces/nvidia/simready-central) · [공식 문서](https://docs.omniverse.nvidia.com/simready/latest/simready-central.html) | [상세 보기](docs/ko/simready-central-library.md) |
+| **SimReady Central Library** | NVIDIA와 다른 소유자의 시뮬레이션 자산 검색·탐색 | 공개 탐색 가능. [파일 저장소](https://huggingface.co/datasets/nvidia/simready-central-library)는 접근 신청 필요 · [카드에 Apache-2.0 표기](https://huggingface.co/datasets/nvidia/simready-central-library/blob/c1e3f3662b12f1c3b75b3f52732d53b4d589f0c4/README.md). 자산별 조건은 별도 | [Hugging Face Space](https://huggingface.co/spaces/nvidia/simready-central) · [공식 문서](https://docs.omniverse.nvidia.com/simready/latest/simready-central.html) | [상세 보기](docs/ko/simready-central-library.md) |
 | **SimReady Central** | 소유자가 Hugging Face에 보관한 자산의 제출·검토 인덱스 | 저장소 공개; 제출을 위한 온보딩과 자산 이용 조건은 별도 | [GitHub](https://github.com/NVIDIA-Omniverse/simready-central) | [상세 보기](docs/ko/simready-central.md) |
 | **NVIDIA Physical AI 데이터셋 컬렉션** | 로봇·자율주행 등 NVIDIA 데이터셋의 통합 탐색 출발점 | 데이터셋별 접근 및 이용 조건 상이 | [컬렉션](https://huggingface.co/collections/nvidia/physical-ai) · [NVIDIA 전체 데이터셋](https://huggingface.co/nvidia/datasets) | [상세 보기](docs/ko/physical-ai-dataset-collection.md) |
 | **Human-1M Explorer** | 사람의 1인칭 촬영 및 복원 사례 탐색 | Space 공개; 데이터셋 접근과 약관은 별도 | [Hugging Face Space](https://huggingface.co/spaces/nvidia/PhysicalAI-Human-1M-Explorer) | [상세 보기](docs/ko/human-1m-explorer.md) |
@@ -250,6 +258,7 @@ NeMo 도구는 데이터 준비, 모델 후학습과 에이전트 운영에 쓰�
 
 | 데이터셋 | 역할 | 라이선스 태그 · 접근 | 상세 설명 |
 |---|---|---|---|
+| **[USDCraft-Daily-10K](https://huggingface.co/datasets/nvidia/USDCraft-Daily-10K)** | 의류·케이블·쿠션 같은 변형 물체와 강체·연체 혼합 물체용 OpenUSD. 현재 공개본은 2,000개 물체를 수록 | [Apache-2.0 · 데이터셋 카드](https://huggingface.co/datasets/nvidia/USDCraft-Daily-10K/blob/a153bc666afa2605d8af4441d81f56f5f5c6b134/README.md) · 공개 | [USDCraft v2 프로젝트](https://nvlabs.github.io/USDCraft/v2/) |
 | **[USDCraft-10K](https://huggingface.co/datasets/nvidia/USDCraft-10K)** | 생성된 OpenUSD 자산 10,000개. 관절·충돌체·질량·재질과 SimReady 패키지 메타데이터 포함 | [Apache-2.0 · 데이터셋 카드](https://huggingface.co/datasets/nvidia/USDCraft-10K/blob/9265e910275b28e1317893141e1a838da9e657c1/README.md); 2026-11-21 확인; 공개 | [저장소](https://github.com/NVlabs/USDCraft) |
 | **[simready-assets](https://huggingface.co/datasets/nvidia/simready-assets)** | SimReady 3D 소품·물체 자산 | CC BY 4.0; 공개 | [상세 보기](docs/ko/datasets-3d-assets.md#simready-assets) |
 | **[simready-dsx](https://huggingface.co/datasets/nvidia/simready-dsx)** | AI 팩토리 디지털 트윈용 SimReady 자산 | CC BY 4.0; 공개 | [상세 보기](docs/ko/datasets-3d-assets.md#simready-dsx) |
@@ -264,6 +273,7 @@ NeMo 도구는 데이터 준비, 모델 후학습과 에이전트 운영에 쓰�
 
 | 데이터셋 | 역할 | 라이선스 태그 · 접근 | 상세 설명 |
 |---|---|---|---|
+| **[FORM-HOI](https://huggingface.co/datasets/nvidia/form-hoi)** | 보정된 카메라 4대의 RGB·깊이 영상, 프레임별 사람 자세(SOMA/MHR)와 물체 6DoF 자세, 실제 크기 메시 | [CC BY 4.0 · 데이터셋 카드](https://huggingface.co/datasets/nvidia/form-hoi/blob/de11557232e4a8dce6da2433786cac6a87a4c13d/README.md) · 공개 | [Video-to-Data](docs/ko/video-to-data.md) |
 | **[Arena DROID Camera Sensitivity Workflow Sample](https://huggingface.co/datasets/nvidia/Arena-DROID-Camera-Sensitivity-Workflow-Sample)** | Isaac Lab-Arena의 카메라 위치 변경 실험 결과 10건(JSONL). 영상·관측·행동은 없으며, 분석 절차를 익히는 소규모 샘플 | [CC BY 4.0 · 데이터셋 카드](https://huggingface.co/datasets/nvidia/Arena-DROID-Camera-Sensitivity-Workflow-Sample/blob/5b378df3a55881ffe3fa11b0aafeb61fc9878236/README.md); 2026-11-21 확인; 공개 | [가이드](docs/ko/isaac-lab-arena.md) |
 | **[PhysicalAI-Robotics-GR00T-X-Embodiment-Sim](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-GR00T-X-Embodiment-Sim)** | 여러 로봇 기종의 GR00T 후학습용 시뮬레이션 궤적 | CC-BY-4.0; 공개 | [상세 보기](docs/ko/datasets-robot-demonstrations.md#physicalai-robotics-gr00t-x-embodiment-sim) |
 | **[PhysicalAI-GR00T-Tuned-Tasks](https://huggingface.co/datasets/nvidia/PhysicalAI-GR00T-Tuned-Tasks)** | GR1 탁상 조작을 위한 멀티모달 궤적 | CC-BY-4.0; 공개 | [상세 보기](docs/ko/datasets-robot-demonstrations.md#physicalai-gr00t-tuned-tasks) |
@@ -353,6 +363,7 @@ NeMo 도구는 데이터 준비, 모델 후학습과 에이전트 운영에 쓰�
 
 | 모델 | 개발팀과 역할 | 체크포인트 공개 여부 및 조건 | 공식 자료 |
 |---|---|---|---|
+| **Alpamayo 2 Edge for Robotics** | NVIDIA · 2.6B VLA. RGB 이력과 목표를 받아 로봇 좌표계에서 경유점 8개를 예측 | 다운로드 가능 · [NVIDIA One-Way Noncommercial](https://developer.download.nvidia.com/licenses/NVIDIA-OneWay-Noncommercial-License-22Mar2022.pdf) · 비상업 학술 연구용 | [모델 카드](https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics/blob/bc7969dd46836cacaa17a5a08c0234fc429513a4/README.md) · [공식 코드](https://github.com/NVlabs/alpamayo2-edge-robotics) |
 | **Cosmos 3 Super (64B; base / FP8)** | NVIDIA · 더 큰 영상·월드 모델 기반 체크포인트 | 다운로드 가능 · [OpenMDW-1.1 (base)](https://huggingface.co/nvidia/Cosmos3-Super/blob/73d5746645961a0ec9607123a003bd9c1f8a0282/README.md) · [FP8 이용 조건](https://huggingface.co/nvidia/Cosmos3-Super-FP8/blob/3f62010edec964e581cd5752c011d4e3b5d2d059/README.md) | [Base](https://huggingface.co/nvidia/Cosmos3-Super) · [FP8](https://huggingface.co/nvidia/Cosmos3-Super-FP8) |
 | **Cosmos3-Nano-Sim-Auto** | NVIDIA · 장면 구조 제어 입력을 받아 주행 카메라 영상과 LiDAR 관측을 이어 생성하는 폐루프 센서 시뮬레이션 모델 | 다운로드 가능 · [OpenMDW-1.1](https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Auto/blob/bea7452062866fdd8eebe4c38f305d02baed3699/README.md) | [모델 카드](https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Auto) · [가이드](docs/ko/cosmos.md) |
 | **Cosmos3-Nano-Transfer-Auto** | NVIDIA · 장면 구조·텍스트에서 최대 11개 카메라 시점과 LiDAR를 동기화해 생성. 같은 주행 시나리오의 조명·날씨를 바꾸는 SDG 모델 | 다운로드 가능 · [OpenMDW-1.1](https://huggingface.co/nvidia/Cosmos3-Nano-Transfer-Auto/blob/29c7f8ca0ee0c22b94dfadaae56f3ea8ee46d409/README.md) | [모델 카드](https://huggingface.co/nvidia/Cosmos3-Nano-Transfer-Auto) · [가이드](docs/ko/cosmos.md) |
