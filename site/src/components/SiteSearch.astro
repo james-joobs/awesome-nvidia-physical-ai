@@ -137,8 +137,8 @@ const entries = siteSearchEntries(locale);
   }
 
   const params = new URLSearchParams(location.search);
-  query.value = params.get('q') ?? '';
-  scope.value = params.get('kind') ?? '';
+  if (!query.value) query.value = params.get('q') ?? '';
+  if (!scope.value) scope.value = params.get('kind') ?? '';
   if (scope.selectedIndex === -1) scope.value = '';
   form.addEventListener('submit', (event) => {
     event.preventDefault();
