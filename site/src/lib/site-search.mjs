@@ -1,0 +1,42 @@
+import { catalogSearchUrl, modelGuide, pageUrl, workflows } from './catalog.mjs';
+import { industryCases } from './industry-content.mjs';
+import { caseRoute } from './industry.mjs';
+import { courseRoute, courses, frankfurtGuide, lessonUrl, workbenchProject } from './learning.mjs';
+import { catalogEntries, researchEntries } from './markdown.mjs';
+import { readingTracks } from './principles.mjs';
+import { clips, grids } from './showcase.mjs';
+
+export function siteSearchEntries(locale) {
+  const ko = locale === 'ko';
+  const localized = (item) => [item.en.title, item.ko.title, item.en.description, item.ko.description].join(' ');
+  const doc = (kind, item, route, extra = '') => ({
+    kind, title: item[locale].title, description: item[locale].description,
+    url: lessonUrl(locale, route), search: [localized(item), route, extra].join(' '),
+  });
+  const frankfurt = doc('lab', frankfurtGuide, frankfurtGuide.page, '리얼리티 뷰 프랑크푸르트 RGB KITScenes');
+  frankfurt.title = ko ? 'Reality View · 프랑크푸르트 RGB 실습' : 'Reality View · Frankfurt RGB lab';
+
+  const recordings = [...grids, ...clips].map((item) => doc('lab', item, `labs/${item.id}`));
+  const labs = [
+    frankfurt,
+    ...recordings,
+    doc('lab', workbenchProject, workbenchProject.page),
+    ...workflows.map((item) => doc('lab', item, `workflows/${item.slug}`)),
+    ...courses.map((item) => doc('lab', item, courseRoute(item.slug))),
+  ];
+  const principles = readingTracks.flatMap(({ read }) => read).map((item) =>
+    doc('guide', item, item.route));
+  const tools = catalogEntries(locale).map(({ title, roleText, search }) => ({
+    kind: 'tool', title, description: roleText, search, url: catalogSearchUrl(locale, title),
+  }));
+  const industry = industryCases.map((item) => ({
+    kind: 'industry', title: item[locale].title, description: item[locale].summary,
+    search: item.search + (item.id === 'bosch-hyperion' ? ' 보쉬 보슈 Bosch' : ''),
+    url: pageUrl(locale, caseRoute(item.id)),
+  }));
+  const research = researchEntries(locale).map(({ id, title, description, terms }) => ({
+    kind: 'research', title, description, search: [title, description, terms].join(' '),
+    url: lessonUrl(locale, modelGuide.route + '#' + id),
+  }));
+  return [...labs, ...industry, ...principles, ...tools, ...research];
+}

@@ -110,6 +110,36 @@ markdown.renderer.rules.table_open = (tokens, index, options, env, renderer) => 
 markdown.renderer.rules.table_close = (tokens, index, options, env, renderer) =>
   renderToken(tokens, index, options, env, renderer) + '</div>\n';
 
+function indexResearchRows(tokens) {
+  const start = tokens.findIndex((token, index) =>
+    token.type === 'heading_open' && token.tag === 'h2' &&
+    (token.attrGet('id') === 'recent-world-action-research' ||
+      ['Recent world action research', '최근 월드 액션 연구'].includes(tokens[index + 1].content)));
+  if (start === -1) return [];
+
+  const rows = [];
+  for (let i = start + 3; i < tokens.length && tokens[i].type !== 'heading_open'; i++) {
+    if (tokens[i].type !== 'tr_open' || tokens[i + 1].type !== 'td_open') continue;
+    const cells = [];
+    for (let j = i + 1; tokens[j].type !== 'tr_close'; j++) {
+      if (tokens[j].type === 'inline') cells.push(tokens[j]);
+    }
+    const first = cells[0].children;
+    const open = first.findIndex(({ type }) => type === 'strong_open');
+    const close = first.findIndex(({ type }) => type === 'strong_close');
+    const title = open === -1 ? cells[0].content : first.slice(open + 1, close).map(({ content }) => content).join('');
+    const id = 'research-' + title.toLowerCase().match(/[\p{L}\p{N}]+/gu).join('-');
+    tokens[i].attrSet('id', id);
+    const [, description, terms] = cells.map((cell) => markdown.renderer.renderInlineAsText(cell.children, markdown.options, {}));
+    rows.push({ id, title, description, terms });
+  }
+  return rows;
+}
+
+export function researchEntries(locale) {
+  return indexResearchRows(markdown.parse(guides[`../../../docs/${locale}/robot-foundation-models.md`], {}));
+}
+
 export function renderGuide(locale, sourcePath, sectionIds, theoryId) {
   const source = guides[`../../../${sourcePath}`];
   if (!source) throw new Error(`Missing guide: ${sourcePath}`);
@@ -146,6 +176,8 @@ export function renderGuide(locale, sourcePath, sectionIds, theoryId) {
   if (headings.length !== sectionIds.length) {
     throw new Error(`Update the paired section links for ${sourcePath}`);
   }
+
+  if (sourcePath.endsWith('/robot-foundation-models.md')) indexResearchRows(tokens);
 
   const render = (blocks) => markdown.renderer.render(blocks, markdown.options, env);
   if (!theoryId) return { title, headings, html: render(tokens) };
@@ -240,6 +272,7 @@ function extractRows(locale) {
         title: plain(name),
         name: html(name),
         role: html(role),
+        roleText: plain(role),
         terms: html(terms),
         commit: html(commit),
         termsText: plain(terms),

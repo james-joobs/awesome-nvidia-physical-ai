@@ -83,6 +83,10 @@ const activeTopic = page.startsWith('topics/') || Boolean(topicForPage(page));
           <a href={`${pageUrl(locale)}#workflows`}>{labels.workflows}</a>
           <a href={`${pageUrl(locale)}#onboarding`}>{labels.setup}</a>
           <a href={pageUrl(locale, 'catalog')} aria-current={page === 'catalog' ? 'page' : undefined}>{labels.browseCatalog}</a>
+          <a class="site-search-link" href={pageUrl(locale, 'search')} aria-current={page === 'search' ? 'page' : undefined}
+            aria-label={locale === 'ko' ? '통합 검색' : 'Search the site'}>
+            <Icon name="search" size={19} /><span>{locale === 'ko' ? '검색' : 'Search'}</span>
+          </a>
         </nav>
         <div class="header-actions">
           <nav class="languages" aria-label={labels.language}>
