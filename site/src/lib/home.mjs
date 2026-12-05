@@ -18,7 +18,9 @@ export const homeCopy = {
     pathsIntro: 'Each path takes you from the first step to a result you can check.',
     pathModes: {
       'simulation-data': 'Browser → Python → RTX',
-      'robot-policies': 'Browser → RTX',
+      'robot-policies': 'Browser → Python → RTX',
+      'physics-engines': 'Recordings → Isaac Sim → Newton',
+      'world-models': 'Browser 3D → WorldGen → Isaac Sim',
       'driving-evaluation': 'Recorded cameras → inference → evaluation',
     },
     exploreTitle: 'Find an example in your field',
@@ -55,7 +57,9 @@ export const homeCopy = {
     pathsIntro: '관심 있는 주제를 고르면 준비부터 실행, 결과 확인까지 차례로 따라갈 수 있습니다.',
     pathModes: {
       'simulation-data': '브라우저 → Python → RTX',
-      'robot-policies': '브라우저 → RTX',
+      'robot-policies': '브라우저 → Python → RTX',
+      'physics-engines': '실행 영상 → Isaac Sim → Newton',
+      'world-models': '브라우저 3D → WorldGen → Isaac Sim',
       'driving-evaluation': '카메라 촬영 → 추론 → 정책 평가',
     },
     exploreTitle: '관심 분야의 실험 살펴보기',

@@ -92,10 +92,10 @@ export const courses = [
     },
     lessons: [
       {
-        route: firstExerciseRoute,
+        route: `${workbenchRoute}#implementation`,
         mode: 'browser',
-        en: ['Decide whether a robot run succeeded', 'Read a few recorded trials and practice checking a result before you run any code.'],
-        ko: ['브라우저에서 로봇의 성공 여부 판정하기', '코드를 실행하기 전에 기록을 보고 실험 결과를 판정하는 법을 익힙니다.'],
+        en: ['Explore the workbench camera data', 'In your browser, switch between RGB, depth, and segmentation to see what each channel records.'],
+        ko: ['작업대 카메라 데이터 살펴보기', '브라우저에서 RGB·깊이·분할 화면을 바꿔 보며 각 데이터가 무엇을 담는지 확인합니다.'],
       },
       {
         route: workbenchRecordingRoute,
@@ -140,6 +140,18 @@ export const courses = [
         ko: ['들기와 놓기 구분하기', 'Arena 이벤트 기록을 읽고 어디까지 성공했는지 직접 판정합니다.'],
       },
       {
+        route: 'labs/gr00t-placement#example-run',
+        mode: 'browser',
+        en: ['Compare a placement and a miss', 'Watch where the cube ends up in the two recorded Isaac Sim runs.'],
+        ko: ['같은 과제의 성공·실패 비교하기', 'Isaac Sim 실행 영상 두 개를 보며 큐브가 마지막에 어디에 놓이는지 비교합니다.'],
+      },
+      {
+        route: 'labs/gr00t-placement#decision-data',
+        mode: 'cpu',
+        en: ['Read Arena’s decision data', 'Use saved JSONL and Python to identify the lift and placement events.'],
+        ko: ['Arena 판정 데이터 읽기', '저장된 JSONL과 Python으로 들어 올린 시점과 그릇에 놓인 시점을 찾습니다.'],
+      },
+      {
         route: 'labs/gr00t-placement#run',
         mode: 'gpu',
         en: ['Run GR00T in Isaac Lab-Arena', 'Run the pick-and-place task and check your own episode JSONL.'],
@@ -156,6 +168,84 @@ export const courses = [
         mode: 'gpu',
         en: ['Train Microduck to walk', 'Train with Isaac Lab and Newton, then inspect the learning curve and replay the checkpoint.'],
         ko: ['Microduck 보행 정책 학습하기', 'Isaac Lab과 Newton으로 학습하고, 보상 추이를 확인한 뒤 체크포인트를 재생합니다.'],
+      },
+    ],
+  },
+  {
+    slug: 'physics-engines',
+    icon: 'cube',
+    theme: 'lime',
+    en: {
+      title: 'Physics engines for beginners',
+      description: 'See how contact geometry changes motion, then compare flexible objects in Newton.',
+      setup: 'Watch the recordings in a browser. Use the Isaac Sim and Newton environments specified in each lab to run them.',
+      result: 'A cube drop with and without a floor collider, plus a comparison of cloth and cable motion in Newton.',
+    },
+    ko: {
+      title: '물리 엔진 입문',
+      description: '충돌체가 물체의 움직임을 어떻게 바꾸는지 확인하고, Newton에서 천과 케이블의 움직임을 비교합니다.',
+      setup: '영상은 브라우저에서 볼 수 있습니다. 직접 실행할 때는 각 실습에 안내된 Isaac Sim·Newton 환경을 준비하세요.',
+      result: '바닥 충돌체를 켜고 끈 큐브 낙하 결과와 Newton의 천과 케이블 움직임 비교.',
+    },
+    lessons: [
+      {
+        route: 'labs/physics#example-run', mode: 'browser',
+        en: ['See how colliders change motion', 'Watch how the same-looking objects move when their collision shapes differ.'],
+        ko: ['충돌체에 따라 달라지는 움직임 보기', '화면에서 모양이 같아 보여도 충돌체가 다르면 움직임이 어떻게 달라지는지 확인합니다.'],
+      },
+      {
+        route: 'workflows/isaac-sim-first-cube#open-the-scene', mode: 'gpu',
+        en: ['Drop a cube twice in Isaac Sim', 'Open the practice scene and compare what happens with the floor collider enabled and disabled.'],
+        ko: ['Isaac Sim에서 큐브 두 번 떨어뜨리기', '예제 씬을 열고 바닥 충돌체를 켰을 때와 껐을 때를 비교합니다.'],
+      },
+      {
+        route: 'labs/newton-materials#run', mode: 'gpu',
+        en: ['Compare cloth and cables in Newton', 'Replay cloth and cable examples, then compare the cable stiffness settings.'],
+        ko: ['Newton에서 천과 케이블 비교하기', '천과 케이블 예제를 재생하고 케이블의 강성 설정에 따라 움직임이 어떻게 달라지는지 확인합니다.'],
+      },
+    ],
+  },
+  {
+    slug: 'world-models',
+    icon: 'layers',
+    theme: 'blue',
+    en: {
+      title: '3D worlds and world models for beginners',
+      description: 'Explore a generated room and a reconstructed scene, then put a robot inside a simulation.',
+      setup: 'Explore the saved scenes in a browser. WorldGen generation and Isaac Sim use separate GPU environments.',
+      result: 'A comparison of scene inputs and outputs, followed by a collision-checked robot route.',
+    },
+    ko: {
+      title: '3D 장면과 월드 모델 입문',
+      description: '생성한 공간과 사진으로 복원한 공간을 둘러보고, 로봇이 움직일 수 있는 시뮬레이션 장면을 만듭니다.',
+      setup: '저장된 장면은 브라우저에서 볼 수 있습니다. WorldGen 생성과 Isaac Sim 실행은 각각 GPU 환경을 준비하세요.',
+      result: '3D 생성과 복원의 입출력 비교, 충돌을 확인한 로봇 주행 경로.',
+    },
+    lessons: [
+      {
+        route: 'labs/worldgen-scenes#explore', mode: 'browser',
+        en: ['Explore a generated room', 'Orbit the WorldGen robotics lab and inspect the floor and walls from a new viewpoint.'],
+        ko: ['생성한 로봇 실험실 둘러보기', 'WorldGen으로 만든 3D 공간에서 시점을 바꿔 바닥과 벽을 살펴봅니다.'],
+      },
+      {
+        route: 'labs/spatial-reconstruction#explore', mode: 'browser',
+        en: ['Compare a reconstructed scene', 'Explore the 3DGS plaza and trace how camera images and calibration constrain its geometry.'],
+        ko: ['사진으로 복원한 공간과 비교하기', '3DGS 광장을 둘러보고 카메라 사진과 보정값이 형상 복원에 어떻게 쓰이는지 확인합니다.'],
+      },
+      {
+        route: 'labs/worldgen-scenes#run', mode: 'gpu',
+        en: ['Generate a 3D scene from text', 'Follow the WorldGen commands and check the rendered result from more than one viewpoint.'],
+        ko: ['텍스트로 새 3D 장면 생성하기', 'WorldGen 명령을 따라 실행하고 여러 시점에서 렌더링 결과를 확인합니다.'],
+      },
+      {
+        route: 'labs/worldgen-isaac#run', mode: 'gpu',
+        en: ['Drive a robot inside the prepared room', 'Import the example room into Isaac Sim, check its collision geometry, and compare two routes.'],
+        ko: ['준비된 실험실에서 로봇 주행시키기', '예제 공간을 Isaac Sim에 불러와 충돌체를 확인하고 두 경로의 주행 결과를 비교합니다.'],
+      },
+      {
+        route: 'labs/world-driving#implementation', mode: 'guide',
+        en: ['See what a video world model outputs', 'Compare Cosmos video and Alpamayo trajectories with the 3D scene outputs from earlier steps.'],
+        ko: ['영상 월드 모델의 출력 읽기', 'Cosmos의 생성 영상과 Alpamayo의 주행 경로를 앞에서 본 3D 장면의 출력과 비교합니다.'],
       },
     ],
   },

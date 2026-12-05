@@ -2,7 +2,6 @@
 import shortRun from '../../../labs/gr00t-placement/recorded-24s.jsonl?raw';
 import longRun from '../../../labs/gr00t-placement/recorded-70s.jsonl?raw';
 import Icon from './Icon.astro';
-import { lessonUrl, workbenchRecordingRoute } from '../lib/learning.mjs';
 
 const { locale } = Astro.props;
 const copy = {
@@ -17,9 +16,7 @@ const copy = {
     pass: 'Correct. Lifting the cube and leaving it in the bowl are separate outcomes.',
     retry: 'Look at the last column. Count only the trials that ended with the cube in the bowl.',
     compare: (short, long) => `Placement succeeded in ${short.placed} of ${short.total} trials with the 24-second settings and ${long.placed} of ${long.total} with the 70-second settings. The starting layouts also differed, so these runs do not isolate the effect of time.`,
-    verify: 'Check the logs with Python',
-    run: 'Run the policy on an RTX GPU',
-    next: 'Next lab · Check camera data without a GPU',
+    next: 'Next · Compare a success and a miss',
   },
   ko: {
     format: '브라우저 실습 · 설치 필요 없음',
@@ -32,9 +29,7 @@ const copy = {
     pass: '맞았습니다. 큐브를 드는 것과 그릇에 놓는 것은 별도로 판정합니다.',
     retry: '마지막 열에서 큐브를 그릇에 놓은 시도만 세어 보세요.',
     compare: (short, long) => `24초 설정에서는 ${short.total}건 중 ${short.placed}건, 70초 설정에서는 ${long.total}건 중 ${long.placed}건이 놓기에 성공했습니다. 시작 배치도 달랐기 때문에 시간 제한만의 영향은 이 기록으로 판단하기 어렵습니다.`,
-    verify: 'Python으로 결과 다시 확인하기',
-    run: 'RTX에서 정책 실행하기',
-    next: '다음 실습 · GPU 없이 작업대 데이터 검사하기',
+    next: '다음 · 성공한 영상과 실패한 영상 비교하기',
   },
 };
 
@@ -87,13 +82,9 @@ const long = summary(episodes(longRun));
     <summary>{locale === 'ko' ? '다른 설정에서 나온 결과' : 'Compare with the other recording'}</summary>
     <p>{labels.compare(short, long)}</p>
   </details>
-  <a class="button button-primary workbench-next" href={lessonUrl(locale, workbenchRecordingRoute)}>
+  <a class="button button-primary compare-next" href="#example-run">
     {labels.next} <Icon name="right" size={16} />
   </a>
-  <div class="exercise-next">
-    <a class="plain-link" href="#verify">{labels.verify} ↓</a>
-    <a class="plain-link" href="#run">{labels.run} ↓</a>
-  </div>
 </section>
 
 <script>
@@ -132,6 +123,5 @@ const long = summary(episodes(longRun));
   details { margin-top: 12px; font-size: .9rem; }
   summary { width: fit-content; padding-block: 6px; cursor: pointer; }
   details p { margin-top: 6px; }
-  .workbench-next { margin-top: 12px; }
-  .exercise-next { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 6px; }
+  .compare-next { margin-top: 12px; }
 </style>

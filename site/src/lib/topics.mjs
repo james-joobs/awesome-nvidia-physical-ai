@@ -54,7 +54,7 @@ function recording(id, tools, kind = 'recording') {
 
 export const topics = [
   {
-    slug: 'simulation', theme: 'lime', icon: 'cube',
+    slug: 'simulation', theme: 'lime', icon: 'cube', course: 'physics-engines',
     stacks: ['Isaac Sim', 'PhysX', 'Newton', 'Warp', 'SimReady'],
     resources: [[`workflows/${workflows[0].slug}`, workflows[0].en.action, workflows[0].ko.action]],
     en: { title: 'Physics & simulation', description: 'See what changes when you swap a collider, adjust friction, or calculate forces on the GPU.' },
@@ -96,7 +96,7 @@ export const topics = [
     entries: [frankfurt, recording('nurec-rgb-reality', ['RGB only', 'NuRec', 'Harmonizer', 'Alpamayo 2 Edge']), recording('rgb-reality-view', ['RGB only', 'COLMAP', 'NVIDIA 3DGUT', 'Spark']), recording('pandaset-nurec', ['PandaSet', 'NuRec', 'Harmonizer', 'Blender']), recording('carla-ego', ['CARLA', 'Unreal Engine', 'Ego RGB']), recording('reality-view', ['NuRec', 'Harmonizer', 'Alpamayo 2 Edge', 'Isaac Sim']), driving, recording('world-driving', ['Isaac Sim', 'Alpamayo2-Edge', 'Cosmos3-Edge'])],
   },
   {
-    slug: 'world-models', theme: 'blue', icon: 'layers',
+    slug: 'world-models', theme: 'blue', icon: 'layers', course: 'world-models',
     stacks: ['WorldGen', 'Lyra', 'fVDB', 'GEM-X', 'SOMA', '4DAnyone', 'MoGe-3', 'Spark / World Labs', 'Infinigen', 'Cosmos', 'Cosmos Curator', 'Cosmos Data Factory', 'Video-to-Data', 'NeMo Switchyard'],
     en: { title: '3D worlds & rendering', description: 'Explore 3D Gaussian scenes, generate indoor geometry, and compare these with neural 3D world generation and video world models.' },
     ko: { title: '3D 세계 생성·렌더링', description: '3DGS 공간을 직접 둘러보고 실내 기하 구조를 생성합니다. 생성형 3D 세계·사진 복원·영상 월드 모델의 차이도 살펴보세요.' },

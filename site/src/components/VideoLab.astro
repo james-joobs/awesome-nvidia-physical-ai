@@ -6,6 +6,7 @@ import LessonLanding from './LessonLanding.astro';
 import LessonPreview from './LessonPreview.astro';
 import LessonTheory from './LessonTheory.astro';
 import PlacementExercise from './PlacementExercise.astro';
+import PlacementResults from './PlacementResults.astro';
 import LabRecordings from './LabRecordings.astro';
 import SplatExplorer from './SplatExplorer.astro';
 import RgbRealityViewer from './RgbRealityViewer.astro';
@@ -57,12 +58,13 @@ const preparation = {
 }[id];
 const steps = [
   ...(hasViewer ? [{ id: demoAnchor, label: ko ? '3D 데모' : '3D demo' }] : []),
-  { id: 'example-run', label: exampleLabel },
+  ...(isPlacement ? [{ id: 'first-exercise', label: startLabel }] : []),
+  { id: 'example-run', label: isPlacement ? (ko ? '성공·실패 영상 비교' : 'Compare success and a miss') : exampleLabel },
   ...(id === 'nurec-rgb-reality' ? [
     { id: 'joint-geometry', label: ko ? 'PandaSet 노면 비교' : 'PandaSet road comparison' },
     { id: 'explore', label: ko ? '기존 고화질 3DGS' : 'Previous high-quality 3DGS' },
   ] : []),
-  ...(isPlacement ? [{ id: 'first-exercise', label: startLabel }] : []),
+  ...(isPlacement ? [{ id: 'decision-data', label: ko ? '판정 데이터 읽기' : 'Read the decision data' }] : []),
   ...headings,
   { id: 'code', label: labels.code },
 ];
@@ -103,6 +105,7 @@ const steps = [
     {id === 'worldgen-scenes' && <SplatExplorer locale={locale} sceneId="robot-lab" first/>}
     {id === 'worldgen-scenes' && <details class="lab-disclosure"><summary><span>{ko?'거실과 숲길도 둘러보기':'Explore the living room and forest'}</span><Icon name="chevron" size={17}/></summary>{['livingroom','forest-trail'].map(sceneId=><SplatExplorer locale={locale} sceneId={sceneId}/>)}</details>}
     {id !== 'nurec-rgb-reality' && <LabRecordings locale={locale} id={id} clip={clip} evidence={evidence}/>}
+    {isPlacement && <PlacementResults locale={locale} />}
     <details class="lab-disclosure lab-learning" id="learn">
       <summary><span>{ko?'동작 원리와 실습 가이드':'How it works and hands-on guide'}</span><Icon name="chevron" size={17}/></summary>
       <LessonTheory locale={locale} page={`labs/${id}`} flow={lessonFlows[id]} theory={theory} showPixels={id === 'scene-to-data'} />

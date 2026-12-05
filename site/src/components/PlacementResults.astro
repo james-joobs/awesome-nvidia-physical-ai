@@ -1,0 +1,46 @@
+---
+import successfulRun from '../../../labs/gr00t-placement/recorded-70s.jsonl?raw';
+import missedRuns from '../../../labs/gr00t-placement/recorded-2026-11-19.jsonl?raw';
+import Icon from './Icon.astro';
+import { repositoryFile } from '../lib/catalog.mjs';
+import { renderCodeBlock } from '../lib/code-blocks.mjs';
+
+const { locale } = Astro.props;
+const ko = locale === 'ko';
+const examples = [
+  { label: ko ? '놓기 성공 기록' : 'Successful placement', file: 'recorded-70s.jsonl', report: successfulRun },
+  { label: ko ? '들기만 성공한 기록' : 'Lift without placement', file: 'recorded-2026-11-19.jsonl', report: missedRuns },
+].map(({ label, file, report }) => {
+  const { success, progress } = JSON.parse(report.trim().split('\n')[0]);
+  const step = (predicate: string) => progress.events.find(({ predicate_name }) => predicate_name.includes(predicate))?.step;
+  return { label, file, success, lift: step('object_is_above_height'), placed: step('object_on_destination') };
+});
+const commands = examples.map(({ file }) =>
+  `python3 labs/gr00t-placement/check_result.py labs/gr00t-placement/${file}`).join('\n');
+---
+<section id="decision-data" class="prose placement-results" aria-labelledby="decision-title">
+  <h2 id="decision-title">{ko ? '판정 데이터 읽기' : 'Read the decision data'}</h2>
+  <p>{ko
+    ? 'Arena는 JSONL 파일에 시도마다 한 줄을 저장합니다. progress.events에서 들어 올린 시점과 그릇에 놓은 시점을 찾고, success에서 최종 판정을 확인하세요.'
+    : 'Arena saves one trial per line in a JSONL file. Find the lift and placement steps in progress.events, then read success for the final outcome.'}</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label={ko ? '실행별 판정 기록' : 'Trial decisions'}>
+    <table>
+      <caption>{ko ? '각 파일의 첫 번째 시도' : 'First trial from each report'}</caption>
+      <thead><tr><th scope="col">{ko ? '기록' : 'Report'}</th><th scope="col">{ko ? '들기 단계' : 'Lift step'}</th><th scope="col">{ko ? '놓기 단계' : 'Placement step'}</th><th scope="col"><code>success</code></th></tr></thead>
+      <tbody>{examples.map(({ label, file, success, lift, placed }) => <tr>
+        <th scope="row"><a href={repositoryFile(`labs/gr00t-placement/${file}`)}>{label}</a></th>
+        <td>{lift ?? '—'}</td><td>{placed ?? '—'}</td><td><code>{String(success)}</code></td>
+      </tr>)}</tbody>
+    </table>
+  </div>
+  <p>{ko
+    ? 'GPU 없이 검사하려면 저장소 폴더에서 아래 두 줄을 실행하세요. 놓기 이벤트가 없는 기록에는 placed no가 출력됩니다.'
+    : 'Run both commands from the repository folder with Python 3. A trial without a placement event prints “placed no”. This check runs without a GPU.'}</p>
+  <Fragment set:html={renderCodeBlock(commands, 'bash', locale)} />
+  <a class="button button-primary" href="#run">{ko ? '다음 · RTX에서 같은 과제 실행하기' : 'Next · Run the same task on RTX'} <Icon name="right" size={16} /></a>
+</section>
+<style>
+  .placement-results { margin-block: 28px; }
+  caption { margin-bottom: 6px; color: var(--muted); text-align: start; }
+  .placement-results .button { margin-top: 8px; }
+</style>
