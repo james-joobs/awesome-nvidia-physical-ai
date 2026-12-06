@@ -176,10 +176,16 @@ jobs:
           friday=$(TZ=Asia/Seoul date -d "$(((weekday + 2) % 7)) days ago" +%F)
           edition="site/src/data/weekly/$friday.json"
           media="site/public/weekly-media/$friday"
+          editorial="$RUNNER_TEMP/research-editor"
+          editorial_port=8097
+          trap 'if [[ -f "$editorial/server.pid" ]]; then kill "$(cat "$editorial/server.pid")" 2>/dev/null || true; fi' EXIT
+          if ! timeout 300 bash scripts/start-research-editor.sh "$editorial" "$editorial_port"; then
+            echo '::warning::Editorial model unavailable. Research and model drafts will be held for review.'
+          fi
           "$RUNNER_TEMP/lab-checks/bin/python" scripts/prepare-research-review.py \
             --state "$RUNNER_TEMP/research-output/state.json" \
             --pending "$pending" --body "$output/body.md" \
-            --review-state "$output/review-state.json" --edition "$friday"
+            --review-state "$output/review-state.json" --edition "$friday" --editorial-port "$editorial_port"
           if [[ -f "$edition" ]]; then
             git add -N -- "$edition"
           fi

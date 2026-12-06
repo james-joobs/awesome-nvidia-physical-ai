@@ -174,6 +174,39 @@ class QueueTests(unittest.TestCase):
 
 
 class ReviewTests(unittest.TestCase):
+    def test_editorial_draft_updates_the_two_public_surfaces(self):
+        record = {"kind": "model", "title": "NVIDIA/sample-model", "topic": ("Robotics", "로봇"),
+                  "url": "https://huggingface.co/nvidia/sample-model", "gated": True,
+                  "terms": "NVIDIA Open Model License", "license": REPO + "/LICENSE"}
+        source = record["url"] + "/blob/" + "a" * 40 + "/README.md"
+        copy = {
+            "en": {"input": "An RGB frame", "output": "The next waypoint", "look": "Compare the trajectory example."},
+            "ko": {"input": "RGB 프레임 한 장", "output": "다음 경유점", "look": "궤적 예제에서 다음 좌표를 확인하세요."},
+            "source": source, "section": "Inference",
+        }
+        with patch.object(review, "evidence_for", return_value=[(source, "Inference", "evidence")]), \
+                patch.object(review, "draft_entry", return_value=copy):
+            kept = review.prepare_editorial([record], {"events": {}}, NOW, 8097)
+        self.assertEqual(kept, [record])
+        row = review.render(record, 1)
+        self.assertIn("RGB 프레임 한 장 → 다음 경유점", row)
+        self.assertIn("Hugging Face 접근 절차 필요", row)
+        entry = review.weekly_entry(record)
+        self.assertEqual(entry["ko"]["flow"], ["RGB 프레임 한 장", "다음 경유점"])
+        self.assertEqual(entry["artifacts"][0]["url"], source)
+
+    def test_shared_event_stays_pending_for_manual_editorial_review(self):
+        queue = update_queue({}, [observation()], NOW)
+        candidate = pending_records(queue, NOW)[0]
+        paper = {"kind": "research", "url": PAPER, "_event_ids": candidate["_event_ids"]}
+        repo = {"kind": "repo", "url": REPO, "_event_ids": candidate["_event_ids"]}
+        with patch.object(review, "evidence_for", return_value=[]):
+            kept = review.prepare_editorial([paper, repo], queue, NOW, 8097)
+        self.assertEqual(kept, [])
+        event = queue["events"][candidate["_event_ids"][0]]
+        self.assertEqual(event["status"], "deferred")
+        self.assertEqual(event["verification_notes"][0]["url"], PAPER)
+
     def test_weekly_edition_embeds_verified_media_and_keeps_other_images_in_review(self):
         base = {"kind": "repo", "topic": ("Robotics", "로봇"), "terms": "MIT", "license": REPO + "/LICENSE"}
         verified = dict(base, title="First", url=REPO)

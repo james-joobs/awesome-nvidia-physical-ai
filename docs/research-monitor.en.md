@@ -16,6 +16,8 @@ Publication and modification dates remain separate from first detection and last
 
 Paper, code, weights and dataset availability are checked independently. A paper license is not a code or model license. If an official page has no distribution link, the report records that the official link has not been confirmed. Inclusion in the research archive does not imply that a runnable lab is available.
 
+New research and model drafts explain the input, output and what to inspect in the cited source. The Actions runner uses a pinned public model with excerpts from verified papers, projects and model cards. License and access statements come from the upstream verification step. Candidates that lack evidence or a complete bilingual draft stay in the review queue.
+
 ## Persistent review queue
 
 `research-reports` stores these files:
