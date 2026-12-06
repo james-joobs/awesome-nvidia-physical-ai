@@ -1,0 +1,149 @@
+---
+import Icon from './Icon.astro';
+import { modelGuide, pageUrl } from '../lib/catalog.mjs';
+import { lessonUrl } from '../lib/learning.mjs';
+import { editionDate, editionRoute, weeklyCopy, weeklyRoute } from '../lib/weekly.mjs';
+
+const { locale, edition, home = false } = Astro.props;
+const labels = weeklyCopy[locale];
+const filters = Object.entries(labels.kinds).filter(([kind]) => edition.entries.some((entry) => entry.kind === kind));
+const icons = { research: 'layers', model: 'robot', dataset: 'database', repo: 'terminal', release: 'file' };
+---
+<section class="weekly" aria-labelledby="weekly-title" data-weekly-edition>
+  <div class="shell weekly-inner">
+    <header class="weekly-heading">
+      <div>
+        <p class="issue-label">{home && <>{labels.latest}<span aria-hidden="true"> / </span></>}<time datetime={edition.date}>{editionDate(locale, edition.date)}</time></p>
+        <h1 id="weekly-title">{labels.title}</h1>
+        <p>{labels.intro}</p>
+      </div>
+      <nav aria-label={labels.nav}>
+        {home && <a class="plain-link" href="#focus-areas">{labels.browseLabs}<Icon name="right" size={16} /></a>}
+        <a class="plain-link" href={pageUrl(locale, weeklyRoute)}>{labels.archive}<Icon name="right" size={16} /></a>
+      </nav>
+    </header>
+    {filters.length > 1 && (
+      <div class="filters" role="group" aria-label={labels.filter} data-weekly-filters hidden>
+        <button type="button" aria-pressed="true" data-kind="all">{labels.all}</button>
+        {filters.map(([kind, label]) => <button type="button" aria-pressed="false" data-kind={kind}>{label}</button>)}
+      </div>
+    )}
+    <div class="cards">
+      {edition.entries.map((entry) => {
+        const item = entry[locale];
+        const media = entry.preview;
+        return (
+          <article class="card" data-weekly-kind={entry.kind} id={`update-${entry.id}`}>
+            {media ? (
+              <figure class="preview">
+                <a class:list={['preview-link', { diagram: media.diagram }]} href={media.source ?? lessonUrl(locale, entry.related)}>
+                  <img src={pageUrl('en') + media.file} alt={item.previewAlt} width="640" height="360" loading="lazy" decoding="async" />
+                </a>
+                <figcaption>
+                  {item.caption}{media.license && <> · <a href={media.license.url}>{media.license.name}</a></>}
+                </figcaption>
+              </figure>
+            ) : (
+              <div class="preview-placeholder" data-kind={entry.kind} aria-hidden="true">
+                <Icon name={icons[entry.kind]} size={48} />
+              </div>
+            )}
+            <div class="card-copy">
+              <p class="kind">{labels.kinds[entry.kind]}</p>
+              <h2>{entry.title}</h2>
+              <p class="summary">{item.summary}</p>
+            </div>
+            <div class="card-links">
+              <a class="plain-link" href={entry.source}>{entry.sourceLabel?.[locale] ?? labels.official}<Icon name="external" size={15} /></a>
+              {entry.related && <a class="plain-link related" href={lessonUrl(locale, entry.related)}>{item.related}<Icon name="right" size={15} /></a>}
+            </div>
+            {(item.flow || item.detail || entry.artifacts?.length > 0) && (
+              <details>
+                <summary>{labels.detail}</summary>
+                {item.flow && <p>{item.flow.join(' → ')}</p>}
+                {item.detail && <p>{item.detail}</p>}
+                {entry.artifacts?.length > 0 && (
+                  <ul aria-label={labels.sources}>
+                    {entry.artifacts.map((artifact) => <li><a href={artifact.url}>{artifact[locale]}</a></li>)}
+                  </ul>
+                )}
+              </details>
+            )}
+          </article>
+        );
+      })}
+    </div>
+    <nav class="next-links" aria-label={labels.related}>
+      {home
+        ? <a class="plain-link" href={pageUrl(locale, editionRoute(edition.date))}>{labels.latest}<Icon name="right" size={16} /></a>
+        : <a class="plain-link" href={pageUrl(locale, 'topics')}>{labels.browseLabs}<Icon name="right" size={16} /></a>}
+      <a class="plain-link" href={lessonUrl(locale, modelGuide.route + '#recent-world-action-research')}>{labels.research}<Icon name="right" size={16} /></a>
+    </nav>
+  </div>
+</section>
+
+<script>
+  for (const edition of document.querySelectorAll<HTMLElement>('[data-weekly-edition]')) {
+    const filters = edition.querySelector<HTMLElement>('[data-weekly-filters]');
+    if (!filters) continue;
+    const buttons = Array.from(filters.querySelectorAll<HTMLButtonElement>('[data-kind]'));
+    const cards = edition.querySelectorAll<HTMLElement>('[data-weekly-kind]');
+    filters.hidden = false;
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+        for (const card of cards) card.hidden = button.dataset.kind !== 'all' && button.dataset.kind !== card.dataset.weeklyKind;
+      });
+    }
+  }
+</script>
+
+<style>
+  .weekly { background: var(--surface); border-bottom: 1px solid var(--edge); }
+  .weekly-inner { padding-block: clamp(24px, 4vw, 60px) 24px; }
+  .weekly-heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 22px; }
+  .weekly-heading h1 { margin: .18em 0; font-size: clamp(2.15rem, 5vw, 4.1rem); line-height: 1.08; letter-spacing: -.055em; }
+  .weekly-heading p { max-width: 55ch; color: var(--muted); word-break: keep-all; }
+  .weekly-heading .issue-label { color: var(--accent); font-size: .84rem; font-weight: 700; }
+  .issue-label span { margin-inline: .25em; }
+  .weekly-heading nav, .next-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  nav a, .card-links a { min-height: 44px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .filters[hidden], .card[hidden] { display: none; }
+  .filters button { min-height: 44px; padding-inline: 14px; border: 1px solid var(--field-edge); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; font-size: .875rem; font-weight: 600; cursor: pointer; }
+  .filters button:hover { border-color: var(--accent); }
+  .filters button[aria-pressed='true'] { background: var(--accent-tint); color: var(--accent); border-color: var(--accent); }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 14px; }
+  .card { min-width: 0; border: 1px solid var(--edge); border-radius: 10px; background: var(--bg); padding: 16px; }
+  .card:focus-within { border-color: var(--accent); }
+  .kind { color: var(--accent); font-size: .77rem; font-weight: 700; }
+  .card h2 { font-size: clamp(1.22rem, 2.2vw, 1.55rem); line-height: 1.23; margin: .27em 0 .4em; overflow-wrap: anywhere; }
+  .summary { color: var(--prose-text); font-size: .93rem; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .preview { margin: 0 0 12px; }
+  .preview-link, .preview-placeholder { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--edge); border-radius: 6px; background: var(--surface); }
+  .preview-link:hover { border-color: var(--accent); }
+  .preview img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+  .preview .diagram { background: #fff; }
+  .preview .diagram img { object-fit: contain; }
+  figcaption { margin-top: 5px; color: var(--muted); font-size: .77rem; line-height: 1.4; }
+  figcaption a { text-underline-offset: 2px; }
+  .preview-placeholder { margin-bottom: 12px; color: var(--accent); background: var(--accent-tint); }
+  .preview-placeholder:is([data-kind='repo'], [data-kind='release']) { color: var(--info); background: var(--info-tint); }
+  .preview-placeholder[data-kind='dataset'] { color: var(--teal); background: var(--teal-tint); }
+  .card-links { margin-top: 4px; }
+  .card-links a { display: flex; justify-content: space-between; font-size: .86rem; }
+  .card-links a svg { flex-shrink: 0; }
+  .card-links .related { color: var(--text); border-top: 1px solid var(--edge); }
+  details { color: var(--muted); border-top: 1px solid var(--edge); font-size: .85rem; }
+  summary { align-content: center; min-height: 44px; cursor: pointer; }
+  details p { margin-bottom: 8px; }
+  details ul { margin-block: 6px; padding-inline-start: 1.25em; }
+  details li + li { margin-top: 6px; }
+  details a { color: var(--accent); text-underline-offset: 3px; }
+  .next-links { margin-top: 10px; }
+  @media (max-width: 940px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 570px) {
+    .cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .weekly-heading { gap: 6px; margin-bottom: 10px; }
+  }
+</style>

@@ -5,6 +5,7 @@ import { courseRoute, courses, frankfurtGuide, lessonUrl, workbenchProject } fro
 import { catalogEntries, researchEntries } from './markdown.mjs';
 import { readingTracks } from './principles.mjs';
 import { clips, grids } from './showcase.mjs';
+import { editionRoute, editions } from './weekly.mjs';
 
 export function siteSearchEntries(locale) {
   const ko = locale === 'ko';
@@ -38,5 +39,10 @@ export function siteSearchEntries(locale) {
     kind: 'research', title, description, search: [title, description, terms].join(' '),
     url: lessonUrl(locale, modelGuide.route + '#' + id),
   }));
-  return [...labs, ...industry, ...principles, ...tools, ...research];
+  const weekly = editions.flatMap(({ date, entries }) => entries.map((entry) => ({
+    kind: 'weekly', title: entry.title, description: entry[locale].summary,
+    search: [entry.title, entry.en.summary, entry.ko.summary].join(' '),
+    url: lessonUrl(locale, editionRoute(date) + '#update-' + entry.id),
+  })));
+  return [...labs, ...industry, ...principles, ...tools, ...research, ...weekly];
 }

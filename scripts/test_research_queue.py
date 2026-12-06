@@ -174,6 +174,44 @@ class QueueTests(unittest.TestCase):
 
 
 class ReviewTests(unittest.TestCase):
+    def test_weekly_edition_embeds_verified_media_and_keeps_other_images_in_review(self):
+        base = {"kind": "repo", "topic": ("Robotics", "로봇"), "terms": "MIT", "license": REPO + "/LICENSE"}
+        verified = dict(base, title="First", url=REPO)
+        unverified = dict(base, title="Second", url=REPO + "-other")
+        asset = {"file": "weekly-media/2026-12-11/image.webp", "source": PAPER,
+                 "license": {"name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}}
+        candidate = "https://github.com/NVIDIA/example-world-model/cover.jpg"
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "2026-12-11.json"
+            with patch.object(review, "prepare_thumbnail", side_effect=[
+                ((asset, {"caption": "Paper figure"}, {"caption": "논문 그림"}), None), (None, candidate),
+            ]):
+                report = review.save_weekly_edition(path, "2026-12-11", [verified, unverified], Path(folder))
+            first, second = json.loads(path.read_text())["entries"]
+        self.assertEqual(first["preview"], asset)
+        self.assertEqual(first["ko"]["caption"], "논문 그림")
+        self.assertNotIn("preview", second)
+        self.assertEqual(report[1], ("Second", None, candidate))
+
+    def test_weekly_edition_keeps_curated_cards_and_separates_model_access_from_license(self):
+        model = {
+            "kind": "model", "title": "NVIDIA/sample-model", "topic": ("Robotics", "로봇"),
+            "url": "https://huggingface.co/nvidia/sample-model", "gated": True,
+            "terms": "NVIDIA Open Model License", "license": "https://huggingface.co/nvidia/sample-model/blob/main/LICENSE",
+        }
+        curated = {"id": "birddreams", "source": PROJECT}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "2026-12-11.json"
+            path.write_text(json.dumps({"date": "2026-12-11", "entries": [curated]}))
+            review.save_weekly_edition(path, "2026-12-11", [model, model])
+            edition = json.loads(path.read_text())
+        self.assertEqual(edition["date"], "2026-12-11")
+        original, entry = edition["entries"]
+        self.assertEqual(original, curated)
+        self.assertIn("Access agreement required", entry["en"]["summary"])
+        self.assertIn("이용 조건 동의 필요", entry["ko"]["summary"])
+        self.assertEqual(entry["artifacts"][0]["url"], model["license"])
+
     def test_same_discovery_batch_selects_newest_releases_before_lexical_oldest(self):
         base = "https://github.com/NVIDIA/IsaacAutomator/releases/tag/"
         observations = [observation(base + f"v4.6.{i}", id=str(i), revision=f"v4.6.{i}",
@@ -206,12 +244,15 @@ class ReviewTests(unittest.TestCase):
             pending = root / "pending"
             pending.mkdir()
             body = root / "body.md"
-            args = ["prepare-research-review.py", "--state", str(state), "--pending", str(pending), "--body", str(body)]
+            args = ["prepare-research-review.py", "--state", str(state), "--pending", str(pending),
+                    "--body", str(body), "--edition", "2026-12-11"]
             with patch.object(sys, "argv", args), patch.object(review, "PATHS", tuple(catalogs)), \
+                    patch.object(review, "WEEKLY_EDITIONS", root), \
                     patch.object(review, "request", side_effect=AssertionError("unexpected network request")):
                 review.main()
             self.assertIn("0 candidates", body.read_text())
             self.assertEqual(json.loads((root / "review-state.json").read_text())["queue"]["events"], {})
+            self.assertFalse((root / "2026-12-11.json").exists())
 
     def test_paper_only_guide_does_not_inherit_paper_license_for_weights(self):
         q = update_queue({}, [observation()], NOW)

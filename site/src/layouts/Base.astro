@@ -11,6 +11,7 @@ import { heroImage } from '../lib/assets.mjs';
 import { industryCopy, industryRoute } from '../lib/industry.mjs';
 import { showcaseCopy } from '../lib/showcase.mjs';
 import { topicForPage } from '../lib/topics.mjs';
+import { weeklyCopy, weeklyRoute } from '../lib/weekly.mjs';
 
 const { locale, page = '', title, description, socialImage = heroImage } = Astro.props;
 const labels = copy[locale];
@@ -79,9 +80,9 @@ const activeTopic = page.startsWith('topics/') || Boolean(topicForPage(page));
           <span>Awesome <strong>NVIDIA Physical AI</strong></span>
         </a>
         <nav class="main-nav" aria-label={labels.navigation}>
+          <a href={pageUrl(locale, weeklyRoute)} aria-current={page === weeklyRoute ? 'page' : page.startsWith(weeklyRoute + '/') ? 'location' : undefined}>{weeklyCopy[locale].nav}</a>
           <TopicMenu locale={locale} page={page} activeTopic={activeTopic} />
           <a href={`${pageUrl(locale)}#workflows`}>{labels.workflows}</a>
-          <a href={`${pageUrl(locale)}#onboarding`}>{labels.setup}</a>
           <a href={pageUrl(locale, 'catalog')} aria-current={page === 'catalog' ? 'page' : undefined}>{labels.browseCatalog}</a>
           <a class="site-search-link" href={pageUrl(locale, 'search')} aria-current={page === 'search' ? 'page' : undefined}
             aria-label={locale === 'ko' ? '통합 검색' : 'Search the site'}>
@@ -107,6 +108,7 @@ const activeTopic = page.startsWith('topics/') || Boolean(topicForPage(page));
       <div class="shell footer-inner">
         <div><span lang="en">{brand}</span><p>{labels.community}</p></div>
         <div class="footer-links">
+          <a href={`${pageUrl(locale)}#onboarding`}>{labels.setup}</a>
           <a href={pageUrl(locale, 'showcase')}>{showcaseCopy[locale].nav}</a>
           <a href={pageUrl(locale, industryRoute)}>{industryCopy[locale].title}</a>
           <a href={`${pageUrl(locale)}#ecosystem`}>{labels.ecosystem}</a>

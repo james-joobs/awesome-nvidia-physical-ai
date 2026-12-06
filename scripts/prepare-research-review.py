@@ -1,7 +1,8 @@
 """Turn verified research candidates into paired catalog and archive edits."""
 
 import argparse
-from datetime import datetime
+from datetime import date, datetime
+from hashlib import sha256
 from html import escape
 from html.parser import HTMLParser
 import json
@@ -17,6 +18,7 @@ from research_queue import (
     canonical_url, marker, marker_ids, pending_records, reconcile_queue,
     record_review, update_queue,
 )
+from weekly_thumbnails import MEDIA_DIR, prepare_thumbnail
 
 
 GH = "https://github.com"
@@ -26,6 +28,7 @@ PATHS = (
     ("CATALOG.md", "docs/en/robot-foundation-models.md"),
     ("CATALOG.ko.md", "docs/ko/robot-foundation-models.md"),
 )
+WEEKLY_EDITIONS = Path("site/src/data/weekly")
 NVIDIA_OWNERS = {
     "nvidia", "nvlabs", "nvidia-isaac", "nvidia-omniverse",
     "isaac-sim", "nvidia-cosmos", "nvidia-nemo", "nv-tlabs",
@@ -663,6 +666,77 @@ def backlog_lines(queue):
     return lines
 
 
+def weekly_entry(record):
+    kind = record["kind"]
+    title = " ".join(record["title"].split())
+    entry_id = sha256(record["url"].encode()).hexdigest()[:16]
+    en, ko = record.get("topic", ("Upstream release", "공식 릴리스"))
+    if kind == "release":
+        en = "Pre-release" if record["prerelease"] else en
+        ko = "프리릴리스" if record["prerelease"] else ko
+        en, ko = (f"{text} · {record['date']}" for text in (en, ko))
+    elif kind in ("model", "dataset"):
+        access = ("Access agreement required", "이용 조건 동의 필요") if record["gated"] else ("Downloadable", "다운로드 가능")
+        en, ko = (f"{text} · {label}" for text, label in zip((en, ko), access))
+    artifacts = []
+    localized_en, localized_ko = {"summary": en}, {"summary": ko}
+    if "license" in record:
+        artifacts.append({"url": record["license"], "en": record["terms"], "ko": record["terms"]})
+    if kind == "research":
+        paper = record["url"] if record["paper"] else record.get("paper_url")
+        paper_terms = record["terms"] if record["paper"] else record.get("paper_terms")
+        source = record.get("project_url") or record["url"]
+        if paper and paper != source:
+            artifacts.append({"url": paper, "en": "Paper", "ko": "논문"})
+        if paper and paper_terms:
+            artifacts.append({"url": paper_terms, "en": "Paper distribution terms", "ko": "논문 배포 조건"})
+        labels = {"repo": ("Code", "코드"), "model": ("Weights", "가중치"), "dataset": ("Dataset", "데이터셋")}
+        for item in record["evidence"]:
+            label_en, label_ko = labels[item["kind"]]
+            access_en, access_ko = (" · access required", " · 접근 절차 필요") if item.get("gated") else ("", "")
+            terms_en = item["terms"] or "terms unverified"
+            terms_ko = item["terms"] or "이용 조건 미확인"
+            artifacts.append({"url": item["url"], "en": label_en + access_en + " · " + terms_en,
+                              "ko": label_ko + access_ko + " · " + terms_ko})
+            if item.get("license") and item["license"] != item["url"]:
+                artifacts.append({"url": item["license"], "en": label_en + " license", "ko": label_ko + " 라이선스"})
+        published = {item["kind"] for item in record["evidence"]}
+        missing = [(label_en, label_ko) for key, (label_en, label_ko) in labels.items() if key not in published]
+        if missing:
+            missing_en, missing_ko = zip(*missing)
+            localized_en["detail"] = ", ".join(missing_en) + " availability unverified."
+            localized_ko["detail"] = "·".join(missing_ko) + " 공개 여부 미확인."
+    return {
+        "id": entry_id, "kind": kind, "title": title,
+        "source": record.get("project_url") or record["url"],
+        "en": localized_en, "ko": localized_ko, "artifacts": artifacts,
+    }
+
+
+def save_weekly_edition(path, edition_date, records, thumbnail_dir=None):
+    edition = json.loads(path.read_text()) if path.is_file() else {"date": edition_date, "entries": []}
+    existing = {item["id"] for item in edition["entries"]}
+    sources = {url_key(item["source"]) for item in edition["entries"]}
+    thumbnails = []
+    for record in records:
+        entry = weekly_entry(record)
+        source = url_key(entry["source"])
+        if entry["id"] in existing or (source and source in sources):
+            continue
+        if thumbnail_dir:
+            preview, candidate = prepare_thumbnail(record, thumbnail_dir, entry["id"])
+            if preview:
+                entry["preview"], en, ko = preview
+                entry["en"].update(en)
+                entry["ko"].update(ko)
+            thumbnails.append((entry["title"], preview[0] if preview else None, candidate))
+        edition["entries"].append(entry)
+        existing.add(entry["id"])
+        sources.add(source)
+    path.write_text(json.dumps(edition, ensure_ascii=False, indent=2) + "\n")
+    return thumbnails
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state", type=Path, required=True)
@@ -670,6 +744,7 @@ def main():
     parser.add_argument("--body", type=Path, required=True)
     parser.add_argument("--review-state", type=Path,
                         help="Decision overlay, persisted only after a successful scheduled review")
+    parser.add_argument("--edition", type=date.fromisoformat, help="Friday edition to include in the review")
     args = parser.parse_args()
     state = json.loads(args.state.read_text())
     catalog = [Path(pair[0]).read_text() for pair in PATHS]
@@ -706,10 +781,17 @@ def main():
         archive = Path(archive_path)
         archive.write_text(upsert(archive.read_text(), SECTIONS["research"][lang], data["research"], lang, True))
 
+    thumbnails = []
+    if args.edition:
+        edition_date = args.edition.isoformat()
+        thumbnails = save_weekly_edition(
+            WEEKLY_EDITIONS / f"{edition_date}.json", edition_date, selected, MEDIA_DIR / edition_date,
+        )
+
     now = datetime.fromisoformat(state["checked"]).astimezone(ZoneInfo("Asia/Seoul"))
-    date = now.date().isoformat()
+    review_date = now.date().isoformat()
     lines = [
-        f"## Weekly Physical AI review · {date}", "",
+        f"## Weekly Physical AI review · {review_date}", "",
         "Official sources, access and available license evidence were checked. Both language drafts use the same source records.", "",
         "공식 출처, 공개 범위 및 확인 가능한 이용 조건을 확인했습니다. 영문·한국어 초안은 같은 출처를 사용합니다.", "",
     ]
@@ -721,6 +803,20 @@ def main():
         evidence = item["provenance"]
         lines.append(f"- {link(item['title'], evidence['discovery_url'])} · "
                      f"{clean(evidence['discovery_source'])} · checked {evidence['checked']}")
+    if thumbnails:
+        lines.extend(["", "## Thumbnails · 썸네일", "",
+                      "Check that the selected figure represents the project and carries no separate third-party terms.",
+                      "논문 그림이 프로젝트를 대표하는지, 그림에 별도 이용 조건이 붙어 있는지 확인해 주세요.", ""])
+        for title, preview, candidate in thumbnails:
+            if preview:
+                source = link("Paper figure / 논문 그림", preview["source"])
+                terms = link(preview["license"]["name"], preview["license"]["url"])
+                status = f"{source} · {terms} · Resized WebP / 크기 조정"
+            elif candidate:
+                status = link("Source page image / 원문 이미지 후보", candidate) + " · Image rights unverified / 이미지 이용 조건 미확인"
+            else:
+                status = "No preview found / 이미지 후보 없음"
+            lines.append(f"- **{clean(title)}** · {status}")
     lines.extend(["", *backlog_lines(queue), "", "## Checks · 검증", "",
                   "The workflow runs the site build, site tests and lab verification before opening this PR.",
                   "워크플로는 PR을 열기 전에 사이트 빌드, 검색 테스트, 실습 검증을 실행합니다."])

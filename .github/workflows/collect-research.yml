@@ -147,6 +147,10 @@ jobs:
         with:
           name: research-report
           path: ${{ runner.temp }}/research-output
+      - name: Install thumbnail and CPU lab verification dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/lab-checks"
+          "$RUNNER_TEMP/lab-checks/bin/python" -m pip install --disable-pip-version-check -r labs/requirements-check.txt
       - name: Verify new candidates and prepare bilingual edits
         id: prepare
         env:
@@ -168,18 +172,26 @@ jobs:
               git show "FETCH_HEAD:$file" > "$pending/$pr-${file//\//-}"
             done
           done < "$pending/prs"
-          python3 scripts/prepare-research-review.py \
+          weekday=$(TZ=Asia/Seoul date +%u)
+          friday=$(TZ=Asia/Seoul date -d "$(((weekday + 2) % 7)) days ago" +%F)
+          edition="site/src/data/weekly/$friday.json"
+          media="site/public/weekly-media/$friday"
+          "$RUNNER_TEMP/lab-checks/bin/python" scripts/prepare-research-review.py \
             --state "$RUNNER_TEMP/research-output/state.json" \
             --pending "$pending" --body "$output/body.md" \
-            --review-state "$output/review-state.json"
+            --review-state "$output/review-state.json" --edition "$friday"
+          if [[ -f "$edition" ]]; then
+            git add -N -- "$edition"
+          fi
+          if [[ -d "$media" ]]; then
+            git add -N -- "$media"
+          fi
           if git diff --quiet; then
             echo 'No verified new candidates for a draft.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git diff --check
-          git diff -- CATALOG.md CATALOG.ko.md docs/en/robot-foundation-models.md docs/ko/robot-foundation-models.md > "$output/changes.patch"
-          weekday=$(TZ=Asia/Seoul date +%u)
-          friday=$(TZ=Asia/Seoul date -d "$(((weekday + 2) % 7)) days ago" +%F)
+          git diff --binary -- CATALOG.md CATALOG.ko.md docs/en/robot-foundation-models.md docs/ko/robot-foundation-models.md "$edition" "$media" > "$output/changes.patch"
           echo 'proposed=true' >> "$GITHUB_OUTPUT"
           echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "date=$friday" >> "$GITHUB_OUTPUT"
@@ -189,11 +201,6 @@ jobs:
           node-version: '24'
           cache: npm
           cache-dependency-path: site/package-lock.json
-      - name: Install CPU lab verification dependencies
-        if: steps.prepare.outputs.proposed == 'true'
-        run: |
-          python3 -m venv "$RUNNER_TEMP/lab-checks"
-          "$RUNNER_TEMP/lab-checks/bin/python" -m pip install --disable-pip-version-check -r labs/requirements-check.txt
       - name: Validate the proposed site
         if: steps.prepare.outputs.proposed == 'true'
         working-directory: site

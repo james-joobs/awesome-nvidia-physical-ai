@@ -6,6 +6,9 @@ import LearningPath from '../components/LearningPath.astro';
 import PrinciplesIndex from '../components/PrinciplesIndex.astro';
 import TopicGallery from '../components/TopicGallery.astro';
 import VideoLab from '../components/VideoLab.astro';
+import WeeklyArchive from '../components/WeeklyArchive.astro';
+import WeeklyEdition from '../components/WeeklyEdition.astro';
+import Base from '../layouts/Base.astro';
 import { languages, modelGuide, workflows } from '../lib/catalog.mjs';
 import { industryCases } from '../lib/industry-content.mjs';
 import { caseRoute, industryRoute } from '../lib/industry.mjs';
@@ -14,6 +17,7 @@ import { courses, courseRoute, frankfurtGuide, onboardingGuides, workbenchProjec
 import { principlesRoute } from '../lib/principles.mjs';
 import { topics, topicGuides } from '../lib/topics.mjs';
 import { toolGuides } from '../lib/tool-guides.mjs';
+import { editionRoute, editions, weeklyCopy, weeklyRoute } from '../lib/weekly.mjs';
 
 export function getStaticPaths() {
   return languages.flatMap((locale) => {
@@ -56,7 +60,13 @@ export function getStaticPaths() {
     }, {
       params: { page: prefix + industryRoute },
       props: { locale, industry: true },
-    }, ...industryCases.map((entry) => ({
+    }, {
+      params: { page: prefix + weeklyRoute },
+      props: { locale, weekly: true },
+    }, ...editions.map((edition) => ({
+      params: { page: prefix + editionRoute(edition.date) },
+      props: { locale, edition },
+    })), ...industryCases.map((entry) => ({
       params: { page: prefix + caseRoute(entry.id) },
       props: { locale, entry },
     })), {
@@ -68,8 +78,13 @@ export function getStaticPaths() {
     }))];
   });
 }
+const { locale, edition } = Astro.props;
 ---
-{Astro.props.principles ? <PrinciplesIndex {...Astro.props} />
+{edition ? <Base locale={locale} page={editionRoute(edition.date)} title={weeklyCopy[locale].title} description={weeklyCopy[locale].intro}>
+    <WeeklyEdition locale={locale} edition={edition} />
+  </Base>
+  : Astro.props.weekly ? <WeeklyArchive locale={locale} />
+  : Astro.props.principles ? <PrinciplesIndex {...Astro.props} />
   : Astro.props.industry ? <IndustryIndex {...Astro.props} />
   : Astro.props.entry ? <IndustryCase {...Astro.props} />
   : Astro.props.gallery ? <TopicGallery {...Astro.props} />

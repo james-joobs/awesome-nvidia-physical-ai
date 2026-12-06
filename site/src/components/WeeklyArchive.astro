@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { modelGuide, pageUrl } from '../lib/catalog.mjs';
+import { lessonUrl } from '../lib/learning.mjs';
+import { editionDate, editionRoute, editions, weeklyCopy, weeklyRoute } from '../lib/weekly.mjs';
+
+const { locale } = Astro.props;
+const labels = weeklyCopy[locale];
+---
+<Base locale={locale} page={weeklyRoute} title={labels.archive} description={labels.archiveIntro}>
+  <section class="shell archive">
+    <header>
+      <h1>{labels.archive}</h1>
+      <p>{labels.archiveIntro}</p>
+    </header>
+    <ul class="edition-list" role="list">
+      {editions.map((edition, index) => (
+        <li>
+          <a href={pageUrl(locale, editionRoute(edition.date))}>
+            <div>
+              {index === 0 && <p class="latest">{labels.latest}</p>}
+              <strong><time datetime={edition.date}>{editionDate(locale, edition.date)}</time></strong>
+              <p>{edition.entries.slice(0, 3).map(({ title }) => title).join(' · ')}</p>
+            </div>
+            <Icon name="right" size={20} />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="plain-link" href={lessonUrl(locale, modelGuide.route + '#recent-world-action-research')}>{labels.research}<Icon name="right" size={16} /></a>
+  </section>
+</Base>
+
+<style>
+  .archive { max-width: 920px; padding-block: clamp(24px, 5vw, 64px); }
+  h1 { font-size: clamp(2rem, 4vw, 3.3rem); }
+  p { color: var(--muted); }
+  .edition-list { list-style: none; margin: 24px 0 14px; padding: 0; border-top: 1px solid var(--edge); }
+  .edition-list a { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 64px; border-bottom: 1px solid var(--edge); padding: 12px; text-decoration: none; }
+  .edition-list a:hover { background: var(--surface); }
+  .edition-list svg { flex-shrink: 0; color: var(--accent); }
+  .latest { color: var(--accent); font-size: .78rem; font-weight: 700; }
+  .plain-link { min-height: 44px; }
+</style>

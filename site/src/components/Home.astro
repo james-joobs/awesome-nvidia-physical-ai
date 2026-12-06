@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import RepoTour from './RepoTour.astro';
 import FrankfurtHome from './FrankfurtHome.astro';
+import WeeklyEdition from './WeeklyEdition.astro';
 import { maps } from '../lib/assets.mjs';
 import { copy, modelGuide, pageUrl, repositoryFile } from '../lib/catalog.mjs';
 import { homeCopy } from '../lib/home.mjs';
@@ -10,6 +11,7 @@ import { industryCopy, industryRoute } from '../lib/industry.mjs';
 import { courses, courseRoute, firstExerciseRoute, learningCopy, lessonUrl, onboardingGuides, workbenchRecordingRoute } from '../lib/learning.mjs';
 import { principlesCopy, principlesRoute } from '../lib/principles.mjs';
 import { focusTopics, topicForPage, topicsCopy } from '../lib/topics.mjs';
+import { editions } from '../lib/weekly.mjs';
 
 const { locale } = Astro.props;
 const labels = copy[locale];
@@ -27,7 +29,7 @@ const materials = [
 const showcase = pageUrl(locale, 'showcase');
 ---
 <Base locale={locale} description={home.description}>
-  <FrankfurtHome locale={locale} />
+  <WeeklyEdition locale={locale} edition={editions[0]} home />
 
   <section class="shell landing-section focus-section" id="focus-areas" aria-labelledby="focus-heading">
     <span id="topics"></span>
@@ -66,6 +68,8 @@ const showcase = pageUrl(locale, 'showcase');
     </nav>
     <a class="plain-link focus-more" href={pageUrl(locale, 'topics/synthetic-data')}>{home.focusMore}</a>
   </section>
+
+  <FrankfurtHome locale={locale} />
 
   <section class="shell landing-section" id="workflows" aria-labelledby="workflows-heading">
     <div class="section-head landing-heading">
