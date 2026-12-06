@@ -18,6 +18,7 @@ from research_queue import (
     canonical_url, marker, marker_ids, pending_records, reconcile_queue,
     record_review, update_queue,
 )
+from research_editorial import draft_entry, evidence_for
 from weekly_thumbnails import MEDIA_DIR, prepare_thumbnail
 
 
@@ -282,7 +283,7 @@ def verify_hub(url):
         return None
     return {
         "kind": kind, "url": official, "title": name, "topic": topic,
-        "gated": bool(info["gated"]), "terms": terms, "license": license_url,
+        "gated": bool(info["gated"]), "terms": terms, "license": license_url, "card_url": card_url,
     }
 
 
@@ -473,12 +474,22 @@ def candidates(state, known, queue=None):
     return selected
 
 
+def editorial_role(record, lang):
+    edit = record.get("editorial")
+    if not edit:
+        return clean(record["topic"][lang]) if "topic" in record else ""
+    content = edit[("en", "ko")[lang]]
+    return (f"{clean(content['input'].rstrip('.'))} → {clean(content['output'].rstrip('.'))}. "
+            + clean(content["look"]) + " · "
+            + link(("공식 자료" if lang else "Official source") + " · " + edit["section"], edit["source"]))
+
+
 def _render(record, lang):
     kind, title, url = record["kind"], clean(record["title"]), record["url"]
     ko = lang == 1
     official = link("공식 출처" if ko else "Official source", url)
     terms = link(record["terms"], record["license"]) if "license" in record else ""
-    topic = clean(record["topic"][lang]) if "topic" in record else ""
+    topic = editorial_role(record, lang)
     if kind == "release":
         status = ("프리릴리스" if ko else "Pre-release") if record["prerelease"] else ("릴리스" if ko else "Release")
         return f"- **{title}** · {status} · {record['date']} · {official} · {terms}"
@@ -706,6 +717,14 @@ def weekly_entry(record):
             missing_en, missing_ko = zip(*missing)
             localized_en["detail"] = ", ".join(missing_en) + " availability unverified."
             localized_ko["detail"] = "·".join(missing_ko) + " 공개 여부 미확인."
+    if edit := record.get("editorial"):
+        for lang, local in (("en", localized_en), ("ko", localized_ko)):
+            content = edit[lang]
+            local["summary"] = content["output"]
+            local["flow"] = [content["input"], content["output"]]
+            local["detail"] = " ".join(filter(None, (content["look"], local.get("detail"))))
+        artifacts.insert(0, {"url": edit["source"], "en": "Official source · " + edit["section"],
+                             "ko": "공식 자료 · " + edit["section"]})
     return {
         "id": entry_id, "kind": kind, "title": title,
         "source": record.get("project_url") or record["url"],
@@ -737,6 +756,35 @@ def save_weekly_edition(path, edition_date, records, thumbnail_dir=None):
     return thumbnails
 
 
+def prepare_editorial(records, queue, checked, port):
+    """Defer the related event when its research or model draft lacks evidence."""
+    failed, blocked_ids = set(), set()
+    for record in records:
+        if record["kind"] not in ("model", "research"):
+            continue
+        evidence = evidence_for(record, request, Page)
+        draft = None
+        if evidence:
+            try:
+                draft = draft_entry(record, evidence, port)
+            except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError):
+                pass
+        if draft:
+            record["editorial"] = draft
+            continue
+        failed.add((record["kind"], record["url"]))
+        reason = ("Bilingual input/output explanation needs review" if evidence
+                  else "Official source lacks readable input/output evidence")
+        record_review(queue, record, "deferred", checked, reason)
+        for eid in record.get("_event_ids", []):
+            queue["events"][eid]["verification_notes"] = [
+                {"message": reason, "url": (evidence[0][0] if evidence else record["url"]), "checked": checked}
+            ]
+            blocked_ids.add(eid)
+    return [record for record in records if (record["kind"], record["url"]) not in failed
+            and not blocked_ids.intersection(record.get("_event_ids", []))]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state", type=Path, required=True)
@@ -745,6 +793,7 @@ def main():
     parser.add_argument("--review-state", type=Path,
                         help="Decision overlay, persisted only after a successful scheduled review")
     parser.add_argument("--edition", type=date.fromisoformat, help="Friday edition to include in the review")
+    parser.add_argument("--editorial-port", type=int, help="Port of the local editorial inference server")
     args = parser.parse_args()
     state = json.loads(args.state.read_text())
     catalog = [Path(pair[0]).read_text() for pair in PATHS]
@@ -760,6 +809,8 @@ def main():
         texts = {path: (catalog[lang] if index == 0 else Path(path).read_text())
                  for lang, paths in enumerate(PATHS) for index, path in enumerate(paths)}
         selected = protect_curated_updates(selected, texts, queue, state["checked"])
+        if args.editorial_port:
+            selected = prepare_editorial(selected, queue, state["checked"], args.editorial_port)
     review_state = args.review_state or args.body.with_name("review-state.json")
     review_state.parent.mkdir(parents=True, exist_ok=True)
     review_state.write_text(json.dumps({"version": 1, "checked": state["checked"], "queue": queue},
@@ -803,6 +854,14 @@ def main():
         evidence = item["provenance"]
         lines.append(f"- {link(item['title'], evidence['discovery_url'])} · "
                      f"{clean(evidence['discovery_source'])} · checked {evidence['checked']}")
+    editorial = [item for item in selected if "editorial" in item]
+    if editorial:
+        lines.extend(["", "## Research and model drafts · 연구·모델 초안", ""])
+        for item in editorial:
+            edit = item["editorial"]
+            lines.extend([f"### {clean(item['title'])}", "",
+                          f"- EN · {editorial_role(item, 0)}",
+                          f"- 한국어 · {editorial_role(item, 1)}", ""])
     if thumbnails:
         lines.extend(["", "## Thumbnails · 썸네일", "",
                       "Check that the selected figure represents the project and carries no separate third-party terms.",
