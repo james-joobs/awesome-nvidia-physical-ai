@@ -16,9 +16,8 @@ DRAFT = {
            "look": "Compare how the same cars move in both views."},
     "ko": {"input": "주행 카메라 이미지 한 장", "output": "같은 시각의 RGB와 위에서 본 도로 영상",
            "look": "두 영상에서 같은 차량이 어떻게 움직이는지 비교하세요."},
-    "reference": 1,
-    "input_evidence": "receives a single camera image",
-    "output_evidence": "generates synchronized RGB and BEV driving video",
+    "input_evidence": 1,
+    "output_evidence": 2,
 }
 
 
@@ -28,7 +27,7 @@ class EditorialTests(unittest.TestCase):
         fetch = unittest.mock.Mock(return_value=source)
         evidence = editorial.evidence_for({"kind": "model", "card_url": CARD}, fetch, None)
         fetch.assert_called_once_with(CARD.replace("/blob/", "/raw/"), False)
-        self.assertEqual(evidence[0], (CARD, "Usage", EXCERPT))
+        self.assertEqual(evidence[0], (CARD + "#usage", "Usage", EXCERPT))
 
     def test_project_uses_existing_section_anchor(self):
         html = ('<main><section id="demo"><h2>Examples</h2><p>' + EXCERPT + '</p>'
@@ -38,24 +37,28 @@ class EditorialTests(unittest.TestCase):
         self.assertEqual(evidence, [(source + "#demo", "Examples", EXCERPT)])
 
     def test_bilingual_result_preserves_selected_source(self):
-        result = editorial.validate(DRAFT, [(PAPER, "Abstract", EXCERPT)])
+        evidence = [(PAPER, "Abstract", EXCERPT)]
+        _, lines = editorial.numbered_sources(evidence)
+        result = editorial.validate(DRAFT, evidence, lines)
         self.assertEqual(result["source"], PAPER)
-        self.assertEqual(result["ko"]["look"], DRAFT["ko"]["look"])
+        self.assertIn("‘Abstract’", result["ko"]["look"])
 
     def test_rejects_invented_evidence_links_or_missing_korean(self):
-        for edit in ("evidence", "link", "locale", "reference"):
+        for edit in ("evidence", "link", "locale", "wrong input"):
             with self.subTest(edit=edit):
                 draft = deepcopy(DRAFT)
                 if edit == "evidence":
-                    draft["output_evidence"] = "publishes an autonomous driving controller"
+                    draft["output_evidence"] = 9
                 elif edit == "link":
-                    draft["ko"]["look"] = "공식 자료 http://unknown.test 를 보세요."
+                    draft["ko"]["output"] = "공식 자료 http://unknown.test 를 보세요."
                 elif edit == "locale":
                     draft["ko"]["output"] = draft["en"]["output"]
                 else:
-                    draft["reference"] = 2
+                    draft["en"]["input"] = "A LiDAR scan"
+                evidence = [(PAPER, "Abstract", EXCERPT)]
+                _, lines = editorial.numbered_sources(evidence)
                 with self.assertRaises(ValueError):
-                    editorial.validate(draft, [(PAPER, "Abstract", EXCERPT)])
+                    editorial.validate(draft, evidence, lines)
 
     def test_model_cards_are_read_only_from_verified_paths(self):
         with patch.object(editorial, "model_sections") as parse:
