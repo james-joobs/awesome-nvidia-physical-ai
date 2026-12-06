@@ -858,7 +858,6 @@ def main():
     if editorial:
         lines.extend(["", "## Research and model drafts · 연구·모델 초안", ""])
         for item in editorial:
-            edit = item["editorial"]
             lines.extend([f"### {clean(item['title'])}", "",
                           f"- EN · {editorial_role(item, 0)}",
                           f"- 한국어 · {editorial_role(item, 1)}", ""])

@@ -11,6 +11,8 @@ from urllib.request import ProxyHandler, Request, build_opener
 LOCALES = ("en", "ko")
 FIELDS = ("input", "output")
 SECTION_HINT = re.compile(r"demo|input|output|usage|quickstart|inference|method|architecture|result|overview|abstract|description|use case", re.I)
+METHOD_HINT = re.compile(r"predict|method|formulation|conditioning|observation|per-robot streams|closed-loop control|inference|model design", re.I)
+INPUT_HINT = re.compile(r"\b(?:condition\w*|context|given|inputs?|observ\w*|receiv\w*|takes?|from)\b", re.I)
 PAPER = re.compile(r"https://arxiv\.org/abs/\d{4}\.\d{4,5}(?:v\d+)?")
 CARD = re.compile(r"https://huggingface\.co/[\w.-]+/[\w.-]+/blob/[0-9a-f]{40}/README\.md")
 PROJECT_HOSTS = {"research.nvidia.com", "developer.nvidia.com"}
@@ -113,6 +115,28 @@ class ProjectExcerpt(HTMLParser):
             self.groups[self.title].append(data)
 
 
+def html_sections(url, fetch, priority):
+    try:
+        sections = ProjectExcerpt(fetch(url, False)).groups
+    except (OSError, ValueError):
+        return []
+    entries = []
+    def relevance(item):
+        title = item[0][0]
+        appendix = bool(re.match(r"^(?:Appendix\s+)?[A-Z]\.(?:\d|\s)", title))
+        strong_project_section = priority is SECTION_HINT and re.match(
+            r"^(?:model overview|demo|results?|inputs?|outputs?)\b", title, re.I
+        )
+        return appendix, not bool(strong_project_section), not bool(priority.search(title))
+
+    for (title, anchor), parts in sorted(sections.items(), key=relevance):
+        text = compact(" ".join(parts))
+        if len(text) > 70:
+            target = urlsplit(url)._replace(fragment=anchor).geturl() if re.fullmatch(r"[\w.-]+", anchor) else url
+            entries.append((target, title[:100], text[:1300]))
+    return entries
+
+
 def evidence_for(record, fetch, page_type):
     """Only use the already matched arXiv paper, official project or verified model card."""
     evidence = []
@@ -144,15 +168,9 @@ def evidence_for(record, fetch, page_type):
                 pass
         parsed = urlsplit(project)
         if parsed.scheme == "https" and parsed.netloc in PROJECT_HOSTS:
-            try:
-                sections = ProjectExcerpt(fetch(project, False)).groups
-            except (OSError, ValueError):
-                sections = {}
-            for (title, anchor), parts in sorted(sections.items(), key=lambda item: not bool(SECTION_HINT.search(item[0][0]))):
-                text = compact(" ".join(parts))
-                if len(text) > 70:
-                    target = parsed._replace(fragment=anchor).geturl() if re.fullmatch(r"[\w-]+", anchor) else project
-                    evidence.append((target, title[:100], text[:900]))
+            evidence.extend(html_sections(project, fetch, SECTION_HINT)[:1])
+        if PAPER.fullmatch(paper):
+            evidence.extend(html_sections(paper.replace("/abs/", "/html/"), fetch, METHOD_HINT)[:2])
     return evidence[:4]
 
 
@@ -177,12 +195,17 @@ def content_words(text):
 def validate(draft, evidence, lines):
     if not isinstance(draft, dict):
         raise ValueError("Missing editorial draft")
+    english = draft.get("en", {})
+    if content_words(english.get("input", "")) == content_words(english.get("output", "")):
+        raise ValueError("Draft repeats the same information as input and output")
     supported = {}
     for field in ("input", "output"):
         line_id = draft.get(field + "_evidence")
         position, quote = lines.get(line_id, (None, "")) if type(line_id) is int else (None, "")
         if not quote or not content_words(draft.get("en", {}).get(field, "")) & content_words(quote):
             raise ValueError("Draft lacks matching evidence for its input or output")
+        if field == "input" and not INPUT_HINT.search(evidence[position][1] + " " + quote):
+            raise ValueError("No explicit input in the selected evidence")
         supported[field] = position
     result = {}
     for locale in LOCALES:
@@ -195,8 +218,14 @@ def validate(draft, evidence, lines):
                 raise ValueError("Draft contains a missing or invalid explanation")
             result[locale][field] = value
     position = supported["output"]
-    for candidate, (_, title, _) in enumerate(evidence):
+    output_words = content_words(result["en"]["output"])
+    for candidate, (url, title, excerpt) in enumerate(evidence):
         if re.fullmatch(r"output[s]?:?", title.strip(), re.I):
+            position = candidate
+            break
+        if (urlsplit(url).netloc in PROJECT_HOSTS and urlsplit(url).fragment
+                and re.search(r"model overview|demo|results?", title, re.I)
+                and len(output_words & content_words(excerpt)) >= min(3, len(output_words))):
             position = candidate
             break
     url, title, excerpt = evidence[position]
