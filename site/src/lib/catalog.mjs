@@ -159,7 +159,7 @@ export const copy = {
     modelAction: '모델 선택·평가 가이드 보기',
     modelTable: '모델 비교표',
     modelEvaluation: '모델 선택·평가',
-    modelTableHint: '표를 옆으로 밀면 체크포인트 이용 조건과 공식 링크를 볼 수 있습니다.',
+    modelTableHint: '왼쪽에서 내 로봇과 과제에 맞는 모델을 찾고, 표를 옆으로 밀어 가중치 접근 조건과 공식 예제를 확인하세요.',
     toolSections: {
       implementation: '동작 원리', architecture: '아키텍처', example: '예제', outputs: '출력 데이터',
       access: '공개 범위', distribution: '배포', 'official-sources': '공식 자료',

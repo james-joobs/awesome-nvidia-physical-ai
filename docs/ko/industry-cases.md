@@ -27,7 +27,7 @@ Bosch는 레벨 4 주행을 지원할 차량용 컴퓨터를 개발하고 있습
 
 #### 기술을 어떻게 연결했나
 
-Hyperion은 센서와 컴퓨팅의 기준 구성을 제공하고 Halos는 안전 시스템의 기반을 제공한다. Bosch는 이 구성을 차량 제조사에 공급할 컴퓨터로 설계하고 통합한다. 2025년 발표는 Bosch ADAS 플랫폼에 DRIVE AGX Thor를 통합한다고 밝혔고, 2026년 양산 개발 발표에서는 탑재 주행 모델과 공급 차종이 공개되지 않았다.
+차량에서 센서 입력을 받는 쪽은 Hyperion, 안전 시스템의 기반은 Halos입니다. Bosch는 이 구성을 차량 제조사에 공급할 컴퓨터로 통합합니다. 2025년 발표에서는 DRIVE AGX Thor의 통합을, 2026년 발표에서는 컴퓨터의 양산 개발 일정을 확인하세요. 탑재할 주행 모델과 공급 차종은 2026년 발표에서 공개되지 않았습니다.
 
 #### 작업 흐름
 
@@ -55,6 +55,10 @@ Volvo는 차세대 자동 주행에 Hyperion과 Halos OS, Alpamayo Stack을 함�
 
 **공개된 적용 단계.** 채택 발표 · 차종별 출시 일정은 해당 발표에서 미공개.
 
+#### 발표에서 확인할 점
+
+보도자료에서 자동 주행 시스템을 설명한 대목을 보세요. 센서와 컴퓨팅의 기준 구성은 Hyperion, 실행 환경은 Halos OS, 주행에 쓰는 스택은 Alpamayo입니다. 적용 차종과 출시 일정은 Volvo가 별도로 공개하는 자료에서 확인할 수 있습니다.
+
 #### 공식 자료와 영상
 
 - [Volvo Cars](https://www.volvocars.com/intl/media/press-releases/6BDB4FC313366147/)
@@ -69,6 +73,10 @@ Volvo는 차세대 자동 주행에 Hyperion과 Halos OS, Alpamayo Stack을 함�
 운전자가 목적지를 정하면 도심 경로를 따라 주행하도록 돕는 기능입니다. Mercedes-Benz는 MB.OS에 Hyperion, Halos, Alpamayo Stack을 연결합니다.
 
 **공개된 적용 단계.** 독일 SAE L2 기능 발표 · 2027년 상반기 주문 목표.
+
+#### 발표에서 확인할 점
+
+목적지를 지정한 뒤 도심에서 주행 보조가 어떤 구간을 맡는지 보세요. 발표에 나온 독일 SAE 레벨 2 적용 범위와 운전자의 역할이 실제 기능을 이해하는 기준입니다.
 
 #### 공식 자료와 영상
 
@@ -91,7 +99,7 @@ Volvo는 차세대 자동 주행에 Hyperion과 Halos OS, Alpamayo Stack을 함�
 
 #### 기술을 어떻게 연결했나
 
-FiftyOne에서 필요한 구간을 고르고 카메라 캘리브레이션과 카메라–LiDAR 동기화를 확인한다. NuRec으로 선별한 장면을 복원하고, Cosmos Data Factory로 시험 조건을 넓힌다. 시험에서 다시 실패한 상황은 다음 시나리오 선정에 반영한다. 공개된 구성은 Microsoft Azure에서 실행된다.
+예를 들어 주행 정책이 시험에서 놓친 구간을 다시 검토하려면 FiftyOne에서 영상을 고르고 카메라 보정값과 LiDAR 시각을 확인합니다. NuRec은 고른 구간을 재현하고 Cosmos Data Factory는 시험 조건을 늘립니다. 회귀 시험에서 다시 나온 실패는 다음 데이터 선정에 반영합니다. Voxel51의 구성도에서 원본 기록이 복원·시험으로 넘어가는 부분을 찾아보세요. 공개된 구성은 Microsoft Azure에서 실행됩니다.
 
 #### 작업 흐름
 
@@ -123,6 +131,10 @@ Volkswagen은 ID. Buzz AD에 Hyperion을 적용한 사례를 공개했습니다.
 
 **공개된 적용 단계.** 시연 · 이 발표가 다루는 Hyperion 차량 기준.
 
+#### 발표에서 확인할 점
+
+발표 영상의 ID. Buzz AD에서 센서와 차량용 컴퓨터의 구성을 찾아보세요. 시연 차량의 구성이 다른 ID. Buzz에도 적용되는지는 차종별 자료에서 확인해야 합니다.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · GTC Berlin](https://nvidianews.nvidia.com/news/european-mobility-leaders-build-safe-vehicles-and-robotaxi-fleets-on-nvidia-hyperion)
@@ -138,6 +150,10 @@ Bolt의 유럽 로보택시 프로그램은 Hyperion 기반 Lucid 차량에 Alpa
 
 **공개된 적용 단계.** 개발 계획 · 마드리드 데이터 수집은 2027년 목표이며 승인 조건 있음.
 
+#### 발표에서 확인할 점
+
+발표에서 Bolt의 서비스 계획과 Lucid 차량의 개발 일정을 각각 찾아보세요. 마드리드에서 데이터를 모으는 단계에는 지역 승인이 필요하며, 승객 운송을 시작하는 시점은 별도입니다.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · GTC Berlin](https://nvidianews.nvidia.com/news/european-mobility-leaders-build-safe-vehicles-and-robotaxi-fleets-on-nvidia-hyperion)
@@ -152,6 +168,10 @@ Bolt의 유럽 로보택시 프로그램은 Hyperion 기반 Lucid 차량에 Alpa
 Einride는 운전자 없이 화물을 운송하는 트럭의 주행 기능을 개발합니다. 차량에는 Hyperion과 Alpamayo를 연결합니다.
 
 **공개된 적용 단계.** 통합 개발 · 해당 구성 공공도로 투입은 2027년 하반기 목표.
+
+#### 발표에서 확인할 점
+
+화물을 실어 나르는 트럭에서 Hyperion이 센서와 컴퓨팅을 묶고 Alpamayo가 주행 기능 개발에 쓰입니다. 발표에서 통합 개발 일정과 공공도로 투입 목표를 확인할 수 있습니다.
 
 #### 공식 자료와 영상
 
@@ -169,6 +189,10 @@ Nissan 로보택시에는 Wayve의 주행 소프트웨어와 Hyperion 차량 플
 
 **공개된 적용 단계.** 차량 시연 공개 · L4 개발 프로그램.
 
+#### 발표에서 확인할 점
+
+차량 시연에서는 Wayve 소프트웨어가 들어간 Nissan 차량의 동작을 보세요. Hyperion은 차량 쪽 플랫폼입니다. 개발 프로그램의 발표 범위와 일반 승객이 이용하는 서비스 일정은 원문에서 각각 확인하세요.
+
 #### 공식 자료와 영상
 
 - [Wayve · Nissan](https://wayve.ai/press/wayve-nissan-robotaxi-gtc/)
@@ -183,6 +207,10 @@ Nissan 로보택시에는 Wayve의 주행 소프트웨어와 Hyperion 차량 플
 Stellantis는 Wayve 주행 소프트웨어를 탑재한 차량으로 프랑스에서 NVIDIA와 협력합니다.
 
 **공개된 적용 단계.** 단계적 시험·배치 계획.
+
+#### 발표에서 확인할 점
+
+프랑스에서 어느 차량과 지역이 시험에 포함되는지 발표를 보세요. Stellantis 차량에 들어가는 Wayve 주행 소프트웨어와 지역별 시험·배치 순서가 확인할 부분입니다.
 
 #### 공식 자료와 영상
 
@@ -199,6 +227,10 @@ BYD는 차세대 레벨 4 차량에 Hyperion의 센서·컴퓨팅 구성을 적�
 
 **공개된 적용 단계.** 채택·개발 발표.
 
+#### 발표에서 확인할 점
+
+차량에 들어갈 센서와 컴퓨팅의 기준으로 Hyperion을 채택한 사례입니다. NVIDIA 발표에서 BYD가 밝힌 개발 범위를 찾아보고, 판매 차종별 제공 기능은 후속 제품 자료에서 확인하세요.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · GTC](https://nvidianews.nvidia.com/news/drive-hyperion-level-4)
@@ -213,6 +245,10 @@ BYD는 차세대 레벨 4 차량에 Hyperion의 센서·컴퓨팅 구성을 적�
 Geely는 차세대 레벨 4 차량의 센서와 컴퓨팅을 Hyperion을 기준으로 구성할 계획입니다.
 
 **공개된 적용 단계.** 채택·개발 발표.
+
+#### 발표에서 확인할 점
+
+Geely가 Hyperion으로 맞추려는 센서와 컴퓨팅 구성을 발표에서 찾아보세요. 레벨 4 개발 프로그램을 발표한 단계이며, 구체적인 차량·서비스 범위는 차종별 공개 자료에서 확인할 수 있습니다.
 
 #### 공식 자료와 영상
 
@@ -229,6 +265,10 @@ Isuzu와 TIER IV는 자율주행 버스에 Hyperion의 차량용 컴퓨터인 DR
 
 **공개된 적용 단계.** L4 버스 공동 개발.
 
+#### 발표에서 확인할 점
+
+DRIVE AGX Thor는 버스에 탑재할 컴퓨터입니다. 공동 개발 발표에서 이 하드웨어가 들어갈 버스와 개발 단계를 확인하고, 노선에서 실증한 결과는 별도 공지가 있는지 보세요.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · GTC](https://nvidianews.nvidia.com/news/drive-hyperion-level-4)
@@ -243,6 +283,10 @@ Isuzu와 TIER IV는 자율주행 버스에 Hyperion의 차량용 컴퓨터인 DR
 Uber는 여러 차량 제조사와 자율주행 개발사를 DRIVE 기반 로보택시 프로그램에 연결합니다.
 
 **공개된 적용 단계.** 파트너 프로그램 · 지역별 서비스 단계는 별도.
+
+#### 발표에서 확인할 점
+
+플랫폼에 참여하는 업체마다 차량, 주행 소프트웨어, 서비스 운영에서 맡는 일이 다릅니다. 관심 지역의 승객 서비스 상태를 보려면 Uber 발표에서 도시와 운영 파트너를 찾아보세요.
 
 #### 공식 자료와 영상
 
@@ -259,6 +303,10 @@ Uber는 여러 차량 제조사와 자율주행 개발사를 DRIVE 기반 로보
 
 **공개된 적용 단계.** 협력 확대 발표.
 
+#### 발표에서 확인할 점
+
+일부 양산 차량에 적용할 레벨 2 이상 기능과 Motional을 통한 레벨 4 로보택시 협력이 함께 언급됩니다. 발표에서 어느 기술과 일정이 각각의 프로그램에 해당하는지 확인하세요.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · Hyundai Motor Group](https://nvidianews.nvidia.com/news/hyundai-motor-kia-autonomous-driving)
@@ -274,6 +322,10 @@ Uber는 여러 차량 제조사와 자율주행 개발사를 DRIVE 기반 로보
 
 **공개된 적용 단계.** L4 개발 협력 · 서비스 목표.
 
+#### 발표에서 확인할 점
+
+PBV는 주행 시스템을 얹을 기아 차량이고, 카카오모빌리티가 자체 주행 소프트웨어를 개발합니다. 발표에서 차량·컴퓨터·안전 시스템의 조합과 서비스 목표가 어떻게 설명되는지 보세요.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · AI Day Seoul](https://blogs.nvidia.com/blog/korea-physical-ai-ecosystem/)
@@ -288,6 +340,10 @@ Uber는 여러 차량 제조사와 자율주행 개발사를 DRIVE 기반 로보
 Aptiv는 차량 센서와 소프트웨어를 통합하는 기술에 NVIDIA DRIVE를 더해 주행 보조 기능을 개발합니다.
 
 **공개된 적용 단계.** 협력 확대 발표.
+
+#### 발표에서 확인할 점
+
+Aptiv가 차량에 센서와 주행 보조 소프트웨어를 통합하는 과정에서 DRIVE가 어느 컴퓨팅을 담당하는지 보세요. 발표는 협력 범위를 설명하며, 어떤 차에 기능이 탑재되는지는 제품 자료에서 확인해야 합니다.
 
 #### 공식 자료와 영상
 
@@ -314,7 +370,7 @@ Siemens는 Erlangen 공장의 기판 조립을 가상으로 재현합니다. Cos
 
 #### 기술을 어떻게 연결했나
 
-Teamcenter에서 기판 설계와 부품 목록을 가져온다. Process Preparation X가 이 자료를 정리해 기판 조립 디지털 트윈을 만든다. 검사 담당자는 실제 불량 기판이 충분히 쌓이기 전에도 부품 누락이나 위치 오류 같은 예시를 준비할 수 있다.
+Teamcenter에서 기판 설계와 부품 목록을 꺼내면 Process Preparation X가 조립 장면을 구성합니다. 그 장면을 이용해 부품을 빠뜨리거나 위치를 어긋나게 한 합성 이미지를 만듭니다. 검사 담당자는 실제 불량품이 충분히 쌓이기 전에도 이 이미지들로 검사를 준비할 수 있습니다. 공개 자료에서 가상 기판의 결함 위치와 검사 화면에 표시되는 위치를 맞춰 보세요.
 
 #### 작업 흐름
 
@@ -344,6 +400,10 @@ Teamcenter에서 기판 설계와 부품 목록을 가져온다. Process Prepara
 
 **공개된 적용 단계.** 미국 초기 적용 · 처리량 20% 개선은 회사 발표의 초기 결과.
 
+#### 발표에서 확인할 점
+
+설비를 옮겼을 때 물류 흐름이 달라지는 과정을 가상 공장에서 검토합니다. 회사가 공개한 처리량 20% 개선은 미국 초기 적용 결과입니다. 원문에서 어떤 설비와 공정을 비교했는지 확인하세요.
+
 #### 공식 자료와 영상
 
 - [PepsiCo](https://www.pepsico.com/en/newsroom/press-releases/2025/pepsico-announces-industry-first-ai-and-digital-twin-collaboration-with-siemens-and-nvidia)
@@ -358,6 +418,10 @@ Teamcenter에서 기판 설계와 부품 목록을 가져온다. Process Prepara
 BMW는 Omniverse에서 공장 배치와 생산 계획을 검토합니다. Virtual Factory에서는 설비 위치를 가상 공장에서 먼저 확인할 수 있습니다.
 
 **공개된 적용 단계.** 생산 계획에 활용·확대.
+
+#### 발표에서 확인할 점
+
+가상 공장에서 설비를 어디에 놓고 생산 순서를 어떻게 짤지 검토합니다. BMW의 Virtual Factory 소개에서 가상 배치를 실제 공장 계획에 반영하는 단계를 보세요.
 
 #### 공식 자료와 영상
 
@@ -376,7 +440,7 @@ Figure 02가 차체 판금 부품을 생산 공정에 올립니다. BMW는 별�
 
 #### 기술을 어떻게 연결했나
 
-Figure 02는 가동 중인 차체 공정에서 판금 부품을 집어 정해진 위치에 넣었다. Figure 03은 별도로 물류 부품 준비 작업을 맡는다. NVIDIA는 Figure가 로봇 개발에 가속 컴퓨팅과 Isaac 생태계를 활용한다고 공개했다. BMW 시험 자료에서 운용한 정책과 GPU의 구체적인 모델명은 공개되지 않았다.
+Figure 02 영상에서는 로봇이 판금 부품을 집어 실제 차체 공정의 정해진 자리에 넣는 동작을 보세요. Figure 03 프로젝트에서 공개한 작업은 물류 부품을 순서에 맞게 준비하는 일입니다. NVIDIA는 Figure가 가속 컴퓨팅과 Isaac 생태계를 활용한다고 밝혔습니다. BMW 시험 자료에는 당시 사용한 정책과 GPU 모델명이 공개되지 않았습니다.
 
 #### 공식 자료와 영상
 
@@ -399,6 +463,10 @@ KION은 실제 창고를 스캔해 가상 창고를 만듭니다. Omniverse에�
 
 **공개된 적용 단계.** 디지털 트윈 워크플로 공개.
 
+#### 발표에서 확인할 점
+
+실제 창고를 스캔한 자료가 가상 창고의 입력입니다. Omniverse에서 공간을 구성하고 Mega와 Isaac Sim에서 여러 로봇이 그 안에서 어떻게 움직일지 시험하는 흐름을 보세요.
+
 #### 공식 자료와 영상
 
 - [KION Group](https://www.kiongroup.com/en/Newsroom/Story-Categories/Innovation/Article/How-KION-NavVis-and-NVIDIA-are-Collaborating-on-Industrial-Digital-Twins.html?storyid=61568)
@@ -416,7 +484,7 @@ GXO의 조지아 물류센터에서 Digit이 물류 상자를 옮깁니다. 차�
 
 #### 기술을 어떻게 연결했나
 
-조지아 물류센터에서 Digit은 기존 자동화 장비와 함께 상자를 컨베이어에 올린다. 로봇 운영에는 Agility Arc를 쓴다. Agility는 Digit 5의 사람 감지 안전 시스템에 IGX Thor와 Halos를 통합할 계획이다.
+컨베이어에 상자가 놓이는 순간을 보세요. 조지아 물류센터의 Digit은 기존 자동화 장비 옆에서 상자를 들어 올리며, Agility Arc는 배치한 로봇의 운영을 담당합니다. 차세대 Digit 5 발표에서는 사람 감지에 쓰일 IGX Thor와 Halos의 계획을 확인할 수 있습니다.
 
 #### 공식 자료와 영상
 
@@ -441,7 +509,7 @@ GXO의 조지아 물류센터에서 Digit이 물류 상자를 옮깁니다. 차�
 
 #### 기술을 어떻게 연결했나
 
-Amazon은 현장 시험 전에 장비 배치와 작업 흐름을 시뮬레이션했다. Amazon은 Blue Jay에서 개발한 기술을 다른 시제품과 운영 개선 프로젝트에 활용하고 있다고 밝혔다.
+가상 환경에서 장비의 배치와 상자가 오가는 흐름을 먼저 확인한 뒤 실제 물류 시설에서 여러 팔이 함께 움직이는 시스템을 시험했습니다. 현장 시험이 종료된 이후의 진행 상황은 Amazon 후속 공지에서 확인하세요. Amazon은 개발한 기술을 다른 시제품과 운영 개선 프로젝트에도 활용한다고 밝혔습니다.
 
 #### 공식 자료와 영상
 
@@ -458,6 +526,10 @@ Foxconn은 휴스턴의 AI 인프라 생산 시설을 Omniverse에서 설계하�
 
 **공개된 적용 단계.** 공장 설계 워크플로 공개.
 
+#### 발표에서 확인할 점
+
+휴스턴 생산 시설을 설계할 때 Omniverse에 어떤 공간과 설비를 넣어 검토했는지 확인하세요. 생산 시설의 가상 설계 사례이며, 완성된 공장의 운영 실적은 별도 자료에서 확인할 수 있습니다.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · manufacturing](https://nvidianews.nvidia.com/news/nvidia-us-manufacturing-robotics-physical-ai)
@@ -472,6 +544,10 @@ Foxconn은 휴스턴의 AI 인프라 생산 시설을 Omniverse에서 설계하�
 Foxconn과 ABB는 RobotStudio HyperReality에서 정밀 금속 부품을 가상으로 조립해 봅니다.
 
 **공개된 적용 단계.** 초기 파일럿.
+
+#### 발표에서 확인할 점
+
+공식 사례의 금속 부품을 어느 위치에 집어 넣는지 보세요. RobotStudio HyperReality에서 설비를 실제로 설치하기 전에 부품과 로봇 동작을 가상으로 맞추는 파일럿입니다.
 
 #### 공식 자료와 영상
 
@@ -488,6 +564,10 @@ Foxconn은 Blackwell 생산 라인의 정밀 조립에 양팔 로봇을 쓰는 �
 
 **공개된 적용 단계.** 개발 협력 공개.
 
+#### 발표에서 확인할 점
+
+양팔 로봇이 Blackwell 생산 라인의 정밀 조립을 어떻게 나눠 맡는지 발표에서 확인하세요. 공개 범위는 Foxconn의 생산 과제와 Skild AI의 정책을 연결하는 개발 협력입니다.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · robotics](https://nvidianews.nvidia.com/news/nvidia-and-global-robotics-leaders-take-physical-ai-to-the-real-world)
@@ -502,6 +582,10 @@ Foxconn은 Blackwell 생산 라인의 정밀 조립에 양팔 로봇을 쓰는 �
 TSMC는 Omniverse에서 팹 설계와 건설을 검토합니다. 피닉스 공장에서 특정 작업을 맡을 로봇은 Isaac으로 개발합니다.
 
 **공개된 적용 단계.** 설계·로봇 개발 활용 공개.
+
+#### 발표에서 확인할 점
+
+가상 팹에서 설계·건설을 검토하는 일과 피닉스 팹용 로봇을 만드는 일이 함께 소개됩니다. 설계 화면에서는 Omniverse를, 공정별 로봇 개발 설명에서는 Isaac을 찾아보세요.
 
 #### 공식 자료와 영상
 
@@ -518,6 +602,10 @@ Wistron은 Fort Worth에서 조립하는 시스템을 디지털 환경에서 시
 
 **공개된 적용 단계.** 검증 워크플로 구축 공개.
 
+#### 발표에서 확인할 점
+
+Fort Worth에서 조립할 시스템을 실제 조립 전후에 어떻게 검증하는지 공개 자료를 보세요. Omniverse가 맡은 디지털 시험과 실제 하드웨어 조립 단계를 이어 읽으면 활용 범위가 보입니다.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · manufacturing](https://nvidianews.nvidia.com/news/nvidia-us-manufacturing-robotics-physical-ai)
@@ -533,6 +621,10 @@ Wistron은 Fort Worth에서 조립하는 시스템을 디지털 환경에서 시
 
 **공개된 적용 단계.** 시뮬레이션 개발 공개.
 
+#### 발표에서 확인할 점
+
+케이블은 집거나 당길 때 모양이 바뀝니다. 보도자료에서 Newton이 이 변형을 어떤 조립 동작에 맞춰 계산하고, 그 결과가 정책 학습에 어떻게 전달되는지 보세요.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · robotics](https://nvidianews.nvidia.com/news/nvidia-and-global-robotics-leaders-take-physical-ai-to-the-real-world)
@@ -547,6 +639,10 @@ Wistron은 Fort Worth에서 조립하는 시스템을 디지털 환경에서 시
 Caterpillar는 Jetson Thor로 구동하는 작업 보조 기능을 시연했습니다. 12월에는 Alpamayo 2 Edge를 활용한 자율 장비 개발을 공개했습니다. 공장 배치 검증에는 Omniverse를 씁니다.
 
 **공개된 적용 단계.** 운전자 보조 시연 · 자율 작업 개발 · 미국 공장 디지털 트윈 파일럿.
+
+#### 발표에서 확인할 점
+
+장비 작업을 안내하는 Cat AI Assistant 시연과 장비가 스스로 작업하도록 만드는 Alpamayo 2 Edge 개발을 구분해 보세요. Omniverse 사례는 장비가 놓일 공장의 배치를 가상으로 검증하는 데 쓰입니다.
 
 #### 공식 자료와 영상
 
@@ -567,7 +663,7 @@ Corning은 광케이블 부품에서 결함을 찾을 수 있도록 Cosmos로 �
 
 #### 기술을 어떻게 연결했나
 
-기존 카메라 검사에서 이상으로 표시된 이미지를 RF-DETR이 한 번 더 검사한다. H100에서 학습하고 Jetson Orin NX에서 실행한 모델은 결함 후보의 면적도 확인한다. 오탐 감소와 수율 개선은 통합 파트너가 해당 적용 사례에서 보고한 결과다.
+기존 카메라가 불량으로 표시한 이미지를 RF-DETR에 한 번 더 보냅니다. H100에서 학습하고 Jetson Orin NX에서 실행한 모델이 결함 후보의 면적을 확인합니다. Roboflow가 보고한 95% 감소는 앞 검사에서 불량으로 잘못 걸러진 건수에 대한 값입니다. 원문에서 실제 결함 검출과 오탐 감소가 어떻게 구분되는지 확인하세요.
 
 #### 작업 흐름
 
@@ -596,6 +692,10 @@ GrayMatter Robotics는 복합재 표면을 마감하는 작업을 자동화합�
 
 **공개된 적용 단계.** 플랫폼 통합·적용 작업 공개.
 
+#### 발표에서 확인할 점
+
+복합재 표면을 따라 공구를 움직이는 작업을 기준으로 보세요. 공개 자료에서 Isaac Sim의 장면, Newton의 물리 계산, Isaac Lab의 정책 학습이 표면 마감 과제에 이어지는 부분을 확인할 수 있습니다.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · GTC Washington, D.C.](https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/)
@@ -610,6 +710,10 @@ GrayMatter Robotics는 복합재 표면을 마감하는 작업을 자동화합�
 Digit이 사우스캐롤라이나 공장에서 자재를 옮깁니다. 공장에 배치할 동작은 Isaac Sim과 Isaac Lab에서 학습하고 검증했습니다.
 
 **공개된 적용 단계.** 현장 적용 공개.
+
+#### 발표에서 확인할 점
+
+실제 공장에서 Digit이 어느 자재를 어디로 옮기는지 보세요. 공개 자료는 Isaac Sim과 Isaac Lab에서 동작을 훈련하고 시험한 단계와 현장 자재 이동을 연결합니다.
 
 #### 공식 자료와 영상
 
@@ -636,7 +740,7 @@ LG는 CLOiD가 제조 현장에서 물체를 다루도록 개발하고 있습니
 
 #### 기술을 어떻게 연결했나
 
-현장에서 부품과 작업 과정을 기록한 뒤 Cosmos로 학습 데이터의 조건을 다양화한다. 학습한 동작은 실제 로봇에 적용하기 전에 시뮬레이션에서 평가한다. 현장 시험에 투입된 라인 수와 장기 운영 규모는 공개되지 않았다.
+공장에서 부품과 작업 과정을 기록합니다. Cosmos로 학습 데이터의 조건을 늘리고 GR00T로 학습한 동작은 시뮬레이션에서 먼저 평가합니다. 발표에서 실제 로봇이 집고 옮긴 부품과 시뮬레이션에서 평가한 동작을 각각 보세요. 투입한 라인 수와 장기 운영 규모는 공개되지 않았습니다.
 
 #### 작업 흐름
 
@@ -667,6 +771,10 @@ Boston Dynamics는 Atlas를 Jetson Thor와 Isaac Lab으로 개발합니다. 별�
 
 **공개된 적용 단계.** 기술 통합 공개 · RMAC 1단계 개소.
 
+#### 발표에서 확인할 점
+
+Atlas의 Jetson Thor 탑재는 로봇에서 실행할 컴퓨팅을, Isaac Lab은 동작을 훈련할 시뮬레이션을 가리킵니다. RMAC 발표에서는 훈련 시설에서 어떤 제조 작업을 연습하는지 보세요.
+
 #### 공식 자료와 영상
 
 - [Boston Dynamics · Atlas](https://bostondynamics.com/news/boston-dynamics-expands-collaboration-with-nvidia/)
@@ -682,6 +790,10 @@ Boston Dynamics는 Atlas를 Jetson Thor와 Isaac Lab으로 개발합니다. 별�
 설비를 설치하기 전에 로봇 동작을 시험합니다. ABB는 RobotStudio HyperReality의 가상 시운전에 Omniverse의 물리 검증과 합성 데이터를 연결합니다.
 
 **공개된 적용 단계.** 기술 공개 · 일부 조립 공정 파일럿.
+
+#### 발표에서 확인할 점
+
+RobotStudio HyperReality에서 로봇과 조립 부품을 함께 움직여 보이는 구간이 가상 시운전입니다. 조립 공정 파일럿의 범위와 Omniverse로 준비한 합성 데이터의 쓰임을 자료에서 확인하세요.
 
 #### 공식 자료와 영상
 
@@ -699,6 +811,10 @@ FANUC은 Omniverse와 Isaac을 가상 시운전에 연결합니다. OpenUSD 로�
 
 **공개된 적용 단계.** 통합 개발 공개.
 
+#### 발표에서 확인할 점
+
+OpenUSD로 제공하는 로봇 모델이 가상 공장에 들어가는 출발점입니다. 통합 발표에서 설비와 로봇을 함께 배치한 뒤 어떤 작업을 미리 시험할 수 있는지 확인하세요.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · robotics](https://nvidianews.nvidia.com/news/nvidia-and-global-robotics-leaders-take-physical-ai-to-the-real-world)
@@ -713,6 +829,10 @@ FANUC은 Omniverse와 Isaac을 가상 시운전에 연결합니다. OpenUSD 로�
 Yaskawa는 Omniverse와 Isaac에서 로봇 작업과 생산 라인을 가상으로 시험합니다.
 
 **공개된 적용 단계.** 통합 개발 공개.
+
+#### 발표에서 확인할 점
+
+공장 장비를 연결하기 전에 로봇 작업과 생산 라인을 시뮬레이션에서 검토합니다. 발표에서 Yaskawa의 로봇 툴과 Omniverse·Isaac이 만나는 지점을 찾아보세요.
 
 #### 공식 자료와 영상
 
@@ -729,6 +849,10 @@ KUKA는 Omniverse와 Isaac으로 생산 라인의 디지털 트윈을 구성하�
 
 **공개된 적용 단계.** 통합 개발 공개.
 
+#### 발표에서 확인할 점
+
+생산 라인 전체를 재현한 디지털 트윈에서 KUKA 로봇의 작업을 먼저 검증합니다. 공개 자료에서는 가상 시운전의 대상 공정과 실제 라인에 적용할 검증 절차를 확인하세요.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · robotics](https://nvidianews.nvidia.com/news/nvidia-and-global-robotics-leaders-take-physical-ai-to-the-real-world)
@@ -743,6 +867,10 @@ KUKA는 Omniverse와 Isaac으로 생산 라인의 디지털 트윈을 구성하�
 Franka는 새 로봇 동작을 개발하면서 GR00T 기반으로 시뮬레이션, 정책 학습, 평가를 이어갑니다.
 
 **공개된 적용 단계.** 기술 공개.
+
+#### 발표에서 확인할 점
+
+Franka 팔이 물체를 다루는 과제를 기준으로, GR00T 정책을 학습하는 곳과 성공 여부를 평가하는 곳을 공개 자료에서 각각 찾아보세요.
 
 #### 공식 자료와 영상
 
@@ -759,6 +887,10 @@ NEURA는 GR00T로 로봇의 새 동작을 개발하고 차세대 휴머노이드
 
 **공개된 적용 단계.** 로봇 공개 · 개발 활용.
 
+#### 발표에서 확인할 점
+
+GR00T로 개발할 로봇 동작과 Jetson Thor를 넣을 차세대 하드웨어를 따로 읽으세요. 발표에서는 로봇 시연과 향후 컴퓨팅 구성을 함께 설명합니다.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · CES](https://nvidianews.nvidia.com/news/nvidia-releases-new-physical-ai-models-as-global-partners-unveil-next-generation-robots)
@@ -774,6 +906,10 @@ Humanoid는 Jetson Thor를 로봇에 통합합니다. 로봇 동작의 시뮬레
 
 **공개된 적용 단계.** 하드웨어 통합과 학습 흐름 공개.
 
+#### 발표에서 확인할 점
+
+로봇 안의 Jetson Thor는 현장 실행 쪽에, GR00T 기반 시뮬레이션과 학습은 동작을 준비하는 쪽에 놓입니다. 통합 발표에서 어느 동작을 검증했는지 확인하세요.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · CES](https://nvidianews.nvidia.com/news/nvidia-releases-new-physical-ai-models-as-global-partners-unveil-next-generation-robots)
@@ -788,6 +924,10 @@ Humanoid는 Jetson Thor를 로봇에 통합합니다. 로봇 동작의 시뮬레
 AGIBOT은 Genie Sim 3.0을 Isaac Sim과 연결하고, GR00T N 모델 도입도 별도로 발표했습니다.
 
 **공개된 적용 단계.** 시뮬레이션 통합·모델 채택 발표.
+
+#### 발표에서 확인할 점
+
+Genie Sim 3.0의 Isaac Sim 연동은 가상 로봇 환경에 관한 발표입니다. GR00T N 채택은 별도 발표이므로 공개 자료에서 시뮬레이터와 정책 모델의 역할을 각각 확인하세요.
 
 #### 공식 자료와 영상
 
@@ -805,6 +945,10 @@ Universal Robots와 Skild AI는 여러 산업 작업에 공통으로 활용할 �
 
 **공개된 적용 단계.** 협력 공개.
 
+#### 발표에서 확인할 점
+
+같은 협동로봇으로 어떤 작업까지 맡기려는지 개발 발표를 보세요. 팔 자체의 하드웨어와 여러 산업 작업에 재사용하려는 정책을 연결하는 사례입니다.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · robotics](https://nvidianews.nvidia.com/news/nvidia-and-global-robotics-leaders-take-physical-ai-to-the-real-world)
@@ -819,6 +963,10 @@ Universal Robots와 Skild AI는 여러 산업 작업에 공통으로 활용할 �
 FieldAI는 Cosmos로 로봇 학습에 쓸 데이터를 만들고, Isaac 시뮬레이션에서 범용 로봇 정책을 검증합니다.
 
 **공개된 적용 단계.** 개발 흐름 공개.
+
+#### 발표에서 확인할 점
+
+Cosmos로 만든 데이터는 정책에 더 다양한 조건을 보여주는 데 쓰이고, Isaac 시뮬레이션은 학습한 정책의 동작을 시험하는 곳입니다. 원문에서 데이터 생성과 평가가 어떤 작업에 적용되는지 확인하세요.
 
 #### 공식 자료와 영상
 
@@ -837,7 +985,7 @@ World Labs의 월드 모델이 만든 공간을 Isaac Sim에 가져와 시뮬레
 
 #### 기술을 어떻게 연결했나
 
-공개된 역할은 생성과 검증이다. 월드 모델이 장면을 생성하고 Isaac Sim에서 검증한다. 발표에서 에셋 형식과 변환 절차는 공개되지 않았다.
+월드 모델이 공간의 형태를 만들고 Isaac Sim에서 그 공간을 검증하는 흐름입니다. 공개 자료에서는 장면 생성 결과가 시뮬레이션 단계로 넘어가는 부분을 확인할 수 있습니다. 어떤 에셋 파일을 내보냈는지와 변환 절차는 발표에서 공개되지 않았습니다.
 
 #### 공식 자료와 영상
 
@@ -860,7 +1008,7 @@ Disney는 Olaf와 BDX Droids의 동작 정책을 훈련합니다. NVIDIA Warp �
 
 #### 기술을 어떻게 연결했나
 
-Kamino는 Warp로 만든 GPU 가속 물리 시뮬레이터로 Newton에 통합됐다. Disney는 이를 Olaf와 BDX 드로이드의 정책 학습에 사용했다. NVIDIA가 공개한 학습 과제에는 Olaf의 충돌 소음·발열 관리와 BDX 드로이드의 이동이 포함된다.
+학습 과제에서 Olaf는 충돌할 때 나는 소리와 발열을 관리하고, BDX 드로이드는 이동 동작을 연습합니다. Warp로 구현한 GPU 물리 엔진 Kamino를 Newton에 연결해 이 동작의 물리를 계산합니다. NVIDIA 발표에서 시뮬레이션이 계산하는 조건과 무대에서 시연한 동작을 함께 보세요.
 
 #### 공식 자료와 영상
 
@@ -882,6 +1030,10 @@ Onshape에서 그린 로봇을 OpenUSD로 옮겨 Isaac Sim에서 설계를 검�
 
 **공개된 적용 단계.** 통합 워크플로 발표.
 
+#### 발표에서 확인할 점
+
+Onshape에서 로봇의 형상을 설계하고 OpenUSD로 보내 Isaac Sim에서 검증합니다. 공개 워크플로의 내보내기 단계에서 CAD 형상이 어디까지 유지되고 물리 설정을 어디서 추가하는지 보세요.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · robotics](https://nvidianews.nvidia.com/news/nvidia-and-global-robotics-leaders-take-physical-ai-to-the-real-world)
@@ -901,6 +1053,10 @@ Onshape에서 그린 로봇을 OpenUSD로 옮겨 Isaac Sim에서 설계를 검�
 
 **공개된 적용 단계.** 공동 연구·특정 벤치마크 공개.
 
+#### 발표에서 확인할 점
+
+소재 특성을 추정한 값이 반도체 열·구조 해석의 입력으로 들어갑니다. 공개 벤치마크에서는 어떤 물성을 예측했는지, CUDA가 어느 계산을 가속하는지 확인하세요.
+
 #### 공식 자료와 영상
 
 - [Samsung Electronics](https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-showcases-ai-driven-semiconductor-engineering-research-and-collaboration-with-nvidia-at-nvidia-ai-day-seoul-2026/)
@@ -915,6 +1071,10 @@ Onshape에서 그린 로봇을 OpenUSD로 옮겨 Isaac Sim에서 설계를 검�
 Honda는 Synopsys Ansys Fluent로 차량 주변의 공기 흐름을 해석합니다. Grace Blackwell에서 계산을 가속합니다.
 
 **공개된 적용 단계.** 개발 워크플로 적용 · NVIDIA 공개 비교 결과.
+
+#### 발표에서 확인할 점
+
+같은 차량 형상에서 공기의 흐름을 구하는 데 걸린 시간을 비교하는 사례입니다. NVIDIA 자료의 가속 수치를 읽을 때 Fluent 문제의 규모, 비교 장비, 동일한 해석 조건을 살펴보세요.
 
 #### 공식 자료와 영상
 
@@ -931,6 +1091,10 @@ Rivian은 NVIDIA 가속 인프라에서 SIMULIA Abaqus와 PowerFlow를 실행해
 
 **공개된 적용 단계.** 엔지니어링 적용 공개.
 
+#### 발표에서 확인할 점
+
+Abaqus와 PowerFlow로 차량을 해석하고 NVIDIA 인프라에서 계산을 실행합니다. 원문에서 어떤 차량 개발 문제를 어느 도구로 풀었는지 확인하세요.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · industrial software](https://nvidianews.nvidia.com/news/nvidia-and-global-industrial-software-giants-bring-design-engineering-and-manufacturing-into-the-ai-era)
@@ -945,6 +1109,10 @@ Rivian은 NVIDIA 가속 인프라에서 SIMULIA Abaqus와 PowerFlow를 실행해
 Fluent의 유체 계산 결과를 가상 풍동에서 볼 수 있도록 합니다. Ansys는 NVIDIA Omniverse Blueprint로 시각화와 검토를 연결합니다.
 
 **공개된 적용 단계.** 기술 통합과 유체 해석 사례 공개.
+
+#### 발표에서 확인할 점
+
+Fluent가 계산한 공기 흐름을 Omniverse에서 눈으로 살펴볼 수 있게 연결합니다. 바람 흐름을 계산하는 단계와 가상 풍동에서 결과를 회전해 보는 단계를 구성도에서 구분해 보세요.
 
 #### 공식 자료와 영상
 
@@ -961,6 +1129,10 @@ Ascendance는 하이브리드 전기 추진과 수직 이착륙 때 공기가 �
 
 **공개된 적용 단계.** 엔지니어링 적용 공개.
 
+#### 발표에서 확인할 점
+
+수직 이착륙과 하이브리드 전기 추진의 공력 해석에 Cadence Fidelity를 사용합니다. 공개 자료에서 어떤 비행 조건을 모델링하고, GPU가 어느 계산에 쓰였는지 보세요.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · industrial software](https://nvidianews.nvidia.com/news/nvidia-and-global-industrial-software-giants-bring-design-engineering-and-manufacturing-into-the-ai-era)
@@ -975,6 +1147,10 @@ Ascendance는 하이브리드 전기 추진과 수직 이착륙 때 공기가 �
 GE HealthCare는 자율 X선과 초음파를 연구합니다. Isaac for Healthcare, Cosmos, Omniverse와 Jetson 계열 플랫폼을 활용할 계획입니다.
 
 **공개된 적용 단계.** 개발 협력 발표.
+
+#### 발표에서 확인할 점
+
+연구 대상은 X선과 초음파 장비의 동작입니다. 발표에서 의료용 시뮬레이션·합성 데이터와 장비에 탑재하는 Jetson 계열 플랫폼이 각각 맡을 연구 범위를 확인하세요.
 
 #### 공식 자료와 영상
 
@@ -991,6 +1167,10 @@ Medtronic은 외부 개발자가 GI Genius용 의료 AI를 개발할 수 있도�
 
 **공개된 적용 단계.** 플랫폼 도입 발표 · 2023년 선행 사례.
 
+#### 발표에서 확인할 점
+
+AI Access는 외부 개발자가 GI Genius에 연결할 의료 AI를 개발하는 환경입니다. 발표에서 Holoscan의 영상 처리와 IGX 하드웨어를 어느 개발 단계에 제공하는지 보세요.
+
 #### 공식 자료와 영상
 
 - [Medtronic](https://news.medtronic.com/2023-03-22-Medtronic-to-boost-AI-innovation-with-new-platform-introduction)
@@ -1005,6 +1185,10 @@ Medtronic은 외부 개발자가 GI Genius용 의료 AI를 개발할 수 있도�
 Applied Materials는 소재의 물리 동작을 계산하는 Ginestra를 CUDA-X로 가속합니다.
 
 **공개된 적용 단계.** 엔지니어링 적용 공개 · CPU 대비 최대 10배는 NVIDIA 발표의 비교값.
+
+#### 발표에서 확인할 점
+
+Ginestra가 계산하는 소재 물리 문제와 CUDA-X로 가속한 부분을 확인하세요. CPU 대비 최대 10배 수치를 읽을 때는 공개한 문제와 비교 환경을 함께 봅니다.
 
 #### 공식 자료와 영상
 
@@ -1021,6 +1205,10 @@ Applied Materials는 소재의 물리 동작을 계산하는 Ginestra를 CUDA-X�
 
 **공개된 적용 단계.** 초기 인체 적용 사례 공개.
 
+#### 발표에서 확인할 점
+
+수술 영상 위에서 기구의 위치 표시가 실제 영상과 맞는 장면을 보세요. Holoscan은 영상과 위치 입력을 연결하고 IGX Thor는 현장 처리를 실행합니다. 공개 자료의 범위는 초기 인체 적용 사례입니다.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · GTC Washington, D.C.](https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/)
@@ -1035,6 +1223,10 @@ Applied Materials는 소재의 물리 동작을 계산하는 Ginestra를 CUDA-X�
 Rovex는 병원 운반 로봇의 컴퓨터로 Jetson AGX Orin을 씁니다. Isaac Sim에서는 운반 상황과 합성 데이터를 준비합니다.
 
 **공개된 적용 단계.** 개발·시험 흐름 공개.
+
+#### 발표에서 확인할 점
+
+병원 안에서 운반 장비가 어떤 경로를 다루는지 시험합니다. Isaac Sim은 시험 장면과 합성 데이터를 만들고 Jetson AGX Orin은 실제 장비의 컴퓨팅을 맡습니다.
 
 #### 공식 자료와 영상
 
@@ -1055,6 +1247,10 @@ Rovex는 병원 운반 로봇의 컴퓨터로 Jetson AGX Orin을 씁니다. Isaa
 
 **공개된 적용 단계.** 제품 적용과 데이터 개발 흐름 공개.
 
+#### 발표에서 확인할 점
+
+Element가 밭에서 잡초를 처리하는 시연을 보세요. Jetson Orin NX는 장비에 탑재되며, 외부에서 모은 영상과 Cosmos의 생성 데이터는 학습 과정을 준비하는 데 쓰입니다.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · GTC Washington, D.C.](https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/)
@@ -1069,6 +1265,10 @@ Rovex는 병원 운반 로봇의 컴퓨터로 Jetson AGX Orin을 씁니다. Isaa
 Bonsai Robotics는 자율 농기계를 시험할 수 있도록 가상 지형과 특수 조건을 만듭니다. 이 과정에 Cosmos와 가속 컴퓨팅을 씁니다.
 
 **공개된 적용 단계.** 시뮬레이션 활용 공개.
+
+#### 발표에서 확인할 점
+
+농기계의 카메라가 새 지형과 특수 조건에서 무엇을 보는지 가상으로 시험합니다. 원문에서 Cosmos가 만들어 준 조건과 농기계가 현장에서 확인한 결과를 구분해 보세요.
 
 #### 공식 자료와 영상
 
@@ -1085,6 +1285,10 @@ Burro는 17개국에 배치한 로봇 800대 이상에서 현장 데이터를 �
 
 **공개된 적용 단계.** 현장 배치와 개발 환경 공개.
 
+#### 발표에서 확인할 점
+
+실제 운반·견인 기록에서 검토할 조건을 고른 뒤 Isaac Sim에서 같은 작업을 시험합니다. 공개 자료의 800대 이상은 현장에 배치한 규모이고, 시뮬레이션에서는 어떤 작업을 평가했는지가 확인할 부분입니다.
+
 #### 공식 자료와 영상
 
 - [NVIDIA · GTC Washington, D.C.](https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/)
@@ -1099,6 +1303,10 @@ Burro는 17개국에 배치한 로봇 800대 이상에서 현장 데이터를 �
 Bedrock의 자율 굴착기가 네바다와 텍사스 상업 건설 현장에서 작업합니다. 기계학습 모델은 장비의 Jetson에서 실행합니다.
 
 **공개된 적용 단계.** 현장 배치 사례 · 기업 공개.
+
+#### 발표에서 확인할 점
+
+건설 현장 영상에서 굴착기가 직접 수행하는 작업을 확인하세요. Jetson은 장비 안에서 모델을 실행합니다. 공개 자료에서는 적용 지역과 현장에서 맡긴 작업을 함께 볼 수 있습니다.
 
 #### 공식 자료와 영상
 
