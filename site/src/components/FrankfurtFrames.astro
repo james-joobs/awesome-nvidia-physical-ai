@@ -14,7 +14,7 @@ const snapshots = surround.frames.map(({ time, rgb }) => ({ time, rgb }));
 ---
 <div class="rgb-study" data-rgb-study data-unit={unit} data-image-label={cameraImage} data-base={root} data-frames={JSON.stringify(snapshots)}>
   <p>{ko
-    ? '전방 사진에서 초록색 트램을 찾아보세요. 촬영 시각을 바꾸면 여섯 방향의 사진이 함께 바뀝니다. 각 사진을 누르면 크게 열립니다.'
+    ? '전방 사진에서 초록색 트램을 찾아 0.0초와 2.0초를 번갈아 눌러 보세요. 트램이 화면 어느 쪽으로 움직였나요? 같은 시각의 사진 여섯 장이 함께 바뀌고, 사진을 누르면 크게 열립니다.'
     : 'Find the green tram in the front camera. Change the timestamp to update all six photos together. Select a photo to open it at full preview size.'}</p>
   <div class="times" role="group" aria-label={ko ? 'RGB 촬영 시각' : 'RGB capture time'} hidden>
     <label>{ko ? '촬영 시각' : 'Capture time'} <input type="range" min="0" max={snapshots.length - 1} step="1" value="0" aria-valuetext={'0.0' + unit} /> <output>{'0.0' + unit}</output></label>

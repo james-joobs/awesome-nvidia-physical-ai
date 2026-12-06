@@ -36,13 +36,13 @@ source .venv-workbench/bin/activate
 python -m pip install -r labs/scene-to-data/requirements-check.txt
 ```
 
-이제 검사 코드를 실행합니다. `--recorded`는 압축 파일에 담긴 프레임을 쓰라는 뜻이고, 그 앞의 경로는 이 명령이 파일을 풀고 결과를 저장할 폴더입니다.
+같은 터미널에서 아래 줄을 실행하세요. `--recorded`를 붙이면 촬영해 둔 프레임을 읽습니다. 앞에 적은 `runs/workbench-replay` 폴더에는 압축을 푼 데이터와 검사 결과가 저장됩니다.
 
 ```sh
 python labs/scene-to-data/check_workbench.py runs/workbench-replay --recorded
 ```
 
-파일 탐색기에서 `runs/workbench-replay/check/frame-00.png`를 엽니다. 왼쪽부터 사진, 깊이, 큐브 마스크입니다. 오른쪽 흰 부분은 큐브 픽셀만 남긴 것입니다. 깊이를 숫자로 확인할 때는 가운데 이미지 대신 원본 `.npy` 배열을 읽습니다.
+파일 탐색기에서 `runs/workbench-replay/check/frame-00.png`를 열고 왼쪽 사진의 주황색 큐브를 찾으세요. 가운데 깊이 화면과 오른쪽 흰색 마스크에서 같은 자리를 확인합니다. 픽셀의 실제 깊이 숫자는 원본 `.npy` 배열에 들어 있습니다.
 
 ![촬영 당시 첫 프레임의 RGB·깊이·큐브 마스크](../../../assets/lessons/workbench/channels.webp)
 

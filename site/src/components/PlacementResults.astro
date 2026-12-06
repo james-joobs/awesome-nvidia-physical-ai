@@ -21,7 +21,7 @@ const commands = examples.map(({ file }) =>
 <section id="decision-data" class="prose placement-results" aria-labelledby="decision-title">
   <h2 id="decision-title">{ko ? '판정 데이터 읽기' : 'Read the decision data'}</h2>
   <p>{ko
-    ? 'Arena는 JSONL 파일에 시도마다 한 줄을 저장합니다. progress.events에서 들어 올린 시점과 그릇에 놓은 시점을 찾고, success에서 최종 판정을 확인하세요.'
+    ? '표에서 두 기록의 ‘들기 단계’를 먼저 보세요. 둘 다 숫자가 있지만, 그릇에 놓는 조건을 통과한 기록에만 ‘놓기 단계’가 있습니다. Arena는 이 두 사건을 JSONL 한 줄의 progress.events에, 최종 판정을 success에 저장합니다.'
     : 'Arena saves one trial per line in a JSONL file. Find the lift and placement steps in progress.events, then read success for the final outcome.'}</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label={ko ? '실행별 판정 기록' : 'Trial decisions'}>
     <table>
@@ -34,7 +34,7 @@ const commands = examples.map(({ file }) =>
     </table>
   </div>
   <p>{ko
-    ? 'GPU 없이 검사하려면 저장소 폴더에서 아래 두 줄을 실행하세요. 놓기 이벤트가 없는 기록에는 placed no가 출력됩니다.'
+    ? '내 컴퓨터의 터미널에서 저장소 폴더로 이동해 아래 두 줄을 실행하세요. GPU는 필요 없습니다. 둘째 기록의 placed no를 표에서 비어 있는 놓기 단계와 비교해 보세요.'
     : 'Run both commands from the repository folder with Python 3. A trial without a placement event prints “placed no”. This check runs without a GPU.'}</p>
   <Fragment set:html={renderCodeBlock(commands, 'bash', locale)} />
   <a class="button button-primary" href="#run">{ko ? '다음 · RTX에서 같은 과제 실행하기' : 'Next · Run the same task on RTX'} <Icon name="right" size={16} /></a>
