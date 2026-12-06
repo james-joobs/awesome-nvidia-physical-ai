@@ -14,7 +14,7 @@ export const onboardingGuides = [
     },
     ko: {
       title: 'NVIDIA Linux 머신 준비하기',
-      description: 'GPU·드라이버·CUDA를 확인하고, SSH로 접속하거나 컨테이너에 GPU를 연결합니다.',
+      description: 'Linux 터미널에서 nvidia-smi를 실행해 GPU 이름과 드라이버를 확인하세요. SSH나 컨테이너를 쓸 때 어디서 같은 명령을 실행하는지도 알아봅니다.',
     },
   },
   {
@@ -26,7 +26,7 @@ export const onboardingGuides = [
     },
     ko: {
       title: 'Isaac Sim 설치와 첫 실행',
-      description: '시뮬레이터를 설치하고 USD 장면을 열어 본 뒤, GUI와 CLI로 이어서 실습합니다.',
+      description: 'Isaac Sim에서 USD 장면을 열어 큐브와 작업대를 찾아보세요. 같은 작업을 터미널에서 실행해 결과 파일을 저장합니다.',
     },
   },
 ];
@@ -40,7 +40,7 @@ export const workbenchProject = {
   },
   ko: {
     title: 'CAD 작업대부터 카메라 데이터셋까지',
-    description: '작업대를 Isaac Sim 장면으로 만들어 Replicator로 촬영하고, CPU에서 결과를 검사합니다.',
+    description: '큐브가 작업대에 떨어지는 모습을 찍어 RGB·깊이·분할로 나눠 봅니다. 저장된 데이터는 CPU로 먼저 검사하고 새 데이터는 Isaac Sim과 Replicator로 만듭니다.',
   },
 };
 
@@ -67,9 +67,9 @@ export const frankfurtGuide = {
   },
   ko: {
     title: '프랑크푸르트 RGB Reality View 만들기',
-    description: '같은 교차로를 3D와 차량 카메라 여섯 대의 시점에서 살펴보세요. Python으로 트램의 이동을 확인한 뒤, RTX 한 장으로 이 장면을 직접 복원할 수 있습니다.',
+    description: '3D 교차로를 돌려 본 뒤, 같은 시각의 전방 RGB에서 초록색 트램을 찾아보세요. Python으로 트램의 추적 ID와 위치를 확인하고 RTX GPU 한 장으로 장면을 복원할 수 있습니다.',
     alt: '복원한 프랑크푸르트 도로 위 Volvo와 같은 시간의 실사 추적 화면',
-    preparation: '브라우저에서 시작합니다. 저장된 데이터는 Python 3로 확인하고, 직접 복원할 때는 Linux와 NVIDIA GPU를 사용합니다.',
+    preparation: '3D 조작은 브라우저에서 시작하세요. 저장된 데이터를 확인할 때는 Python 3, 새로 복원할 때는 Linux와 NVIDIA GPU가 필요합니다.',
   },
 };
 

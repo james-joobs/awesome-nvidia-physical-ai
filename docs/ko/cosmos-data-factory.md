@@ -2,7 +2,7 @@
 
 [전체 목록](../../README.ko.md) · [English](../en/cosmos-data-factory.md)
 
-Cosmos Data Factory(CDF)는 참조 파이프라인과 조합 가능한 스킬을 제공합니다. 선택한 블루프린트에 따라 검색, 시뮬레이션, 증강, 라벨링, 평가 도구 중 어떤 것을 쓸지 결정됩니다.
+야간 주행 영상이 부족하다면, 이미 찍은 도로 영상에서 조명을 바꾼 예시를 만들 수 있습니다. Cosmos Data Factory(CDF)의 블루프린트는 원본을 고르고, 새 영상을 생성하고, 차선과 물체가 제자리에 남았는지 검사하는 순서를 정합니다.
 
 ## 영상 생성 모델과 데이터 생성 워크플로의 역할
 
@@ -12,7 +12,7 @@ Cosmos Data Factory(CDF)는 참조 파이프라인과 조합 가능한 스킬을
 
 ### 생성 데이터의 출처 보존하기
 
-검토용 기록에 원본 ID, 프롬프트나 제어 조건, 모델 버전, 생성물 파일, 검사 결과를 함께 남기면 기준을 바꿔 다시 비교할 수 있습니다. 생성 변형 여러 개를 사용하더라도 학습·검증 분할에서는 같은 원본 그룹으로 다룹니다. [공식 Cosmos Data Factory 블루프린트](https://github.com/NVIDIA/cosmos-data-factory) · [Cosmos 월드 모델](cosmos.md)
+야간 영상에서 차선이 사라졌다면 원본 ID와 생성 조건부터 확인하세요. 모델 버전, 출력 파일, 검사 결과를 함께 남기면 같은 설정으로 무엇이 달라졌는지 다시 확인할 수 있습니다. 학습용과 검증용을 나눌 때는 같은 원본에서 만든 영상들을 한 그룹으로 묶습니다. [공식 Cosmos Data Factory 블루프린트](https://github.com/NVIDIA/cosmos-data-factory) · [Cosmos 월드 모델](cosmos.md)
 
 ## 블루프린트 구성
 

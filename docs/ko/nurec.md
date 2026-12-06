@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/nurec.md)
 
-Omniverse NuRec은 촬영한 장면을 신경 표현으로 재구성해 시뮬레이터가 새로운 시점에서 센서 관측을 렌더링할 수 있게 합니다. 자율주행에서는 주행 로그를 NCore로 변환하고 가우시안 표현을 학습하거나 초기화한 뒤, USDZ로 내보내 렌더링에 사용합니다.
+촬영 차량의 카메라를 가상으로 조금 높이면 차선이 어떻게 보일까요? Omniverse NuRec은 주행 영상과 센서 기록을 NCore로 변환한 뒤 가우시안으로 장면을 복원합니다. 장면을 USDZ로 내보내면 원래 촬영 위치와 새 위치에서 각각 화면을 그려 볼 수 있습니다.
 
 ## 주행 장면을 다른 위치의 카메라에서 어떻게 볼 수 있을까요?
 
@@ -16,7 +16,7 @@ Omniverse NuRec은 촬영한 장면을 신경 표현으로 재구성해 시뮬�
 
 ![주행 로그를 USDZ로 재구성하는 NVIDIA NuRec 공식 파이프라인](https://docs.nvidia.com/nurec/_images/nurec-pipeline-overview.png)
 
-공식 구성도는 형식 변환, 재구성, USDZ 패키징을 나눕니다. 문서의 계층화 예시에서는 고정 배경, 움직이는 강체, 보행자와 도로를 서로 다른 가우시안 층으로 다루고, 하늘에는 환경 맵을 사용합니다. 객체 추적과 시맨틱 라벨을 활용해 관측을 각 층에 배정합니다. [공식 재구성 확장 및 레이어 가이드](https://docs.nvidia.com/nurec/best-practices/scaling-neural-reconstruction.html)
+사진 속 도로, 건물, 달리는 차에 같은 움직임을 적용하면 물체의 경계가 흐려질 수 있습니다. 공식 예시는 고정 배경, 움직이는 강체, 보행자, 도로를 별도 가우시안 층에 놓고 하늘은 환경 맵에 담습니다. 객체 추적과 픽셀 라벨로 각 사진에서 어떤 부분을 어느 층에 넣을지 정합니다. [공식 재구성 확장 및 레이어 가이드](https://docs.nvidia.com/nurec/best-practices/scaling-neural-reconstruction.html)
 
 ## 공식 센서 구성 변경 워크플로 읽기
 

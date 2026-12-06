@@ -17,7 +17,7 @@
 
 **Bosch Mobility · 보쉬**
 
-L4 지원 차량용 컴퓨터에 Hyperion과 Halos 적용. 앞선 플랫폼 계획은 DRIVE AGX Thor 통합.
+Bosch는 레벨 4 주행을 지원할 차량용 컴퓨터를 개발하고 있습니다. Hyperion으로 센서와 컴퓨팅을 구성하고 Halos를 안전 시스템의 기반으로 삼습니다.
 
 **공개된 적용 단계.** 양산 개발 착수 · 컴퓨터 생산 목표 2028년.
 
@@ -51,7 +51,7 @@ Hyperion은 센서와 컴퓨팅의 기준 구성을 제공하고 Halos는 안전
 
 **Volvo Cars · 볼보**
 
-향후 차량용 자동 주행에 Hyperion, Halos OS, Alpamayo Stack 결합.
+Volvo는 차세대 자동 주행에 Hyperion과 Halos OS, Alpamayo Stack을 함께 쓰겠다고 발표했습니다.
 
 **공개된 적용 단계.** 채택 발표 · 차종별 출시 일정은 해당 발표에서 미공개.
 
@@ -66,7 +66,7 @@ Hyperion은 센서와 컴퓨팅의 기준 구성을 제공하고 Halos는 안전
 
 **Mercedes-Benz · 메르세데스-벤츠**
 
-MB.OS와 Hyperion, Halos, Alpamayo Stack을 도심 경로 주행 보조 기능에 적용.
+운전자가 목적지를 정하면 도심 경로를 따라 주행하도록 돕는 기능입니다. Mercedes-Benz는 MB.OS에 Hyperion, Halos, Alpamayo Stack을 연결합니다.
 
 **공개된 적용 단계.** 독일 SAE L2 기능 발표 · 2027년 상반기 주문 목표.
 
@@ -81,7 +81,7 @@ MB.OS와 Hyperion, Halos, Alpamayo Stack을 도심 경로 주행 보조 기능�
 
 **Volkswagen Group · Porsche · CARIAD · Voxel51 · 폭스바겐 · 포르쉐**
 
-FiftyOne으로 데이터 품질을 검사하고 Cosmos Data Factory·NuRec으로 주행 장면을 복원해 회귀 시험.
+시험에서 놓친 도로 상황을 주행 기록에서 다시 찾습니다. Porsche는 FiftyOne으로 데이터를 선별하고 NuRec과 Cosmos Data Factory로 같은 상황을 회귀 시험에 돌려 씁니다.
 
 **공개된 적용 단계.** Porsche 주도 초기 워크플로 공개.
 
@@ -119,7 +119,7 @@ FiftyOne에서 필요한 구간을 고르고 카메라 캘리브레이션과 카
 
 **Volkswagen Commercial Vehicles**
 
-ID. Buzz AD 기반의 Hyperion 적용 사례 공개.
+Volkswagen은 ID. Buzz AD에 Hyperion을 적용한 사례를 공개했습니다.
 
 **공개된 적용 단계.** 시연 · 이 발표가 다루는 Hyperion 차량 기준.
 
@@ -134,7 +134,7 @@ ID. Buzz AD 기반의 Hyperion 적용 사례 공개.
 
 **Bolt·Lucid**
 
-Hyperion 기반 향후 Lucid 차량에 Alpamayo Stack을 적용하는 유럽 로보택시 프로그램.
+Bolt의 유럽 로보택시 프로그램은 Hyperion 기반 Lucid 차량에 Alpamayo Stack을 적용할 계획입니다.
 
 **공개된 적용 단계.** 개발 계획 · 마드리드 데이터 수집은 2027년 목표이며 승인 조건 있음.
 
@@ -149,7 +149,7 @@ Hyperion 기반 향후 Lucid 차량에 Alpamayo Stack을 적용하는 유럽 로
 
 **Einride**
 
-무인 화물차에 Hyperion과 Alpamayo를 통합해 주행 기능 개발.
+Einride는 운전자 없이 화물을 운송하는 트럭의 주행 기능을 개발합니다. 차량에는 Hyperion과 Alpamayo를 연결합니다.
 
 **공개된 적용 단계.** 통합 개발 · 해당 구성 공공도로 투입은 2027년 하반기 목표.
 
@@ -165,7 +165,7 @@ Hyperion 기반 향후 Lucid 차량에 Alpamayo Stack을 적용하는 유럽 로
 
 **Nissan·Wayve**
 
-Wayve 주행 소프트웨어와 Hyperion을 결합한 로보택시.
+Nissan 로보택시에는 Wayve의 주행 소프트웨어와 Hyperion 차량 플랫폼이 함께 들어갑니다.
 
 **공개된 적용 단계.** 차량 시연 공개 · L4 개발 프로그램.
 
@@ -180,7 +180,7 @@ Wayve 주행 소프트웨어와 Hyperion을 결합한 로보택시.
 
 **Wayve·Stellantis**
 
-Wayve 주행 소프트웨어를 탑재한 Stellantis 차량으로 프랑스에서 NVIDIA와 협력.
+Stellantis는 Wayve 주행 소프트웨어를 탑재한 차량으로 프랑스에서 NVIDIA와 협력합니다.
 
 **공개된 적용 단계.** 단계적 시험·배치 계획.
 
@@ -195,7 +195,7 @@ Wayve 주행 소프트웨어를 탑재한 Stellantis 차량으로 프랑스에�
 
 **BYD**
 
-Hyperion 센서·컴퓨팅 기준 아키텍처 기반 차세대 L4 차량 프로그램.
+BYD는 차세대 레벨 4 차량에 Hyperion의 센서·컴퓨팅 구성을 적용할 계획입니다.
 
 **공개된 적용 단계.** 채택·개발 발표.
 
@@ -210,7 +210,7 @@ Hyperion 센서·컴퓨팅 기준 아키텍처 기반 차세대 L4 차량 프로
 
 **Geely**
 
-Hyperion 센서·컴퓨팅 기준 아키텍처 기반 차세대 L4 차량 프로그램.
+Geely는 차세대 레벨 4 차량의 센서와 컴퓨팅을 Hyperion을 기준으로 구성할 계획입니다.
 
 **공개된 적용 단계.** 채택·개발 발표.
 
@@ -225,7 +225,7 @@ Hyperion 센서·컴퓨팅 기준 아키텍처 기반 차세대 L4 차량 프로
 
 **Isuzu·TIER IV**
 
-Hyperion 구성 요소인 DRIVE AGX Thor를 활용한 자율주행 버스.
+Isuzu와 TIER IV는 자율주행 버스에 Hyperion의 차량용 컴퓨터인 DRIVE AGX Thor를 사용합니다.
 
 **공개된 적용 단계.** L4 버스 공동 개발.
 
@@ -240,7 +240,7 @@ Hyperion 구성 요소인 DRIVE AGX Thor를 활용한 자율주행 버스.
 
 **Uber**
 
-여러 차량·자율주행 개발사를 연결하는 DRIVE 기반 로보택시 프로그램.
+Uber는 여러 차량 제조사와 자율주행 개발사를 DRIVE 기반 로보택시 프로그램에 연결합니다.
 
 **공개된 적용 단계.** 파트너 프로그램 · 지역별 서비스 단계는 별도.
 
@@ -255,7 +255,7 @@ Hyperion 구성 요소인 DRIVE AGX Thor를 활용한 자율주행 버스.
 
 **현대차·기아**
 
-Hyperion 기반으로 일부 차량에 L2 이상 기능 통합을 계획하고 Motional과 L4 로보택시 협력 검토.
+현대차·기아는 일부 차량에 Hyperion 기반 레벨 2 이상 기능을 넣을 계획입니다. Motional과는 레벨 4 로보택시 협력을 검토합니다.
 
 **공개된 적용 단계.** 협력 확대 발표.
 
@@ -270,7 +270,7 @@ Hyperion 기반으로 일부 차량에 L2 이상 기능 통합을 계획하고 M
 
 **카카오모빌리티·기아**
 
-카카오모빌리티 자체 주행 SW, 기아 PBV와 Hyperion·DRIVE AGX Thor·Halos 조합.
+기아 PBV에 카카오모빌리티의 주행 소프트웨어를 연결합니다. 차량 플랫폼에는 Hyperion, DRIVE AGX Thor, Halos를 씁니다.
 
 **공개된 적용 단계.** L4 개발 협력 · 서비스 목표.
 
@@ -285,7 +285,7 @@ Hyperion 기반으로 일부 차량에 L2 이상 기능 통합을 계획하고 M
 
 **Aptiv**
 
-차량용 소프트웨어·센서 통합 역량에 NVIDIA DRIVE를 결합해 고도화된 주행 보조 개발.
+Aptiv는 차량 센서와 소프트웨어를 통합하는 기술에 NVIDIA DRIVE를 더해 주행 보조 기능을 개발합니다.
 
 **공개된 적용 단계.** 협력 확대 발표.
 
@@ -304,7 +304,7 @@ Hyperion 기반으로 일부 차량에 L2 이상 기능 통합을 계획하고 M
 
 **Siemens · 지멘스**
 
-Erlangen 공장의 PCB 조립 디지털 트윈에서 Cosmos Data Factory로 광학 검사 학습용 정상·결함 샘플 준비.
+Siemens는 Erlangen 공장의 기판 조립을 가상으로 재현합니다. Cosmos Data Factory로 정상 기판과 결함 기판 이미지를 준비해 광학 검사 모델 학습에 씁니다.
 
 **공개된 적용 단계.** 현장 검증 공개.
 
@@ -340,7 +340,7 @@ Teamcenter에서 기판 설계와 부품 목록을 가져온다. Process Prepara
 
 **PepsiCo · 펩시코**
 
-Siemens Digital Twin Composer와 Omniverse로 공장 업그레이드와 물류 흐름을 가상 검증.
+설비를 바꾸기 전에 자재가 공장 안에서 어떻게 흐를지 확인합니다. PepsiCo는 Siemens Digital Twin Composer와 Omniverse로 공장 변경안을 가상 검증합니다.
 
 **공개된 적용 단계.** 미국 초기 적용 · 처리량 20% 개선은 회사 발표의 초기 결과.
 
@@ -355,7 +355,7 @@ Siemens Digital Twin Composer와 Omniverse로 공장 업그레이드와 물류 �
 
 **BMW Group**
 
-Omniverse를 활용해 공장 레이아웃과 생산 계획을 검토하는 Virtual Factory.
+BMW는 Omniverse에서 공장 배치와 생산 계획을 검토합니다. Virtual Factory에서는 설비 위치를 가상 공장에서 먼저 확인할 수 있습니다.
 
 **공개된 적용 단계.** 생산 계획에 활용·확대.
 
@@ -370,7 +370,7 @@ Omniverse를 활용해 공장 레이아웃과 생산 계획을 검토하는 Virt
 
 **BMW·Figure**
 
-Figure 02로 차체 판금 부품을 투입. 별도 Figure 03 프로젝트는 물류 부품 순서화.
+Figure 02가 차체 판금 부품을 생산 공정에 올립니다. BMW는 별도의 Figure 03 프로젝트에서 물류 부품을 순서대로 정리하는 작업을 다룹니다.
 
 **공개된 적용 단계.** Figure 02 현장 실적 공개 · Figure 03 별도 프로젝트.
 
@@ -395,7 +395,7 @@ Figure 02는 가동 중인 차체 공정에서 판금 부품을 집어 정해진
 
 **KION·NavVis**
 
-현장 공간을 스캔해 창고 디지털 트윈을 구축하고 Omniverse·Mega·Isaac Sim으로 물류 로봇 개발.
+KION은 실제 창고를 스캔해 가상 창고를 만듭니다. Omniverse에서 공간을 구성하고 Mega와 Isaac Sim으로 창고에서 움직일 로봇을 개발합니다.
 
 **공개된 적용 단계.** 디지털 트윈 워크플로 공개.
 
@@ -410,7 +410,7 @@ Figure 02는 가동 중인 차체 공정에서 판금 부품을 집어 정해진
 
 **GXO·Agility**
 
-조지아 물류센터에서 Digit으로 토트를 옮김. 차세대 Digit 5에 IGX Thor와 Halos 적용 예정.
+GXO의 조지아 물류센터에서 Digit이 물류 상자를 옮깁니다. 차세대 Digit 5에는 IGX Thor와 Halos를 적용할 예정입니다.
 
 **공개된 적용 단계.** 현장 운영 공개 · 차세대 하드웨어는 계획.
 
@@ -435,7 +435,7 @@ Figure 02는 가동 중인 차체 공정에서 판금 부품을 집어 정해진
 
 **Amazon Robotics**
 
-디지털 트윈으로 개발한 다중 로봇 팔 Blue Jay를 사우스캐롤라이나 물류 시설에서 시험.
+여러 로봇 팔이 함께 일하는 Blue Jay를 디지털 트윈에서 개발했습니다. Amazon은 사우스캐롤라이나 물류 시설에서 이 시스템을 시험합니다.
 
 **공개된 적용 단계.** 현장 시험 후 운영 종료 · Amazon 후속 공지.
 
@@ -454,7 +454,7 @@ Amazon은 현장 시험 전에 장비 배치와 작업 흐름을 시뮬레이션
 
 **Foxconn**
 
-휴스턴 AI 인프라 생산 시설을 Omniverse로 설계·시뮬레이션.
+Foxconn은 휴스턴의 AI 인프라 생산 시설을 Omniverse에서 설계하고 시뮬레이션합니다.
 
 **공개된 적용 단계.** 공장 설계 워크플로 공개.
 
@@ -469,7 +469,7 @@ Amazon은 현장 시험 전에 장비 배치와 작업 흐름을 시뮬레이션
 
 **Foxconn·ABB Robotics**
 
-RobotStudio HyperReality로 정밀 금속 부품 조립을 가상 검증.
+Foxconn과 ABB는 RobotStudio HyperReality에서 정밀 금속 부품을 가상으로 조립해 봅니다.
 
 **공개된 적용 단계.** 초기 파일럿.
 
@@ -484,7 +484,7 @@ RobotStudio HyperReality로 정밀 금속 부품 조립을 가상 검증.
 
 **Foxconn·Skild AI**
 
-Blackwell 생산 라인의 정밀 조립을 위한 양팔 로봇과 범용 로봇 지능 결합.
+Foxconn은 Blackwell 생산 라인의 정밀 조립에 양팔 로봇을 쓰는 기술을 개발합니다. Skild AI의 범용 로봇 지능을 로봇에 연결합니다.
 
 **공개된 적용 단계.** 개발 협력 공개.
 
@@ -499,7 +499,7 @@ Blackwell 생산 라인의 정밀 조립을 위한 양팔 로봇과 범용 로�
 
 **TSMC**
 
-Omniverse로 팹 설계·건설을 검토하고 Isaac으로 피닉스 공장의 특정 작업용 로봇 개발.
+TSMC는 Omniverse에서 팹 설계와 건설을 검토합니다. 피닉스 공장에서 특정 작업을 맡을 로봇은 Isaac으로 개발합니다.
 
 **공개된 적용 단계.** 설계·로봇 개발 활용 공개.
 
@@ -514,7 +514,7 @@ Omniverse로 팹 설계·건설을 검토하고 Isaac으로 피닉스 공장의 
 
 **Wistron**
 
-Fort Worth에서 조립하는 시스템의 디지털 시험·검증에 NVIDIA AI와 Omniverse 활용.
+Wistron은 Fort Worth에서 조립하는 시스템을 디지털 환경에서 시험하고 검증합니다. 시험에 NVIDIA AI와 Omniverse를 활용합니다.
 
 **공개된 적용 단계.** 검증 워크플로 구축 공개.
 
@@ -529,7 +529,7 @@ Fort Worth에서 조립하는 시스템의 디지털 시험·검증에 NVIDIA AI
 
 **삼성전자·Lightwheel**
 
-조립 로봇의 케이블 취급을 학습시키기 위해 Newton 물리 엔진을 보정.
+로봇이 케이블을 다루려면 시뮬레이션에서도 케이블이 비슷하게 움직여야 합니다. 삼성과 Lightwheel은 이 동작에 맞춰 Newton을 보정합니다.
 
 **공개된 적용 단계.** 시뮬레이션 개발 공개.
 
@@ -544,7 +544,7 @@ Fort Worth에서 조립하는 시스템의 디지털 시험·검증에 NVIDIA AI
 
 **Caterpillar · 캐터필러**
 
-Jetson Thor 기반 Cat AI Assistant를 시연했으며 12월에는 Alpamayo 2 Edge로 건설 장비의 자율 작업 개발을 공개. Omniverse는 공장 배치 검증에 활용.
+Caterpillar는 Jetson Thor로 구동하는 작업 보조 기능을 시연했습니다. 12월에는 Alpamayo 2 Edge를 활용한 자율 장비 개발을 공개했습니다. 공장 배치 검증에는 Omniverse를 씁니다.
 
 **공개된 적용 단계.** 운전자 보조 시연 · 자율 작업 개발 · 미국 공장 디지털 트윈 파일럿.
 
@@ -561,7 +561,7 @@ Jetson Thor 기반 Cat AI Assistant를 시연했으며 12월에는 Alpamayo 2 Ed
 
 **Corning · 코닝 · Roboflow**
 
-광케이블 부품 검사에 Cosmos 생성 결함 데이터와 Jetson 현장 컴퓨팅 활용.
+Corning은 광케이블 부품에서 결함을 찾을 수 있도록 Cosmos로 결함 샘플을 만듭니다. 현장 검사에는 Jetson 컴퓨터를 씁니다.
 
 **공개된 적용 단계.** 통합 파트너 Roboflow는 이 검사 사례에서 오탐으로 불합격 처리한 건수가 95% 줄었다고 보고했다.
 
@@ -592,7 +592,7 @@ Jetson Thor 기반 Cat AI Assistant를 시연했으며 12월에는 Alpamayo 2 Ed
 
 **GrayMatter Robotics·Performance Composites**
 
-Isaac Sim·Isaac Lab·Newton을 통합한 플랫폼을 복합재 표면 마감 자동화에 활용.
+GrayMatter Robotics는 복합재 표면을 마감하는 작업을 자동화합니다. 로봇을 개발하는 플랫폼에는 Isaac Sim, Isaac Lab, Newton을 연결합니다.
 
 **공개된 적용 단계.** 플랫폼 통합·적용 작업 공개.
 
@@ -607,7 +607,7 @@ Isaac Sim·Isaac Lab·Newton을 통합한 플랫폼을 복합재 표면 마감 �
 
 **Schaeffler·Agility**
 
-Isaac Sim·Isaac Lab으로 행동을 학습·검증한 Digit을 사우스캐롤라이나 공장의 자재 이동에 활용.
+Digit이 사우스캐롤라이나 공장에서 자재를 옮깁니다. 공장에 배치할 동작은 Isaac Sim과 Isaac Lab에서 학습하고 검증했습니다.
 
 **공개된 적용 단계.** 현장 적용 공개.
 
@@ -626,7 +626,7 @@ Isaac Sim·Isaac Lab으로 행동을 학습·검증한 Digit을 사우스캐롤�
 
 **LG전자 · CLOiD**
 
-CLOiD의 조작·제조 작업에 현장 데이터, Cosmos, GR00T, 시뮬레이션 평가, Jetson AGX Thor 연결.
+LG는 CLOiD가 제조 현장에서 물체를 다루도록 개발하고 있습니다. 현장 데이터와 Cosmos, GR00T를 학습에 연결하고, 시뮬레이션 평가와 Jetson AGX Thor 실행으로 이어갑니다.
 
 **공개된 적용 단계.** 테네시 세탁기 공장 부품 취급·조립 시험.
 
@@ -663,7 +663,7 @@ CLOiD의 조작·제조 작업에 현장 데이터, Cosmos, GR00T, 시뮬레이�
 
 **Boston Dynamics · 보스턴 다이내믹스 · 현대차그룹**
 
-Atlas 개발에 Jetson Thor·Isaac Lab을 활용. 별도 로봇 훈련 시설에서 제조 작업 학습.
+Boston Dynamics는 Atlas를 Jetson Thor와 Isaac Lab으로 개발합니다. 별도로 마련한 훈련 시설에서는 제조 현장에서 할 작업을 연습합니다.
 
 **공개된 적용 단계.** 기술 통합 공개 · RMAC 1단계 개소.
 
@@ -679,7 +679,7 @@ Atlas 개발에 Jetson Thor·Isaac Lab을 활용. 별도 로봇 훈련 시설에
 
 **ABB Robotics**
 
-RobotStudio HyperReality에서 Omniverse의 물리 검증·합성 데이터와 가상 시운전 결합.
+설비를 설치하기 전에 로봇 동작을 시험합니다. ABB는 RobotStudio HyperReality의 가상 시운전에 Omniverse의 물리 검증과 합성 데이터를 연결합니다.
 
 **공개된 적용 단계.** 기술 공개 · 일부 조립 공정 파일럿.
 
@@ -695,7 +695,7 @@ RobotStudio HyperReality에서 Omniverse의 물리 검증·합성 데이터와 �
 
 **FANUC**
 
-Omniverse와 Isaac을 가상 시운전에 통합하고 OpenUSD 기반 로봇 모델로 공장 트윈 구성을 지원.
+FANUC은 Omniverse와 Isaac을 가상 시운전에 연결합니다. OpenUSD 로봇 모델을 제공해 가상 공장에 로봇을 배치할 수 있게 합니다.
 
 **공개된 적용 단계.** 통합 개발 공개.
 
@@ -710,7 +710,7 @@ Omniverse와 Isaac을 가상 시운전에 통합하고 OpenUSD 기반 로봇 모
 
 **Yaskawa**
 
-Omniverse와 Isaac을 가상 시운전에 결합해 로봇 애플리케이션과 생산 라인 검증.
+Yaskawa는 Omniverse와 Isaac에서 로봇 작업과 생산 라인을 가상으로 시험합니다.
 
 **공개된 적용 단계.** 통합 개발 공개.
 
@@ -725,7 +725,7 @@ Omniverse와 Isaac을 가상 시운전에 결합해 로봇 애플리케이션과
 
 **KUKA**
 
-Omniverse와 Isaac의 디지털 트윈으로 로봇 작업과 생산 라인을 가상 시운전.
+KUKA는 Omniverse와 Isaac으로 생산 라인의 디지털 트윈을 구성하고, 로봇 작업을 가상으로 시운전합니다.
 
 **공개된 적용 단계.** 통합 개발 공개.
 
@@ -740,7 +740,7 @@ Omniverse와 Isaac의 디지털 트윈으로 로봇 작업과 생산 라인을 �
 
 **Franka Robotics**
 
-GR00T 기반 시뮬레이션·학습·평가 흐름을 로봇 행동 개발에 적용.
+Franka는 새 로봇 동작을 개발하면서 GR00T 기반으로 시뮬레이션, 정책 학습, 평가를 이어갑니다.
 
 **공개된 적용 단계.** 기술 공개.
 
@@ -755,7 +755,7 @@ GR00T 기반 시뮬레이션·학습·평가 흐름을 로봇 행동 개발에 �
 
 **NEURA Robotics**
 
-GR00T 기반으로 새 로봇 동작을 개발하고 차세대 휴머노이드에 Jetson Thor 적용.
+NEURA는 GR00T로 로봇의 새 동작을 개발하고 차세대 휴머노이드에 Jetson Thor를 적용합니다.
 
 **공개된 적용 단계.** 로봇 공개 · 개발 활용.
 
@@ -770,7 +770,7 @@ GR00T 기반으로 새 로봇 동작을 개발하고 차세대 휴머노이드�
 
 **Humanoid**
 
-Jetson Thor를 통합하고 GR00T 기반으로 로봇 행동을 시뮬레이션·학습·검증.
+Humanoid는 Jetson Thor를 로봇에 통합합니다. 로봇 동작의 시뮬레이션, 학습, 검증에는 GR00T 기반 흐름을 씁니다.
 
 **공개된 적용 단계.** 하드웨어 통합과 학습 흐름 공개.
 
@@ -785,7 +785,7 @@ Jetson Thor를 통합하고 GR00T 기반으로 로봇 행동을 시뮬레이션�
 
 **AGIBOT**
 
-Genie Sim 3.0과 Isaac Sim 연동. 별도 GR00T N 모델 도입도 발표.
+AGIBOT은 Genie Sim 3.0을 Isaac Sim과 연결하고, GR00T N 모델 도입도 별도로 발표했습니다.
 
 **공개된 적용 단계.** 시뮬레이션 통합·모델 채택 발표.
 
@@ -801,7 +801,7 @@ Genie Sim 3.0과 Isaac Sim 연동. 별도 GR00T N 모델 도입도 발표.
 
 **Universal Robots·Skild AI**
 
-협동로봇에서 여러 산업 작업에 공통으로 쓰는 로봇 지능 개발.
+Universal Robots와 Skild AI는 여러 산업 작업에 공통으로 활용할 로봇 지능을 협동로봇에서 개발합니다.
 
 **공개된 적용 단계.** 협력 공개.
 
@@ -816,7 +816,7 @@ Genie Sim 3.0과 Isaac Sim 연동. 별도 GR00T N 모델 도입도 발표.
 
 **FieldAI**
 
-Cosmos로 데이터 생성, Isaac 시뮬레이션으로 범용 로봇 정책 검증.
+FieldAI는 Cosmos로 로봇 학습에 쓸 데이터를 만들고, Isaac 시뮬레이션에서 범용 로봇 정책을 검증합니다.
 
 **공개된 적용 단계.** 개발 흐름 공개.
 
@@ -831,7 +831,7 @@ Cosmos로 데이터 생성, Isaac 시뮬레이션으로 범용 로봇 정책 검
 
 **World Labs**
 
-생성형 월드 모델의 출력을 Isaac Sim에서 검증.
+World Labs의 월드 모델이 만든 공간을 Isaac Sim에 가져와 시뮬레이션에서 쓸 수 있는지 확인합니다.
 
 **공개된 적용 단계.** 시뮬레이션 검증 용도 공개.
 
@@ -854,7 +854,7 @@ Cosmos로 데이터 생성, Isaac 시뮬레이션으로 범용 로봇 정책 검
 
 **Walt Disney Imagineering · 디즈니**
 
-NVIDIA Warp 기반 Kamino를 Newton에 통합해 Olaf와 BDX Droids의 로봇 정책 훈련.
+Disney는 Olaf와 BDX Droids의 동작 정책을 훈련합니다. NVIDIA Warp 기반 Kamino를 Newton에 통합해 물리를 계산합니다.
 
 **공개된 적용 단계.** GTC 실물 로봇 시연 · 훈련 방식 공개.
 
@@ -878,7 +878,7 @@ Kamino는 Warp로 만든 GPU 가속 물리 시뮬레이터로 Newton에 통합�
 
 **PTC·FANUC America**
 
-Onshape CAD에서 OpenUSD로 변환해 Isaac Sim에서 로봇 설계를 검증하는 연결 개발.
+Onshape에서 그린 로봇을 OpenUSD로 옮겨 Isaac Sim에서 설계를 검증하는 연결을 개발합니다.
 
 **공개된 적용 단계.** 통합 워크플로 발표.
 
@@ -897,7 +897,7 @@ Onshape CAD에서 OpenUSD로 변환해 Isaac Sim에서 로봇 설계를 검증�
 
 **삼성전자**
 
-PhysicsNeMo로 소재 물성을 추정해 반도체 열·구조 해석에 쓰고 CUDA 라이브러리로 계산 가속.
+삼성은 PhysicsNeMo가 추정한 소재 물성을 반도체의 열·구조 해석에 사용합니다. 계산에는 CUDA 라이브러리를 활용합니다.
 
 **공개된 적용 단계.** 공동 연구·특정 벤치마크 공개.
 
@@ -912,7 +912,7 @@ PhysicsNeMo로 소재 물성을 추정해 반도체 열·구조 해석에 쓰고
 
 **Honda**
 
-Grace Blackwell에서 Synopsys Ansys Fluent로 차량 공력 해석 가속.
+Honda는 Synopsys Ansys Fluent로 차량 주변의 공기 흐름을 해석합니다. Grace Blackwell에서 계산을 가속합니다.
 
 **공개된 적용 단계.** 개발 워크플로 적용 · NVIDIA 공개 비교 결과.
 
@@ -927,7 +927,7 @@ Grace Blackwell에서 Synopsys Ansys Fluent로 차량 공력 해석 가속.
 
 **Rivian·Dassault Systèmes**
 
-NVIDIA 가속 인프라 위 SIMULIA Abaqus와 PowerFlow로 차량 시뮬레이션.
+Rivian은 NVIDIA 가속 인프라에서 SIMULIA Abaqus와 PowerFlow를 실행해 차량을 시뮬레이션합니다.
 
 **공개된 적용 단계.** 엔지니어링 적용 공개.
 
@@ -942,7 +942,7 @@ NVIDIA 가속 인프라 위 SIMULIA Abaqus와 PowerFlow로 차량 시뮬레이�
 
 **Ansys**
 
-Fluent에 NVIDIA Omniverse Blueprint를 적용해 가속 유체 해석을 시각화·검토하는 워크플로 개발.
+Fluent의 유체 계산 결과를 가상 풍동에서 볼 수 있도록 합니다. Ansys는 NVIDIA Omniverse Blueprint로 시각화와 검토를 연결합니다.
 
 **공개된 적용 단계.** 기술 통합과 유체 해석 사례 공개.
 
@@ -957,7 +957,7 @@ Fluent에 NVIDIA Omniverse Blueprint를 적용해 가속 유체 해석을 시각
 
 **Cadence·Ascendance**
 
-NVIDIA GPU에서 Cadence Fidelity를 사용해 하이브리드 전기 추진과 수직 이착륙의 공력 특성을 검토.
+Ascendance는 하이브리드 전기 추진과 수직 이착륙 때 공기가 어떻게 흐르는지 검토합니다. NVIDIA GPU에서 Cadence Fidelity를 실행합니다.
 
 **공개된 적용 단계.** 엔지니어링 적용 공개.
 
@@ -972,7 +972,7 @@ NVIDIA GPU에서 Cadence Fidelity를 사용해 하이브리드 전기 추진과 
 
 **GE HealthCare**
 
-자율 X선 및 초음파 연구에 Isaac for Healthcare·Cosmos·Omniverse와 Jetson 계열 플랫폼 활용 계획.
+GE HealthCare는 자율 X선과 초음파를 연구합니다. Isaac for Healthcare, Cosmos, Omniverse와 Jetson 계열 플랫폼을 활용할 계획입니다.
 
 **공개된 적용 단계.** 개발 협력 발표.
 
@@ -987,7 +987,7 @@ NVIDIA GPU에서 Cadence Fidelity를 사용해 하이브리드 전기 추진과 
 
 **Medtronic**
 
-GI Genius의 AI Access 개발 환경에 Holoscan·IGX를 도입해 외부 개발자의 의료 AI 개발 지원.
+Medtronic은 외부 개발자가 GI Genius용 의료 AI를 개발할 수 있도록 AI Access 운영 환경에 Holoscan과 IGX를 도입합니다.
 
 **공개된 적용 단계.** 플랫폼 도입 발표 · 2023년 선행 사례.
 
@@ -1002,7 +1002,7 @@ GI Genius의 AI Access 개발 환경에 Holoscan·IGX를 도입해 외부 개발
 
 **Applied Materials**
 
-물리 기반 소재 시뮬레이터 Ginestra에서 CUDA-X로 계산 가속.
+Applied Materials는 소재의 물리 동작을 계산하는 Ginestra를 CUDA-X로 가속합니다.
 
 **공개된 적용 단계.** 엔지니어링 적용 공개 · CPU 대비 최대 10배는 NVIDIA 발표의 비교값.
 
@@ -1017,7 +1017,7 @@ GI Genius의 AI Access 개발 환경에 Holoscan·IGX를 도입해 외부 개발
 
 **XRlabs·Lenox Hill Hospital**
 
-Holoscan과 IGX Thor로 수술 영상·위치 정보를 합성하고 기구 추적과 오버레이 표시.
+수술 영상과 위치 정보를 맞춰 기구의 위치를 화면에 표시합니다. XrLabs는 영상 처리와 추적에 Holoscan과 IGX Thor를 사용합니다.
 
 **공개된 적용 단계.** 초기 인체 적용 사례 공개.
 
@@ -1032,7 +1032,7 @@ Holoscan과 IGX Thor로 수술 영상·위치 정보를 합성하고 기구 추�
 
 **Rovex**
 
-Jetson AGX Orin을 구동 컴퓨팅에 사용하고 Isaac Sim으로 병원 운반 시나리오와 합성 데이터 준비.
+Rovex는 병원 운반 로봇의 컴퓨터로 Jetson AGX Orin을 씁니다. Isaac Sim에서는 운반 상황과 합성 데이터를 준비합니다.
 
 **공개된 적용 단계.** 개발·시험 흐름 공개.
 
@@ -1051,7 +1051,7 @@ Jetson AGX Orin을 구동 컴퓨팅에 사용하고 Isaac Sim으로 병원 운�
 
 **Aigen**
 
-태양광 기반 Element 제초 로봇에 Jetson Orin NX를 탑재. 현장 기록과 Cosmos를 결합해 학습 데이터 생성.
+태양광으로 움직이는 Element가 밭에서 잡초를 제거합니다. Aigen은 Jetson Orin NX를 탑재하고, 현장 기록과 Cosmos로 학습 데이터를 만듭니다.
 
 **공개된 적용 단계.** 제품 적용과 데이터 개발 흐름 공개.
 
@@ -1066,7 +1066,7 @@ Jetson AGX Orin을 구동 컴퓨팅에 사용하고 Isaac Sim으로 병원 운�
 
 **Bonsai Robotics**
 
-Cosmos와 가속 컴퓨팅으로 가상 지형과 특수 조건을 구성해 자율 농기계 시험.
+Bonsai Robotics는 자율 농기계를 시험할 수 있도록 가상 지형과 특수 조건을 만듭니다. 이 과정에 Cosmos와 가속 컴퓨팅을 씁니다.
 
 **공개된 적용 단계.** 시뮬레이션 활용 공개.
 
@@ -1081,7 +1081,7 @@ Cosmos와 가속 컴퓨팅으로 가상 지형과 특수 조건을 구성해 자
 
 **Burro**
 
-17개국에 배치된 800대 이상의 로봇에서 얻는 현장 데이터와 Isaac Sim을 이용해 운반·견인 기능 평가.
+Burro는 17개국에 배치한 로봇 800대 이상에서 현장 데이터를 얻습니다. 이 기록과 Isaac Sim으로 운반·견인 기능을 평가합니다.
 
 **공개된 적용 단계.** 현장 배치와 개발 환경 공개.
 
@@ -1096,7 +1096,7 @@ Cosmos와 가속 컴퓨팅으로 가상 지형과 특수 조건을 구성해 자
 
 **Bedrock Robotics**
 
-Jetson에서 기계학습 모델을 실행하는 자율 굴착기를 네바다·텍사스 상업 건설 현장에 배치.
+Bedrock의 자율 굴착기가 네바다와 텍사스 상업 건설 현장에서 작업합니다. 기계학습 모델은 장비의 Jetson에서 실행합니다.
 
 **공개된 적용 단계.** 현장 배치 사례 · 기업 공개.
 

@@ -1,6 +1,6 @@
 # 피지컬 AI 실습용 NVIDIA Linux 환경 준비하기
 
-Isaac Sim을 설치하기 전에 Ubuntu 24.04 기반 RTX 워크스테이션이나 서버를 점검합니다. Mac을 쓰고 있다면 SSH로 Linux GPU 머신에 접속해서 GPU 명령을 실행하세요. [작업대 실습의 저장된 데이터](../labs/workbench-capstone.md)는 CPU에서도 검사할 수 있습니다.
+Isaac Sim을 설치하기 전에 Linux 터미널에서 `nvidia-smi`를 실행해 GPU 이름이 뜨는지 확인하세요. 이 실습은 Ubuntu 24.04 기반 RTX 워크스테이션 또는 서버에서 진행합니다. Mac을 쓰고 있다면 SSH로 Linux GPU 머신에 접속한 뒤 명령을 입력하세요. [작업대 실습의 저장된 데이터](../labs/workbench-capstone.md)는 CPU에서도 검사할 수 있습니다.
 
 ## 머신과 드라이버 확인하기
 
