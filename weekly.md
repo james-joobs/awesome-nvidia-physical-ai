@@ -1,504 +1,649 @@
 # NVIDIA Physical AI 연구 수집 결과
 
-확인 시각 2026-12-04 22:26 KST · 새로 발견하거나 변경된 항목 23건
+확인 시각 2026-12-11 13:24 KST · 새로 발견하거나 변경된 항목 81건
 
 아래 항목은 검토 후보입니다. 항목 날짜는 원문의 발표·수정 또는 Papers 등록 시각이며, 최초 발견일과는 구분합니다. 날짜가 없는 목록은 날짜 미제공으로 표시합니다. 코드·모델·데이터셋의 실제 공개 여부와 이용 조건은 각 원문에서 확인합니다.
 
 ## 최근 7일에 발견한 후보
 
+- [nvidia/Nemotron-3.5-Parse](https://huggingface.co/nvidia/Nemotron-3.5-Parse) · 2026-12-11 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 openmdw-1.1
+- [nvidia-isaac/leapp · runtime-v0.1.0](https://github.com/nvidia-isaac/leapp/releases/tag/runtime-v0.1.0) · 2026-12-11 · 릴리스
+- [nvidia/form-hoi](https://huggingface.co/datasets/nvidia/form-hoi) · 2026-12-11 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/simready-assets](https://huggingface.co/datasets/nvidia/simready-assets) · 2026-12-11 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Alpamayo-R1-10B](https://huggingface.co/nvidia/Alpamayo-R1-10B) · 2026-12-11 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 openmdw-1.1
+- [VAGA: Towards Scalable Subtask Supervision for Robot Foundation Models](https://arxiv.org/abs/2612.13611) · 2026-12-11 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Code as Pixels: Language Model Programs for Better Image Diffusion](https://arxiv.org/abs/2612.17346) · 2026-12-11 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [MobileRUA: An Agent Framework for Household Mobile Manipulation](https://arxiv.org/abs/2612.14377) · 2026-12-11 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [4K4World: Photorealistic Feed-Forward 3D Gaussian Splatting at 4K Resolution](https://arxiv.org/abs/2612.01299) · 2026-12-11 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [FORM-HOI: A Large-Scale 4D Dataset and Markerless Pipeline for Human-Object Interactions](https://arxiv.org/abs/2612.15683) · 2026-12-11 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [nvidia/Alpamayo-1.5-10B](https://huggingface.co/nvidia/Alpamayo-1.5-10B) · 2026-12-10 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 openmdw-1.1
+- [nvidia-isaac/leapp · v0.9.0](https://github.com/nvidia-isaac/leapp/releases/tag/v0.9.0) · 2026-12-10 · 릴리스
+- [nvidia/simready-central-library](https://huggingface.co/datasets/nvidia/simready-central-library) · 2026-12-10 · 접근 절차 필요 · 모델/데이터 카드 라이선스 apache-2.0
+- [nvidia/isaacsim-assets](https://huggingface.co/datasets/nvidia/isaacsim-assets) · 2026-12-10 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 미확인
+- [Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation](https://arxiv.org/abs/2612.17206) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent](https://arxiv.org/abs/2612.17172) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Genius-Holo: Unified Robot Learning with Semantic World Prediction](https://arxiv.org/abs/2612.15208) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Real-Time VLAs with World Model Foresight](https://arxiv.org/abs/2612.17132) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Boosting Driving World Models with LiDAR Supervision](https://arxiv.org/abs/2612.17126) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [nvidia/PhysicalAI-Autonomous-Vehicles-Halos-Scenario-Transfer](https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles-Halos-Scenario-Transfer) · 2026-12-10 · 접근 절차 필요 · 모델/데이터 카드 라이선스 other
+- [From My Robot to Yours: Turning Local Experience into Transferable Robot Skills](https://arxiv.org/abs/2612.17072) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DriveVerse: Agentic Driving World Modeling for Generation, Simulation and Evaluation](https://arxiv.org/abs/2612.17071) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [nvidia/Halos-Safety-Reasoner](https://huggingface.co/nvidia/Halos-Safety-Reasoner) · 2026-12-10 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 openmdw-1.1
+- [Diagnose Before You Distill: Few-Step World-Action Models Without Training](https://arxiv.org/abs/2612.17052) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [newton-physics/newton · v1.9.0](https://github.com/newton-physics/newton/releases/tag/v1.9.0) · 2026-12-10 · 릴리스
+- [HoloBrain-0.5 Technical Report](https://arxiv.org/abs/2611.34449) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DoS-VLA: Distilling Optimized Safety Policies into Vision-Language-Action Models](https://arxiv.org/abs/2612.17024) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Unlocking 3D in Video DiTs: Camera Adapters with SfM Supervision](https://arxiv.org/abs/2612.16999) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PersistentMem: Continual 3D Memory for Long-Horizon Video World Models](https://arxiv.org/abs/2612.16990) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DiffGR00T: Execution-Aware Differentiable Training for Humanoid Whole-Body Vision-Language-Action Models](https://arxiv.org/abs/2611.32665) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Think Like Doctor Strange: Marginalizing over Imagined Futures in Latent World-Action Models](https://arxiv.org/abs/2612.16972) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [MoG: Exploring Efficient 3D Gaussian Splatting with Mixture of Gaussians via Dynamic Routing](https://arxiv.org/abs/2612.16948) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos](https://arxiv.org/abs/2612.16918) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SculptGS: Sculpting Gaussian Scene Edits into Refined Meshes](https://arxiv.org/abs/2612.16913) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Worlds at Anchor: Consistent Multi-Agent World Generation with 3D Anchors](https://arxiv.org/abs/2612.09618) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SpaVLA: From Explicit 3D Spatial Understanding to Robotic Manipulation](https://arxiv.org/abs/2612.11628) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Language2Drive: Do Vision-Language-Action Models Really Follow the Instructions in Autonomous Driving?](https://arxiv.org/abs/2610.16634) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Learn, Then Edit: LLM-Agent Weight-Space Programming for Continual VLA Learning](https://arxiv.org/abs/2612.16706) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Lifting 2D Stylizers to 3D: Plug-and-Play Style Transfer for Gaussian Splatting](https://arxiv.org/abs/2612.16687) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PhAIL: Real-Robot Policy Benchmarking from First Principles](https://arxiv.org/abs/2612.16633) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [EXSM: A Compiled Physical Self-Model Framework for Embodied Foundation Models](https://arxiv.org/abs/2612.14455) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [REUSE: REgrasping for USE in Task-Conditioned In-Hand Manipulation](https://arxiv.org/abs/2612.16579) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Topo-GS: Continuous Rendering of 3D Projections with Neighborhood-Fitted Gaussians](https://arxiv.org/abs/2605.17011) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [ResWAM: Causal Tracing and Restoring of Action Errors in Adversarial World Action Models](https://arxiv.org/abs/2612.16481) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Brain-VPA: A Unified Eight-Part Cortico-Cerebellar Architecture for Multi-Rate Embodied Control](https://arxiv.org/abs/2612.16461) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [FocalRoute: Where to Focus, What to Preserve for Visual Token Compression in Vision-Language-Action Models](https://arxiv.org/abs/2612.16444) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [GeoRefiner: Geometry-Conditioned Plug-and-Play Action Refinement for Vision-Language-Action Models](https://arxiv.org/abs/2612.16438) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SeGo-WAM: Does Action Need Appearance? Semantics and Geometry Suffice](https://arxiv.org/abs/2611.35609) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [WorldWithin: Native 3D Scene Generation in World Space with Video Diffusion Priors](https://arxiv.org/abs/2612.16406) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Vfly: Learning Visual Dynamics for Drone Flight](https://arxiv.org/abs/2612.16377) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation](https://arxiv.org/abs/2612.14607) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [$\\mathrm\{M\}^\{2\}$-WAM: Efficient Hierarchical Memory Across Modalities and Timescales for World-Action Models](https://arxiv.org/abs/2611.33710) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Lend Me Your Hands: Exploring Egocentric-Only Pretraining of World Action Models](https://arxiv.org/abs/2612.15069) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [When Does a Small VLA Pay Off? A Controlled Study of SmolVLA, Diffusion Policy and ACT on PushT and ALOHA](https://arxiv.org/abs/2612.05650) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SAVER: Leveraging Successful Demonstrations for Anomaly Diagnosis and Factor-Guided VLA Execution Recovery](https://arxiv.org/abs/2612.16278) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Calibrating World Action Models: From Adaptive System 2 Takeover to Self-Evolution](https://arxiv.org/abs/2611.30188) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [GeoAlign-WAM: A 4D World Action Model for Generalizable and Robust Robot Manipulation Using Video Foundation Prior](https://arxiv.org/abs/2612.16256) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Sight-RLT: Control-Oriented RL Tokens from Vision-Language-Action Models](https://arxiv.org/abs/2612.07033) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [RMR-VLA: Recurrent Memory Reasoning for Vision-Language-Action Models](https://arxiv.org/abs/2611.30145) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Embodied AI with Foundation Models for Mobile Service Robots: A Systematic Review](https://arxiv.org/abs/2505.20503) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Splat2View: Learning Viewpoint Utility Fields for 3D Gaussian Splatting](https://arxiv.org/abs/2612.16209) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Visual State-Attention Stagnation for Detecting and Escaping VLA Failures](https://arxiv.org/abs/2612.16143) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [How Far Next: Interaction-Guided Adaptive Action Chunking for Vision-Language-Action Policies](https://arxiv.org/abs/2612.16123) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [C$^3$ache: Accelerating World Action Models with Cross Inference Chunk Cache](https://arxiv.org/abs/2606.08962) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Open-Vocabulary and Referring Segmentation for 3D Gaussians Using 2D Detectors](https://arxiv.org/abs/2606.30638) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Rehearse in 3D, Render in 2D: Physically Consistent and Editable Robot World Models](https://arxiv.org/abs/2611.34288) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Edge-Expert VLA: Efficient Multi-View Integration for Vision-Language-Action Models](https://arxiv.org/abs/2612.15996) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [ActPrune: Action-Grounded Visual Token Pruning for Efficient Vision-Language-Action Models](https://arxiv.org/abs/2611.08827) · 2026-12-10 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [GeoFix: Repairing Sparse-View 3DGS Renders with Multi-View Geometric Diffusion](https://arxiv.org/abs/2612.08438) · 2026-12-10 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Behavioral Hijacking of World Models](https://arxiv.org/abs/2612.04135) · 2026-12-10 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Edit the Shoot, Not the Shot: Aesthetic Portrait Reshooting with Video Action Simulators](https://arxiv.org/abs/2611.37825) · 2026-12-10 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Metric-VLA: Closing the Loop Between 3D Object Pose and Action](https://arxiv.org/abs/2611.37830) · 2026-12-10 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Self-Supervised Camera-Controllable World Models with Latent Transform Attention](https://arxiv.org/abs/2612.15909) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Showing Its Hand: Gradient Inversion Attacks Against Vision-Language-Action Models](https://arxiv.org/abs/2612.15873) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [FoosBench: A Real-Robot Adversarial Benchmark](https://arxiv.org/abs/2612.15836) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [UDH: Uncertainty-driven Depth Hypotheses for Sparse-View Gaussian Splatting](https://arxiv.org/abs/2612.15805) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Breaking Lock-In: Preserving Steerability under Low-Data VLA Post-Training](https://arxiv.org/abs/2604.23121) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [From Single-Stage to Long-Horizon: Completion-Aware VLAs for Sequential Manipulation](https://arxiv.org/abs/2509.14138) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Agentic-Teacher: An Agentic Data Engine for Failure-Driven VLA Post-Training](https://arxiv.org/abs/2611.17394) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SONIC: Supersizing motion tracking for natural humanoid whole-body control](https://github.com/NVlabs/GR00T-WholeBodyControl) · 2025-11-11 · NVIDIA 연구실 공식 목록 · 코드·가중치 이용 조건은 별도 확인
+- [State of the Art in Grid-Free Monte Carlo Methods for Partial Differential Equations](https://github.com/nv-tlabs/wosx) · 날짜 미제공 · NVIDIA 연구실 공식 목록 · 코드·가중치 이용 조건은 별도 확인
+- [NVIDIA/ncore · v19.9.4](https://github.com/NVIDIA/ncore/releases/tag/v19.9.4) · 2026-12-10 · 릴리스
+- [NVlabs/alpasim · v2026.12](https://github.com/NVlabs/alpasim/releases/tag/v2026.12) · 2026-12-10 · 릴리스
+- [NVIDIA-NeMo/DataDesigner · v1.2.0](https://github.com/NVIDIA-NeMo/DataDesigner/releases/tag/v1.2.0) · 2026-12-10 · 릴리스
+- [nvidia/EgoHand-v2-EA](https://huggingface.co/nvidia/EgoHand-v2-EA) · 2026-12-10 · 접근 절차 필요 · 모델/데이터 카드 라이선스 other
+- [isaac-sim/IsaacAutomator · v5.0.0](https://github.com/isaac-sim/IsaacAutomator/releases/tag/v5.0.0) · 2026-12-10 · 릴리스
+- [nvidia/MiniMax-H3-NVFP4](https://huggingface.co/nvidia/MiniMax-H3-NVFP4) · 2026-12-10 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations](https://arxiv.org/abs/2612.13810) · 2026-12-10 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [MaskWM: Object-Centric World Modeling via Mask-Derived Geometry](https://arxiv.org/abs/2612.07627) · 2026-12-10 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work](https://arxiv.org/abs/2612.15352) · 2026-12-10 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [RobotDLSS: Sim-to-Real Rendering from Reference Images](https://arxiv.org/abs/2612.14021) · 2026-12-10 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents](https://arxiv.org/abs/2612.00978) · 2026-12-10 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [nvidia/Nemotron-Labs-Agent-Context-Aware-Rerank-4B](https://huggingface.co/nvidia/Nemotron-Labs-Agent-Context-Aware-Rerank-4B) · 2026-12-09 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-nc-4.0
+- [Conformal Uncertainty Calibration for 3D Gaussian Splatting](https://arxiv.org/abs/2612.15426) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [When and What to Prune? Stage-Aware Visual Token Pruning for Efficient VLA](https://arxiv.org/abs/2610.05273) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [nvidia/isaaclab-docs-assets](https://huggingface.co/datasets/nvidia/isaaclab-docs-assets) · 2026-12-09 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 bsd-3-clause
+- [Efficient Real-World RL Post-Training in OOD Environments](https://arxiv.org/abs/2612.15351) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Steer-S1: Scaling World-Action Models via Steerability Pretraining](https://arxiv.org/abs/2612.15277) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [GRACE-VLA: Geometry-Guided Rapid and Adaptive Contact-Aware Execution for Flow-Matching Vision-Language-Action Models](https://arxiv.org/abs/2612.06802) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [GeoAuto: Output-Level Geometry Supervision for Driving VLAs](https://arxiv.org/abs/2612.15210) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding](https://arxiv.org/abs/2612.15199) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Atom-0.5: Continual Pretraining of World Action Models from Human Egocentric and Robot Data](https://arxiv.org/abs/2612.15177) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [ContactFlow: A video action conditioning that transfers across embodiments](https://arxiv.org/abs/2607.26579) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Chord: Unifying Gaussian Splat and Point Cloud Pretraining via Semantics and Instance Grouping](https://arxiv.org/abs/2612.15166) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Pisco Sour: Blending Distillation and Demonstrations for End-to-End Driving](https://arxiv.org/abs/2611.37909) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics](https://arxiv.org/abs/2612.13120) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [MT-RWM: A Multi-Terrain Robotic World Model for Sample-Efficient Training of Quadrupedal Locomotion Policies](https://arxiv.org/abs/2612.14899) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PRESAGE: Predictive RErouting for Safe Action GEneration](https://arxiv.org/abs/2612.14886) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DAGR-WAM: Delayed Action-Gradient Release for World Action Models](https://arxiv.org/abs/2612.14879) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [isaac-sim/IsaacAutomator · v5.0.0-beta1](https://github.com/isaac-sim/IsaacAutomator/releases/tag/v5.0.0-beta1) · 2026-12-09 · 프리릴리스
+- [PhotoKoopman-ODE: Photometrically Calibrated Dual-Scale 3D Gaussian World Models for Causal Future Forecasting](https://arxiv.org/abs/2612.08790) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [FairACT: Evaluating Demographic Fairness in Vision-Language-Action Models](https://arxiv.org/abs/2612.14847) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PAD-WAM: Predict As Needed in World Action Model](https://arxiv.org/abs/2612.14844) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DUO: Detailing Unknown Objects via Active Mapping on Online Semantic Gaussian Splatting](https://arxiv.org/abs/2612.14840) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [FlashRUA: Slow-Early, Fast-Late Robot-Use Agents via Amortized Action Queues and Quick Preemption](https://arxiv.org/abs/2612.13580) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Sample&amp;Fuse: Enhancing Feed-Forward 3D Gaussian Splatting Renders with Per-Ray Depth Distributions](https://arxiv.org/abs/2612.13496) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [FlashVLA: Wiener-Gated Asynchronous Event-VLA for High-Speed, Extreme Low-Light, and 3D Dynamic Manipulation](https://arxiv.org/abs/2612.14717) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Loss Goes Down, the Robot Picks the Wrong Bowl: Embodied Priors Make Coding Agents Lifelong Robot Learners](https://arxiv.org/abs/2612.14682) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [RoboVerify: A Self-Verification Framework for Agentic Robotics](https://arxiv.org/abs/2611.40769) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PIGS: Sparse-View Urban Asset Mining with Pretrained Geometry and Promptable Segmentation](https://arxiv.org/abs/2612.14645) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Selectable Headroom: How Much Best-of-N Can Gain in World Action Models and Where to Find It](https://arxiv.org/abs/2610.37196) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Triangulation-Guided and Adaptive Matching for 3DGS Surface Reconstruction](https://arxiv.org/abs/2612.08286) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [GeoAct: Explicit Geometric Action Decoding for Vision-Language-Action Models](https://arxiv.org/abs/2612.14599) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Spaghetti Splatting: Differentiating Curvilinear Dirac Masses via Convolution](https://arxiv.org/abs/2611.12716) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [STLoD-GS: Spatio-Temporal Level-of-Detail 4D Gaussian Splatting via On-Demand Test-Time Densification](https://arxiv.org/abs/2612.03230) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Exploring Visual Representations for World-Action Models](https://arxiv.org/abs/2612.12528) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SelfWAM: A Self-Grounded Unified World Action Model for Fast Robot Control](https://arxiv.org/abs/2608.00725) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [InteractVLA: Self-Improving Autonomous Driving through Imagined Interaction](https://arxiv.org/abs/2612.14504) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SteerTrace: Tracing How Target Attacks Steer World Action Models](https://arxiv.org/abs/2611.25719) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DerainSplat: Feed-Forward Clean 3D Gaussian Splatting from Sparse Rainy Views](https://arxiv.org/abs/2608.02191) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Hybrid Episodic-Recurrent Memory-Augmented Vision-Language-Action Models for Long-Horizon Manipulation](https://arxiv.org/abs/2612.14495) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [ViewLA: Recovering Frozen VLA Performance through Active Camera Control](https://arxiv.org/abs/2612.14488) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [World-to-Wrist: Task-Conditioned Future Wrist Modeling for Fine-Grained Robot Manipulation](https://arxiv.org/abs/2608.05369) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [EdgeWAM: An Efficient One-Step World Action Model for Low-Cost Edge Device Manipulation](https://arxiv.org/abs/2612.08581) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Dynamics-Supervised Continuous Action Learning](https://arxiv.org/abs/2612.14443) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [BoschDreams-7V: Controllable Surround-View Video World Model for Long-Horizon Autonomous Driving](https://arxiv.org/abs/2611.36334) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Physical-Action Distillation: Learning VLA Policies from Heterogeneous Black-Box Teachers](https://arxiv.org/abs/2612.14407) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [RoboMemo: Semantic-Guided Online Memory for Long-Horizon Vision-Language-Action Policies](https://arxiv.org/abs/2612.14388) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [GaMO: Geometry-aware Multi-view Diffusion Outpainting for Sparse-View 3D Reconstruction](https://arxiv.org/abs/2512.25073) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Bind-and-Reconstruct Post-Training for VLA In-Context Learning](https://arxiv.org/abs/2612.14355) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PCGS: Photometrically constrained Gaussian splatting for sparse-view asteroid shape reconstruction](https://arxiv.org/abs/2611.39885) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SEES: A Self-Evolving Embodied System via Failure-Guided VLA Policy Adaptation](https://arxiv.org/abs/2609.32698) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [RayWrist: Geometry-Guided Wrist-Token Completion for Frozen Vision-Language-Action Models](https://arxiv.org/abs/2612.14342) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [What Memory Do World Models Need?](https://arxiv.org/abs/2612.13504) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PREM: Prediction-Regulated Recurrent Memory for Robot Manipulation](https://arxiv.org/abs/2611.00634) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back](https://arxiv.org/abs/2612.14234) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PUG: Prior-Guided Anisotropy for Expressive 3D Gaussian Human Avatars](https://arxiv.org/abs/2612.14184) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Gaia-VLA: A Geometric Spatial-Adaptive Vision-Language-Action Model](https://arxiv.org/abs/2612.14139) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Meshless Domain Randomization of 3D Gaussian Splatting for Insect Specimen Datasets](https://arxiv.org/abs/2607.22890) · 2026-12-09 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [A Simple World Action Model](https://arxiv.org/abs/2612.07966) · 2026-12-09 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments](https://arxiv.org/abs/2612.11416) · 2026-12-09 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [GPS-VLA: Grounded Perceptual and Symbolic Memory for Vision-Language-Action Models](https://arxiv.org/abs/2612.14078) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Locking and Unlocking Modules: Contextual Inference From Motor Learning for Adaptive Agents](https://arxiv.org/abs/2612.14069) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [RoboCodeVerse: Scaling Sim-Verified Articulated Assets as Code for Robot Manipulation](https://arxiv.org/abs/2612.10470) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [X-Splat: Geometry-Constrained Gaussian Splatting for 3D CBCT Generation from a Single Panoramic X-Ray](https://arxiv.org/abs/2607.02099) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Asking Only When Necessary: Selective Human Intervention for Lab-Protocol-Aware VLA Adaptation](https://arxiv.org/abs/2612.14004) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Ranking Is Not Deciding: Anytime Regret Guarantees for Robot Policy Deployment](https://arxiv.org/abs/2612.13815) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [C-WARP: Confidence-Aware World-Action-Reward Prediction for Long-Range Visual Servoing on Nonholonomic Robots](https://arxiv.org/abs/2612.13812) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [2D Gaussian Splatting for Semantic Segmentation via Discrete-to-Continuous Representation toward Boundary-Preserving Feature Upsampling](https://arxiv.org/abs/2612.13794) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [ABot-World-0.5: Reliable Physical Intelligence via Scaling](https://arxiv.org/abs/2612.05986) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [isaac-sim/IsaacAutomator · v4.7.0](https://github.com/isaac-sim/IsaacAutomator/releases/tag/v4.7.0) · 2026-12-09 · 릴리스
+- [nvidia/SPEED-Bench](https://huggingface.co/datasets/nvidia/SPEED-Bench) · 2026-12-09 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-3.5-Rerank-8B-NVFP4](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-NVFP4) · 2026-12-09 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-3.5-Rerank-8B-BF16](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16) · 2026-12-09 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-3.5-Rerank-1B-NVFP4](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-NVFP4) · 2026-12-09 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-3.5-Rerank-1B-BF16](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16) · 2026-12-09 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-3.5-Embed-8B-NVFP4](https://huggingface.co/nvidia/Nemotron-3.5-Embed-8B-NVFP4) · 2026-12-09 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-3.5-Embed-8B-BF16](https://huggingface.co/nvidia/Nemotron-3.5-Embed-8B-BF16) · 2026-12-09 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-3.5-Embed-1B-NVFP4](https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-NVFP4) · 2026-12-09 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-3.5-Embed-1B-BF16](https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-BF16) · 2026-12-09 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-3-Embed-8B-BF16](https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16) · 2026-12-09 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-3-Embed-1B-BF16](https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16) · 2026-12-09 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-3-Embed-1B-NVFP4](https://huggingface.co/nvidia/Nemotron-3-Embed-1B-NVFP4) · 2026-12-09 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/PhysicalAI-Autonomous-Vehicles](https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles) · 2026-12-09 · 접근 절차 필요 · 모델/데이터 카드 라이선스 other
+- [ReViSE: From Expert Intervention to Corrective Visual Supervision for Iterative Policy Improvement](https://arxiv.org/abs/2612.01887) · 2026-12-09 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [LiteVA: A Compact Task-Conditioned Vision-Action Policy for Real-Time Industrial Manipulation](https://arxiv.org/abs/2612.07734) · 2026-12-09 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data](https://arxiv.org/abs/2612.09718) · 2026-12-09 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [A Survey of Expectation-Maximization Methods for Policy Optimization in Deep Reinforcement Learning](https://arxiv.org/abs/2612.11873) · 2026-12-09 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](https://arxiv.org/abs/2612.13675) · 2026-12-09 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [ReDexT: Training Diversity Improves Residual Policy Generalization for Dexterous Retargeting](https://arxiv.org/abs/2612.02194) · 2026-12-09 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [nvidia/Nemotron-SFT-SWE-v2](https://huggingface.co/datasets/nvidia/Nemotron-SFT-SWE-v2) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['cc-by-4.0', 'apache-2.0', 'mit', 'bsd-3-clause', 'bsd-2-clause'\]
+- [nvidia/Nemotron-SFT-SWE-v3](https://huggingface.co/datasets/nvidia/Nemotron-SFT-SWE-v3) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['cc-by-4.0', 'apache-2.0', 'mit', 'bsd-3-clause', 'bsd-2-clause'\]
+- [nvidia/Nemotron-SFT-Safety-v2](https://huggingface.co/datasets/nvidia/Nemotron-SFT-Safety-v2) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['cc-by-4.0', 'apache-2.0', 'mit'\]
+- [nvidia/Nemotron-SFT-Multilingual-v2](https://huggingface.co/datasets/nvidia/Nemotron-SFT-Multilingual-v2) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['cc-by-4.0', 'cc-by-sa-4.0'\]
+- [nvidia/Nemotron-SFT-Math-v4](https://huggingface.co/datasets/nvidia/Nemotron-SFT-Math-v4) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['cc-by-4.0', 'cc-by-sa-4.0'\]
+- [nvidia/Nemotron-SFT-Instruction-Following-Chat-v3](https://huggingface.co/datasets/nvidia/Nemotron-SFT-Instruction-Following-Chat-v3) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['odc-by', 'cc-by-4.0', 'apache-2.0', 'other'\]
+- [nvidia/Nemotron-SFT-CUDA-v1](https://huggingface.co/datasets/nvidia/Nemotron-SFT-CUDA-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['cc-by-4.0'\]
+- [nvidia/Nemotron-SFT-ARC-AGI-v1](https://huggingface.co/datasets/nvidia/Nemotron-SFT-ARC-AGI-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['apache-2.0', 'cc-by-4.0', 'mit'\]
+- [nvidia/Nemotron-Math-v2](https://huggingface.co/datasets/nvidia/Nemotron-Math-v2) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['cc-by-4.0', 'cc-by-sa-4.0'\]
+- [nvidia/Nemotron-RLHF-GenRM-v1](https://huggingface.co/datasets/nvidia/Nemotron-RLHF-GenRM-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['odc-by'\]
+- [nvidia/Nemotron-SFT-Science-v2](https://huggingface.co/datasets/nvidia/Nemotron-SFT-Science-v2) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-sa-4.0
+- [nvidia/Nemotron-RL-SysBench-v1](https://huggingface.co/datasets/nvidia/Nemotron-RL-SysBench-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-Safety-v1](https://huggingface.co/datasets/nvidia/Nemotron-RL-Safety-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['cc-by-4.0'\]
+- [nvidia/Nemotron-RL-ReasoningGym-v1](https://huggingface.co/datasets/nvidia/Nemotron-RL-ReasoningGym-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['cc-by-4.0'\]
+- [nvidia/Nemotron-RL-QA-Abstention-v1](https://huggingface.co/datasets/nvidia/Nemotron-RL-QA-Abstention-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-Math-v2](https://huggingface.co/datasets/nvidia/Nemotron-RL-Math-v2) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['cc-by-4.0'\]
+- [nvidia/Nemotron-RL-litmus-bench-v0.1](https://huggingface.co/datasets/nvidia/Nemotron-RL-litmus-bench-v0.1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-knowledge-mcqa](https://huggingface.co/datasets/nvidia/Nemotron-RL-knowledge-mcqa) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-InverseIFEval-v1](https://huggingface.co/datasets/nvidia/Nemotron-RL-InverseIFEval-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-instruction\_following-structured\_outputs](https://huggingface.co/datasets/nvidia/Nemotron-RL-instruction_following-structured_outputs) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-instruction\_following](https://huggingface.co/datasets/nvidia/Nemotron-RL-instruction_following) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 odc-by
+- [nvidia/Nemotron-RL-Instruction-Following-Structured-Outputs-v2](https://huggingface.co/datasets/nvidia/Nemotron-RL-Instruction-Following-Structured-Outputs-v2) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-Instruction-Following-MultiTurnChat-v1](https://huggingface.co/datasets/nvidia/Nemotron-RL-Instruction-Following-MultiTurnChat-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-Instruction-Following-Free-Form-Formatting-v1](https://huggingface.co/datasets/nvidia/Nemotron-RL-Instruction-Following-Free-Form-Formatting-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-Instruction-Following-Citation-Formatting-v1](https://huggingface.co/datasets/nvidia/Nemotron-RL-Instruction-Following-Citation-Formatting-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-Instruction-Following-Calendar-v2](https://huggingface.co/datasets/nvidia/Nemotron-RL-Instruction-Following-Calendar-v2) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-Identity-Following-v1](https://huggingface.co/datasets/nvidia/Nemotron-RL-Identity-Following-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-coding-competitive\_coding](https://huggingface.co/datasets/nvidia/Nemotron-RL-coding-competitive_coding) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-sa-4.0
+- [nvidia/Nemotron-RL-CFBench-v1](https://huggingface.co/datasets/nvidia/Nemotron-RL-CFBench-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-ARC-AGI-v1](https://huggingface.co/datasets/nvidia/Nemotron-RL-ARC-AGI-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['apache-2.0', 'cc-by-4.0', 'mit'\]
+- [nvidia/Nemotron-RL-Agentic-Terminal-Pivot-v1](https://huggingface.co/datasets/nvidia/Nemotron-RL-Agentic-Terminal-Pivot-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['cc-by-4.0'\]
+- [nvidia/Nemotron-RL-Agentic-Indirect-Prompt-Injection-v1](https://huggingface.co/datasets/nvidia/Nemotron-RL-Agentic-Indirect-Prompt-Injection-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-Agentic-Function-Calling-Pivot-v1](https://huggingface.co/datasets/nvidia/Nemotron-RL-Agentic-Function-Calling-Pivot-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-Agentic-Conversational-Tool-Use-Pivot-v1](https://huggingface.co/datasets/nvidia/Nemotron-RL-Agentic-Conversational-Tool-Use-Pivot-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-agent-workplace\_assistant](https://huggingface.co/datasets/nvidia/Nemotron-RL-agent-workplace_assistant) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-Math-Proofs-v1](https://huggingface.co/datasets/nvidia/Nemotron-Math-Proofs-v1) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-sa-4.0
+- [nvidia/Nemotron-RL-Ultra-Training-Blends](https://huggingface.co/datasets/nvidia/Nemotron-RL-Ultra-Training-Blends) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-Lightning-Training-Blend](https://huggingface.co/datasets/nvidia/Nemotron-RL-Lightning-Training-Blend) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [Controlling Robot Behavior at Inference Time: Weights-based SAE Steering in Vision Language Action Models](https://arxiv.org/abs/2612.13645) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [VLA-HIL: Hardware-Aware Closed-Loop Evaluation of VLA Policies on Embedded Platforms](https://arxiv.org/abs/2612.13613) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation](https://arxiv.org/abs/2612.13532) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [CoEvoDAgger: A Self-Improving Agentic DAgger Framework for Robot Manipulation](https://arxiv.org/abs/2612.13474) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Robust, Then Precise: Making Video Models Great Point Trackers](https://arxiv.org/abs/2612.13468) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [From Foresight to Insight: Grounding Robotic Manipulation in Physical Dynamics](https://arxiv.org/abs/2612.09072) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PrototypeBench: Real-World Robot Evaluation with Reproducible Scenes, Automated Scene Switching, and Process Understanding](https://arxiv.org/abs/2612.13404) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [\_doper deep object pose estimation revisited](https://research.nvidia.com/publication/_doper-deep-object-pose-estimation-revisited) · 2026-12-08 · NVIDIA Research · 사이트맵 수정일
+- [nvidia/Kumo-Labs-Tabular-Language-Predictor](https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 openmdw-1.1
+- [Solaris: Building a Multiplayer Video World Model in Minecraft](https://arxiv.org/abs/2602.22208) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [What Do Continual World Action Models Actually Forget?](https://arxiv.org/abs/2612.13298) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Knowing Where It Matters: Branching Off Demonstrations for On-Policy and Corrective Preferences in VLA Post-Training](https://arxiv.org/abs/2612.13296) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [WorldAA: A Unified Framework for World Model Evaluation and Capability Analysis](https://arxiv.org/abs/2612.13258) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PhysGuide: Steering Robotic Actions through Active Physical Perception](https://arxiv.org/abs/2612.13239) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [nvidia/USDCraft-Daily-10K](https://huggingface.co/datasets/nvidia/USDCraft-Daily-10K) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 apache-2.0
+- [JanusWorld: Your World Generator is Also a World Memorizer](https://arxiv.org/abs/2612.13205) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [GraphGit: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling](https://arxiv.org/abs/2612.13192) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SteerUMI: Robot-Free Human-in-the-Loop Post-Training on Distributed UMI Devices](https://arxiv.org/abs/2611.35507) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [AeroWAM: Progress-Aware World Action Model for Long-Horizon Aerial Vision-Language Navigation](https://arxiv.org/abs/2612.12981) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Structured Experience Distillation for VLA Self-Improvement](https://arxiv.org/abs/2612.12927) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PreFlight: Agent Review and Inference-Time Guidance for Frozen Vision-Language-Action Policies](https://arxiv.org/abs/2612.12919) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Embodied Veto for Vision-Language-Action Policies: Training-Free Runtime Subtask Selection via Low-Level Trajectory Previews](https://arxiv.org/abs/2612.12911) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [WorldScape Policy 2.0: Empowering Steerable World Action Modeling with Reasoning-Augmented Memory and In-Context Learning](https://arxiv.org/abs/2607.18840) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Truth from Dreams: Reconciling Generated and Real Views for Monocular Dynamic Gaussian Splatting](https://arxiv.org/abs/2612.12859) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [XR and AI for Sustainable Building Renovation: An Integrated Measure-Model-Make Approach](https://arxiv.org/abs/2612.12850) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [RoboAct-WorldVLA: Reinforcing Action Generation with a Latent Action-Understanding World Model](https://arxiv.org/abs/2612.12818) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [GS-Filter: Neural Filtering for Anti-Aliased 3D Gaussian Splatting](https://arxiv.org/abs/2612.12680) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [RAEM: Retrieval-Aware Episodic Memory with Hindsight Credit Assignment for Long-Horizon Robotic Manipulation](https://arxiv.org/abs/2612.12668) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [LIRA: Local Cross-Layer Information Routing for Vision-Language-Action Decoding](https://arxiv.org/abs/2608.07596) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PhaseTex: Phase-Guided Multi-View Texture Attacks on Vision-Language-Action Models](https://arxiv.org/abs/2612.12638) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Observation-Guided Coordination of Geometry and Local VLA Policies for Long-Horizon Manipulation](https://arxiv.org/abs/2612.12633) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SageVLA-D0: A Dual-System Framework for High-Frequency Interaction-Aware Dexterous Manipulation](https://arxiv.org/abs/2612.02556) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Frugal-GS: Democratizing Large-Scale 3DGS Training via Locality-Diversity Aware Image Reordering and Attribute-wise Sparse Adam](https://arxiv.org/abs/2612.06914) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Bridging the Near-Field Blind Spot: Phase-Selective Geometric Guidance for Dexterous VLAs](https://arxiv.org/abs/2612.12606) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [BrainWAM: Action-Space Coordination of Semantic Priors and Predictive Dynamics for Autonomous Driving](https://arxiv.org/abs/2608.12854) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Toward Accurate and Generalized Multi-View 3D Object Removal with Diffusion](https://arxiv.org/abs/2612.12569) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Task-Level Compute Energy of Asynchronous VLA Execution: A Preregistered Real-Robot Study](https://arxiv.org/abs/2612.12567) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DriveMoT: A Mixture of Transformers with Plug-in Visual Experts for Driving World Action Modeling](https://arxiv.org/abs/2612.12541) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DCGS: Diffusion-Prior-Guided Controllable Style Transfer for 3D Gaussian Splatting](https://arxiv.org/abs/2612.12538) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [RL$^2$-VLA: Adaptive RL Latent Compositional Steering with Test-Time Scaling for Vision-Language-Action Models](https://arxiv.org/abs/2607.26991) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [How Can Driving World Models Do Counterfactual Prediction?](https://arxiv.org/abs/2608.11601) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [ProxyPilot: Render-Aware Physical Adversarial Patches for Robot Policies](https://arxiv.org/abs/2612.12375) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [OBPFR: Outcome-Balanced PPO and Policy-Induced Flow Rectification for Flow-Based VLA Policies](https://arxiv.org/abs/2611.22878) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Never Stop Learning: Test-Time Reinforcement Learning for Vision-Language-Action Models](https://arxiv.org/abs/2612.12304) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Grassmannian Splatting 2: A Needle Tracker Based on $\\Gr\(2,4\)$ Geometric Rendering](https://arxiv.org/abs/2612.12248) · 2026-12-08 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [The Illusion of Success: Why Valid Demonstrations Break Visuomotor Policies](https://arxiv.org/abs/2612.10781) · 2026-12-08 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [DemoShift-Bench: Are In-Context Learning Robot Policies Ready Beyond Curated Demonstrations?](https://arxiv.org/abs/2612.08887) · 2026-12-08 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Baking Gaussian Splatting into Diffusion Denoiser for Fast and Scalable Single-stage Image-to-3D Generation and Reconstruction](https://arxiv.org/abs/2411.14384) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [FGA-WAM: Flexible Grounded Acceleration Across Autoregressive and Non-Autoregressive World Action Models through Joint Video-Action Signals](https://arxiv.org/abs/2612.12151) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [AGT: Amodal 4D Reconstruction from Obstructed Driving Videos](https://arxiv.org/abs/2612.12136) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [OpenWAM: An Open Framework for Composable World-Action Models](https://arxiv.org/abs/2610.07922) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [WrenchVLA: Learning Direct Wrench Control from Motion Demonstrations](https://arxiv.org/abs/2612.12116) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Tripwire: Robot Agents that Program Their Own Interrupts under Human Disturbance](https://arxiv.org/abs/2611.27182) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Fully On-Board: Real-Time Multimodal VLA Navigation on Embedded Hardware](https://arxiv.org/abs/2612.12066) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Glance to Update, One Pass to Decide: Real-Time Vision-Language-Action Models for Autonomous Driving](https://arxiv.org/abs/2612.12009) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PhysQuant: A Study of Quantitative Physical Understanding, Control, and Planning in Vision-Language-Action Models](https://arxiv.org/abs/2612.11964) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [CoWorld: Expanding World Modeling to Diverse and Realistic Multi-Agent Environments](https://arxiv.org/abs/2612.11927) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Watching the Demo, or Ignoring It? Demonstration-Faithful In-Context Imitation for World Action Models](https://arxiv.org/abs/2612.11911) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [WorldTruth: Benchmarking Failure Fidelity in Robotic World Models](https://arxiv.org/abs/2612.11851) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [X2Real: an eXtensive simulation benchmark for real-world generalist policies](https://arxiv.org/abs/2609.27449) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [StateWAM: Persistent World State for World Action Models](https://arxiv.org/abs/2612.11841) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments](https://arxiv.org/abs/2612.04362) · 2026-12-02 · NVIDIA 연구실 공식 목록 · 코드·가중치 이용 조건은 별도 확인
+- [nvidia/Llama-3.2-1B-Qwen3.8-27B-Draft](https://huggingface.co/nvidia/Llama-3.2-1B-Qwen3.8-27B-Draft) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Qwen3.5-0.8B-Qwen3.8-27B-Draft](https://huggingface.co/nvidia/Qwen3.5-0.8B-Qwen3.8-27B-Draft) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Qwen3.5-4B-Qwen3.8-27B-Draft](https://huggingface.co/nvidia/Qwen3.5-4B-Qwen3.8-27B-Draft) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Open-SWE-Traces](https://huggingface.co/datasets/nvidia/Open-SWE-Traces) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Cosmos3-Super-Text2Image-4Step](https://huggingface.co/nvidia/Cosmos3-Super-Text2Image-4Step) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Cosmos3-Super-Image2Video-4Step](https://huggingface.co/nvidia/Cosmos3-Super-Image2Video-4Step) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Cosmos3-Nano-Sim-Transfer](https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Transfer) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Cosmos3-Nano-Sim-Bimanual](https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Bimanual) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Cosmos3-Nano-Transfer-Auto](https://huggingface.co/nvidia/Cosmos3-Nano-Transfer-Auto) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Cosmos3-Nano-Sim-Auto](https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Auto) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/PhysicalAI-Traffic-Anomaly-Reasoning](https://huggingface.co/datasets/nvidia/PhysicalAI-Traffic-Anomaly-Reasoning) · 2026-12-08 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [NVIDIA/NeMo-Agent-Toolkit · v1.10.0](https://github.com/NVIDIA/NeMo-Agent-Toolkit/releases/tag/v1.10.0) · 2026-12-08 · 릴리스
+- [AOPSI: Assisted On-Policy Self-Improvement for World Action Models](https://arxiv.org/abs/2612.07980) · 2026-12-08 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Knowledge Circuits for Knowledge Manipulation in Large Language Models](https://arxiv.org/abs/2612.09775) · 2026-12-08 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots](https://arxiv.org/abs/2612.02290) · 2026-12-08 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [MemCWM: Memory for Revisits in Code World Models](https://arxiv.org/abs/2612.06486) · 2026-12-08 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [ManyUp: Multi-View Any Feature Upsampling](https://arxiv.org/abs/2612.10935) · 2026-12-08 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer](https://arxiv.org/abs/2612.11007) · 2026-12-08 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [CarryQ: Temporal Error Compensation for Robot Action Tokenization](https://arxiv.org/abs/2611.35389) · 2026-12-08 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction?](https://arxiv.org/abs/2612.00957) · 2026-12-08 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Self-Improving Embodied Agents: Making the Leap from Virtual to Real Worlds](https://arxiv.org/abs/2611.39809) · 2026-12-08 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Structuring Robotic Harnesses Through Adversarial and Collaborative Play](https://arxiv.org/abs/2611.37676) · 2026-12-08 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots](https://arxiv.org/abs/2612.05701) · 2026-12-08 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [CoReSplat: Coverage-Aware Scaffold Refinement for Feed-Forward 3D Gaussian Splatting](https://arxiv.org/abs/2612.05662) · 2026-12-08 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [NVIDIA-NeMo/nemo-helix · 0.11.1](https://github.com/NVIDIA-NeMo/nemo-helix/releases/tag/0.11.1) · 2026-12-07 · 릴리스
+- [nvidia/Nemotron-Image-Training-v3](https://huggingface.co/datasets/nvidia/Nemotron-Image-Training-v3) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Llama-Nemotron-VLM-Dataset-v1](https://huggingface.co/datasets/nvidia/Llama-Nemotron-VLM-Dataset-v1) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-VLM-Dataset-v2](https://huggingface.co/datasets/nvidia/Nemotron-VLM-Dataset-v2) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-Image-Training-v3.5](https://huggingface.co/datasets/nvidia/Nemotron-Image-Training-v3.5) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 openmdw-1.1
+- [nvidia/Nemotron-Pretraining-Code-v2](https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Code-v2) · 2026-12-07 · 접근 절차 필요 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-SWE-v1](https://huggingface.co/datasets/nvidia/Nemotron-SWE-v1) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-SFT-Safety-v1](https://huggingface.co/datasets/nvidia/Nemotron-SFT-Safety-v1) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['cc-by-4.0', 'apache-2.0', 'mit'\]
+- [nvidia/Nemotron-SFT-Multilingual-v1](https://huggingface.co/datasets/nvidia/Nemotron-SFT-Multilingual-v1) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['cc-by-4.0', 'cc-by-sa-4.0'\]
+- [nvidia/Nemotron-SFT-Competitive-Programming-v2](https://huggingface.co/datasets/nvidia/Nemotron-SFT-Competitive-Programming-v2) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['cc-by-4.0', 'odc-by', 'mit'\]
+- [nvidia/Nemotron-Science-v1](https://huggingface.co/datasets/nvidia/Nemotron-Science-v1) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-Agentic-v1](https://huggingface.co/datasets/nvidia/Nemotron-Agentic-v1) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-System-User-Instruction-Hierarchy-v1](https://huggingface.co/datasets/nvidia/Nemotron-System-User-Instruction-Hierarchy-v1) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-Instruction-Following-Adversarial-v1](https://huggingface.co/datasets/nvidia/Nemotron-RL-Instruction-Following-Adversarial-v1) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-RL-Agentic-SWE-Pivot-v1](https://huggingface.co/datasets/nvidia/Nemotron-RL-Agentic-SWE-Pivot-v1) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-3-Nano-RL-Training-Blend](https://huggingface.co/datasets/nvidia/Nemotron-3-Nano-RL-Training-Blend) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 odc-by
+- [nvidia/Nemotron-RL-Super-Training-Blends](https://huggingface.co/datasets/nvidia/Nemotron-RL-Super-Training-Blends) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-Pretraining-Specialized-v1.1](https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1.1) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-Pretraining-Specialized-v1.2](https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1.2) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['cc-by-4.0', 'cc-by-2.0'\]
+- [nvidia/Nemotron-Pretraining-SFT-v1](https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-SFT-v1) · 2026-12-07 · 접근 절차 필요 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-Pretraining-Specialized-v1](https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 \['cc-by-sa-4.0', 'cc-by-4.0', 'gfdl', 'other'\]
+- [nvidia/Nemotron-Pretraining-Code-v3](https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Code-v3) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-Pretraining-Legal-v1](https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
+- [nvidia/Nemotron-Pretraining-Code-v1](https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Code-v1) · 2026-12-07 · 접근 절차 필요 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-CC-v2.1](https://huggingface.co/datasets/nvidia/Nemotron-CC-v2.1) · 2026-12-07 · 접근 절차 필요 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-CC-v2](https://huggingface.co/datasets/nvidia/Nemotron-CC-v2) · 2026-12-07 · 접근 절차 필요 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-CC-Math-v1](https://huggingface.co/datasets/nvidia/Nemotron-CC-Math-v1) · 2026-12-07 · 접근 절차 필요 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-CC-Code-v1](https://huggingface.co/datasets/nvidia/Nemotron-CC-Code-v1) · 2026-12-07 · 접근 절차 필요 · 모델/데이터 카드 라이선스 \['cc-by-4.0', 'cc-by-sa-4.0', 'gfdl', 'other'\]
+- [nvidia/Cosmos3-Super-Text2Image](https://huggingface.co/nvidia/Cosmos3-Super-Text2Image) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Cosmos3-Super-Image2Video](https://huggingface.co/nvidia/Cosmos3-Super-Image2Video) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Cosmos3-Nano-Policy-DROID](https://huggingface.co/nvidia/Cosmos3-Nano-Policy-DROID) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Cosmos3-Edge-Policy-DROID](https://huggingface.co/nvidia/Cosmos3-Edge-Policy-DROID) · 2026-12-07 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/cascade](https://huggingface.co/datasets/nvidia/cascade) · 2026-12-07 · 접근 절차 필요 · 모델/데이터 카드 라이선스 other
+- [nvidia/PhysicalAI-Autonomous-Vehicles-Foundation4D](https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles-Foundation4D) · 2026-12-07 · 접근 절차 필요 · 모델/데이터 카드 라이선스 other
+- [nvidia/PhysicalAI-Autonomous-Vehicles-NCore](https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles-NCore) · 2026-12-07 · 접근 절차 필요 · 모델/데이터 카드 라이선스 other
+- [nvidia/PhysicalAI-Autonomous-Vehicles-NuRec](https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles-NuRec) · 2026-12-07 · 접근 절차 필요 · 모델/데이터 카드 라이선스 other
+- [Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates](https://arxiv.org/abs/2612.06252) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling](https://arxiv.org/abs/2612.11702) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [UniWAVE: Unifying World as Video for Embodied Intelligence](https://arxiv.org/abs/2612.11656) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Navigation Code World Model: Decoupling Semantic Path Planning from Visual Rendering](https://arxiv.org/abs/2611.41729) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [GEAR-Nav: Geometric Energy-Guided Aggregation and Refinement for Vision-Language Navigation](https://arxiv.org/abs/2612.11564) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Surface-Structured Deformation Graphs for Dynamic 3D Gaussian Splatting in Colonoscopy](https://arxiv.org/abs/2612.11546) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Can AI Do Visually Grounded Scientific Reasoning in Counterfactual Worlds?](https://arxiv.org/abs/2612.11521) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [HoloCode: A Code-Centric Multi-Agent Framework for Image-to-3D Scene Generation](https://arxiv.org/abs/2612.11499) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Humanoid World: A Comprehensive Benchmark for Humanoid Loco-Manipulation from Simulation to the Real World](https://arxiv.org/abs/2612.11498) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [From Hesitation to Decision: Guiding Robotic Actions through Introspective Attention Dynamics](https://arxiv.org/abs/2612.11385) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [VidPhysOracle: Benchmarking Video World Models Against Physically Grounded Futures](https://arxiv.org/abs/2612.11319) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [RGB SLAM with Deep Flow Priors and Per-Pixel Planar Gaussian Representations](https://arxiv.org/abs/2612.11255) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds](https://arxiv.org/abs/2612.11222) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [AnyWM: One World Model Reads Any VLA's Trajectory to Anticipate Hidden Motion](https://arxiv.org/abs/2612.11135) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [ActionTTT: Geometry-Grounded Test-Time Training for Driving Action Models](https://arxiv.org/abs/2612.11112) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Zero-shot Instance-decomposed 3D Gaussian Splatting using a Parametric Body Model for Pedestrians](https://arxiv.org/abs/2611.38675) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [W-MoE: Predictive World-Model-Grounded Routing for Residual Flow Skill Experts](https://arxiv.org/abs/2612.11015) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Re-Aim: Correcting Trajectory Drift in Frozen Video World Models](https://arxiv.org/abs/2612.07976) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [CheckVLA: Execution-Time Verification with Action-Conditioned World Model for Long-Horizon Mobile Manipulation](https://arxiv.org/abs/2607.26789) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [VoLoDSplat: Voxel-based Hierarchical Feed-forward Gaussian Splatting](https://arxiv.org/abs/2612.10951) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [OneExo: From One Demonstration to Generalizable Humanoid Loco-Manipulation with Exocentric Imagination](https://arxiv.org/abs/2612.10940) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DMVA-GS: Depth-guided Generalizable 3D Gaussian Splatting with Multi-scale Voxel Attention Fusion](https://arxiv.org/abs/2612.10864) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PMVSplat: Pyramidal Multi-View Stereo-Based Generalizable 3D Gaussian Splatting](https://arxiv.org/abs/2612.10824) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Rethinking Progression of Memory State in Robotic Manipulation: An Object-Centric Perspective](https://arxiv.org/abs/2511.11478) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [MERLoc: Robust Robot Localization in Dynamic Environments with Pose-Based Retrieval over 3D Gaussian Splatting References](https://arxiv.org/abs/2611.34932) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Residual Ordered Action Tokenization](https://arxiv.org/abs/2612.00919) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SparCity: Grounding 3D Generative Priors with Sparse Satellite Observations for Training-Free City-Scale Gaussian Splatting](https://arxiv.org/abs/2612.10655) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SEAR: Self-Evolving Agentic Robotics](https://arxiv.org/abs/2610.18792) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Wayfarer: Expanding Explorable 3D Worlds via Consistency-Driven Image Generation](https://arxiv.org/abs/2612.04915) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Quantizing in the Loop: Drift-Aware Ultra-Low-Bit Vision-Language-Action Models](https://arxiv.org/abs/2611.30178) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [LinearEWM: Linear-Time Action-Conditioned Embodied World Model as Robot Simulator](https://arxiv.org/abs/2612.10559) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Dex-DAgger: Correcting Dexterous Hand Policies with a Compliant Active Leader Glove](https://arxiv.org/abs/2612.10550) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [AnyTask: an Automated Task and Data Generation Framework for Advancing Sim-to-Real Policy Learning](https://arxiv.org/abs/2512.17853) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DiscoFlow: Disentangled Component Flow Matching with Relational Flow Alignment for Bimanual Manipulation](https://arxiv.org/abs/2612.10500) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Patch, Don't Retrain: Can LLM Agents Program the Weights of a Complex Robot Policy?](https://arxiv.org/abs/2612.10458) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Coarse-to-Sparse Diffusion for Efficient Image and Video Generation](https://arxiv.org/abs/2612.10446) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [End-Edge-Cloud Split Computing for LLMs, VLMs, VLAs, and Agentic AI: Systems, Orchestration, Challenges, and Emerging Directions](https://arxiv.org/abs/2612.10434) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [KPE-AC: Kinetic Path Energy for Adaptive Chunking in Vision-Language-Action Models](https://arxiv.org/abs/2612.10401) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [RoadSplat: Feed-forward Road Surface Reconstruction with Meshgrid Gaussian](https://arxiv.org/abs/2612.10383) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [VM-VLA: Viewpoint-Robust Monocular Vision-Language-Action Model via Multi-View Representation Learning](https://arxiv.org/abs/2612.10381) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents](https://arxiv.org/abs/2611.34778) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Bridge-WAM: Bridging Predictive World Modeling and One-Step Vision-Language-Action Control](https://arxiv.org/abs/2612.10340) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Behavior-Aligned Embodied Visual Restoration for Vision-Language-Action Models in Smoke-Obscured Environments](https://arxiv.org/abs/2612.10315) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PAGen: Policy-Aware Agentic 3D Scene Generation for Embodied Navigation](https://arxiv.org/abs/2612.10313) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Compositional Scene-Task Transfer for Multi-Task Multi-Scene Robot Learning](https://arxiv.org/abs/2612.10306) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [WorldBind: Binding Intent and Consequence for Vision-Language-Action Policies](https://arxiv.org/abs/2612.10297) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Fitting Execution Length to Inference Time for Asynchronous Visuomotor Policies](https://arxiv.org/abs/2612.10255) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Sisyphus Never Stops: Task-Agnostic Object Reset Toward Unattended Real-Robot Manipulation](https://arxiv.org/abs/2612.10240) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Game Agents Are Zero-Shot Robot Agents: Gamified Embodiment Alignment for Contact-Rich Manipulation](https://arxiv.org/abs/2612.10228) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DexWavelet: Wavelet-Domain Action Refinement for Dexterous Embodied Policies](https://arxiv.org/abs/2612.10186) · 2026-12-07 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Unlocking Hidden Skills of Generalist Robot Policies by Steering Them in the Right Direction](https://arxiv.org/abs/2611.39249) · 2026-12-07 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [What Transfers to Action: Linking VLM Capabilities to VLA Performance](https://arxiv.org/abs/2612.05699) · 2026-12-07 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Beyond Pixels: Grounding Video World Models with State-Centric Information](https://arxiv.org/abs/2612.07837) · 2026-12-07 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Learning Decomposed Visibility for Efficient Active Exploration of Cluttered Scenes](https://arxiv.org/abs/2611.36923) · 2026-12-07 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [StereoViT: Stereo Vision Transformer for Robust Robot Manipulation](https://arxiv.org/abs/2612.07985) · 2026-12-07 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [EventWorld: Forecasting Future Geometry from Events Alone](https://arxiv.org/abs/2612.03691) · 2026-12-07 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Iterative Erasure Counts Depend on the Choice of Coordinates](https://arxiv.org/abs/2608.10566) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PhysicalHarm: Safety Testing of Foundation Models for Robotics](https://arxiv.org/abs/2612.10080) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [NeuroSafeNav: Scene-Adaptive Neuro-Symbolic Navigation with Cascade Caching and Spatial Memory](https://arxiv.org/abs/2612.10030) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [RoboShadow: Benchmarking Bimanual Manipulation Policies in the Simulated Shadow of a Real Workbench](https://arxiv.org/abs/2612.09980) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Between Policy and Controller: Post-Training Position Correction for a Frozen VLA](https://arxiv.org/abs/2612.09961) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [ConAct: Contact as Action for Multi-Fingered Robot Hand Policies from Human Videos](https://arxiv.org/abs/2612.09925) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Biwm: Advancing Open-Source Interactive Video World Models with Bidirectional Autoregression](https://arxiv.org/abs/2606.10135) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DreamX-Phi 1.0: Action-Conditioned Video World Model for Robotic Manipulation](https://arxiv.org/abs/2608.13489) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DreamX-World 1.0: A General-Purpose Interactive World Model](https://arxiv.org/abs/2606.16993) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [BO-VLA: Behavior Routing and Object Grounding for Compositional Generalization in Vision-Language-Action Models](https://arxiv.org/abs/2612.09814) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [CityLoop: Sandbox for Tool-Grounded Urban Navigation](https://arxiv.org/abs/2612.09755) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [CryoSHARP: A Unified Gaussian Splatting Framework for Homogeneous and Heterogeneous Cryo-EM Reconstruction](https://arxiv.org/abs/2612.09739) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Diff3R: Feed-forward 3D Gaussian Splatting with Uncertainty-aware Differentiable Optimization](https://arxiv.org/abs/2604.01030) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Fully autonomous long-horizon robotic in vivo surgery enabled by structural priors and embodied foundation model](https://arxiv.org/abs/2612.09684) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models](https://arxiv.org/abs/2612.09653) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [UAV-VLA Track: Benchmarking Vision-Language-Action Models for Embodied Aerial Tracking](https://arxiv.org/abs/2604.02241) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [T2-z: Test-Time Optimization of Environment Latents for Robotic World Models](https://arxiv.org/abs/2610.22364) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Credit Where Credit Is Due: Milestone-Guided Reinforcement Learning for Vision-Language-Action Models](https://arxiv.org/abs/2612.09598) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [YUBI-Real2Sim: 3DGS Scene Verification for Reliable Policy Evaluation](https://arxiv.org/abs/2610.17521) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Representation Alignment Is Only as Good as the Teacher's Behavioral Structure](https://arxiv.org/abs/2611.29483) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [GaussFlaw: Fine-Grained Perceptual Diagnosis for 3D Gaussian Splatting](https://arxiv.org/abs/2611.02767) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [WorldSmith: Unified Agentic 3D and 4D Content Creation](https://arxiv.org/abs/2611.38609) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Learning First-Order Symbolic Visual World Models for Multi-Skill Robot Manipulation](https://arxiv.org/abs/2612.09464) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [NativeTouch: Native Tactile Alignment with the MLLM Hierarchical Perceptual Interface](https://arxiv.org/abs/2612.09463) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction](https://arxiv.org/abs/2612.09450) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Grow with the Flow: 4D Reconstruction of Growing Plants with Gaussian Flow Fields](https://arxiv.org/abs/2602.08958) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Robo3DSG: Benchmarking Spatial Understanding in Vision-Language-Action Models](https://arxiv.org/abs/2612.09378) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [GraphWrit3R: End-to-End 3D Scene Graph Writing](https://arxiv.org/abs/2609.31595) · 2026-12-06 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [OmniDiMM: Bridging 1D, 2D, and 3D with Any-to-Any Multimodal Modeling](https://arxiv.org/abs/2612.09231) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [RoboMOPD: Interaction-Efficient Multi-Teacher On-Policy Distillation for Flow-Based Vision-Language-Action Models](https://arxiv.org/abs/2612.09185) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SEER: State-Estimated Event-Triggered Replanning for Frozen Robot Foundation Models](https://arxiv.org/abs/2612.09158) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [THING: Driving Frozen Vision-Based Robot Policies by Active Touch](https://arxiv.org/abs/2612.09138) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [JEV-WAM: In-Context Learning from Human Ego Demonstrations](https://arxiv.org/abs/2612.09104) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PowerVLA: A Progress-Guided and Execution-Aware Vision-Language-Action Framework for Power Distribution Operations](https://arxiv.org/abs/2612.09076) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [KIWI: An Adaptive Robot Policy with Key-Interval World Imagination](https://arxiv.org/abs/2612.08995) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [LoopVLN: A Dual-Brain Harness Coupling Reasoning and VLA Execution Loops for Agentic Vision-and-Language Navigation](https://arxiv.org/abs/2612.08956) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SplatStamp: Multi-View Visible Watermarking for Feed-Forward 3D Gaussian Splatting](https://arxiv.org/abs/2612.08949) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [EgoLayout: Towards a Structured Human-Understandable Scene Representation from Egocentric Views](https://arxiv.org/abs/2612.08858) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Wander-VAG: Unified Video-Action-Geometry World Modeling for Causal Panoramic Exploration](https://arxiv.org/abs/2612.03099) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Recovering Body-Specific Motion in Visual World Models of Cartoon Characters](https://arxiv.org/abs/2612.08822) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Prepare Lighter and Faster for Open-Vocabulary Queries: A Query-Wise 3D Segmenter for Gaussian Splatting](https://arxiv.org/abs/2611.19429) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PanoPact: Grounding Video World Models with Panoramic Memory](https://arxiv.org/abs/2612.08809) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [TASC: Trajectory-Aware Spatiotemporally Coherent Scene Evolution in Plan-Conditioned Driving World Models](https://arxiv.org/abs/2612.08782) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [TopoDex: Topology-Structured Action Generation for Dexterous Vision-Language-Action Models](https://arxiv.org/abs/2612.08770) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [One Look Is All You Need: Robot Manipulation Without Memorization, 93.8% on LIBERO-PRO](https://arxiv.org/abs/2612.08663) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PolGS++: Physically-Guided Polarimetric Gaussian Splatting for Fast Reflective Surface Reconstruction](https://arxiv.org/abs/2603.10801) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [ESM-VLA: Event-Linked Spatial Memory for Hierarchical Robot Manipulation in Simulation](https://arxiv.org/abs/2612.08651) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [TeamEgoWAM: A Joint World-Action Model for Egocentric Teams](https://arxiv.org/abs/2612.08637) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [RAPID-WAM: Rethinking the World-Action Interface for Compact Action Decoding](https://arxiv.org/abs/2612.08628) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [System 0.5: Learning to Restore Nominal VLA Execution Under Unknown Low-Level Changes](https://arxiv.org/abs/2612.08624) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DETOX: Runtime Defense for Vision-Language-Action Models under Attack](https://arxiv.org/abs/2612.08621) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [RoVLA: Hierarchical Ground-and-Align Post-Training for Video-Pretrained VLAs](https://arxiv.org/abs/2612.08606) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Mixed-Initiative Hierarchical Robot Control with Procedural Memory](https://arxiv.org/abs/2612.08595) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PhySpark: Physics-Aligned Post-Training for Video World Models](https://arxiv.org/abs/2612.08573) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [HiMoE-VLA: Hierarchical Mixture-of-Experts for Generalist Vision-Language-Action Policies](https://arxiv.org/abs/2512.05693) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [GrowMoE: A Growing Mixture of Experts for Lifelong Reinforcement Learning of Vision-Language-Action Policies](https://arxiv.org/abs/2612.08445) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Heed: Obedience Reward and Written Memory for Vision-Language-Action Policies](https://arxiv.org/abs/2611.41246) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Venture: Long-Term Exploration with a Novelty Reward for Vision-Language-Action Policies](https://arxiv.org/abs/2611.41235) · 2026-12-05 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [A Twin Knows What Pixels Don't: Video Generators as Physically Grounded Robot World Models](https://arxiv.org/abs/2612.08422) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [M-WAM: Motion-Centric World Action Model](https://arxiv.org/abs/2611.37674) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SlipWM: A Transmission-Aware World Model for Robotic Colonoscopy](https://arxiv.org/abs/2612.08226) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [EgoHome: Benchmarking Fine-Grained Egocentric Annotations across Temporal Granularities](https://arxiv.org/abs/2612.08218) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [From a Few Demos to the Whole Table: Active Noise Maps for Spatial Generalization of VLA Policies](https://arxiv.org/abs/2612.08215) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control](https://arxiv.org/abs/2612.10944) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Rigid 3D Object Alignment: Optimization vs. Feed-Forward Prediction](https://arxiv.org/abs/2612.08181) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DAH-GS: Degradation-Aware Hyperspectral Gaussian Splatting from Compressive Spectral Measurements](https://arxiv.org/abs/2612.08164) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [CS:WM: A Coactive Code World Model for Multi-Agent Environments](https://arxiv.org/abs/2612.08155) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SwiftEvGS: Efficient Event-Based Pose-Free Gaussian Splatting](https://arxiv.org/abs/2612.08153) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [NVIDIA/NemoClaw · LICENSE](https://github.com/NVIDIA/NemoClaw/blob/v1/LICENSE) · 날짜 미제공 · GitHub 라이선스 표기 Apache-2.0
+- [GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos](https://arxiv.org/abs/2611.40739) · 2026-12-07 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Xiaomi-Robotics-U1: Controllable Multi-View Generation and Editing for Embodied Intelligence](https://arxiv.org/abs/2612.01730) · 2026-12-07 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [BennuFork: Scaling Agent Forks at Development Time for LLM-Free Robot Policies](https://arxiv.org/abs/2612.07080) · 2026-12-07 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Toward Social World Models: Emergent Stories and Playable Cinematic Worlds](https://arxiv.org/abs/2611.35062) · 2026-12-07 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Robots Should Not Start Over](https://arxiv.org/abs/2612.05284) · 2026-12-07 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [GC-Motion: Streaming Text-to-Motion with Granularity-Aware Conditioning and Contact-Guided Decoding](https://arxiv.org/abs/2611.38624) · 2026-12-07 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [InterMo: Streaming Interactive Co-Speech Motion Generation via Speech-Motion Interleaving](https://arxiv.org/abs/2611.38824) · 2026-12-07 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [ExecHMR: Transition-Aware Recovery of Robot-Executable Human Motion with Bidirectional Alignment](https://arxiv.org/abs/2611.38651) · 2026-12-07 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [NVIDIA/NeMo-Relay · 1.0.0-rc.6](https://github.com/NVIDIA/NeMo-Relay/releases/tag/1.0.0-rc.6) · 2026-12-06 · 프리릴리스
+- [Denoising Predictive Coding: End-to-End Generative World Models](https://arxiv.org/abs/2612.07941) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [TempoLAM: Stable Event Content and Adaptive Temporal Alignment for Long-Horizon Manipulation](https://arxiv.org/abs/2612.07906) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [FIVE-VLA: Fast and EffectIVE Autonomous Driving with Recurrent Action Memory](https://arxiv.org/abs/2609.18623) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game](https://arxiv.org/abs/2612.07628) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DYNAMITE: An Audio-Driven Talking Head Dataset with Natural Head Pose and Gaze](https://arxiv.org/abs/2612.07516) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [AM-TEC: Action-Relevant Multimodal Token Routing via Expert Choice in Vision-Language-Action Models](https://arxiv.org/abs/2612.07450) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [ENGRAM: Reliability-Weighted Latent Fusion and Occlusion-Aware Layered Readout for Video World Models](https://arxiv.org/abs/2611.28136) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [AgriChrono: A Longitudinal Dataset and Benchmark for Novel-View Synthesis of Field-Grown Crops](https://arxiv.org/abs/2508.18694) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Simulator-as-Proxy World Model for Robot Manipulation](https://arxiv.org/abs/2611.32786) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [GSteeR: Steering Feed-Forward Gaussian Splatting with Ray-Space Gradient Feedback](https://arxiv.org/abs/2612.07225) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [CS-WAM: Conformal Safety-Shielded Latent World-Action Models for Real-Time Out-of-Distribution Autonomous Driving](https://arxiv.org/abs/2612.07204) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Martine: Benchmarking Multi-View 3D Surface Reconstruction Across Viewpoint Coverage, Resolution, and Lighting](https://arxiv.org/abs/2611.11602) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [3D gaussian splatting in construction - fundamentals and applications](https://arxiv.org/abs/2612.07166) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Why Reconstruction Hurts Driving: Minimal Sufficient World-Action Models via Action-Sensitive Bisimulation Flow Matching](https://arxiv.org/abs/2612.05187) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [A natural language interface for urban 3DGS scene representations using large language models](https://arxiv.org/abs/2612.07126) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [MaD-WAM: Unified Masked Discrete World-Action Modeling](https://arxiv.org/abs/2612.07090) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Beyond Generative Modeling: Harnessing Visual Latent Dynamics for Action Learning](https://arxiv.org/abs/2612.07087) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Don't Ask Agents to Do Everything: Selective Agentic Reasoning for Single-Image 3D Indoor Scene Generation](https://arxiv.org/abs/2606.08402) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Being Before Seeing: Persistent Video Worlds on Geometric Scaffolds](https://arxiv.org/abs/2612.07009) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [From Expert Paths to Task Failure: Visual Backdoors in MoE Robot Policies](https://arxiv.org/abs/2612.07000) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [TRACE: Tracking Intra- and Inter-Chunk Evolution via Action-to-Action Attention for VLA Failure Detection](https://arxiv.org/abs/2612.06941) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Fight World Model: Customizable Combat through Visual Interaction Proxies](https://arxiv.org/abs/2610.40607) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Imitation Policies Fail Between Contacts: From Target Capability to Data Requirements](https://arxiv.org/abs/2612.05635) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Blackout vs. Freeze: Analyzing Physical Failure Modes of VLAs under Camera Faults](https://arxiv.org/abs/2609.39145) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Homeward: No Place Like the Training View](https://arxiv.org/abs/2611.24455) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Clutch: Reasoning by Consequence with Selective Chain-of-Thought for Driving VLAs](https://arxiv.org/abs/2612.06901) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [StructArt: Dense-to-Structural Representation and Learning for Physical Articulation Inference](https://arxiv.org/abs/2612.06891) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [WorldVLN: Autoregressive World Action Model for Aerial Vision-Language Navigation](https://arxiv.org/abs/2605.15964) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SpecMotion: Toward Open-Ended Robot Motion Control](https://arxiv.org/abs/2612.06860) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [CoRGI: Collision-Aware VLA Replanning via Adaptive Guidance and Tail-to-Latent Initialization](https://arxiv.org/abs/2612.06850) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [$Φ$-WAM: A Latent World Action Model Conditioned on Control-Relevant Transitions for Vision-Language Manipulation](https://arxiv.org/abs/2612.06836) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [LightHarmony3D: Harmonizing Illumination and Shadows for Physically Based Object Insertion into Gaussian Splatting Scenes](https://arxiv.org/abs/2603.29209) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DrillMem: Progressive Retrieval over Hierarchical Memory for Long-Horizon Robotic Manipulation](https://arxiv.org/abs/2612.06747) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [GazeWAM: Intent-Aware Egocentric World Action Models](https://arxiv.org/abs/2612.06653) · 2026-12-04 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation](https://arxiv.org/abs/2612.03411) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Rethinking Active Perception with Passive VLMs](https://arxiv.org/abs/2612.03306) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [DR Tulu 2: Scaling Simulated Environments for Deep Research Agents](https://arxiv.org/abs/2612.02821) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [What and Where: Side-Decoupled Language-Image Pre-Training](https://arxiv.org/abs/2612.02243) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Sol^\{3\}: Accelerating Video Diffusion for Free via Hierarchical Sparse Attention Routing](https://arxiv.org/abs/2611.32562) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [KnowinAgent-for-RoboDojo Technical Report](https://arxiv.org/abs/2612.01893) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Ithaca: Geometry-Aware 3D Memory for Revisiting Generated Worlds](https://arxiv.org/abs/2612.06631) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SirenScene: Evaluating Video World Models in Emergency-Vehicle Scenarios](https://arxiv.org/abs/2612.06567) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [GraLagGS: Physics-Aware Graph Lagrangian Dynamics for Predictive 3D Gaussian Splatting](https://arxiv.org/abs/2612.06543) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Beyond Visual Saliency: Physical Consistency-Guided Token Compression for Robust Vision-Language-Action Models](https://arxiv.org/abs/2612.06518) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [$Ψ\_\{0.1\}$: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation](https://arxiv.org/abs/2612.06431) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SimScale: Agentic Simulation Data Scaling for Sim-to-Real Policy Learning](https://arxiv.org/abs/2611.41502) · 2026-11-30 · NVIDIA 연구실 공식 목록 · 코드·가중치 이용 조건은 별도 확인
+- [nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16](https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16) · 2026-12-06 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8](https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8) · 2026-12-06 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4](https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4) · 2026-12-06 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2](https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2) · 2026-12-06 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16](https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16) · 2026-12-06 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8](https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8) · 2026-12-06 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4](https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4) · 2026-12-06 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2](https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2) · 2026-12-06 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-Labs-Sigma-distill-spec-8B](https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-8B) · 2026-12-06 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-Labs-Sigma-distill-spec-3B](https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-3B) · 2026-12-06 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-Labs-Sigma-8B-instruct](https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct) · 2026-12-06 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-Labs-Sigma-8B](https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B) · 2026-12-06 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-Labs-Sigma-3B-instruct](https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B-instruct) · 2026-12-06 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/Nemotron-Labs-Sigma-3B](https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B) · 2026-12-06 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [Introspective Features for Failure Prediction in Vision-Language-Action Models](https://arxiv.org/abs/2612.06308) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes](https://arxiv.org/abs/2612.06255) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [WAX: Grounding World-Action Representation for Cross-Embodiment Robot Learning](https://arxiv.org/abs/2612.06185) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [RoboMo: Bridging Humanoid Motion Generation and Whole-Body Dynamics via a Motion-Tracker-Guided Differentiable World Model](https://arxiv.org/abs/2612.06159) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Aligning Imagination to Action: Self-Imagination Post-Training for World Action Models](https://arxiv.org/abs/2612.06153) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [VLA-REPLICA: A Low-Cost, Reproducible Benchmark for Real-World Evaluation of Vision-Language-Action Models](https://arxiv.org/abs/2605.20774) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Exploration through Splicing](https://arxiv.org/abs/2612.06076) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DemoPrior: Learning a One-Shot Demo-to-Action Policy for Unseen Robot Tasks](https://arxiv.org/abs/2612.06043) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [DriveZip: Geometry- and Semantics-Guided Visual Token Compression for Driving Vision-Language-Action Models](https://arxiv.org/abs/2612.06007) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Beyond Joint Generation: Learning Visual--Action Consistency in World Action Models for Cross-Embodiment Navigation](https://arxiv.org/abs/2612.05977) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Next-WAM: Any-to-any World Action Model for Robotic Manipulation](https://arxiv.org/abs/2612.05971) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [The Camera Changes the Image, Not the Physics: Learning Robot Policies from View-Independent Consequences](https://arxiv.org/abs/2612.05956) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Beyond Motion Execution: Benchmarking Embodied Agents on Wet-Lab Operations and Procedures](https://arxiv.org/abs/2612.05836) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [KeyLoc: Keypoints, Not Gaussians, as Landmarks for Visual Relocalization](https://arxiv.org/abs/2612.05821) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Learning Task Completion: Unified Training for VLA and Egocentric Video](https://arxiv.org/abs/2612.05789) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Beyond Static Policies: Deployment-Time Intelligence Across the Execution Timeline of Vision-Language-Action Models](https://arxiv.org/abs/2612.03897) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Think Less, Act Better: Adaptive Reasoning for Vision-Language-Action Models](https://arxiv.org/abs/2612.05733) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [ML-2DGS: Real-Time 2D Gaussian Image Fitting for Individual Targets via Learned Gradient Dynamics](https://arxiv.org/abs/2612.05695) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Thor2: Force-Aware Humanoid Whole-Body Control from Aligned Motion-Force Priors](https://arxiv.org/abs/2612.05666) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Act with Sight, Verify by Touch: Adapting VLAs to Object Insertion via Tactile Memory Retrieval](https://arxiv.org/abs/2612.05625) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [3DTexMOR: 3D Gaussian Multi-Object Removal via Texture-Space Inpainting](https://arxiv.org/abs/2610.11198) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Stipple: Real-Time Photometric 3DGS with Visual-Inertial SLAM](https://arxiv.org/abs/2608.00931) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [EGSplat: Multiview Evidence-Guided Optimization for Sparse-View 3D Gaussian Splatting](https://arxiv.org/abs/2612.05541) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Towards Agentic Robots: Model, Data, Environment, and Harness](https://arxiv.org/abs/2610.20442) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression](https://arxiv.org/abs/2612.05524) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [MDGS: Leveraging Temporal Consistency through Motion Dictionary Learning for Dynamic Gaussian Splatting](https://arxiv.org/abs/2612.05465) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [When Action History Overrides Vision: Understanding and Mitigating Late-Layer Copying in Multimodal Game Agents](https://arxiv.org/abs/2612.05412) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [CLoSe-WAM: Closed-Loop Self-Correction for World-Action Driving Models](https://arxiv.org/abs/2612.05381) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [AeroChrono: A Geometry-Guided Temporal Vision-Language-Action Model for Fine-Grained UAV Flight](https://arxiv.org/abs/2612.03337) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Pass-Critic: A Phase-Semantic Critic with Online-to-Offline Memory for Deployed Vision-Language-Action Policies](https://arxiv.org/abs/2612.05317) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [CrossWAM: Imagine, Execute, Refine for Zero-Shot Cross-Embodiment Manipulation](https://arxiv.org/abs/2612.05268) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PICA: Make $π\_\{0.5\}$ Learn to Call Astra for Reliable and Efficient Robot Manipulation](https://arxiv.org/abs/2610.14117) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [O3N: Omnidirectional Open-Vocabulary Occupancy Prediction](https://arxiv.org/abs/2603.12144) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [EchoVLA: Robotic Vision-Language-Action Model with Synergistic Declarative Memory for Mobile Manipulation](https://arxiv.org/abs/2511.18112) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [StriPE: A Phase-Aware Two-Stage Training Framework for Effective and Efficient Robotic Manipulation](https://arxiv.org/abs/2612.05221) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [RoboDrop: Curating VLA Post-Training Data via Local Gradient Compatibility](https://arxiv.org/abs/2609.10021) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding](https://arxiv.org/abs/2612.05210) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Dual-Channel Human Intervention Learning and Variable Residual Authority for Frozen-VLA Residual RL](https://arxiv.org/abs/2612.05206) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [AwakenWM: Scaling Video World Models by Eliciting Broad Visual Dynamics](https://arxiv.org/abs/2612.05175) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [CARE-VLA: Context-Aware Retrieval of Execution Experience for Agentic VLA Planning](https://arxiv.org/abs/2612.05148) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [RoboIntervene: A Dataset for Learning When to Step In and How to Recover Robot Policy Execution](https://arxiv.org/abs/2612.05133) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [FWC-WAM: Learning Action-Relevant Perception from Future World Changes](https://arxiv.org/abs/2612.05117) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [JPT-Pruner: Joint Patch-Token Pruning for Vision-Language-Action Models](https://arxiv.org/abs/2612.05108) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky](https://arxiv.org/abs/2612.05086) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [UAV3DCrop: Benchmarking 3D Reconstruction in Repeated Multi-Angle UAV Crop Surveys](https://arxiv.org/abs/2608.06404) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PEACH: Grasping Fast, Accelerating Objects with a VLA and High-Speed Vision](https://arxiv.org/abs/2612.05027) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Evolving Loop Programs: Discovering How Frozen Transformers Should Loop](https://arxiv.org/abs/2611.41108) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Lower Cost, Better Actions: ManipISA for Open-Weight Robot Agents](https://arxiv.org/abs/2612.05002) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Back to the Familiar Future: Failure Recovery for VLA Policies via Pre-Imagined Milestone Selection](https://arxiv.org/abs/2606.09258) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [System-Level Pipeline Architectures for Eliminating Inference and Data Redundancy in Autonomous Robots](https://arxiv.org/abs/2612.04953) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Geometry-Aware Neural Rendering for High-Resolution Novel View Synthesis](https://arxiv.org/abs/2612.04927) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [GRIPWorld: Interaction-Aware Robot World Modeling with Single-Pass Geometric Guidance](https://arxiv.org/abs/2612.04926) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Coarse-to-Refine: Trajectory Self-Refinement in Single Autoregressive Pass for Driving VLA](https://arxiv.org/abs/2612.04922) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [GAMMA: A Feed-Forward 4D Gaussian Reconstruction Model for Novel View Synthesis of Monocular Videos](https://arxiv.org/abs/2612.04905) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [PAT: A Local Physical Agent That Teaches Its Own VLA](https://arxiv.org/abs/2612.04896) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [CMU-Drive: Cooperative Multi-agent Unified Driving with Reasoning](https://arxiv.org/abs/2608.07621) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Continual Imitation Learning in World Action Models: Understanding Forgetting Across Modules](https://arxiv.org/abs/2612.04886) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [BAT-WAM: Bridging Action and Touch in World-Action Models for Dexterous Hands](https://arxiv.org/abs/2611.10967) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [HiDi: Long-Horizon World Model Pretraining in High-Dimensional Semantic Space](https://arxiv.org/abs/2612.04834) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SimVLA 2.0: Instruction-Conditioned Control without Language Pretraining](https://arxiv.org/abs/2611.39682) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SimVLA: Attributing Gains in VLA Models Through Controlled Ablation](https://arxiv.org/abs/2602.18224) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [UA-WMP: Uncertainty-Aware World Models toward Robust Perceptive Legged Locomotion over Challenging Terrains](https://arxiv.org/abs/2612.04822) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Repair2Skill: A Vision-Language-Action Framework for Robotic Furniture Repair](https://arxiv.org/abs/2612.04796) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [WorldPrism: 3D Consistency for Video World Models via Bidirectional Cross-Space Verification](https://arxiv.org/abs/2612.04777) · 2026-12-03 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Memorize, Adapt, Ignore: Diagnosing Robot Learning Mechanisms under Training Data Variation](https://arxiv.org/abs/2609.38401) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Look or Wait: Dispersion-Gated Sensor Acquisition for Driving Vision-Language-Action Models](https://arxiv.org/abs/2612.04672) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [SIMILR: Single-Image Multi-Instance Joint 3D Object Reconstruction and Pose Estimation Leveraging Recurrence](https://arxiv.org/abs/2606.14389) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [HOD: The Hyperspectral Object Dataset](https://arxiv.org/abs/2612.04602) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [Targeted Adaptation of World-Action Models via Interaction and Motion Heads](https://arxiv.org/abs/2611.33963) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [D-FCGS++: Enhanced Feedforward Compression of Dynamic Gaussian Splatting for Streamable Free-Viewpoint Videos](https://arxiv.org/abs/2612.04449) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
+- [NVIDIA/IsaacCapture · v1.7.135](https://github.com/NVIDIA/IsaacCapture/releases/tag/v1.7.135) · 2026-12-04 · 릴리스
+- [nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB) · 2026-12-04 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16) · 2026-12-04 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/failure-gen-yam-bimanual-inference](https://huggingface.co/nvidia/failure-gen-yam-bimanual-inference) · 2026-12-04 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 미확인
+- [nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16) · 2026-12-04 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB) · 2026-12-04 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B) · 2026-12-04 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
+- [NVIDIA/OSMO · 6.4.0](https://github.com/NVIDIA/OSMO/releases/tag/6.4.0) · 2026-12-04 · 릴리스
+- [NVIDIA/OSMO · 6.4.0-prerelease-rc11](https://github.com/NVIDIA/OSMO/releases/tag/6.4.0-prerelease-rc11) · 2026-12-04 · 프리릴리스
 - [NVIDIA/NemoClaw · v0.1.0](https://github.com/NVIDIA/NemoClaw/releases/tag/v0.1.0) · 2026-12-04 · 릴리스
+- [Lost on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild](https://arxiv.org/abs/2611.33145) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [Beyond Correspondence: Cross-View Robot State Geometric Similarity from VGGT-Ω](https://arxiv.org/abs/2612.03699) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
+- [NVlabs/alpamayo2-edge-robotics · LICENSE](https://github.com/NVlabs/alpamayo2-edge-robotics/blob/main/LICENSE) · 날짜 미제공 · GitHub 라이선스 표기 Apache-2.0
 - [NVIDIA/NeMo-Relay · 1.0.0-rc.5](https://github.com/NVIDIA/NeMo-Relay/releases/tag/1.0.0-rc.5) · 2026-12-04 · 프리릴리스
 - [Nostos: Towards Place Permanence in Interactive World Generation](https://arxiv.org/abs/2612.04759) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
 - [Small Vision-Language Models Are Fast Self-Checking Pointing Decision Models](https://arxiv.org/abs/2611.38866) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
 - [SageVLA-A2: Zero-Shot Instruction Following with Unified Autoregressive Reasoning](https://arxiv.org/abs/2612.06090) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
 - [RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine](https://arxiv.org/abs/2612.05501) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
 - [PhysGenHOI: Physics-Conditioned Hand-Object Interaction Video Generation](https://arxiv.org/abs/2612.02329) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [ABot-World-0.5: Reliable Physical Intelligence via Scaling](https://arxiv.org/abs/2612.05986) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression](https://arxiv.org/abs/2612.05524) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
 - [LoongForge-Embodied: A Unified Framework for Training Heterogeneous Embodied Models](https://arxiv.org/abs/2611.25460) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding](https://arxiv.org/abs/2612.05210) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
 - [Complete3D: Unified 3D Scene Reconstruction and Completion](https://arxiv.org/abs/2612.03578) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents](https://arxiv.org/abs/2611.34778) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
 - [Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours](https://arxiv.org/abs/2612.06312) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
 - [Predict the Product, Not the Observation: Product-Level World Models for Coding Agents](https://arxiv.org/abs/2612.04946) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky](https://arxiv.org/abs/2612.05086) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
 - [InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning](https://arxiv.org/abs/2612.04415) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
 - [WBench-Long: Benchmarking Interactive World Models from Minute to Hour](https://arxiv.org/abs/2612.05396) · 2026-12-04 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
 - [MemE-WAM: Memory-Efficient World Action Models with Multiscale Context and Latent Transition Supervision](https://arxiv.org/abs/2612.03426) · 2026-12-03 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
 - [Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning](https://arxiv.org/abs/2612.02557) · 2026-12-03 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
 - [GRAVITY: Physically Grounded Audio-Visual Object Removal](https://arxiv.org/abs/2612.00215) · 2026-12-03 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [SONIC: Supersizing motion tracking for natural humanoid whole-body control](https://github.com/NVlabs/GR00T-WholeBodyControl) · 2025-11-11 · NVIDIA 연구실 공식 목록 · 코드·가중치 이용 조건은 별도 확인
-- [State of the Art in Grid-Free Monte Carlo Methods for Partial Differential Equations](https://github.com/nv-tlabs/wosx) · 날짜 미제공 · NVIDIA 연구실 공식 목록 · 코드·가중치 이용 조건은 별도 확인
-- [nvidia/Linear-Radiation-Transport](https://huggingface.co/datasets/nvidia/Linear-Radiation-Transport) · 2026-12-03 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
-- [nvidia/simready-assets](https://huggingface.co/datasets/nvidia/simready-assets) · 2026-12-03 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
-- [NVIDIA Aerial Sense: Unlocking High-Fidelity Sensing in Cellular Networks](https://developer.nvidia.com/blog/nvidia-aerial-sense-unlocking-high-fidelity-sensing-in-cellular-networks/) · 2026-12-03 · NVIDIA 기술 블로그 · 피지컬 AI 관련 글
-- [nvidia/simready-central-library](https://huggingface.co/datasets/nvidia/simready-central-library) · 2026-12-03 · 접근 절차 필요 · 모델/데이터 카드 라이선스 apache-2.0
-- [Enable Reasoning-Based Robotic Navigation with NVIDIA Alpamayo](https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/) · 2026-12-03 · NVIDIA 기술 블로그 · 피지컬 AI 관련 글
-- [NVIDIA/NeMo-Relay · 0.11.3](https://github.com/NVIDIA/NeMo-Relay/releases/tag/0.11.3) · 2026-12-03 · 릴리스
-- [nvidia/USDCraft-Daily-10K](https://huggingface.co/datasets/nvidia/USDCraft-Daily-10K) · 2026-12-03 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 apache-2.0
-- [nvidia/form-hoi](https://huggingface.co/datasets/nvidia/form-hoi) · 2026-12-03 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
-- [NVIDIA/ncore · v20.1.0](https://github.com/NVIDIA/ncore/releases/tag/v20.1.0) · 2026-12-03 · 릴리스
-- [NVIDIA/ncore · v19.9.3](https://github.com/NVIDIA/ncore/releases/tag/v19.9.3) · 2026-12-03 · 릴리스
-- [NVIDIA/NeMo-Fabric · v0.7.1](https://github.com/NVIDIA/NeMo-Fabric/releases/tag/v0.7.1) · 2026-12-03 · 릴리스
-- [NVlabs/alpamayo2-edge-robotics](https://github.com/NVlabs/alpamayo2-edge-robotics) · 2026-12-03 · 신규 저장소 · GitHub 라이선스 표기 Apache-2.0
-- [nvidia/aisimulate-fpm-dataset](https://huggingface.co/datasets/nvidia/aisimulate-fpm-dataset) · 2026-12-03 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 apache-2.0
-- [nvidia/Alpamayo2-Edge-Robotics](https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics) · 2026-12-03 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [nvidia/PhysicalAI-Robotics-NuRec](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-NuRec) · 2026-12-03 · 접근 절차 필요 · 모델/데이터 카드 라이선스 cc-by-4.0
-- [NVIDIA/NeMo-Relay · 1.0.0-rc.4](https://github.com/NVIDIA/NeMo-Relay/releases/tag/1.0.0-rc.4) · 2026-12-03 · 프리릴리스
-- [World Turing Machine: Learning Read-Write Memory for 3D Worlds](https://arxiv.org/abs/2612.00140) · 2026-12-03 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments](https://arxiv.org/abs/2612.04362) · 2026-12-03 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [Rover: Interaction-Preserving Video Reshooting](https://arxiv.org/abs/2612.04354) · 2026-12-03 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [UnboundRun: Real-Time Endless Parkour Worlds with 3D Visibility-Guided Memory](https://arxiv.org/abs/2612.02942) · 2026-12-03 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [WAMderer: Spatially Grounded World-Action Model for Coherent Traversals](https://arxiv.org/abs/2612.04359) · 2026-12-03 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory](https://arxiv.org/abs/2612.04169) · 2026-12-03 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [AnyH: One Action-Chunking Policy for Any Execution Horizon](https://arxiv.org/abs/2612.04360) · 2026-12-03 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [nvidia/Open-H-RF](https://huggingface.co/datasets/nvidia/Open-H-RF) · 2026-12-02 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
-- [nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B) · 2026-12-02 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [SomaWAM: Learning How the Body Meets the World](https://arxiv.org/abs/2612.04358) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Praxis-1: From Video Pretraining to Robot Control](https://arxiv.org/abs/2612.04352) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Contact-WAM: Unifying Geometry and Touch in World Action Models](https://arxiv.org/abs/2612.01086) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [CoDDP: Coordinated Decentralized Diffusion Policies with Semantic-Kinematic Affordances for Bimanual Manipulation](https://arxiv.org/abs/2611.37396) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Synchro: Learning a Unified Video World Model with View-Time Autoregression](https://arxiv.org/abs/2612.04228) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Fast and Adaptive Visual Memory for Video and World Models](https://arxiv.org/abs/2612.04174) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [LocoMan: A Large-Scale Dataset and Benchmark for Whole-Body Humanoid Loco-Manipulation](https://arxiv.org/abs/2612.01678) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Look Back, Look Ahead, Act Now: Bridging World Prediction and Robot Action](https://arxiv.org/abs/2612.04141) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SpatioSight: From Motion Intent to Spatially Informed Flight Actions for Aerial Vision-Language Navigation](https://arxiv.org/abs/2612.04110) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [U-MVP: Encode Locally, Decode Globally for Feed-Forward 3D Gaussian Splatting](https://arxiv.org/abs/2612.04098) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [GARD-GS: Geometry-Guided Anchor-Regularized Distillation from Point Clouds to Gaussian Splatting](https://arxiv.org/abs/2608.05704) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [PACE: Progress Actively-internalized Conditioning Execution for Long-horizon Manipulation](https://arxiv.org/abs/2612.04051) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Feed the Hungriest Robot First, but Not All at Once: De-synchronising Uploads for Robot Fleets Sharing Wi-Fi and an Edge GPU](https://arxiv.org/abs/2612.03963) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Denoising-Time Heterogeneity in VLA Action Generation: A Controlled Study via Step-Wise Expert Aggregation](https://arxiv.org/abs/2612.03961) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Beyond Static Policies: Deployment-Time Intelligence Across the Execution Timeline of Vision-Language-Action Models](https://arxiv.org/abs/2612.03897) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [DuAG: Dual-Path Hopfield Attention Guidance for Flow-Based Vision-Language-Action Policies](https://arxiv.org/abs/2612.03855) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [EcoLGS: Economical Language Gaussian Splatting for 3D Semantic Understanding](https://arxiv.org/abs/2612.03828) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Action from a Reference Image](https://arxiv.org/abs/2612.03827) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Where Should VLA Policies Take Over? Learning Capability Regions for Handoff State Selection](https://arxiv.org/abs/2612.03777) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Action-aware visual steering for world-action models](https://arxiv.org/abs/2612.03768) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Splagent: 3DGS-Guided Agentic Discovery and Reconstruction of Compositional Indoor Scenes](https://arxiv.org/abs/2612.03734) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Noise-Space Safety Corrector for Vision-Language-Action Models](https://arxiv.org/abs/2612.03665) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [ReSync: Re-Aligning the Two Clocks of Asynchronous World-Action Models](https://arxiv.org/abs/2609.33944) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Spiking World-Action Models for Robotic Manipulation](https://arxiv.org/abs/2611.30041) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [TransmissiveGS: Residual-Guided Disentangled Gaussian Splatting for Transmissive Scene Reconstruction and Rendering](https://arxiv.org/abs/2605.10705) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning](https://arxiv.org/abs/2612.03534) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SnapAct: Efficient Visual-Action Memory for Long-Horizon Vision-Language-Action Models](https://arxiv.org/abs/2612.03522) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [EPGS-World: Contactable Physical Gaussian Worlds for Real-Time Simulation of Robot Interaction with Elastoplastic Environments](https://arxiv.org/abs/2612.03496) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SplatWAM: Splatting World Action Models for Real-Time 3D Imagination](https://arxiv.org/abs/2611.33467) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [GRAF-VLA: Gradient-Weighted Relevance Attribution for Flow-Matching Vision-Language-Action Models](https://arxiv.org/abs/2611.40869) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SplatAtlas: A Reusable State-Level Benchmark for Gaussian Splatting](https://arxiv.org/abs/2612.03433) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [AnchorVLA: Bridging Discrete Decisions and Continuous Trajectories for Vision-Language-Action Planning](https://arxiv.org/abs/2607.03182) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [UA-WAM: Unified Action Representation For World Action Model](https://arxiv.org/abs/2612.03374) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Velox: Spatial Memory Makes World Models Efficient](https://arxiv.org/abs/2610.22311) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [AeroChrono: A Geometry-Guided Temporal Vision-Language-Action Model for Fine-Grained UAV Flight](https://arxiv.org/abs/2612.03337) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Xiaomi-Robotics-U1: Controllable Multi-View Generation and Editing for Embodied Intelligence](https://arxiv.org/abs/2612.01730) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Beyond Text Coordinates: A Dorsal Pathway for Vision-Language-Action Models](https://arxiv.org/abs/2612.03325) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Reflex: Real-Time Vision-Language-Action Control through Streaming Inference](https://arxiv.org/abs/2607.14695) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [RCVA: Reality-Consistent Visual Augmentation for Trajectory-Compatible Task Transfer and Instruction Grounding in VLA Models](https://arxiv.org/abs/2612.03293) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [MetricBridge: Metric State Readout from a Frozen Embodied Model for Multi-Embodiment Manipulation](https://arxiv.org/abs/2612.03290) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Two Bits per Weight, One Demo per Task: Data-Efficient W2A4 Quantization of VLA Models](https://arxiv.org/abs/2611.41603) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [GSWAM: A Unified Gaussian World Action Model for Robotic Manipulation](https://arxiv.org/abs/2612.01342) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Situated Learning: Grounding Actions in Task Context](https://arxiv.org/abs/2612.03264) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [BeyondEgo: Learning to Act Beyond Egocentric Perception via Humanoid Ego-Exo Foresight](https://arxiv.org/abs/2611.27047) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Articulating Static Splats: Skill-Evolving Agents for Parameterized 3DGS via Replay-based Policy Improvement](https://arxiv.org/abs/2612.03233) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [STLoD-GS: Spatio-Temporal Level-of-Detail 4D Gaussian Splatting via On-Demand Test-Time Densification](https://arxiv.org/abs/2612.03230) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [M-WAM: Motion-Centric World Action Model](https://arxiv.org/abs/2611.37674) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Not Where You Think: Which Steps Matter to Robot Policies](https://arxiv.org/abs/2612.03212) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [AUC-CoT: Action-Uncertainty-Conditioned Chain-of-Thought Reasoning for Vision-Language-Action Models](https://arxiv.org/abs/2612.03209) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [LoopT$^3$: Looped Test-Time Training as a Neural Optimizer for Feed-forward 3DGS Reconstruction](https://arxiv.org/abs/2612.03196) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Language-Guided Vision-Token Selection for Communication-Efficient Split Inference of Vision-Language-Action Models](https://arxiv.org/abs/2612.03186) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [TrustGS: Trustworthy 3D Gaussian Splatting via Uncertainty-Modulated Rendering](https://arxiv.org/abs/2612.03164) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [CalibGS: Calibrated Selective Geometric Completion for 3D Gaussian Splatting](https://arxiv.org/abs/2612.03163) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [VLA-ED: View-Level Asymmetric Environmental Change Detection via Adaptive Gaussian Splatting and Probabilistic Mask Learning](https://arxiv.org/abs/2612.03148) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Eq.Bot: Model-Agnostic Canonicalization for Equivariant Robotic Manipulation](https://arxiv.org/abs/2611.40348) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Eq.Bot: Model-Agnostic Canonicalization for Equivariant Robotic Manipulation](https://arxiv.org/abs/2511.15194) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [InterTrojan: Interaction-Aware Backdoor Attacks on Multi-Agent Vision-Language-Action Systems](https://arxiv.org/abs/2612.03110) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Wander-VAG: Unified Video-Action-Geometry World Modeling for Causal Panoramic Exploration](https://arxiv.org/abs/2612.03099) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [When Vision Falters: Vision-Language-Action Control for Indoor UAVs](https://arxiv.org/abs/2612.03092) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SafeRoute-MoE: Safety-Criticality-Aware Deterministic Routing for Real-Time Driving Vision-Language-Action Models](https://arxiv.org/abs/2612.03080) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SplatSlopes: A Real2Sim2Real RGB-D Test-Time Training Framework for Humanoid Locomotion on Challenging Terrain](https://arxiv.org/abs/2612.03074) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [CrashTransfer: Evaluating Autonomous Vehicle Safety with Dashcam Crash-Conditioned World Models](https://arxiv.org/abs/2612.03058) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [RobotZero: Learning Embodiment-Agnostic Action-Contact World Modeling from Human Videos](https://arxiv.org/abs/2612.03019) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [To Imagine Is to Decide: Post-Training World-Action Models with Hierarchical Credit Assignment](https://arxiv.org/abs/2612.03011) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [AeroVLA+: A Minimalist End-to-End Vision-Language-Action Framework for UAV Navigation with Onboard Deployment](https://arxiv.org/abs/2612.03001) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [ANCHOR: An Executive Runtime Harness for Zero-Shot Vision-Language Navigation and Mobile Manipulation](https://arxiv.org/abs/2612.02981) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [ExRaGS: Explaining Radar Observations with Gaussian Splatting for Scene Reconstruction and Synthesis](https://arxiv.org/abs/2612.02961) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Scaling Gain Estimator: Learning to Allocate Test-Time Compute Dynamically for Vision-Language-Action Models](https://arxiv.org/abs/2612.02941) · 2026-12-02 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Mem-TTT: Plug-in Memory for Pretrained VLAs via Recall-Supervised Test-Time Training](https://arxiv.org/abs/2611.35793) · 2026-12-02 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation](https://arxiv.org/abs/2611.41757) · 2026-12-02 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [DriveRender: Geometry-Grounded Autoregressive Generative Rendering for Driving Scenes](https://arxiv.org/abs/2611.40556) · 2026-12-02 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models](https://arxiv.org/abs/2612.02452) · 2026-12-02 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [LeanWAM: Lean Imagination for Efficient World Action Model Training](https://arxiv.org/abs/2612.02077) · 2026-12-02 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [Can VLMs Reason When to Stop for Human Safety?](https://arxiv.org/abs/2612.00917) · 2026-12-02 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [MemJev: Training Jev for Hierarchical Action Policy with Recurrent Visual Memory](https://arxiv.org/abs/2611.35688) · 2026-12-02 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents](https://arxiv.org/abs/2612.02012) · 2026-12-02 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [RoMA: VLM as Universal Robot Policy via Environment Scaling](https://arxiv.org/abs/2611.41797) · 2026-12-02 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [nvidia/MiniMax-H3-FP8](https://huggingface.co/nvidia/MiniMax-H3-FP8) · 2026-12-01 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [Loop2Scenic: A Self-Refining Agentic Framework with Closed-Loop Visual Feedback for Multimodal Safety-Critical Driving Scenario Generation](https://arxiv.org/abs/2612.02878) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [3D reconstruction and phenotyping of plants in field conditions using drone-based and 360-degree panoramic imaging](https://arxiv.org/abs/2612.02831) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [nvidia/MiniMax-H3-NVFP4](https://huggingface.co/nvidia/MiniMax-H3-NVFP4) · 2026-12-01 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [Learning from Failures via Privileged Self-Distillation in VLAs for Autonomous Driving](https://arxiv.org/abs/2612.02720) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SageVLA-D0: A Dual-System Framework for High-Frequency Interaction-Aware Dexterous Manipulation](https://arxiv.org/abs/2612.02556) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Short Paper: Rendering the Field, Obeying the Physics: Scene-Aware 3D Gaussian Splatting for Wireless Radiation Fields](https://arxiv.org/abs/2611.40706) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [NVIDIA-NeMo/nemo-helix · 0.11.0](https://github.com/NVIDIA-NeMo/nemo-helix/releases/tag/0.11.0) · 2026-12-02 · 릴리스
-- [nvidia/healda-v2](https://huggingface.co/nvidia/healda-v2) · 2026-12-02 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 openmdw-1.1
-- [nvidia/asenavln-4b](https://huggingface.co/nvidia/asenavln-4b) · 2026-12-02 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [nvidia/earth2studio-assets](https://huggingface.co/datasets/nvidia/earth2studio-assets) · 2026-12-02 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 미확인
-- [nvidia/Nemotron-4-340B-Instruct](https://huggingface.co/nvidia/Nemotron-4-340B-Instruct) · 2026-12-02 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [nvidia/Nemotron-4-340B-Base](https://huggingface.co/nvidia/Nemotron-4-340B-Base) · 2026-12-02 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [nvidia/Nemotron-4-340B-Reward](https://huggingface.co/nvidia/Nemotron-4-340B-Reward) · 2026-12-02 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [nvidia/Nemotron-3.5-Rerank-8B-NVFP4](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-NVFP4) · 2026-12-02 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [nvidia/Nemotron-3.5-Rerank-8B-BF16](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16) · 2026-12-02 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [nvidia/Nemotron-3.5-Embed-8B-NVFP4](https://huggingface.co/nvidia/Nemotron-3.5-Embed-8B-NVFP4) · 2026-12-02 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [nvidia/Nemotron-3.5-Embed-8B-BF16](https://huggingface.co/nvidia/Nemotron-3.5-Embed-8B-BF16) · 2026-12-02 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [nvidia/Nemotron-3.5-Embed-1B-NVFP4](https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-NVFP4) · 2026-12-02 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [nvidia/Nemotron-3.5-Embed-1B-BF16](https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-BF16) · 2026-12-02 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [nvidia-isaac/leapp · v0.8.2](https://github.com/nvidia-isaac/leapp/releases/tag/v0.8.2) · 2026-12-02 · 릴리스
-- [nvidia/CodonFM-Encodon-5B-CDWT-v1](https://huggingface.co/nvidia/CodonFM-Encodon-5B-CDWT-v1) · 2026-12-02 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [nvidia/CodonFM-Encodon-5B-v1](https://huggingface.co/nvidia/CodonFM-Encodon-5B-v1) · 2026-12-02 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [NVIDIA/NeMo-Relay · 1.0.0-rc.3](https://github.com/NVIDIA/NeMo-Relay/releases/tag/1.0.0-rc.3) · 2026-12-02 · 프리릴리스
-- [NVIDIA/NeMo-Relay · 1.0.0-rc.2](https://github.com/NVIDIA/NeMo-Relay/releases/tag/1.0.0-rc.2) · 2026-12-02 · 프리릴리스
-- [NVIDIA/cosmos-curator · v2.11.0](https://github.com/NVIDIA/cosmos-curator/releases/tag/v2.11.0) · 2026-12-02 · 릴리스
-- [EZCAM: Data, Benchmark, and Policy for Embodied Photography](https://arxiv.org/abs/2611.40699) · 2026-12-02 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [Spectral World Renderer: Unified 3D Hyperspectral Unmixing](https://arxiv.org/abs/2610.19520) · 2026-12-02 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop](https://arxiv.org/abs/2611.23855) · 2026-12-02 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [A Simple Yet Effective Agent for Open-World Aerial Object Search](https://arxiv.org/abs/2611.34115) · 2026-12-02 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [PoolBot: A Humanoid Robot for Playing Complete Racks of Pool](https://arxiv.org/abs/2612.01696) · 2026-12-02 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [nvidia/PhysicalAI-Autonomous-Vehicles](https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles) · 2026-12-01 · 접근 절차 필요 · 모델/데이터 카드 라이선스 other
-- [nvidia/Ising-Decoder-SurfaceCode-Experimental-Ultra](https://huggingface.co/nvidia/Ising-Decoder-SurfaceCode-Experimental-Ultra) · 2026-12-01 · 접근 절차 필요 · 모델/데이터 카드 라이선스 openmdw-1.1
-- [nvidia/Ising-Decoder-ColorCode-Experimental-Ultra](https://huggingface.co/nvidia/Ising-Decoder-ColorCode-Experimental-Ultra) · 2026-12-01 · 접근 절차 필요 · 모델/데이터 카드 라이선스 openmdw-1.1
-- [nvidia/isaacsim-assets](https://huggingface.co/datasets/nvidia/isaacsim-assets) · 2026-12-01 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 미확인
-- [nvidia/Kumo-Anomaly](https://huggingface.co/nvidia/Kumo-Anomaly) · 2026-12-01 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 apache-2.0
-- [WASD: Writing Agents Steer Dreams](https://arxiv.org/abs/2612.02446) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Navigation Code World Model: Decoupling Semantic Path Planning from Visual Rendering](https://arxiv.org/abs/2611.41729) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Can the General Public Teach Robots Using Vision-Language-Action Models? A Study on the Utility of VLAs and Data Collection Interfaces for Diverse User Populations](https://arxiv.org/abs/2612.02385) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [CaPtain: Post-Training Open Robot-Use Agents with a Physics Critic](https://arxiv.org/abs/2610.40799) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [VersoGS: Editing the Hidden Side of a 3D Gaussian Scene from a Single Image](https://arxiv.org/abs/2612.02267) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [E0.5: Scalable World-Action Modeling on 3D Foundation Models through Future Geometry Prediction and Backbone Mixtures](https://arxiv.org/abs/2610.36011) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SpeedWAM: Motion-Aware Adaptive Speed Control for Robot Manipulation](https://arxiv.org/abs/2612.02078) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [CliffStop: How many steps do WAMs need?](https://arxiv.org/abs/2612.02072) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [World Action Models Are Strong Semi-Supervised Imitation Learners](https://arxiv.org/abs/2612.02020) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Geometry Gaussians: Decoupling Appearance and Geometry in Gaussian Splatting](https://arxiv.org/abs/2606.05124) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Dream4ACT: A Shared Visual Action Interface for Multi-Embodiment Video-Action Modeling](https://arxiv.org/abs/2609.40153) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Steering Policies with Emergent Registers](https://arxiv.org/abs/2612.01958) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [CueBridge-WAM: Learning to Follow Human Demonstrations from Robot-Derived Task Contexts](https://arxiv.org/abs/2612.01901) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [ReViSE: From Expert Intervention to Corrective Visual Supervision for Iterative Policy Improvement](https://arxiv.org/abs/2612.01887) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Focus and Follow: Action-Guided Patch Allocation with Temporal Priors for Vision-Language-Action Models](https://arxiv.org/abs/2611.35694) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Control Trajectory Learning for World Action Models via Hierarchical Action-Structured Predictive Alignment](https://arxiv.org/abs/2612.01879) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SAGE-LabBench: A Hierarchical Benchmark for Bimanual Manipulation in Scientific Laboratory Workflows](https://arxiv.org/abs/2612.01851) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Anticipating Physical Consequences: Skill-Conditioned World Tokens for Robotic Manipulation](https://arxiv.org/abs/2612.01845) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Trailblazer: Speculative Trajectory Decoding for Faster Autoregressive Driving VLAs](https://arxiv.org/abs/2612.01806) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Agentic AI for Long-Horizon Robotic Tasks: A Qualitative Comparison of Design Approaches](https://arxiv.org/abs/2612.01746) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [DyWAM: World Action Models with Imagination Dynamics for Efficient Robotic Manipulation](https://arxiv.org/abs/2612.01719) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [DexWAC: A Unified World-Actor-Critic Model for Dexterous Robot Manipulation](https://arxiv.org/abs/2611.32654) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Success Rates Are Not Model Properties: Controlled Diagnostics for VLA Evaluation](https://arxiv.org/abs/2611.38676) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [ProLA: Proprioception-Aware Low-Rank Adaptation for Vision-Language-Action Models](https://arxiv.org/abs/2612.01526) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [PhysMap: Online Gaussian Splatting Mapping of Physical Parameters for Interactive Scenes](https://arxiv.org/abs/2612.01495) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [PONIX: Pseudo-Task-Free Continual Adaptation of Vision-Language-Action Models](https://arxiv.org/abs/2612.01467) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [GyroSplat: Direct and Differentiable Linear Representations of Plasma Turbulence](https://arxiv.org/abs/2612.01444) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [LATCH-VLA: Binding Historical Events to Closed-Loop Robot Actions](https://arxiv.org/abs/2612.01416) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [DexUnity: Towards Unified Cross-Embodiment World Models for Dexterous Manipulation](https://arxiv.org/abs/2612.01411) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [CUE-VLA: Adaptive Reuse and Grounded Refinement for Efficient and Reliable Manipulation](https://arxiv.org/abs/2612.01383) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [OnQue: Spatial Memory with Query-adaptive Agentic Graphs for Streaming 3D Visual Grounding](https://arxiv.org/abs/2612.01380) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Accurate and robust 3D reconstruction of wind turbine blade leading edges from high-resolution images](https://arxiv.org/abs/2612.01372) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [PersistGS: Persistence-Aware Gaussian Mapping in Changing Environments](https://arxiv.org/abs/2612.01364) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [CoMeT-VLA: Towards Compact Driving Decisions through Trajectory Feedback](https://arxiv.org/abs/2612.01352) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [4K4World: Photorealistic Feed-Forward 3D Gaussian Splatting at 4K Resolution](https://arxiv.org/abs/2612.01299) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Consecutive Action Chunks Generation for Vision-Language-Action Models](https://arxiv.org/abs/2612.01298) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Zetta-RSR: Scaling VLA Post-Training with Interface-Guided Real-Sim-Real Data Collection](https://arxiv.org/abs/2611.41455) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SCAR: Stage-Contracted Adaptation and Refinement of Executable Code Policies for Robot Manipulation](https://arxiv.org/abs/2612.01225) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [FaB-Fly: Foresight and Backtracking for Aerial Vision-and-Language Navigation](https://arxiv.org/abs/2612.01211) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Video-PiD: One-Step High Resolution Streaming Pixel Diffusion Renderer for Video World Models](https://arxiv.org/abs/2612.01206) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [When Attribute Cues Bypass Prohibitions: Evaluating Constraint Adherence in Vision-Language-Action Models](https://arxiv.org/abs/2612.01192) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [PGGR-Splat: Differentiable Polarization Guidance for Feed-Forward Gaussian Geometry Refinement](https://arxiv.org/abs/2612.01184) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [MXI-MemICL: Towards In-Context Robot Manipulation through Self-Retrieved Interaction Memory](https://arxiv.org/abs/2611.32564) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [USGLoc: Uncertainty-Aware Visual Localization via 3D Evidential Semantic Gaussian Splatting](https://arxiv.org/abs/2612.01170) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [BiWAM: A Lightweight Bimanual World-Action Model with Causal Interaction Modeling](https://arxiv.org/abs/2612.01138) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [MergeVLA: Cross-Skill Model Merging Toward a Generalist Vision-Language-Action Agent](https://arxiv.org/abs/2511.18810) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Xiaomi-Robotics-U0: Unified Embodied Synthesis with World Foundation Model](https://arxiv.org/abs/2607.11643) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Regularized Online Residual RL for High-Dimensional Action Chunks](https://arxiv.org/abs/2612.01035) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [AlignVLA: Action and Progress Alignment for Robust Vision-Language-Action Models](https://arxiv.org/abs/2612.01027) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SpikeFlowVLA: Vision-Language-Action Modeling with Logic-Gated Spiking Flow Matching](https://arxiv.org/abs/2612.00997) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Foresight Forcing: Learning Spatial Foresight for Robotic Manipulation](https://arxiv.org/abs/2611.30963) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Resource-Efficient Cloud-Assisted VLA Robot Manipulation Robust Against Communication Delay](https://arxiv.org/abs/2612.00984) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents](https://arxiv.org/abs/2612.00978) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Residual Ordered Action Tokenization](https://arxiv.org/abs/2612.00919) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [DexLaWAM: Geometry-Grounded Latent World Action Model for Dexterous Manipulation](https://arxiv.org/abs/2612.00916) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [GenVLA: Execution-Conditioned Parameter Generation for Vision-Language-Action Policies](https://arxiv.org/abs/2611.39395) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [TweenGS: Supervising 4D Gaussians Between Captured Frames](https://arxiv.org/abs/2612.00762) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Splatting the Invisible: Geometry and Appearance Scene Completion from Sparse Views](https://arxiv.org/abs/2612.00753) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [OpenFlyV2: An onboard vision-language-action model for aerial perception and navigation](https://arxiv.org/abs/2610.39287) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [RONDO: Segment-Level Continuous Batching for Multi-Tenant Flow-VLA Serving](https://arxiv.org/abs/2612.00673) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Reciprocal World-Action Pretraining for Action-Only Control Across Embodiments](https://arxiv.org/abs/2612.00657) · 2026-12-01 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks](https://arxiv.org/abs/2611.41434) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [Eidetic Code World Model](https://arxiv.org/abs/2611.28878) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [Mundo: Towards Customizable World Models](https://arxiv.org/abs/2611.37932) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning](https://arxiv.org/abs/2611.38268) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [ZETA: Towards Real-time AGI in the Frontier AAA Game with Zeroth Embodied Task Agent](https://arxiv.org/abs/2611.36517) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation](https://arxiv.org/abs/2611.31098) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [EmbodiedBrain: 3D Visual Harness for Embodied Agents](https://arxiv.org/abs/2611.39655) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [RoboRecast: Intent-Preserving Demonstration Augmentation via Diagnosis-Driven Optimization](https://arxiv.org/abs/2611.32622) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [Sharing Corrections across Tasks: A Study of Generalizable Action Editing for Pretrained Robot Policies](https://arxiv.org/abs/2611.38517) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [Comparing Each Generation with Independent Siblings Gives Video World Model Post-Training a Proper Objective for Outcome Frequencies](https://arxiv.org/abs/2611.24512) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [MIKU: Training-Free Adaptation of Vision-Language-Action Models via Retrieval-Augmented Flow Steering](https://arxiv.org/abs/2612.00519) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Order Sensitivity in Multiview Diffusion Models for Set-Novel View Synthesis](https://arxiv.org/abs/2612.00484) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [iCub-LeRobot: A VR Teleoperation Framework for Scalable VLA Dataset Generation](https://arxiv.org/abs/2612.00389) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Proxy2Policy: From a Single Image to Robot Policies via a Proxy Scene](https://arxiv.org/abs/2612.00289) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [WM-TRUST: Beyond Perceptual Fidelity, Auditing World Model Trustworthiness and Causal Consistency](https://arxiv.org/abs/2612.00270) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [nvidia/Nemotron-3.5-Rerank-1B-NVFP4](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-NVFP4) · 2026-11-30 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [G-Skin: Learning to Bind 3D Gaussians with Generative Visual Priors](https://arxiv.org/abs/2608.01726) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Metric 4D Modeling for Embodied Perception](https://arxiv.org/abs/2611.35119) · 2026-11-30 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [NVIDIA-Omniverse/PhysX · ovphysx-0.8.1](https://github.com/NVIDIA-Omniverse/PhysX/releases/tag/ovphysx-0.8.1) · 2026-12-01 · 릴리스
-- [nvidia/aerial-isac-pusch-hest](https://huggingface.co/datasets/nvidia/aerial-isac-pusch-hest) · 2026-12-01 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
-- [nvidia/aerial-isac-srs-iq](https://huggingface.co/datasets/nvidia/aerial-isac-srs-iq) · 2026-12-01 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 cc-by-4.0
-- [nvidia/Nemotron-Labs-Image-30B-A3B](https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B) · 2026-12-01 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [Long-horizon Compositional Manipulation via Meta-Network Dynamic Adaptation](https://arxiv.org/abs/2611.37211) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [Terrain-Grounded Imagination: A Recipe for Training Perceptive Legged Locomotion through a World Model](https://arxiv.org/abs/2611.41771) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [Universal Procedural Boundary Decision Map: Constant-Storage Real-Time Edge Triage Across Heterogeneous Domains](https://arxiv.org/abs/2609.25498) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [Harness^2: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation](https://arxiv.org/abs/2611.41846) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [Less Fusion, Same Action: Revisiting Redundant Connectivity in Mixture-of-Transformer based Robot Policy Models](https://arxiv.org/abs/2611.37247) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving](https://arxiv.org/abs/2611.39431) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [Art2Sim: Learning Physically Executable Full-Body Humanoid Interaction with Articulated Objects from Video Priors](https://arxiv.org/abs/2611.41803) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [Ref-Renderer: Beyond Geometric Proxies for Appearance-Aware Video Worlds](https://arxiv.org/abs/2611.41277) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [Acting on Recorded Events: Agentic Viewpoint Authoring via Dynamic Target Grounding and Correction](https://arxiv.org/abs/2611.40544) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [SE-JEPA: Self-Evolving Latent World Models](https://arxiv.org/abs/2611.39434) · 2026-12-01 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [NVIDIA/warp · v1.20.0](https://github.com/NVIDIA/warp/releases/tag/v1.20.0) · 2026-11-30 · 릴리스
-- [nvidia/NemoSkills-Math](https://huggingface.co/datasets/nvidia/NemoSkills-Math) · 2026-11-30 · 접근 절차 필요 · 모델/데이터 카드 라이선스 미확인
-- [nvidia/isaaclab-docs-assets](https://huggingface.co/datasets/nvidia/isaaclab-docs-assets) · 2026-11-30 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 bsd-3-clause
-- [NVIDIA-NeMo/DataDesigner · v1.1.0](https://github.com/NVIDIA-NeMo/DataDesigner/releases/tag/v1.1.0) · 2026-11-30 · 릴리스
-- [nvidia/Alpamayo2-Super](https://huggingface.co/nvidia/Alpamayo2-Super) · 2026-11-30 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 openmdw-1.1
-- [FlowSplat: Global Gaussian Allocation for Sparse-View Reconstruction Using Normalizing Flows](https://arxiv.org/abs/2611.41893) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Catch Me If You Can: Real-Time Feedback Denoising for Responsive VLAs](https://arxiv.org/abs/2609.21022) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [nvidia/dlesym-v1-era5](https://huggingface.co/nvidia/dlesym-v1-era5) · 2026-11-30 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [Robot-to-Robot Transfer of Public VLA Checkpoints: Policy-Specific Failure Modes and Training-Free Corrections](https://arxiv.org/abs/2611.41730) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Adapting Vision-Language-Action Policies to Moving Objects with Kinematic Residuals](https://arxiv.org/abs/2611.41679) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [OP2GS: Feature-Free Gaussian Splatting with Dual Opacity for 3D Instance Segmentation](https://arxiv.org/abs/2605.20044) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [RAAG: Training-Free Retrieval-Augmented Action Generation Guided by Gripper--Object Geometry from Successful Experience](https://arxiv.org/abs/2611.41672) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Training-Time Partial Visual Evidence in World-Action Models: An Empirical Study](https://arxiv.org/abs/2611.41666) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [RAPID: Architecture-Agnostic Post-Training for Real-World Humanoid Manipulation](https://arxiv.org/abs/2611.41658) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [MIKASA-Robo-MMM: Evaluating Memory in Mobile Manipulation](https://arxiv.org/abs/2611.41642) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Says Left, Reaches Right: Language and Action Diverge in a Hybrid VLA](https://arxiv.org/abs/2611.41640) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SkilledVLA: Integrating Classical Skills into Vision-Language-Action Models](https://arxiv.org/abs/2611.41634) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [GazeSplat: Binding Instantaneous Gaze to Persistent Object Instances for Out-of-View Mobile Manipulation](https://arxiv.org/abs/2611.36051) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [GenOne: Generate Once, Render Multiple Views for Multi-Camera Driving Video Generation](https://arxiv.org/abs/2611.41524) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [nvidia/llama-embed-nemotron-8b](https://huggingface.co/nvidia/llama-embed-nemotron-8b) · 2026-11-30 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 other
-- [Interpreting Driving World Models with Spatial Block-Sparse Features](https://arxiv.org/abs/2611.41523) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [DINO-WAM: What Matters for Compact World-Action Learning in Visual Feature Space](https://arxiv.org/abs/2611.41489) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [A Dataset and Benchmark for End-of-Life Desktop Disassembly](https://arxiv.org/abs/2611.41449) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Look Before You Jump In: A Closed-Loop Benchmark of Household Hazards for VLM Agents and VLAs](https://arxiv.org/abs/2611.41406) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Foresight: Post-hoc Predictive Uncertainty for Dynamic Gaussian Splatting at Novel Views and Times](https://arxiv.org/abs/2611.41353) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Elucidating the Design Space of End-to-end Latent Representation Learning in World Action Models](https://arxiv.org/abs/2611.41351) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [HUMANO: A Large-Scale Benchmark for Generalist Humanoid Loco-Manipulation](https://arxiv.org/abs/2611.41337) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [IGRD: Intent-Guided Representation Disentanglement for Human-to-Robot Manipulation Transfer](https://arxiv.org/abs/2611.04522) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [ReCal-VLA: Sample-Efficient VLA Reinforcement Learning via Replay-Calibrated World-Model Mixing](https://arxiv.org/abs/2611.41252) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Heed: Obedience Reward and Written Memory for Vision-Language-Action Policies](https://arxiv.org/abs/2611.41246) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Venture: Long-Term Exploration with a Novelty Reward for Vision-Language-Action Policies](https://arxiv.org/abs/2611.41235) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SPINDLE: Real-Time Proprioceptive Correction for Execution-Robust Action-Chunked VLAs](https://arxiv.org/abs/2611.41225) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Act on the Low Frequencies: Prefix Execution of Vision-Language-Action Chunks](https://arxiv.org/abs/2611.41170) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Evolving Loop Programs: Discovering How Frozen Transformers Should Loop](https://arxiv.org/abs/2611.41108) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Commit2Drive: Perception-Grounded Language Decisions as Commitments for Trajectory Planning in Vision-Language-Action Driving Models](https://arxiv.org/abs/2611.34614) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Abstractions for Scaling Reinforcement Learning in JAX](https://arxiv.org/abs/2611.41000) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Stage by Stage: Coordinating Vision-Language-Action Policy and Code-as-Policy for Long-Horizon Manipulation](https://arxiv.org/abs/2611.35981) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [GWMDriveVLA: A Comprehensive Benchmark for Driving Vision-Language-Action Models](https://arxiv.org/abs/2611.40897) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Deploying Embodied Model with Online Residual Imitation](https://arxiv.org/abs/2611.40852) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [MotionPatch: Motion-Aware Adversarial Patch Optimization in 4D Driving Scenes](https://arxiv.org/abs/2611.40836) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [MOSAIC-VLA: Merged Visual Tokens Need Their Weight Back](https://arxiv.org/abs/2611.40787) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [RoboVerify: A Self-Verification Framework for Agentic Robotics](https://arxiv.org/abs/2611.40769) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models](https://arxiv.org/abs/2611.40749) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos](https://arxiv.org/abs/2611.40739) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [ScenePilot: Grow-and-Repair Policy for Text-Driven 3D Indoor Scene Generation](https://arxiv.org/abs/2608.30307) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [VLA$^3$: Towards Native Spatial Super-Sensing in Vision Language Action Model](https://arxiv.org/abs/2611.40705) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [WALDO: One-Shot Exemplar-Conditioned Object Detection in Cluttered Scenes with World-Model Features](https://arxiv.org/abs/2608.28216) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [JEPA-ICL: Progress-Aligned Latent Plans for In-Context Robotic Manipulation](https://arxiv.org/abs/2611.30516) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [ActTrail: Action-Faithful Video World Modeling with Predicted Point Trajectories](https://arxiv.org/abs/2611.40621) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [CASSI-GS: Explicit Gaussian Splatting for Unsupervised Spectral Snapshot Compressive Imaging](https://arxiv.org/abs/2611.40615) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Auditing Instruction Robustness in Vision-Language-Action Models via Diversity-Aware Red Teaming](https://arxiv.org/abs/2604.05595) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [CaAP: Code as Adaptive Policies for Cold-Start Robot Manipulation](https://arxiv.org/abs/2611.40563) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [ALV: Advancing Whole-Body Intelligence in Reverse, from Action to Language to Vision](https://arxiv.org/abs/2611.37854) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [When Uncertainty Fails to Localize Error: Voxel-Wise Reliability for Sparse-View CT Reconstruction](https://arxiv.org/abs/2607.13682) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SCAPE: Condition-Checked Story Graphs for Interactive Video World Models](https://arxiv.org/abs/2611.40523) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [T4CT: Learning to Act from Test-Time Associative Memory](https://arxiv.org/abs/2611.40505) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SVA-WAM: Learning Future Representations for World Action Models via Subgoals and Visual-Action](https://arxiv.org/abs/2611.40464) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [PruneCheck: Closed-Loop Selection for Safe Pruning of Vision-Language-Action Policies](https://arxiv.org/abs/2611.40453) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Streaming Visual Memory for Generative World-Action Models](https://arxiv.org/abs/2611.40433) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [When Does Test-Time Search Help World Action Models? An Empirical Audit of Candidate Selection and Simulator Integrity](https://arxiv.org/abs/2610.41970) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Quantization for Action, Execution for Deployment: Joint Precision and Execution Selection for World Action Models](https://arxiv.org/abs/2611.30195) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [FreeAct: Demonstration-Free Robot Adaptation via Action-Grounded Generated Videos](https://arxiv.org/abs/2611.40406) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Swerve, Don't Wait: In-Flight Action Response for Interactive World Models](https://arxiv.org/abs/2611.40351) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [GEMOR-GS: Global Extrinsic-calibration-refined Mapping and Online Relocalization for 3D Gaussian-Splatting SLAM](https://arxiv.org/abs/2611.13528) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Fast 3D Gaussian Ray Tracing for Wide-Angle Reconstruction](https://arxiv.org/abs/2611.40342) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [AIRoA MoMa: A Fleet-Scale Platform for Mobile-Manipulation Data Collection, Conversion, and VLA Pre-Training](https://arxiv.org/abs/2611.40310) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [WorldAug: Augmenting Robot Demonstrations through Physical-World Randomization and Controlled Perturbations](https://arxiv.org/abs/2611.40282) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Learning Transferable World-Action Models from Task-Paired Human Videos](https://arxiv.org/abs/2610.14351) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [QuadArm-VLA: Shaping Vision-Language-Action Systems for General Quadrupedal Whole-Body Loco-Manipulation](https://arxiv.org/abs/2611.40244) · 2026-11-30 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [A Mesh to Remember: Persistent Appearance for Interactive Video Worlds](https://arxiv.org/abs/2611.32445) · 2026-11-30 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [AnyStitch: Generative Large Parallax Image Stitching](https://arxiv.org/abs/2611.37898) · 2026-11-30 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [EnRealWorld: 4D World Creation as Agentic Engineering](https://arxiv.org/abs/2611.36327) · 2026-11-30 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [Warp-2DGS: Learnable Warped Kernels for 2D Gaussian Splatting](https://arxiv.org/abs/2611.40152) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Streaming Failure Forecasting: VLA Failure Monitors That Keep Learning After Deployment](https://arxiv.org/abs/2611.11688) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Playing ZendoWorld: Challenging AI Agents on Active Visual Concept Induction](https://arxiv.org/abs/2607.08233) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [PCGS: Photometrically constrained Gaussian splatting for sparse-view asteroid shape reconstruction](https://arxiv.org/abs/2611.39885) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Flow2Act: Learning to Act through Geometrically Grounded Motion Anticipation](https://arxiv.org/abs/2611.39834) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [JADE: Translucency Needs a Medium -- Editable Subsurface Scattering on Radiant Foam](https://arxiv.org/abs/2611.39801) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [FastWild-GS: Minutes-Scale In-the-Wild Gaussian Splatting](https://arxiv.org/abs/2611.13808) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Revision, Not Restart: Revisable Visual Plans for Closed-Loop World-Action Models](https://arxiv.org/abs/2609.35439) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Parameter-Efficient Multi-Task Reinforcement Learning for Vision-Language-Action Models](https://arxiv.org/abs/2611.39685) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Uncertainty-Aware Normal-Guided Gaussian Splatting for Surface Reconstruction from Sparse Image Sequences](https://arxiv.org/abs/2503.11172) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SimVLA 2.0: Instruction-Conditioned Control without Language Pretraining](https://arxiv.org/abs/2611.39682) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [TwinScape-GS: Virtual Flyovers for City-Scale Surface Reconstruction](https://arxiv.org/abs/2611.39665) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [DFM-WAM: Discrete Flow Matching World-Action Models from Pretraining to Post-Training](https://arxiv.org/abs/2611.39651) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [AWAM-0: Agentic World Action Model for Embodied Intelligence](https://arxiv.org/abs/2611.39553) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [FujinSplat: Seeing Through Smoke with RAW-Domain Novel-View Synthesis](https://arxiv.org/abs/2609.06017) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [FoLaSim: A Form-Law Twin Simulator for Dynamics Understanding in World Action Models](https://arxiv.org/abs/2611.39527) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Robo-EMG: A Teleoperator EMG Dataset for Learning Robot Manipulation Policies](https://arxiv.org/abs/2611.39508) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Future Prediction as Training-Only Video Supervision for Pretrained VLA Policies](https://arxiv.org/abs/2610.34593) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Entropy-Guided k-Guard Sampling for Long-Horizon Autoregressive Video Generation](https://arxiv.org/abs/2601.19488) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Demo2Skill: Equipping Robo-Use Agents with Dexterous Skills through Demonstration and Simulation](https://arxiv.org/abs/2611.39453) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Rewarding Success as Risk: Auditing an Evaluator Revision in an Embodied VLA Safety Leaderboard](https://arxiv.org/abs/2611.39445) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Decodable Targets but Incorrect Actions: Improving Sequencing Generalization of a VLA Policy with Sharpness-Aware Fine-Tuning](https://arxiv.org/abs/2611.39429) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Joint World Action Models through Differentiable Trajectory Optimization](https://arxiv.org/abs/2611.17626) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [PerturbGS: Fast and Scalable Gaussian Splatting via Camera Perturbations](https://arxiv.org/abs/2611.39362) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [One-shot Human Video-Guided Adaptation for Vision-Language-Action Models](https://arxiv.org/abs/2610.19746) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Lifted Bellman Linear Programming over Action Chunks for Steering VLA Policies](https://arxiv.org/abs/2611.39337) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [RoboProbe: Benchmarking Physical Plausibility of Robot World Models](https://arxiv.org/abs/2611.32152) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SCAP: Stochastic Context for Action Expert Pretraining](https://arxiv.org/abs/2611.27187) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Label-free Self-repair of Visual Fragility in World Action Models](https://arxiv.org/abs/2611.39284) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [A Case of Mistaken Identity: Repairing Consequence Identity in World Action Models](https://arxiv.org/abs/2611.39268) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Unlocking Hidden Skills of Generalist Robot Policies by Steering Them in the Right Direction](https://arxiv.org/abs/2611.39249) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [ActPrune: Action-Sensitive Pruning of Gaussian World Models for Robotic Manipulation](https://arxiv.org/abs/2611.39215) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [ATLAS: Agentic Harness for Whole-Body Intelligence from Human Video](https://arxiv.org/abs/2611.39194) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [RoboRAM: Random-Access Memory for Robots under Task-Progress Shifts](https://arxiv.org/abs/2611.39179) · 2026-11-29 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [NoveltyGate: Robots Should Compute What They Haven't Seen](https://arxiv.org/abs/2611.31099) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [DriveWild3R: Feedforward Transient Removal and Compact Reconstruction of Multi-Traversal Driving Data](https://arxiv.org/abs/2611.39071) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Reconstructing High-Fidelity 3D Part Assemblies via Gaussian Splatting](https://arxiv.org/abs/2611.39035) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [EgoOddball: Watching or Waiting? Auditing Early Warning in Robot Failure Detection](https://arxiv.org/abs/2611.38981) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [GenLPO: Generation-Informed Local Preference Optimization for Driving World Models](https://arxiv.org/abs/2611.38965) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [LandV: Multimodal World Modeling for Autonomous Driving via Modality-Aligned Asymmetric Dual-Stream Architecture](https://arxiv.org/abs/2611.38945) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Q-VGM: Q-Guided Value-Gradient Matching for Offline-to-Online RL of Flow-Matching VLA Policies](https://arxiv.org/abs/2606.08015) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [MultiControl: A Geometry-Aware Multi-Agent Egocentric Video World Model with 3D Full-Body Pose Control](https://arxiv.org/abs/2611.38893) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [FlowPAC: Flow-Guided Visual Pruning and Action Caching for Efficient VLA Inference](https://arxiv.org/abs/2611.28256) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Do Vision-Language-Action Foundation Models Generalize to Mobile Robot Navigation?](https://arxiv.org/abs/2611.38808) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Rethinking 3DGS for Degraded Inputs in the Era of Foundation Models](https://arxiv.org/abs/2611.38785) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Compatibility-Conditioned Policy Preservation for Continual Vision-Language-Action Learning](https://arxiv.org/abs/2611.38725) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [DexWM-Bench: Evaluating Fine-Grained Control and Interaction Fidelity for Dexterous World Models](https://arxiv.org/abs/2611.38699) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [PAWN: Progress-Aware World Action Models for UAV Vision-and-Language Navigation](https://arxiv.org/abs/2611.38696) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation](https://arxiv.org/abs/2611.38678) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Zero-shot Instance-decomposed 3D Gaussian Splatting using a Parametric Body Model for Pedestrians](https://arxiv.org/abs/2611.38675) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Multi-Agent Flow Matching with Decoupled Generative Guidance](https://arxiv.org/abs/2609.38133) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [InterScenes: A Multimodal Interaction-Evolution Dataset for VLA Evaluation and Safety Validation in Automated Driving](https://arxiv.org/abs/2611.38619) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [WorldSmith: Unified Agentic 3D and 4D Content Creation](https://arxiv.org/abs/2611.38609) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Beyond Optical Models: Wave-Aware Gaussian Splatting with Two-Bounce Transport for RF Relighting](https://arxiv.org/abs/2611.38587) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Dual-Source Latent Memory Weaving for Vision-Language-Action Models](https://arxiv.org/abs/2607.07608) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [BFA-WAM: Bridging Future Motion and Robot Action Generation](https://arxiv.org/abs/2611.38496) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [DriveOddsBench: Are Driving Video World Models Aligned with Real-World Odds?](https://arxiv.org/abs/2611.29275) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [JKO-GRPO: Augmenting GRPO with Wasserstein Proximal Steps for Flow-Matching VLAs](https://arxiv.org/abs/2611.29646) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [ReflexMem: Fast, Verified Memory for Agentic Vision-Language-Action Policies](https://arxiv.org/abs/2611.38435) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Patronus: A Hybrid-Modular Neuro-Symbolic Architecture for Agentic Driving in Long-Tail Scenarios](https://arxiv.org/abs/2611.38400) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SHrank: A Memory-Efficient Optimizer for Spherical Harmonics in 3D Gaussian Splatting](https://arxiv.org/abs/2611.38391) · 2026-11-28 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [WorldEdge: Persistent Task-Driven World Expansion](https://arxiv.org/abs/2611.38361) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Many Ways to Succeed: Diversity-Driven RL Fine-Tuning for VLA Generalization](https://arxiv.org/abs/2610.09943) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [RT$^2$C: Closing the Tactile Feedback Loop in Real-Time Chunking for Dexterous Manipulation](https://arxiv.org/abs/2611.38170) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [GeoSCope: Grounded, Stable and Controllable Driving World Models](https://arxiv.org/abs/2611.41463) · 2026-11-25 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [nvidia-cosmos/cosmos-rl · v0.4.8](https://github.com/nvidia-cosmos/cosmos-rl/releases/tag/v0.4.8) · 2026-11-30 · 릴리스
-- [RoboHarness-RL: Agentic Reinforcement Learning for VLM-Based Robot Manipulation](https://arxiv.org/abs/2611.32016) · 2026-11-30 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [LeanWAM: Learning Latent World Action Models from Frozen Video Models](https://arxiv.org/abs/2611.31740) · 2026-11-30 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory](https://arxiv.org/abs/2611.37359) · 2026-11-30 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [WISER-RL: A Wake-Sleep Learning Mechanism for Robot Reinforcement Learning from One Demonstration](https://arxiv.org/abs/2611.34043) · 2026-11-30 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon Interaction](https://arxiv.org/abs/2611.36088) · 2026-11-30 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [SuperNav-1.5: Structured Spatial Memory For Agentic Navigation Systems](https://arxiv.org/abs/2611.29912) · 2026-11-30 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [VideoCoS: When Do Executable World States Help Video Reasoning and Generation?](https://arxiv.org/abs/2611.35375) · 2026-11-30 · Hugging Face Papers 발견 · 공식 출처·소속·공개 범위는 원문에서 확인
-- [4EVER: Efficient and Exact Rendering for Volumetric Video with 4D Ellipsoids](https://arxiv.org/abs/2611.37956) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation](https://arxiv.org/abs/2611.37948) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Pisco Sour: Blending Distillation and Demonstrations for End-to-End Driving](https://arxiv.org/abs/2611.37909) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [FurnitureVLA: Learning Long-Horizon Bimanual Furniture Assembly with Vision-Language-Action Model](https://arxiv.org/abs/2607.01212) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Metric-VLA: Closing the Loop Between 3D Object Pose and Action](https://arxiv.org/abs/2611.37830) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Beyond Decoupled Control: Rethinking Whole-Body Navigation for Humanoid Robots](https://arxiv.org/abs/2611.37799) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Reinforcement Learning for VLAs Requires Updating Only a Single Layer](https://arxiv.org/abs/2611.37735) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Contact-Aware Modality Augmentation for Fine-Tuning Robot Foundation Policies](https://arxiv.org/abs/2512.01358) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [RoboHome: Whole-Home Simulation Scene and Data Generation for Embodied Long-Horizon Loco-Manipulation](https://arxiv.org/abs/2611.37700) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Nav4Manip: From Navigation to Dexterous Mobile Manipulation through Co-Evolution](https://arxiv.org/abs/2611.34655) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SuperNav: An Agentic Navigation System for Any Task in Any Scene](https://arxiv.org/abs/2610.12126) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [How Much Has Embodied AI Progressed? A Meta-Analysis on Robot Manipulation Benchmarks vs. VLA, WAM, and LLM Agents](https://arxiv.org/abs/2611.37509) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [DSD-GS: Snapshot Dynamic-Static Decomposition of Gaussian Splatting for Efficient Dynamic Scene Reconstruction and Fast Rendering](https://arxiv.org/abs/2605.30863) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [CMC-WAM: Causal Mechanism Coupling for World Action Models](https://arxiv.org/abs/2611.37450) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Geometry-Aware Keyframe Selection for Efficient Gaussian Splatting SLAM](https://arxiv.org/abs/2611.37444) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [TESLA: Native 4D Gaussian Splatting Generation with Temporally Structured Latents](https://arxiv.org/abs/2611.37387) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [What Transfers in Navigation? Scaling Across Embodiments with Shared and Corrective Experience](https://arxiv.org/abs/2611.37301) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [LiteGS: A High-Performance Framework to Train 3DGS in Subminutes via System and Algorithm Codesign](https://arxiv.org/abs/2503.01199) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [ZEGO: Large-Scale Egocentric Human Manipulation Video Curation from Unconstrained Web Videos](https://arxiv.org/abs/2611.37282) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Imagination Needs the Right History: World-Action Models versus VLAs for Long-Horizon Dexterous Bimanual Manipulation](https://arxiv.org/abs/2611.37173) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [UniFoS: Unifying 3D Foundation Priors with Stereo Geometry for Real-Time Human Gaussian Splatting](https://arxiv.org/abs/2611.37087) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [GROME: GROunding Factorized MEmory into Video World Models](https://arxiv.org/abs/2610.39812) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [MXI-ReTac: When to Intervene and How to Correct in Contact-Rich Visuotactile Manipulation](https://arxiv.org/abs/2611.37034) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [WAMachine: Rethinking World-Action Models through State Continuity](https://arxiv.org/abs/2609.34608) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Predicting Body-Part Engagement for Humanoid Loco-Manipulation](https://arxiv.org/abs/2611.37025) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Beyond Global Instructions: Stage-Aware Coordination for Long-Horizon VLA Manipulation](https://arxiv.org/abs/2611.37013) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [World-R0: A Unified Representation for World Modeling](https://arxiv.org/abs/2611.37003) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Value-Guided Adaptive Action Chunking for Reinforcement Learning](https://arxiv.org/abs/2605.10044) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Hand2Robot: An End-user Friendly Demonstration Collection Framework to Facilitate Home Deployment of Imitation Learning](https://arxiv.org/abs/2611.36978) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [GroundedDream: Aligning Physical Dynamics in World Models for Policy Optimization](https://arxiv.org/abs/2611.36926) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [When 3DGS Meets Narrow Baselines](https://arxiv.org/abs/2611.36925) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [RORA: Realistic Object Reconstruction with Articulation](https://arxiv.org/abs/2608.04842) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [ActiveBridge: Scaling Active Prior for Robots through Egocentric Perception-Interaction Modeling](https://arxiv.org/abs/2611.32098) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SAGE-3D: Semantic-Aware 3D Representations for Generalizable Vision-Language-Action Models](https://arxiv.org/abs/2611.36815) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SReWAM: JEPA-Written TTT-Memory for One-Step World-Action Models](https://arxiv.org/abs/2611.36798) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [How Force Enters Matters: FiLM Conditioning for Behavior-Cloned VLA Policies](https://arxiv.org/abs/2611.36786) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SciGenesis: Building Executable Scientific Worlds for Embodied Intelligence](https://arxiv.org/abs/2611.36784) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Hybrid Analytical-Learned Representations for Preserving Machine-Readable Patterns in Gaussian Splatting](https://arxiv.org/abs/2508.17012) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Field2Sim: Turning In-Field Images into Simulation-Ready Plant Assets](https://arxiv.org/abs/2510.01848) · 2026-11-27 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [MotionMEM: Self-Supervised Motion Tokens as Memory for Vision-Language-Action Policies](https://arxiv.org/abs/2611.36715) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [How Much Weight Can Your LLM Bench? Benchmarking Weight-Space Programming on Open Language Models](https://arxiv.org/abs/2611.36676) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [LEAP: Lean as Policy for Verifiable Robot Control](https://arxiv.org/abs/2611.36564) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [CamCanvas: Absolute Camera Placement in Video World Models](https://arxiv.org/abs/2611.36476) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Evolve in Panorama, Render in View: Panoramic World State Evolution for Video World Models](https://arxiv.org/abs/2611.22733) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SAVE-WAM: Speculative Action Verification with Environment Feedback for Asynchronous World-Action Models](https://arxiv.org/abs/2611.36361) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [ChangeWAM: Bidirectional Change Guidance for World-Action Models](https://arxiv.org/abs/2611.36356) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [BoschDreams-7V: Controllable Surround-View Video World Model for Long-Horizon Autonomous Driving](https://arxiv.org/abs/2611.36334) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [WAtcher: Watching Ahead for Safe Robotic Manipulation with Efficient World-Action Models](https://arxiv.org/abs/2611.34124) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Do Inference Optimisations Survive the Closed Loop? A Cross-Layer Time-Budget Analysis of SmolVLA with Jetson Orin Nano Inference](https://arxiv.org/abs/2611.36267) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [PACE-Bench: Physical-interaction Attribution and Capability Evaluation for Vision-Language-Action Policies](https://arxiv.org/abs/2611.36256) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [ARCH3D: Agentic Reconstruction of hierarCHical 3D building models](https://arxiv.org/abs/2611.36220) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Looped-WAM: Efficient Robotic Manipulation via Looped World Action Modeling](https://arxiv.org/abs/2611.36219) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Grasping in the Dark with In-Hand Proximity: Integrating and Verifying a New Modality in VLAs](https://arxiv.org/abs/2611.36143) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [ScIntBench: Physical Interaction Plausibility in 3D Scene Generation](https://arxiv.org/abs/2610.37326) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [TrailBlazer-R: Speculative Decoding for Autoregressive Vision-Language-Action Models in Robotics](https://arxiv.org/abs/2611.36064) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [World2HOSI: A Multi-Expert Harness for Long-Horizon Human-Object-Scene Interaction Generation](https://arxiv.org/abs/2610.27725) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Speculative Action Generation for World Action Models](https://arxiv.org/abs/2611.36009) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Chaos Gaussian Splatting: Polynomial Regression with Gaussian Splats for Chaotic Maps with Gradient Discontinuities](https://arxiv.org/abs/2611.35989) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [GSComplete: Gaussian Splat Completion with 2D Diffusion Priors](https://arxiv.org/abs/2609.08449) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Deep Dive into Identity and Cloth-Aware Modeling: Review of Techniques and Datasets for 2D-to-3D Human Reconstruction](https://arxiv.org/abs/2611.35962) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [DriftWAM: Faster World-Action Models via Action-Aware Video Drifting](https://arxiv.org/abs/2611.33797) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Anchoring Attention in Clutter: Mask-Guided Latent Distillation for Vision-Language-Action Towards Dexterous Grasping](https://arxiv.org/abs/2611.35840) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Self-Calibrating Gaussian Splatting for Sparse-View Cone-Beam CT under Geometric Misalignment](https://arxiv.org/abs/2611.35796) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [How Many Demonstrations Does a VLA Need? On the Sample Efficiency of VLA Finetuning](https://arxiv.org/abs/2611.09964) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [VLAs Execute, Code Recovers: 3D Skill Envelopes Bridge the Compositional Gap in Agentic Manipulation](https://arxiv.org/abs/2611.32245) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [AngularFM: Flow Matching on Joint Circles for Robot Manipulation](https://arxiv.org/abs/2611.35721) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Endogenous and Exogenous Memory for World Action Models](https://arxiv.org/abs/2611.35690) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [PreWAM: Exploring the Design of Latent Future Prediction for World-Action Modeling](https://arxiv.org/abs/2611.31901) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [3D-Fixer: Coarse-to-Fine In-place Completion for 3D Scenes from a Single Image](https://arxiv.org/abs/2604.04406) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SplatTok: Data-Driven Compression of 3D Gaussian Splats with Scene-Level Tokens](https://arxiv.org/abs/2611.32202) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SeGo-WAM: Does Action Need Appearance? Semantics and Geometry Suffice](https://arxiv.org/abs/2611.35609) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SGMR: Learning Sparse Geometric Motion Representations for Robust Robotic Manipulation](https://arxiv.org/abs/2611.35591) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Seeing a Watermark through Insects: Cavity Splatting in 3D Gaussian Scenes](https://arxiv.org/abs/2611.35523) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [FoveaWAM: Role-Aware 4D World-Action Modeling for Dynamic Manipulation](https://arxiv.org/abs/2611.31705) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [VITAL: Visually Grounded Action Tokens for One-Step Driving Planning](https://arxiv.org/abs/2610.20604) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SteerUMI: Robot-Free Human-in-the-Loop Post-Training on Distributed UMI Devices](https://arxiv.org/abs/2611.35507) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SteerQuant: Steering Quantization Error with Action-Guided Scaling in World-Action Models](https://arxiv.org/abs/2609.39056) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SplatTether: Tightly Coupled Visual-Inertial Localization with 3D Gaussian Splatting Maps via Learned Correspondence Uncertainty](https://arxiv.org/abs/2611.35452) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [MARS: Systematic Multi-Level Acceleration for World Action Models](https://arxiv.org/abs/2610.17141) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Benchmarking Without Teaching: Unlearnable Robotic Demonstrations for Vision-Language-Action Models](https://arxiv.org/abs/2611.35392) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [SSF-GS: Steady-State Filtered Densification for Efficient 3D Gaussian Splatting](https://arxiv.org/abs/2611.35382) · 2026-11-26 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Weight-Space Programming for Targeted Repair of Robot Foundation Models](https://arxiv.org/abs/2611.31715) · 2026-11-25 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [GuidedWAM: Training-Free Energy Guidance for World Action Models in Autonomous Driving](https://arxiv.org/abs/2611.07912) · 2026-11-25 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [Geometrically Accurate Feed-Forward Gaussian Splatting for Unbounded Scenes](https://arxiv.org/abs/2611.35287) · 2026-11-25 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [$S^3$: Semantic Scale Synthesis for Training-Free Metric Depth from Complementary Foundation Models in Monocular 3DGS SLAM](https://arxiv.org/abs/2611.35174) · 2026-11-25 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [What Transfers from Judging Grasps? Graded Action Assessment as Pre-Training for Vision-Language-Action Models](https://arxiv.org/abs/2611.35161) · 2026-11-25 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [EponaX: Recipes for Training and Deploying World-Action Models in the Real World](https://arxiv.org/abs/2611.35081) · 2026-11-25 · arXiv 프리프린트 · 소속·공개 범위는 원문에서 확인
-- [nvidia/USDCraft-10K](https://huggingface.co/datasets/nvidia/USDCraft-10K) · 2026-11-28 · 접근 제한 표시 없음 · 모델/데이터 카드 라이선스 apache-2.0
 
 ## 누적 검토 대기열
 
-대기 중인 프로젝트 3835개 · 전체 검토 사건 4262개
+대기 중인 프로젝트 4281개 · 전체 검토 사건 4962개
 
-pending: 4262 · deferred: 0 · proposed: 0 · merged: 0 · rejected: 0
+pending: 4962 · deferred: 0 · proposed: 0 · merged: 0 · rejected: 0
 
 주간 선정 한도를 넘긴 후보도 다음 주에 남습니다. 아래는 가장 오래 기다린 프로젝트 최대 10개입니다.
 
@@ -515,232 +660,235 @@ pending: 4262 · deferred: 0 · proposed: 0 · merged: 0 · rejected: 0
 
 ## 출처별 상태
 
-확인 성공 221개 · 실패 또는 조회 진행 중 6개
+확인 성공 224개 · 실패 또는 조회 진행 중 6개
 
-- GitHub 릴리스 · isaac-sim/IsaacSim · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · isaac-sim/IsaacSim · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · isaac-sim/IsaacLab · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · isaac-sim/IsaacLab · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · newton-physics/newton · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · newton-physics/newton · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/warp · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/warp · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/Isaac-GR00T · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/Isaac-GR00T · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/cosmos · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/cosmos · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/cosmos-framework · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/cosmos-framework · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/alpasim · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/alpasim · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/alpamayo2 · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/alpamayo2 · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/alpamayo2-edge · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/alpamayo2-edge · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/RoboLab · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/RoboLab · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · black-forest-labs/flux-action · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · black-forest-labs/flux-action · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · runwayml/praxis-1-oss · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · runwayml/praxis-1-oss · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · mimic-video/mimic-video · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · mimic-video/mimic-video · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/SimFoundry · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/SimFoundry · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA-Omniverse/aif-pipeline-samples · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA-Omniverse/aif-pipeline-samples · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA-NeMo/Switchyard · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA-NeMo/Switchyard · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/TensorRT · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/TensorRT · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA-NeMo/Megatron-Bridge · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA-NeMo/Megatron-Bridge · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA-Omniverse/PhysX · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA-Omniverse/PhysX · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/soma-retargeter · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/soma-retargeter · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · nv-tlabs/wosx · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · nv-tlabs/wosx · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/USDCraft · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/USDCraft · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/ProtoMotions · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/ProtoMotions · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/physicsnemo · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/physicsnemo · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA-Omniverse/usd-exchange · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA-Omniverse/usd-exchange · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · nv-tlabs/lyra · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · nv-tlabs/lyra · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · nv-tlabs/3dgrut · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · nv-tlabs/3dgrut · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/Grana · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/Grana · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · isaac-sim/IsaacLab-Arena · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · isaac-sim/IsaacLab-Arena · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · nvidia-isaac/GR00T-E2E-Reference-Workflow · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · nvidia-isaac/GR00T-E2E-Reference-Workflow · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/IsaacCapture · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/IsaacCapture · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · isaac-sim/AutoData · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · isaac-sim/AutoData · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · nvidia-isaac/video\_to\_data · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · nvidia-isaac/video\_to\_data · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/curobo · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/curobo · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · nvidia-isaac/leapp · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · nvidia-isaac/leapp · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · nvidia-isaac/WBC-AGILE · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · nvidia-isaac/WBC-AGILE · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · nvidia-isaac/foundation-pose-inference-library · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · nvidia-isaac/foundation-pose-inference-library · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · isaac-sim/IsaacAutomator · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · isaac-sim/IsaacAutomator · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/GR00T-VisualSim2Real · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/GR00T-VisualSim2Real · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · nvidia-cosmos/cosmos-reason2 · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · nvidia-cosmos/cosmos-reason2 · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · nvidia-cosmos/cosmos-predict2 · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · nvidia-cosmos/cosmos-predict2 · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/cosmos-policy · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/cosmos-policy · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/cosmos-data-factory · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/cosmos-data-factory · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/cdf-auto-labeling · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/cdf-auto-labeling · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/cdf-augmentation · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/cdf-augmentation · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/cdf-simulation · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/cdf-simulation · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/cosmos-curator · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/cosmos-curator · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/cosmos-evaluator · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/cosmos-evaluator · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/cdf-orchestration · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/cdf-orchestration · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/OSMO · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/OSMO · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA-NeMo/Curator · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA-NeMo/Curator · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA-NeMo/DataDesigner · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA-NeMo/DataDesigner · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA-NeMo/Automodel · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA-NeMo/Automodel · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA-NeMo/RL · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA-NeMo/RL · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA-NeMo/Gym · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA-NeMo/Gym · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA-NeMo/Evaluator · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA-NeMo/Evaluator · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA-NeMo/Guardrails · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA-NeMo/Guardrails · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/NeMo-Retriever · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/NeMo-Retriever · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/NeMo-Agent-Toolkit · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/NeMo-Agent-Toolkit · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/NeMo-Relay · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/NeMo-Relay · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/NeMo-Fabric · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/NeMo-Fabric · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA-NeMo/nemo-helix · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA-NeMo/nemo-helix · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/NemoClaw · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/NemoClaw · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA-NeMo/Speech · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA-NeMo/Speech · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · nvidia-cosmos/cosmos-rl · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · nvidia-cosmos/cosmos-rl · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · nvidia-cosmos/cosmos-xenna · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · nvidia-cosmos/cosmos-xenna · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · nv-tlabs/lidarverse · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · nv-tlabs/lidarverse · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/alpagym · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/alpagym · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/NuRec · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/NuRec · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/ncore · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/ncore · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/asset-harvester · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/asset-harvester · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/nurec-skills · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/nurec-skills · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/alpamayo-recipes · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/alpamayo-recipes · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · nv-tlabs/omni-dreams · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · nv-tlabs/omni-dreams · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/flashdreams · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/flashdreams · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/alpajudge · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/alpajudge · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/simready-foundation · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/simready-foundation · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA-Omniverse/simready-central · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA-Omniverse/simready-central · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/Flora · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/Flora · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · nvidia-isaac/cuVSLAM · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · nvidia-isaac/cuVSLAM · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA-Omniverse/ovrtx · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA-Omniverse/ovrtx · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA-Omniverse/ovstage · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA-Omniverse/ovstage · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/mimicgen · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/mimicgen · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/dexmimicgen · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/dexmimicgen · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/IsaacLabEureka · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/IsaacLabEureka · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/FoundationPose · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/FoundationPose · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVlabs/FoundationStereo · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVlabs/FoundationStereo · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · nvidia-isaac/nvblox · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · nvidia-isaac/nvblox · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 릴리스 · NVIDIA/cdf-anomalygen · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 라이선스 · NVIDIA/cdf-anomalygen · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 신규 저장소 · NVIDIA · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 신규 저장소 · NVlabs · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 신규 저장소 · isaac-sim · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 신규 저장소 · NVIDIA-Omniverse · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 신규 저장소 · NVIDIA-NeMo · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 신규 저장소 · nvidia-cosmos · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- GitHub 신규 저장소 · nv-tlabs · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- Hugging Face models · nvidia 관련 전체 목록 · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- Hugging Face datasets · nvidia 관련 전체 목록 · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- Hugging Face models · black-forest-labs/action · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- Hugging Face models · runwayml/praxis · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- Hugging Face models · GEAR-Dreams/dreamzero · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 기술 블로그 Atom · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA Research 사이트맵 · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA SIL 공식 논문 목록 · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA GEAR 공식 논문 목록 · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA Seattle Robotics Lab RSS · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- Hugging Face Papers · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- arXiv cs.RO·cs.CV·cs.LG · TimeoutError · 마지막 성공 2026-12-03 06:38 KST · 다음 실행에서 후속 조회
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/amri/projects/codecmem/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/sil/projects/rover/ · ValueError · 마지막 성공 기록 없음
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/dair/grail/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
+- GitHub 릴리스 · isaac-sim/IsaacSim · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · isaac-sim/IsaacSim · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · isaac-sim/IsaacLab · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · isaac-sim/IsaacLab · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · newton-physics/newton · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · newton-physics/newton · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/warp · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/warp · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/Isaac-GR00T · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/Isaac-GR00T · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/cosmos · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/cosmos · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/cosmos-framework · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/cosmos-framework · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/alpasim · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/alpasim · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/alpamayo2 · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/alpamayo2 · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/alpamayo2-edge · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/alpamayo2-edge · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/RoboLab · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/RoboLab · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · black-forest-labs/flux-action · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · black-forest-labs/flux-action · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · runwayml/praxis-1-oss · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · runwayml/praxis-1-oss · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · mimic-video/mimic-video · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · mimic-video/mimic-video · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/SimFoundry · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/SimFoundry · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA-Omniverse/aif-pipeline-samples · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA-Omniverse/aif-pipeline-samples · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA-NeMo/Switchyard · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA-NeMo/Switchyard · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/ncore · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/ncore · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/NeMo-Relay · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/NeMo-Relay · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/NeMo-Fabric · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/NeMo-Fabric · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · nvidia-isaac/leapp · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · nvidia-isaac/leapp · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/TensorRT · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/TensorRT · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA-NeMo/Megatron-Bridge · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA-NeMo/Megatron-Bridge · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA-Omniverse/PhysX · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA-Omniverse/PhysX · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/soma-retargeter · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/soma-retargeter · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · nv-tlabs/wosx · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · nv-tlabs/wosx · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/USDCraft · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/USDCraft · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/ProtoMotions · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/ProtoMotions · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/physicsnemo · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/physicsnemo · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA-Omniverse/usd-exchange · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA-Omniverse/usd-exchange · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · nv-tlabs/lyra · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · nv-tlabs/lyra · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · nv-tlabs/3dgrut · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · nv-tlabs/3dgrut · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/alpamayo2-edge-robotics · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/alpamayo2-edge-robotics · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/Grana · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/Grana · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · isaac-sim/IsaacLab-Arena · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · isaac-sim/IsaacLab-Arena · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · nvidia-isaac/GR00T-E2E-Reference-Workflow · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · nvidia-isaac/GR00T-E2E-Reference-Workflow · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/IsaacCapture · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/IsaacCapture · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · isaac-sim/AutoData · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · isaac-sim/AutoData · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · nvidia-isaac/video\_to\_data · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · nvidia-isaac/video\_to\_data · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/curobo · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/curobo · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · nvidia-isaac/WBC-AGILE · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · nvidia-isaac/WBC-AGILE · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · nvidia-isaac/foundation-pose-inference-library · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · nvidia-isaac/foundation-pose-inference-library · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · isaac-sim/IsaacAutomator · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · isaac-sim/IsaacAutomator · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/GR00T-VisualSim2Real · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/GR00T-VisualSim2Real · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · nvidia-cosmos/cosmos-reason2 · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · nvidia-cosmos/cosmos-reason2 · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · nvidia-cosmos/cosmos-predict2 · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · nvidia-cosmos/cosmos-predict2 · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/cosmos-policy · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/cosmos-policy · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/cosmos-data-factory · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/cosmos-data-factory · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/cdf-auto-labeling · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/cdf-auto-labeling · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/cdf-augmentation · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/cdf-augmentation · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/cdf-simulation · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/cdf-simulation · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/cosmos-curator · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/cosmos-curator · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/cosmos-evaluator · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/cosmos-evaluator · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/cdf-orchestration · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/cdf-orchestration · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/OSMO · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/OSMO · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA-NeMo/Curator · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA-NeMo/Curator · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA-NeMo/DataDesigner · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA-NeMo/DataDesigner · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA-NeMo/Automodel · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA-NeMo/Automodel · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA-NeMo/RL · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA-NeMo/RL · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA-NeMo/Gym · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA-NeMo/Gym · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA-NeMo/Evaluator · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA-NeMo/Evaluator · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA-NeMo/Guardrails · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA-NeMo/Guardrails · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/NeMo-Retriever · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/NeMo-Retriever · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/NeMo-Agent-Toolkit · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/NeMo-Agent-Toolkit · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA-NeMo/nemo-helix · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA-NeMo/nemo-helix · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/NemoClaw · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/NemoClaw · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA-NeMo/Speech · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA-NeMo/Speech · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · nvidia-cosmos/cosmos-rl · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · nvidia-cosmos/cosmos-rl · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · nvidia-cosmos/cosmos-xenna · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · nvidia-cosmos/cosmos-xenna · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · nv-tlabs/lidarverse · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · nv-tlabs/lidarverse · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/alpagym · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/alpagym · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/NuRec · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/NuRec · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/asset-harvester · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/asset-harvester · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/nurec-skills · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/nurec-skills · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/alpamayo-recipes · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/alpamayo-recipes · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · nv-tlabs/omni-dreams · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · nv-tlabs/omni-dreams · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/flashdreams · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/flashdreams · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/alpajudge · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/alpajudge · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/simready-foundation · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/simready-foundation · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA-Omniverse/simready-central · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA-Omniverse/simready-central · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/Flora · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/Flora · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · nvidia-isaac/cuVSLAM · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · nvidia-isaac/cuVSLAM · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA-Omniverse/ovrtx · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA-Omniverse/ovrtx · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA-Omniverse/ovstage · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA-Omniverse/ovstage · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/mimicgen · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/mimicgen · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/dexmimicgen · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/dexmimicgen · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/IsaacLabEureka · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/IsaacLabEureka · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/FoundationPose · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/FoundationPose · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVlabs/FoundationStereo · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVlabs/FoundationStereo · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · nvidia-isaac/nvblox · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · nvidia-isaac/nvblox · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 릴리스 · NVIDIA/cdf-anomalygen · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 라이선스 · NVIDIA/cdf-anomalygen · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 신규 저장소 · NVIDIA · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 신규 저장소 · NVlabs · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 신규 저장소 · isaac-sim · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 신규 저장소 · NVIDIA-Omniverse · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 신규 저장소 · NVIDIA-NeMo · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 신규 저장소 · nvidia-cosmos · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- GitHub 신규 저장소 · nv-tlabs · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- Hugging Face models · nvidia 관련 전체 목록 · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- Hugging Face datasets · nvidia 관련 전체 목록 · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- Hugging Face models · black-forest-labs/action · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- Hugging Face models · runwayml/praxis · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- Hugging Face models · GEAR-Dreams/dreamzero · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 기술 블로그 Atom · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA Research 사이트맵 · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA SIL 공식 논문 목록 · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA GEAR 공식 논문 목록 · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA Seattle Robotics Lab RSS · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- Hugging Face Papers · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- arXiv cs.RO·cs.CV·cs.LG · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/amri/projects/codecmem/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/dair/grail/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
 - NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/gear/flora/ · ValueError · 마지막 성공 기록 없음
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/gear/grana/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/lpr/vflash/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/par/projects/jca/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/sil/projects/WorldTrace/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/sil/projects/birddreams/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/gear/grana/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/lpr/mawam/ · ValueError · 마지막 성공 기록 없음
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/lpr/vflash/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/par/projects/jca/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/sil/projects/WorldTrace/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/sil/projects/birddreams/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
 - NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/sil/projects/flashdreams/ · ValueError · 마지막 성공 기록 없음
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/sil/projects/foundation4d/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/sil/projects/freeform/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/sil/projects/foundation4d/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/sil/projects/freeform/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
 - NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/sil/projects/freeform/assets/main.pdf · ValueError · 마지막 성공 기록 없음
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/sil/projects/m2r/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/sil/projects/m2r/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
 - NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/sil/projects/ncore/ · ValueError · 마지막 성공 기록 없음
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/sil/projects/omnidreams-blog/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/post/astranomy/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/post/the-machines-that-make-the-machines/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/blank-2026-sparc/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/chen-2026-vo-lo/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/cheng-2026-human-2-any/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/johannsmeier-2026-pakt/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/lin-2026-humanoid-mimic-gen/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/sirigiri-2026-bayes-fp/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/sirigiri-2026-diversity/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/tao-2026-silo/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/vanjani-2026-davla/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
-- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/xiong-2026-geom-vla/ · 성공 · 마지막 성공 2026-12-04 22:26 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/sil/projects/omnidreams-blog/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/sil/projects/rover/ · ValueError · 마지막 성공 기록 없음
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/post/astranomy/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/post/the-machines-that-make-the-machines/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/blank-2026-sparc/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/chen-2026-vo-lo/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/cheng-2026-human-2-any/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/johannsmeier-2026-pakt/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/lin-2026-humanoid-mimic-gen/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/sirigiri-2026-bayes-fp/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/sirigiri-2026-diversity/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/tao-2026-silo/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/vanjani-2026-davla/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
+- NVIDIA 프로젝트 재확인 · https://research.nvidia.com/labs/srl/publication/xiong-2026-geom-vla/ · 성공 · 마지막 성공 2026-12-11 13:24 KST
