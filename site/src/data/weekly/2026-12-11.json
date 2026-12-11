@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-11",
+  "entries": [
+    {
+      "id": "dex-dagger",
+      "kind": "research",
+      "title": "Dex-DAgger",
+      "source": "https://research.nvidia.com/labs/gear/dex-dagger/#method",
+      "sourceLabel": {
+        "en": "Watch the screwdriver correction in Method",
+        "ko": "Method에서 드라이버 동작을 고치는 장면 보기"
+      },
+      "en": {
+        "summary": "Correct a robot hand through an active glove while its policy keeps running.",
+        "flow": [
+          "Running GR00T 2 policy and operator corrections",
+          "Record corrected robot-hand trajectories",
+          "Retrain the policy on demonstrations and corrections"
+        ],
+        "detail": "In Method, watch the operator steady the screwdriver and hand control back. On six real-robot tasks, the authors report mean success rising from 29% to 69% after one round of 20 correction episodes per task. The project lists hardware and code as forthcoming.",
+        "related": "Related lab · Score a GR00T pick-and-place run"
+      },
+      "ko": {
+        "summary": "로봇 손을 움직이는 정책이 실행되는 동안, 사람이 장갑을 끼고 손동작을 바로잡습니다.",
+        "flow": [
+          "실행 중인 GR00T 2 정책과 사람이 고친 손동작",
+          "보정한 로봇 손 궤적 기록",
+          "기존 시연과 보정 기록으로 정책 재학습"
+        ],
+        "detail": "공식 페이지의 Method에서 드라이버가 떨어지려 할 때 사람이 손동작을 고치고 제어권을 정책에 돌려주는 장면을 보세요. 연구진은 실제 로봇 작업 6개에서 작업당 보정 20회를 한 차례 추가한 뒤 평균 성공률이 29%에서 69%로 올랐다고 보고했습니다. 하드웨어와 코드는 공개 예정입니다.",
+        "related": "관련 실습 · GR00T 집기 결과 판정"
+      },
+      "artifacts": [
+        {
+          "url": "https://arxiv.org/html/2612.10550v1#S3.SS7",
+          "en": "§3.7 · Corrective data and retraining",
+          "ko": "논문 3.7절 · 보정 데이터와 재학습"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "en": "Paper · CC BY 4.0",
+          "ko": "논문 · CC BY 4.0"
+        }
+      ],
+      "related": "labs/gr00t-placement#decision-data"
+    },
+    {
+      "id": "halos-safety-reasoner",
+      "kind": "model",
+      "title": "Halos Safety Reasoner",
+      "source": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/667a7c5d3423741eb0571f58cb2d23f67f2cdcc3/README.md#inputs-and-outputs",
+      "sourceLabel": {
+        "en": "Open Inputs and outputs on the model card",
+        "ko": "모델 카드에서 입력과 출력 확인"
+      },
+      "en": {
+        "summary": "Review a recorded driving simulation for at-fault collisions and road departures.",
+        "flow": [
+          "Time-matched front RGB and bird’s-eye-view images, plus scene JSON",
+          "Review evidence from the recorded rollout",
+          "JSON verdicts, explanations and evidence IDs"
+        ],
+        "detail": "In Paired observations, look at F08 and G08 at 5.9 s to see the same cyclist merge from two views. The example report shows which frames and measurements support its verdict. The model runs after the simulation.",
+        "related": "Related lab · Inspect a driving rollout"
+      },
+      "ko": {
+        "summary": "주행 시뮬레이션을 마친 뒤, 자차가 충돌을 일으켰는지와 도로를 벗어났는지 판정합니다.",
+        "flow": [
+          "같은 시각의 전방 RGB·위에서 본 화면(BEV)·장면 JSON",
+          "주행 기록에서 판정 근거 확인",
+          "판정과 이유, 근거 ID가 담긴 JSON"
+        ],
+        "detail": "모델 카드의 Paired observations에서 5.9초 시점의 F08과 G08을 비교해보세요. 자전거가 합류하는 순간이 두 시점에 어떻게 찍혔는지, 예제 보고서가 어느 프레임과 측정값을 판정 근거로 삼았는지 볼 수 있습니다.",
+        "related": "관련 실습 · 주행 기록 평가"
+      },
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/667a7c5d3423741eb0571f58cb2d23f67f2cdcc3/example/expected_report.json",
+          "en": "Example JSON report",
+          "ko": "예제 JSON 보고서"
+        },
+        {
+          "url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/667a7c5d3423741eb0571f58cb2d23f67f2cdcc3/LICENSE",
+          "en": "Public weights · OpenMDW-1.1",
+          "ko": "공개 가중치 · OpenMDW-1.1"
+        },
+        {
+          "url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/667a7c5d3423741eb0571f58cb2d23f67f2cdcc3/example/LICENSE.txt",
+          "en": "Example scripts · Apache-2.0",
+          "ko": "예제 스크립트 · Apache-2.0"
+        }
+      ],
+      "related": "workflows/alpasim-closed-loop"
+    },
+    {
+      "id": "alpasim-2026-12",
+      "kind": "release",
+      "title": "AlpaSim v2026.12",
+      "source": "https://github.com/NVlabs/alpasim/blob/v2026.12/src/eval/README.md#evaluation",
+      "sourceLabel": {
+        "en": "Open the versioned Evaluation guide",
+        "ko": "해당 버전의 평가 가이드 열기"
+      },
+      "en": {
+        "summary": "Run Alpamayo 2 Super or Edge in closed loop and score the paths the driver samples.",
+        "flow": [
+          "Driving scenario and selected policy",
+          "Render the next observation in the loop",
+          "Rollout, collision metrics and scores for sampled paths"
+        ],
+        "detail": "Simulation and evaluation explains how collision checks now use 3D actor volumes and keep simultaneous contact categories. The default NuRec 26.10 renderer requires NVIDIA driver R580 or later.",
+        "related": "Related lab · AlpaSim closed-loop evaluation"
+      },
+      "ko": {
+        "summary": "Alpamayo 2 Super나 Edge를 폐루프로 실행하고, 주행 정책이 제안한 경로도 점수로 비교합니다.",
+        "flow": [
+          "주행 시나리오와 선택한 정책",
+          "폐루프에서 다음 카메라 관측 렌더링",
+          "실행 기록·충돌 지표·후보 경로별 점수"
+        ],
+        "detail": "릴리스 노트의 Simulation and evaluation에서 충돌을 3D 공간에서 계산하는 방식과 같은 시각에 발생한 접촉을 어떻게 기록하는지 확인할 수 있습니다. 기본 렌더러 NuRec 26.10은 NVIDIA 드라이버 R580 이상이 필요합니다.",
+        "related": "관련 실습 · AlpaSim 폐루프 평가"
+      },
+      "artifacts": [
+        {
+          "url": "https://github.com/NVlabs/alpasim/releases/tag/v2026.12",
+          "en": "Release notes · Simulation and evaluation",
+          "ko": "릴리스 노트 · Simulation and evaluation"
+        },
+        {
+          "url": "https://github.com/NVlabs/alpasim/blob/v2026.12/LICENSE",
+          "en": "Code · Apache-2.0",
+          "ko": "코드 · Apache-2.0"
+        }
+      ],
+      "related": "workflows/alpasim-closed-loop"
+    },
+    {
+      "id": "mawam",
+      "kind": "research",
+      "title": "MAWAM",
+      "source": "https://arxiv.org/html/2611.25105v2#S3.SS1",
+      "sourceLabel": {
+        "en": "Open §3.1 · Joint actions and future views",
+        "ko": "논문 3.1절 · 로봇들의 동작과 다음 화면"
+      },
+      "en": {
+        "summary": "Predict what each robot should do and what its cameras will see as the team acts together.",
+        "flow": [
+          "Task instruction, per-robot camera observations and states, and task roles",
+          "Predict the team’s future together",
+          "Executable action sequences and synchronized future views for each robot"
+        ],
+        "detail": "Section 3.1 shows which observations belong to each robot and how the model predicts 24 control steps alongside eight future frames per private view. The official page shows two robots folding a towel. Code is marked as forthcoming, and weight availability is unverified."
+      },
+      "ko": {
+        "summary": "여러 로봇이 함께 움직일 때, 로봇마다 어떤 동작을 해야 하고 각 카메라에 어떤 장면이 보일지 한 번에 예측합니다.",
+        "flow": [
+          "작업 지시와 로봇별 카메라 영상·상태·역할",
+          "팀 전체의 다음 동작과 화면을 함께 예측",
+          "로봇별 실행 명령 시퀀스와 시간축을 맞춘 미래 영상"
+        ],
+        "detail": "논문 3.1절에서 카메라 영상이 어느 로봇에 속하는지, 제어 명령 24스텝과 각 로봇 카메라의 미래 프레임 8장을 어떻게 함께 예측하는지 볼 수 있습니다. 공식 페이지에는 두 로봇이 수건을 접는 시연이 있습니다. 코드는 공개 예정이며 가중치 배포는 확인되지 않았습니다."
+      },
+      "artifacts": [
+        {
+          "url": "https://research.nvidia.com/labs/lpr/mawam/#real",
+          "en": "Official real-robot recordings",
+          "ko": "실제 로봇 공식 시연"
+        },
+        {
+          "url": "https://info.arxiv.org/help/license/index.html#licenses-available",
+          "en": "Paper · arXiv non-exclusive distribution license",
+          "ko": "논문 · arXiv 비독점 배포 라이선스"
+        }
+      ]
+    }
+  ]
+}

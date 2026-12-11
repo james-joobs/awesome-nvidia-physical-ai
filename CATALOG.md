@@ -59,6 +59,8 @@ This guide catalogs NVIDIA Physical AI projects, simulation assets, and datasets
 
 ## Recent upstream releases
 
+- **AlpaSim v2026.12** · [December 10 release](https://github.com/NVlabs/alpasim/releases/tag/v2026.12). Adds Alpamayo 2 Super and Edge, sampled-path scoring and 3D collision checks. The default NuRec 26.10 renderer requires driver R580 or later. [Apache-2.0 code](https://github.com/NVlabs/alpasim/blob/v2026.12/LICENSE) <!-- research-events:38caa398f61af37b337ba089 -->
+
 **Releases checked December 5, 2026**
 
 - **NCore 20** · [v20.1.0](https://github.com/NVIDIA/ncore/releases/tag/v20.1.0) · Zarr v3 and asynchronous sensor reads in [v20.0.0](https://github.com/NVIDIA/ncore/releases/tag/v20.0.0); faster 3D cuboid track decoding in the current stable release. [Apache-2.0 source](https://github.com/NVIDIA/ncore/blob/v20.1.0/LICENSE)
@@ -428,6 +430,7 @@ Public access alone does not establish an open-source license or permission for 
 | **nvblox** | 3D mapping and obstacle representation | Source is public; scope of mixed repository licenses unverified | [Repository](https://github.com/nvidia-isaac/nvblox) | [Guide](docs/en/nvblox.md) |
 | **AnomalyGen** | Generates defect images from a small number of examples | Public repository; terms for code, models, and adapters unverified | [Repository](https://github.com/NVIDIA/cdf-anomalygen) | [Guide](docs/en/anomalygen.md) |
 | **Alpamayo** | Reasoning and action model family for autonomous driving | 2 Super and 2 Edge weights available under OpenMDW-1.1. Check the exact checkpoint and model card | [2 Super](https://huggingface.co/nvidia/Alpamayo2-Super) · [2 Edge](https://huggingface.co/nvidia/Alpamayo2-Edge) · [AlpaSim model guide](https://github.com/NVlabs/alpasim/blob/main/docs/TUTORIAL.md) | [Guide](docs/en/alpamayo.md) |
+| **Halos Safety Reasoner** | Time-matched front RGB and bird’s-eye-view images, plus scene JSON → JSON verdicts, explanations and evidence IDs | Public weights under [OpenMDW-1.1](https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/667a7c5d3423741eb0571f58cb2d23f67f2cdcc3/LICENSE). Example scripts under [Apache-2.0](https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/667a7c5d3423741eb0571f58cb2d23f67f2cdcc3/example/LICENSE.txt) | [Open Inputs and outputs on the model card](https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/667a7c5d3423741eb0571f58cb2d23f67f2cdcc3/README.md#inputs-and-outputs) | [Related evaluation lab](docs/en/workflows/alpasim-closed-loop.md) <!-- research-events:5b49dd86a3a3d9a717a05312,ce8e048cacd857e795dfe6ca --> |
 | **Metropolis / VSS** | Video AI platform / video search and summarization workflow | Platform and services; individual SDKs and models have separate terms | [Metropolis](https://developer.nvidia.com/metropolis) | [Guide](docs/en/metropolis-vss.md) |
 | **DeepStream** | Real-time video analytics SDK | Product SDK; samples and binaries have separate terms | [Official page](https://developer.nvidia.com/deepstream-sdk) | [Guide](docs/en/deepstream.md) |
 | **TAO Toolkit** | Vision AI model training and fine-tuning | Product/SDK; check model and component terms | [Official page](https://developer.nvidia.com/tao-toolkit) | [Guide](docs/en/tao-toolkit.md) |

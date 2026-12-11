@@ -71,12 +71,14 @@ RoboLab v0.3.3에서는 물체의 초기 배치를 시드로 재현하고 조명
 
 ## 최근 월드 액션 연구
 
-**최근 자료 확인: 2026년 12월 5일.** 논문·코드·가중치·데이터의 공개 범위와 이용 조건은 각 항목의 공식 자료에 따릅니다.
+**최근 자료 확인: 2026년 12월 11일.** 논문·코드·가중치·데이터의 공개 범위와 이용 조건은 각 항목의 공식 자료에 따릅니다.
 
 먼저 바꾸고 싶은 단계를 고르세요. 새 카메라 영상을 만들려면 BirdDreams나 OmniDreams, 시연 영상에 라벨을 붙이려면 FLORA, 로봇 작업이 어디까지 끝났는지 평가하려면 Grana부터 볼 수 있습니다. 각 행의 마지막 열에서 논문과 시연, 다운로드 가능한 자료를 찾을 수 있습니다.
 
 | 연구 | 파이프라인에서 하는 일 | 확인하거나 활용할 수 있는 자료 |
 |---|---|---|
+| **Dex-DAgger** (2026-12-07) | 실행 중인 GR00T 2 정책과 사람이 고친 손동작 → 보정한 로봇 손 궤적 기록 → 기존 시연과 보정 기록으로 정책 재학습 | [Method에서 드라이버 동작을 고치는 장면 보기](https://research.nvidia.com/labs/gear/dex-dagger/#method) · [논문 · CC BY 4.0](https://arxiv.org/html/2612.10550v1) · 하드웨어와 코드 공개 예정. <!-- research-events:571175dba3e35d66c47111d9 --> |
+| **MAWAM** (2026-11-20) | 작업 지시와 로봇별 카메라 영상·상태·역할 → 팀 전체의 다음 동작과 화면을 함께 예측 → 로봇별 실행 명령 시퀀스와 시간축을 맞춘 미래 영상 | [논문 3.1절 · 로봇들의 동작과 다음 화면](https://arxiv.org/html/2611.25105v2#S3.SS1) · [논문 · arXiv 비독점 배포 라이선스](https://info.arxiv.org/help/license/index.html#licenses-available) · [로봇 시연](https://research.nvidia.com/labs/lpr/mawam/#real). 코드 공개 예정, 가중치 배포 미확인. <!-- research-events:421de2cb44780c59613dc8c0,42595dfa6d01d5e4f3877d54 --> |
 | **Seoul World Model 2** (2026-12-03)   | 말로 설명한 가상의 상황을 실제 서울 배경에 그립니다. 지리 정보로 카메라 경로를 정하고, 같은 상황을 거리와 항공 시점에서 어떻게 보여주는지 데모에서 확인할 수 있습니다. | [논문](https://arxiv.org/abs/2612.05086) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)) · KAIST·네이버 등의 연구. [프로젝트와 시연](https://seoul-world-model-2.github.io/). 코드 공개 예정, 가중치·데이터 배포 여부 미확인 |
 | **USDCraft v2** (2026-12-02)   | 수건은 휘는 막으로, 케이블은 굽는 막대로 지정합니다. 공식 뷰어의 Simulation에서 USD가 접기·집기 동작을 어떻게 재현하는지 보세요. | [논문](https://arxiv.org/abs/2612.03411) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) · [프로젝트](https://nvlabs.github.io/USDCraft/v2/) · [Apache-2.0 소스](https://github.com/NVlabs/USDCraft/blob/8522224eb333df7752bd7b8fe291720e3e54e467/LICENSE) · [공개 데이터](https://huggingface.co/datasets/nvidia/USDCraft-Daily-10K) (Apache-2.0) |
 | **DexEngine** (2026-11-25)   | 사람이 집은 손과 물체의 궤적을 로봇 관절에 맞춘 뒤 Isaac Lab에서 접촉을 다시 계산합니다. 논문 구성도에서 물체를 파고든 손가락 자세가 접촉 보정 후 어떻게 바뀌는지 보세요. | [논문](https://arxiv.org/abs/2611.33579) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) · [Apache-2.0 코드](https://github.com/wongyun-yu/DexEngine/blob/038fbb98991b169988fc0175da56a4ae1fc1d9ba/LICENSE) · [데이터와 출처별 약관](https://huggingface.co/datasets/Wongyun/DexEngine#license). 배포본은 6개 출처에 한정되며 접근 동의 필요 |

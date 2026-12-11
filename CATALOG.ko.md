@@ -59,6 +59,8 @@ CAD가 있다면 OpenUSD 장면을 만들어 카메라 데이터에 라벨을 �
 
 ## 최근 업스트림 릴리스
 
+- **AlpaSim v2026.12** · [12월 10일 릴리스](https://github.com/NVlabs/alpasim/releases/tag/v2026.12). Alpamayo 2 Super·Edge를 지원하고, 후보 경로 점수 계산과 3D 충돌 판정을 추가했습니다. 기본 렌더러 NuRec 26.10은 드라이버 R580 이상이 필요합니다. [Apache-2.0 코드](https://github.com/NVlabs/alpasim/blob/v2026.12/LICENSE) <!-- research-events:38caa398f61af37b337ba089 -->
+
 **12월 5일에 확인한 릴리스**
 
 - **NCore 20** · [v20.1.0](https://github.com/NVIDIA/ncore/releases/tag/v20.1.0) · [v20.0.0](https://github.com/NVIDIA/ncore/releases/tag/v20.0.0)에서 Zarr v3와 비동기 센서 읽기를 지원합니다. 최신 안정판에서는 3D 바운딩 박스 추적 기록을 더 빠르게 읽습니다. [Apache-2.0 소스](https://github.com/NVIDIA/ncore/blob/v20.1.0/LICENSE)
@@ -438,6 +440,7 @@ NeMo 도구는 데이터 준비, 모델 후학습과 에이전트 운영에 쓰�
 | **nvblox** | 3D 공간 매핑·장애물 표현 라이브러리 | 코드 공개; 저장소의 혼합 라이선스 범위 미확인 | [저장소](https://github.com/nvidia-isaac/nvblox) | [상세 보기](docs/ko/nvblox.md) |
 | **AnomalyGen** | 소수 예시를 이용한 결함 이미지 생성 워크플로 | 공개 저장소; 코드·모델·어댑터 각각의 조건 미확인 | [저장소](https://github.com/NVIDIA/cdf-anomalygen) | [상세 보기](docs/ko/anomalygen.md) |
 | **Alpamayo** | 자율주행 추론·행동 모델 계열 | 2 Super·2 Edge 가중치는 OpenMDW-1.1로 공개. 사용할 체크포인트와 모델 카드 확인 | [2 Super](https://huggingface.co/nvidia/Alpamayo2-Super) · [2 Edge](https://huggingface.co/nvidia/Alpamayo2-Edge) · [AlpaSim 모델 안내](https://github.com/NVlabs/alpasim/blob/main/docs/TUTORIAL.md) | [상세 보기](docs/ko/alpamayo.md) |
+| **Halos Safety Reasoner** | 같은 시각의 전방 RGB·위에서 본 화면(BEV)·장면 JSON → 판정과 이유, 근거 ID가 담긴 JSON | [OpenMDW-1.1](https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/667a7c5d3423741eb0571f58cb2d23f67f2cdcc3/LICENSE) 공개 가중치. 예제 스크립트는 [Apache-2.0](https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/667a7c5d3423741eb0571f58cb2d23f67f2cdcc3/example/LICENSE.txt) | [모델 카드에서 입력과 출력 확인](https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/667a7c5d3423741eb0571f58cb2d23f67f2cdcc3/README.md#inputs-and-outputs) | [관련 평가 실습](docs/ko/workflows/alpasim-closed-loop.md) <!-- research-events:5b49dd86a3a3d9a717a05312,ce8e048cacd857e795dfe6ca --> |
 | **Metropolis / VSS** | 영상 AI 플랫폼 / 영상 검색·요약 워크플로 | 플랫폼·서비스; 개별 SDK·모델의 조건 별도 | [Metropolis](https://developer.nvidia.com/metropolis) | [상세 보기](docs/ko/metropolis-vss.md) |
 | **DeepStream** | 실시간 영상 분석 SDK | 제품 SDK; 공개 샘플과 바이너리의 조건 별도 | [공식 페이지](https://developer.nvidia.com/deepstream-sdk) | [상세 보기](docs/ko/deepstream.md) |
 | **TAO Toolkit** | 비전 AI 모델 학습·파인튜닝 도구 | 제품·SDK; 모델과 구성 요소별 조건 확인 | [공식 페이지](https://developer.nvidia.com/tao-toolkit) | [상세 보기](docs/ko/tao-toolkit.md) |
