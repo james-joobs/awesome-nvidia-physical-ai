@@ -6,6 +6,8 @@ English · [한국어](research-monitor.md)
 
 GitHub Actions checks upstream sources daily at 09:17 Asia/Seoul. On Fridays, it verifies queued candidates and prepares a bilingual draft PR. A maintainer reviews and merges the PR before Pages publishes the changes.
 
+A second Friday slot at 13:37 Asia/Seoul retries the review if the edition still needs attention. An existing PR or a completed review, including one with no eligible updates, skips the retry. Overlapping runs wait in the same queue and check the same Friday edition before starting work.
+
 ## Sources and evidence
 
 The monitor checks releases and licenses for configured repositories and official repositories linked from the catalog; new repositories in related NVIDIA organizations; Hugging Face models, datasets and Papers; NVIDIA technical blogs and the Research sitemap; and research lists from SIL, GEAR and Seattle Robotics Lab. The arXiv query includes relevant work in `cs.RO`, `cs.CV` and `cs.LG`.
@@ -43,7 +45,7 @@ Weekly selection limits do not discard overflow candidates. PR event markers rec
 
 Candidates linked to an official NVIDIA project or an official repository owner are reviewed first, then ordered by waiting time within that priority. Existing curated rows are preserved rather than replaced by generic generated text; changes receive evidence for manual review.
 
-Review decisions are saved only after validation and successful PR creation. In **Run workflow**, enabling **review_preview** produces a `weekly-research-review` artifact containing the patch, PR body and review-state preview. It does not create a PR or finalize review decisions.
+Review decisions are saved after validation and successful PR creation, or after a completed review with no eligible changes. In **Run workflow**, enabling **review_preview** produces a `weekly-research-review` artifact containing the patch, PR body and review-state preview. It does not create a PR or finalize review decisions.
 
 To validate collector changes before merging, run `review_preview=true` on the review branch. This checks that branch's code without writing the public report branch, opening a PR or saving review decisions. A preview on `main` still saves the collection report.
 

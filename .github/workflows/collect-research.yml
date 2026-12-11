@@ -6,6 +6,8 @@ on:
       timezone: Asia/Seoul
     - cron: '17 9 * * 5'
       timezone: Asia/Seoul
+    - cron: '37 13 * * 5'
+      timezone: Asia/Seoul
   workflow_dispatch:
     inputs:
       review_preview:
@@ -17,11 +19,38 @@ permissions: {}
 
 concurrency:
   group: collect-physical-ai-research
-  cancel-in-progress: false
+  queue: max
 
 jobs:
+  plan:
+    if: >-
+      (github.event_name == 'schedule' && contains(fromJSON('["17 9 * * 5","37 13 * * 5"]'), github.event.schedule)) ||
+      (github.event_name == 'workflow_dispatch' && inputs.review_preview == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    outputs:
+      edition: ${{ steps.plan.outputs.edition }}
+      needed: ${{ steps.plan.outputs.needed }}
+      scheduled: ${{ steps.plan.outputs.scheduled }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check whether the weekly review still needs to run
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/plan-research-review.py
+
   collect:
-    if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.review_preview == true)
+    needs: plan
+    if: >-
+      ( !cancelled() ) && (needs.plan.outputs.needed == 'true' ||
+      (needs.plan.result == 'skipped' && github.ref == 'refs/heads/main'))
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
@@ -123,12 +152,12 @@ jobs:
           git push origin "HEAD:$report_ref"
 
   prepare-review:
-    needs: [collect, publish]
+    needs: [plan, collect, publish]
     if: >-
       always() && needs.collect.result == 'success' &&
       (needs.publish.result == 'success' ||
        (github.event_name == 'workflow_dispatch' && inputs.review_preview == true && github.ref != 'refs/heads/main')) &&
-      (github.event.schedule == '17 9 * * 5' || inputs.review_preview == true)
+      needs.plan.outputs.needed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
@@ -137,7 +166,6 @@ jobs:
     outputs:
       proposed: ${{ steps.prepare.outputs.proposed }}
       base: ${{ steps.prepare.outputs.base }}
-      date: ${{ steps.prepare.outputs.date }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -155,6 +183,7 @@ jobs:
         id: prepare
         env:
           GH_TOKEN: ${{ github.token }}
+          REPORT_DATE: ${{ needs.plan.outputs.edition }}
         run: |
           set -euo pipefail
           pending="$RUNNER_TEMP/pending-reviews"
@@ -172,20 +201,19 @@ jobs:
               git show "FETCH_HEAD:$file" > "$pending/$pr-${file//\//-}"
             done
           done < "$pending/prs"
-          weekday=$(TZ=Asia/Seoul date +%u)
-          friday=$(TZ=Asia/Seoul date -d "$(((weekday + 2) % 7)) days ago" +%F)
-          edition="site/src/data/weekly/$friday.json"
-          media="site/public/weekly-media/$friday"
+          edition="site/src/data/weekly/$REPORT_DATE.json"
+          media="site/public/weekly-media/$REPORT_DATE"
           editorial="$RUNNER_TEMP/research-editor"
           editorial_port=8097
           trap 'if [[ -f "$editorial/server.pid" ]]; then kill "$(cat "$editorial/server.pid")" 2>/dev/null || true; fi' EXIT
           if ! timeout 300 bash scripts/start-research-editor.sh "$editorial" "$editorial_port"; then
-            echo '::warning::Editorial model unavailable. Research and model drafts will be held for review.'
+            echo '::error::Editorial model did not start.'
+            exit 1
           fi
           "$RUNNER_TEMP/lab-checks/bin/python" scripts/prepare-research-review.py \
             --state "$RUNNER_TEMP/research-output/state.json" \
             --pending "$pending" --body "$output/body.md" \
-            --review-state "$output/review-state.json" --edition "$friday" --editorial-port "$editorial_port"
+            --review-state "$output/review-state.json" --edition "$REPORT_DATE" --editorial-port "$editorial_port"
           if [[ -f "$edition" ]]; then
             git add -N -- "$edition"
           fi
@@ -200,7 +228,6 @@ jobs:
           git diff --binary -- CATALOG.md CATALOG.ko.md docs/en/robot-foundation-models.md docs/ko/robot-foundation-models.md "$edition" "$media" > "$output/changes.patch"
           echo 'proposed=true' >> "$GITHUB_OUTPUT"
           echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          echo "date=$friday" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         if: steps.prepare.outputs.proposed == 'true'
         with:
@@ -232,8 +259,8 @@ jobs:
         run: cat "$RUNNER_TEMP/weekly-review/body.md" >> "$GITHUB_STEP_SUMMARY"
 
   open-review:
-    needs: prepare-review
-    if: github.event.schedule == '17 9 * * 5' && needs.prepare-review.outputs.proposed == 'true'
+    needs: [plan, prepare-review]
+    if: needs.plan.outputs.scheduled == 'true' && needs.prepare-review.outputs.proposed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -253,13 +280,14 @@ jobs:
         id: open
         env:
           GH_TOKEN: ${{ github.token }}
-          REPORT_DATE: ${{ needs.prepare-review.outputs.date }}
+          REPORT_DATE: ${{ needs.plan.outputs.edition }}
         run: |
           set -euo pipefail
           [[ "$REPORT_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
           branch="automation/research-$REPORT_DATE"
           output="$RUNNER_TEMP/weekly-review"
-          existing=$(gh pr list --base main --head "$branch" --state all --json url --jq '.[0].url // ""')
+          existing=$(gh pr list --base main --head "$branch" --state all --json url,isCrossRepository \
+            --jq '[.[] | select(.isCrossRepository == false)][0].url // ""')
           if [[ -n "$existing" ]]; then
             echo "Review already exists $existing" >> "$GITHUB_STEP_SUMMARY"
             echo 'recorded=false' >> "$GITHUB_OUTPUT"
@@ -286,9 +314,9 @@ jobs:
           echo 'recorded=true' >> "$GITHUB_OUTPUT"
 
   save-review-state:
-    needs: [prepare-review, open-review]
+    needs: [plan, prepare-review, open-review]
     if: >-
-      always() && github.event.schedule == '17 9 * * 5' &&
+      ( !cancelled() ) && needs.plan.outputs.scheduled == 'true' &&
       needs.prepare-review.result == 'success' &&
       ((needs.open-review.result == 'success' && needs.open-review.outputs.recorded == 'true') ||
        (needs.open-review.result == 'skipped' && needs.prepare-review.outputs.proposed != 'true'))
@@ -303,12 +331,15 @@ jobs:
           name: weekly-research-review
           path: ${{ runner.temp }}/weekly-review
       - name: Save review decisions without replacing collected evidence
+        env:
+          REPORT_DATE: ${{ needs.plan.outputs.edition }}
         run: |
           set -euo pipefail
           report_ref=refs/heads/research-reports
           git fetch --no-tags --depth=1 origin "$report_ref"
           git switch --detach FETCH_HEAD
-          cp "$RUNNER_TEMP/weekly-review/review-state.json" review-state.json
+          jq --arg edition "$REPORT_DATE" '.completed_edition = $edition' \
+            "$RUNNER_TEMP/weekly-review/review-state.json" > review-state.json
           git add -- review-state.json
           if git diff --cached --quiet; then
             exit 0
