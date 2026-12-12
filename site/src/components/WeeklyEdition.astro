@@ -9,16 +9,16 @@ const labels = weeklyCopy[locale];
 const filters = Object.entries(labels.kinds).filter(([kind]) => edition.entries.some((entry) => entry.kind === kind));
 const icons = { research: 'layers', model: 'robot', dataset: 'database', repo: 'terminal', release: 'file' };
 ---
-<section class="weekly" aria-labelledby="weekly-title" data-weekly-edition>
+<section id="weekly" class="weekly" aria-labelledby="weekly-title" data-weekly-edition>
   <div class="shell weekly-inner">
     <header class="weekly-heading">
       <div>
         <p class="issue-label">{home && <>{labels.latest}<span aria-hidden="true"> / </span></>}<time datetime={edition.date}>{editionDate(locale, edition.date)}</time></p>
-        <h1 id="weekly-title">{labels.title}</h1>
-        <p>{labels.intro}</p>
+        {home ? <h2 id="weekly-title">{labels.title}</h2> : <h1 id="weekly-title">{labels.title}</h1>}
+        <p>{home ? (locale === 'ko' ? '매주 금요일, 새 연구와 모델에서 무엇이 달라졌는지 살펴보고 관련 실습으로 이어가세요.' : 'Every Friday, see what changed in new models and research, then try a related lab.') : labels.intro}</p>
       </div>
       <nav aria-label={labels.nav}>
-        {home && <a class="plain-link" href="#focus-areas">{labels.browseLabs}<Icon name="right" size={16} /></a>}
+        {home && <a class="plain-link" href={pageUrl(locale, "topics")}>{labels.browseLabs}<Icon name="right" size={16} /></a>}
         <a class="plain-link" href={pageUrl(locale, weeklyRoute)}>{labels.archive}<Icon name="right" size={16} /></a>
       </nav>
     </header>
@@ -43,14 +43,10 @@ const icons = { research: 'layers', model: 'robot', dataset: 'database', repo: '
                   {item.caption}{media.license && <> · <a href={media.license.url}>{media.license.name}</a></>}
                 </figcaption>
               </figure>
-            ) : (
-              <div class="preview-placeholder" data-kind={entry.kind} aria-hidden="true">
-                <Icon name={icons[entry.kind]} size={48} />
-              </div>
-            )}
+            ) : null}
             <div class="card-copy">
-              <p class="kind">{labels.kinds[entry.kind]}</p>
-              <h2>{entry.title}</h2>
+              <p class="kind"><Icon name={icons[entry.kind]} size={16} /> {labels.kinds[entry.kind]}</p>
+              {home ? <h3>{entry.title}</h3> : <h2>{entry.title}</h2>}
               <p class="summary">{item.summary}</p>
             </div>
             <div class="card-links">
@@ -102,7 +98,7 @@ const icons = { research: 'layers', model: 'robot', dataset: 'database', repo: '
   .weekly { background: var(--surface); border-bottom: 1px solid var(--edge); }
   .weekly-inner { padding-block: clamp(24px, 4vw, 60px) 24px; }
   .weekly-heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 22px; }
-  .weekly-heading h1 { margin: .18em 0; font-size: clamp(2.15rem, 5vw, 4.1rem); line-height: 1.08; letter-spacing: -.055em; }
+  .weekly-heading :is(h1,h2) { margin: .18em 0; font-size: clamp(2.15rem, 5vw, 4.1rem); line-height: 1.08; letter-spacing: -.055em; }
   .weekly-heading p { max-width: 55ch; color: var(--muted); word-break: keep-all; }
   .weekly-heading .issue-label { color: var(--accent); font-size: .84rem; font-weight: 700; }
   .issue-label span { margin-inline: .25em; }
@@ -116,20 +112,17 @@ const icons = { research: 'layers', model: 'robot', dataset: 'database', repo: '
   .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 14px; }
   .card { min-width: 0; border: 1px solid var(--edge); border-radius: 10px; background: var(--bg); padding: 16px; }
   .card:focus-within { border-color: var(--accent); }
-  .kind { color: var(--accent); font-size: .77rem; font-weight: 700; }
-  .card h2 { font-size: clamp(1.22rem, 2.2vw, 1.55rem); line-height: 1.23; margin: .27em 0 .4em; overflow-wrap: anywhere; }
+  .kind { display:flex; align-items:center; gap:6px; color: var(--accent); font-size: .77rem; font-weight: 700; }
+  .card :is(h2,h3) { font-size: clamp(1.22rem, 2.2vw, 1.55rem); line-height: 1.23; margin: .27em 0 .4em; overflow-wrap: anywhere; }
   .summary { color: var(--prose-text); font-size: .93rem; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
   .preview { margin: 0 0 12px; }
-  .preview-link, .preview-placeholder { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--edge); border-radius: 6px; background: var(--surface); }
+  .preview-link { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--edge); border-radius: 6px; background: var(--surface); }
   .preview-link:hover { border-color: var(--accent); }
   .preview img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
   .preview .diagram { background: #fff; }
   .preview .diagram img { object-fit: contain; }
   figcaption { margin-top: 5px; color: var(--muted); font-size: .77rem; line-height: 1.4; }
   figcaption a { text-underline-offset: 2px; }
-  .preview-placeholder { margin-bottom: 12px; color: var(--accent); background: var(--accent-tint); }
-  .preview-placeholder:is([data-kind='repo'], [data-kind='release']) { color: var(--info); background: var(--info-tint); }
-  .preview-placeholder[data-kind='dataset'] { color: var(--teal); background: var(--teal-tint); }
   .card-links { margin-top: 4px; }
   .card-links a { display: flex; justify-content: space-between; font-size: .86rem; }
   .card-links a svg { flex-shrink: 0; }
@@ -141,6 +134,8 @@ const icons = { research: 'layers', model: 'robot', dataset: 'database', repo: '
   details li + li { margin-top: 6px; }
   details a { color: var(--accent); text-underline-offset: 3px; }
   .next-links { margin-top: 10px; }
+  .weekly-heading h2 { font-size:clamp(1.75rem,3.35vw,2.83rem); }
+  @media (min-width: 1100px) { .cards:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4,minmax(0,1fr)); } }
   @media (max-width: 940px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 570px) {
     .cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }

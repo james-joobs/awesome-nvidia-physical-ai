@@ -1,8 +1,10 @@
+import sitemap from './sitemap.mjs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://james-joobs.github.io',
+  integrations: [sitemap],
   base: '/awesome-nvidia-physical-ai/',
   trailingSlash: 'always',
   devToolbar: { enabled: false },

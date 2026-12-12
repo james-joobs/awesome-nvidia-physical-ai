@@ -1,4 +1,5 @@
 ---
+import LabExplorer from './LabExplorer.astro';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import RepoTour from './RepoTour.astro';
@@ -8,9 +9,9 @@ import { maps } from '../lib/assets.mjs';
 import { copy, modelGuide, pageUrl, repositoryFile } from '../lib/catalog.mjs';
 import { homeCopy } from '../lib/home.mjs';
 import { industryCopy, industryRoute } from '../lib/industry.mjs';
-import { courses, courseRoute, firstExerciseRoute, learningCopy, lessonUrl, onboardingGuides, workbenchRecordingRoute } from '../lib/learning.mjs';
+import { courses, courseRoute, learningCopy, lessonUrl, onboardingGuides, workbenchRecordingRoute } from '../lib/learning.mjs';
 import { principlesCopy, principlesRoute } from '../lib/principles.mjs';
-import { focusTopics, topicForPage, topicsCopy } from '../lib/topics.mjs';
+import { topicForPage } from '../lib/topics.mjs';
 import { editions } from '../lib/weekly.mjs';
 
 const { locale } = Astro.props;
@@ -20,7 +21,7 @@ const learning = learningCopy[locale];
 const principles = principlesCopy[locale];
 const theoryUrl = pageUrl(locale, principlesRoute);
 const map = maps[locale];
-const browserLab = lessonUrl(locale, firstExerciseRoute);
+
 const labIndex = locale === 'ko' ? 'labs/README.ko.md' : 'labs/README.md';
 const materials = [
   { title: home.codeTitle, description: home.codeDescription, icon: 'file', url: repositoryFile(labIndex), linkIcon: 'external' },
@@ -29,45 +30,8 @@ const materials = [
 const showcase = pageUrl(locale, 'showcase');
 ---
 <Base locale={locale} description={home.description}>
+  <LabExplorer locale={locale} />
   <WeeklyEdition locale={locale} edition={editions[0]} home />
-
-  <section class="shell landing-section focus-section" id="focus-areas" aria-labelledby="focus-heading">
-    <span id="topics"></span>
-    <div class="section-head landing-heading">
-      <div><h2 id="focus-heading">{home.focusTitle}</h2><p>{home.focusIntro}</p></div>
-      <a class="plain-link" href={showcase + '#four-domain-grid'}>{locale === 'ko' ? '네 분야 실행 영상' : 'Watch four fields in action'}</a>
-    </div>
-    <div class="path-grid focus-grid">
-      {focusTopics.map((topic) => {
-        const entry = topic.focus[locale];
-        const preview = topic.entries[0];
-        const url = pageUrl(locale, 'topics/' + topic.slug);
-        return (
-          <article class:list={['path-card', 'focus-card', topic.theme]}>
-            <a class="path-cover" href={url} tabindex="-1" aria-hidden="true">
-              <img src={preview.image} alt="" loading="lazy" decoding="async" class:list={{ 'focus-logo': preview.fit === 'contain' }} width="640" height="360" />
-            </a>
-            <div class="path-copy">
-              <h3><a href={url}>{entry.title}</a></h3>
-              <p>{entry.outcome}</p>
-              <ul class="focus-stacks" role="list" aria-label={topicsCopy[locale].tools}>
-                {topic.stacks.slice(0, 3).map((stack) => <li>{stack}</li>)}
-              </ul>
-              <p class="focus-availability">{entry.availability}</p>
-              <a class="path-action" href={url} aria-label={home.focusOpen + ' · ' + entry.title}>{home.focusOpen}</a>
-            </div>
-          </article>
-        );
-      })}
-    </div>
-    <nav class="more-labs" aria-label={locale === 'ko' ? '실습과 자료 더 보기' : 'More labs and resources'}>
-      <a class="plain-link" href={browserLab}>{locale === 'ko' ? 'GR00T 첫 실습' : 'Try the GR00T lab'} <Icon name="right" size={16} /></a>
-      <a class="plain-link" href={showcase}>{learning.galleryLink} <Icon name="right" size={16} /></a>
-      <a class="plain-link" href={pageUrl(locale, industryRoute)}>{industryCopy[locale].title} <Icon name="right" size={16} /></a>
-      <a class="plain-link" href={pageUrl(locale, 'tour')}>{home.siteTour} <Icon name="right" size={16} /></a>
-    </nav>
-    <a class="plain-link focus-more" href={pageUrl(locale, 'topics/synthetic-data')}>{home.focusMore}</a>
-  </section>
 
   <FrankfurtHome locale={locale} />
 
@@ -76,6 +40,13 @@ const showcase = pageUrl(locale, 'showcase');
       <div><h2 id="workflows-heading">{home.pathsTitle}</h2><p>{home.pathsIntro}</p></div>
       <a href={theoryUrl} class="plain-link">{principles.nav}<Icon name="right" size={17} /></a>
     </div>
+    <nav class="more-labs" aria-label={home.focusTitle}>
+      <a class="plain-link" href={pageUrl(locale, 'topics')}>{home.focusAction}</a>
+      <a class="plain-link" href={showcase + '#four-domain-grid'}>{learning.galleryLink}</a>
+      <a class="plain-link" href={pageUrl(locale, industryRoute)}>{industryCopy[locale].title}</a>
+      <a class="plain-link" href={pageUrl(locale, 'tour')}>{home.siteTour}</a>
+      <a class="plain-link" href={pageUrl(locale, 'topics/synthetic-data')}>{home.focusMore}</a>
+    </nav>
     <div class="path-grid">
       {courses.map((course) => {
         const route = courseRoute(course.slug);
@@ -84,15 +55,17 @@ const showcase = pageUrl(locale, 'showcase');
         const entry = course[locale];
         const url = pageUrl(locale, route);
         return (
-          <article class:list={['path-card', course.theme]}>
+          <article data-path={course.slug} data-lessons={JSON.stringify(course.lessons.map(item => item.route))} class:list={['path-card', course.theme]}>
             <div class="path-cover">
-              <img src={preview.image} alt={preview[locale].alt ?? preview[locale].title} loading="lazy" decoding="async" />
+              <noscript><img src={preview.image} alt={entry.title} loading="lazy" /></noscript>
+              <img data-preview={preview.image} hidden alt={preview[locale].alt ?? preview[locale].title} loading="lazy" decoding="async" />
             </div>
             <div class="path-copy">
               <p class="path-mode">{home.pathModes[course.slug]}</p>
               <h3><a href={url}>{entry.title}</a></h3>
               <p>{entry.description}</p>
               <dl><dt>{learning.result}</dt><dd>{entry.result}</dd></dl>
+              <a class="plain-link resume" hidden href={url}></a>
               <a class="path-action" href={url} aria-label={learning.openPath + ' · ' + entry.title}>{learning.openPath}<Icon name="right" size={18} /></a>
             </div>
           </article>
@@ -176,6 +149,45 @@ const showcase = pageUrl(locale, 'showcase');
 </Base>
 
 <script>
+  import {readProgress} from '../lib/progress.mjs';
+  const syncPaths = () => {
+    const shortcut = document.querySelector<HTMLAnchorElement>('[data-continue-path]')!;
+    shortcut.hidden = true;
+    for (const card of document.querySelectorAll<HTMLElement>('[data-path]')) {
+      const link = card.querySelector<HTMLAnchorElement>('.resume')!;
+      try {
+        const routes = JSON.parse(card.dataset.lessons!);
+        const done = readProgress(localStorage, card.dataset.path!, routes);
+        const index = routes.findIndex((route:string) => !done.includes(route));
+        const ko = document.documentElement.lang === 'ko';
+        link.hash = index < 0 ? 'lesson-list-title' : 'lesson-' + (index + 1);
+        link.textContent = (index < 0 ? (ko ? '완료' : 'Completed') : (ko ? '이어서 학습하기' : 'Resume')) + ' · ' + done.length + '/' + routes.length;
+        link.hidden = !done.length;
+        if (done.length && index >= 0 && shortcut.hidden) {
+          shortcut.hidden = false;
+          shortcut.href = link.href;
+          shortcut.textContent = (ko ? '이어서 학습하기' : 'Resume') + ' · ' + card.querySelector('h3')!.textContent;
+        }
+      } catch { link.hidden = true; }
+    }
+  };
+  syncPaths();
+  window.addEventListener('pageshow', syncPaths);
+  window.addEventListener('storage', syncPaths);
+  const reveal = (img: HTMLImageElement) => {
+    img.src = img.dataset.preview!;
+    if (!img.closest('[data-hq-ready]')) img.hidden = false;
+  };
+  const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(entries => {
+    for (const item of entries) if (item.isIntersecting) {
+      reveal(item.target.querySelector('img[data-preview]')!);
+      observer?.unobserve(item.target);
+    }
+  }, { rootMargin: '200px' });
+  for (const img of document.querySelectorAll<HTMLImageElement>('img[data-preview]')) {
+    if (observer) observer.observe(img.parentElement!);
+    else reveal(img);
+  }
   const map = document.querySelector<HTMLDetailsElement>('.map-preview');
   const showLinkedMap = () => {
     if (map && window.location.hash === '#ecosystem') map.open = true;
@@ -185,14 +197,8 @@ const showcase = pageUrl(locale, 'showcase');
 </script>
 
 <style>
-  .more-labs { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 12px; }
+  .more-labs { display: flex; flex-wrap: wrap; gap: 0 20px; margin-bottom: 14px; }
   .more-labs a { min-height: 44px; }
-  @media (max-width: 715px) {
-    .focus-card { display: grid; grid-template-columns: minmax(85px, 28%) minmax(0, 1fr); }
-    .focus-card .path-cover img { height: 100%; object-fit: cover; }
-    .focus-card .path-copy { padding: 12px; }
-    .focus-card .focus-stacks { display: none; }
-  }
   .landing-section { padding-block: clamp(36px, 5vw, 70px); }
   .landing-heading { margin-bottom: clamp(20px, 3vw, 30px); }
   .landing-heading h2 { font-size: clamp(1.75rem, 3.35vw, 2.83rem); }
@@ -202,7 +208,9 @@ const showcase = pageUrl(locale, 'showcase');
   .path-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 22px); }
   .path-card { display: flex; flex-direction: column; min-width: 0; overflow: clip; border: 1px solid var(--edge); border-radius: 12px; background: var(--surface); }
   .path-card:is(:hover, :focus-within) { border-color: var(--route-color); }
-  .path-cover { border-bottom: 1px solid var(--edge); background: var(--media-bg); }
+  .resume[hidden], .path-cover img[hidden] { display:none; }
+  .resume { min-height:44px; }
+  .path-cover { aspect-ratio:2/1; overflow:hidden; border-bottom: 1px solid var(--edge); background: var(--media-bg); }
   .path-cover img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
   .path-copy { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 17px 4px; }
   .path-copy > p { color: var(--muted); font-size: .91rem; line-height: 1.52; }
@@ -215,17 +223,6 @@ const showcase = pageUrl(locale, 'showcase');
   .path-copy dd { margin: 0; }
   .path-action { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-height: 44px; border-top: 1px solid var(--edge); color: var(--route-color); font-size: .87rem; font-weight: 650; text-decoration: none; }
   .path-action:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .focus-section { padding-bottom: 0; }
-  .focus-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .focus-card .path-cover img { aspect-ratio: 16 / 9; }
-  .focus-card .path-cover .focus-logo { object-fit: contain; padding: 20px; background: #fff; }
-  .focus-card .path-copy { gap: 12px; }
-  .focus-card h3 { font-size: 1.28rem; }
-  .focus-card .path-copy > p { font-size: .94rem; }
-  .focus-stacks { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
-  .focus-stacks li { padding: 3px 7px; border: 1px solid var(--field-edge); border-radius: 4px; color: var(--prose-text); font-size: .875rem; line-height: 1.4; }
-  .focus-card .path-copy .focus-availability { margin-top: auto; padding-block: 3px; color: var(--muted); font-size: .875rem; }
-  .focus-more { margin-top: 12px; min-height: 44px; }
 
   .resource-list { margin: 0; padding: 0; list-style: none; }
   .resource-list a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 10px; min-height: 58px; text-decoration: none; }
@@ -257,15 +254,14 @@ const showcase = pageUrl(locale, 'showcase');
   }
 
   @media (max-width: 980px) {
-    .focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 870px) {
-    .path-cover img { aspect-ratio: 16 / 9; }
+    .path-cover, .path-cover img { aspect-ratio: 16 / 9; }
     .path-copy { padding-inline: 12px; }
     .resource-columns, .reference-links { gap: 9px; }
   }
   @media (max-width: 715px) {
-    .path-grid, .focus-grid, .resource-columns, .reference-links { grid-template-columns: 1fr; }
+    .path-grid, .resource-columns, .reference-links { grid-template-columns: 1fr; }
     .path-copy { padding-inline: 14px; }
     .map-preview img { max-height: none; }
   }

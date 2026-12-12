@@ -1,0 +1,164 @@
+---
+import Icon from './Icon.astro';
+import ShowcaseVideo from './ShowcaseVideo.astro';
+import { pageUrl } from '../lib/catalog.mjs';
+import { lessonUrl, workbenchRecordingRoute, firstExerciseRoute, frankfurtGuide } from '../lib/learning.mjs';
+import { focusTopics } from '../lib/topics.mjs';
+import { clips, additionalRecordings } from '../lib/showcase.mjs';
+import { editions, editionDate } from '../lib/weekly.mjs';
+
+const { locale } = Astro.props;
+const ko = locale === 'ko';
+const examples = {
+  robotics: {
+    id: 'gr00t-placement', lab: firstExerciseRoute, code: 'labs/gr00t-placement#run',
+    ko: ['로보틱스', 'GR00T가 손을 펴면 큐브가 그릇 안에 남을까요?', '성공 여부 판정하기'],
+    en: ['Robotics', 'When GR00T lets go, does the cube stay in the bowl?', 'Score the trials'],
+  },
+  simulation: {
+    id: 'newton-materials', lab: 'labs/newton-materials#example-run', code: 'labs/newton-materials#run',
+    ko: ['물리 엔진', 'Newton에서 천이 바닥에 닿을 때 어떻게 접힐까요?', '두 가지 계산 방식 비교'],
+    en: ['Physics', 'How does cloth fold when it hits the floor in Newton?', 'Compare two solvers'],
+  },
+  'world-models': {
+    id: 'worldgen-scenes', lab: 'labs/worldgen-scenes#explore', code: 'labs/worldgen-scenes#run',
+    ko: ['월드 모델', 'WorldGen이 만든 실험실을 옆에서 보면 어떤 모습일까요?', '3D 실험실 둘러보기'],
+    en: ['World models', 'What does a WorldGen lab look like from the side?', 'Explore the 3D lab'],
+  },
+  'autonomous-driving': {
+    id: 'reality-kitscenes-surround', lab: '#frankfurt-3d', code: frankfurtGuide.page + '#inspect-data',
+    ko: ['자율주행', '카메라 6대로 복원한 도로에서 트램을 찾아볼까요?', '3D 시점 바꾸기'],
+    en: ['Driving', 'Can you spot the tram in a street rebuilt from six cameras?', 'Change the 3D view'],
+  },
+};
+const demos = focusTopics.map(({slug, icon}) => {
+  const example = examples[slug];
+  const clip = [...clips, ...additionalRecordings].find(item => item.id === example.id);
+  if (!clip) throw new Error('Missing demo ' + example.id);
+  const [field, question, action] = example[locale];
+  return { ...example, slug, icon, clip, field, question, action };
+});
+const search = pageUrl(locale, 'search');
+const resources = [
+  ['layers', ko ? '동작 원리' : 'How it works', pageUrl(locale, 'learn/principles')],
+  ['database', ko ? 'GPU 없이 데이터 검사' : 'Check data without a GPU', lessonUrl(locale, workbenchRecordingRoute)],
+  ['terminal', ko ? 'GPU 환경 설정' : 'GPU setup', '#onboarding'],
+  ['workbench', ko ? '산업 적용 사례' : 'Industry cases', pageUrl(locale, 'industry-cases')],
+  ['monitor', ko ? '전체 영상' : 'All videos', pageUrl(locale, 'showcase')],
+];
+---
+<section class="shell" id="focus-areas" aria-labelledby="focus-heading">
+  <div class="explorer" id="topics">
+    <header>
+      <a class="issue" href="#weekly"><span></span>{ko ? '피지컬 AI 위클리' : 'Physical AI Weekly'} · {editionDate(locale, editions[0].date)} <Icon name="down" size={16}/></a>
+      <h1 id="focus-heading">{ko ? '피지컬 AI 실습실' : 'Physical AI Labs'}</h1>
+      <p>{ko ? '로봇이 물건을 집고, 카메라 영상이 3D 도로로 바뀌는 과정을 직접 확인하세요. 설치 없이 시작하고, 공개된 코드와 데이터로 실험을 이어갈 수 있습니다.' : 'Watch a robot grasp a cube or explore a street in 3D. Start in your browser, then rerun the experiments with NVIDIA tools, code and data.'}</p>
+      <form action={search} role="search">
+        <input type="search" name="q" required aria-label={ko ? '통합 검색' : 'Search the site'} placeholder={ko ? '실습, 연구, 도구, 기업 검색' : 'Search labs, research, tools or companies'} />
+        <button aria-label={ko ? '검색' : 'Search'}><Icon name="search" size={23}/></button>
+      </form>
+      <div class="terms">{['Reality View', 'Isaac Sim', 'Bosch'].map(term => <a href={search + '?q=' + encodeURIComponent(term)}>{term}</a>)}</div>
+      <a data-continue-path class="plain-link" hidden></a>
+    </header>
+    <div data-explorer>
+      <nav class="fields" aria-label={ko ? '분야별 실험' : 'Experiments by field'}>
+        {demos.map(({slug, icon, field}, i) => <a href={pageUrl(locale, 'topics/' + slug)} data-field={slug} aria-current={i === 0 ? 'true' : undefined}><Icon name={icon} size={18}/>{field}</a>)}
+      </nav>
+      {demos.map(({clip, slug, question, action, lab, code, field}, i) => (
+        <article hidden={i !== 0} data-demo={slug}>
+          <ShowcaseVideo locale={locale} clip={clip} title={clip[locale].title} eager={i === 0}/>
+          <h2>{question}</h2>
+          <div class="actions">
+            <a class="button button-primary" href={lab.startsWith('#') ? lab : lessonUrl(locale, lab)}>{action}<Icon name="right" size={17}/></a>
+            <a class="plain-link" href={lessonUrl(locale, code)}>{ko ? '코드 보기' : 'View code'}</a>
+            <a class="plain-link" href={pageUrl(locale, 'topics/' + slug)} aria-label={field + (ko ? ' 전체 실습' : ' labs')}>{ko ? '분야 더 보기' : 'More labs'}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+  <nav class="resources" aria-label={ko ? '실습 자료' : 'Resources'}>
+    {resources.map(([icon, label, url]) => <a href={url}><Icon name={icon} size={19}/>{label}</a>)}
+  </nav>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-explorer]')!;
+  const choices = root.querySelectorAll<HTMLAnchorElement>('[data-field]');
+  const panels = root.querySelectorAll<HTMLElement>('[data-demo]');
+  const select = (field: string) => {
+    const active = Array.from(choices).find(link => link.dataset.field === field) ?? choices[0];
+    choices.forEach(link => {
+      link.setAttribute('aria-pressed', String(link === active));
+      link.removeAttribute('aria-current');
+    });
+    panels.forEach(panel => {
+      panel.hidden = panel.dataset.demo !== active.dataset.field;
+      if (panel.hidden) panel.querySelector('video')?.pause();
+    });
+    const language = document.querySelector<HTMLAnchorElement>('[data-language-switch]');
+    if (language) {
+      const url = new URL(language.href);
+      url.searchParams.set('demo', active.dataset.field!);
+      language.href = url.href;
+    }
+  };
+  choices.forEach(link => {
+    link.setAttribute('role', 'button');
+    link.addEventListener('keydown', event => {
+      if (event.key === ' ') {
+        event.preventDefault();
+        link.click();
+      }
+    });
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const url = new URL(location.href);
+      url.searchParams.set('demo', link.dataset.field!);
+      url.hash = '';
+      history.replaceState(history.state, '', url);
+      select(link.dataset.field!);
+    });
+  });
+  select(new URL(location.href).searchParams.get('demo') ?? '');
+</script>
+<style>
+  .explorer { display:grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items:center; gap:6%; padding-block:clamp(26px,3.2vw,52px); }
+  .issue, .terms a, .fields a, .resources a { display:inline-flex; align-items:center; gap:8px; text-decoration:none; min-height:44px; font-weight:620; font-size:.86rem; }
+  .issue { color:var(--accent); }
+  .issue span { width:9px; height:9px; background:var(--brand-green); border-radius:50%; }
+  h1 { font-size:clamp(2.4rem,4.18vw,3.95rem); letter-spacing:-.055em; line-height:1.12; margin:10px 0 18px; }
+  p { color:var(--muted); font-size:clamp(1rem,1.32vw,1.16rem); line-height:1.65; word-break:keep-all; }
+  form { margin-top:26px; display:flex; border:1px solid var(--field-edge); border-radius:8px; background:var(--bg); }
+  form:focus-within { outline:2px solid var(--accent); }
+  input, button { color:inherit; background:transparent; border:none; font:inherit; }
+  input { padding:12px 0 12px 16px; min-width:0; flex:1; outline:none; }
+  button { width:52px; min-height:46px; display:grid; place-items:center; cursor:pointer; }
+  .terms, .actions, .resources { display:flex; gap:0 20px; flex-wrap:wrap; align-items:center; }
+  [data-continue-path][hidden] { display:none; }
+  [data-continue-path] { min-height:44px; }
+  .terms a { color:var(--muted); font-size:.825rem; }
+  .fields { display:grid; grid-template-columns:repeat(4,1fr); margin-bottom:12px; }
+  .fields a { justify-content:center; border-bottom:2px solid var(--edge); color:var(--muted); }
+  .fields :is([aria-current],[aria-pressed=true]) { color:var(--text); border-color:var(--brand-green); background:var(--accent-tint); }
+  article :global(.video-frame) { border-radius:10px; }
+  h2 { font-size:clamp(1.03rem,1.44vw,1.24rem); letter-spacing:-.025em; margin:15px 0 10px; }
+  .actions .plain-link { min-height:44px; }
+  .resources { border-top:1px solid var(--edge); padding:10px 0; justify-content:space-between; }
+  .resources :global(svg) { color:var(--accent); }
+  a:not(.button):hover, button:hover { color:var(--accent); text-decoration:underline; text-underline-offset:4px; }
+  @media(max-width:1080px){ .fields :global(svg){display:none} .explorer{gap:4%} }
+  @media(max-width:850px){
+    .explorer { grid-template-columns:minmax(0,1fr); gap:10px; padding:12px 0 18px; }
+    h1 { margin:0 0 8px; font-size:clamp(2rem,7.8vw,2.7rem); }
+    p { font-size:.94rem; line-height:1.5; }
+    form { margin-top:14px; }
+    .fields a, .actions a, .resources a { font-size:.81rem; }
+    .fields { margin-bottom:8px; }
+    .actions { gap:0 14px; }
+    .actions .button { gap:4px; padding-inline:10px; }
+    .resources { justify-content:flex-start; }
+  }
+  @media(max-width:430px){ .fields a:lang(en) { font-size:.74rem; } .terms {display:none} }
+  @media(max-width:360px){ .fields {grid-template-columns:1fr 1fr} .actions {gap:0 10px} }
+</style>

@@ -18,7 +18,7 @@ const playLabel = locale === 'ko' ? `${title} ${labels.play}` : `${labels.play} 
     </span>
     <span class="video-duration" aria-hidden="true">{clip.duration}</span>
   </a>
-  <video hidden controls playsinline muted={autoplay} preload="none" tabindex="0" aria-label={title} poster={poster}></video>
+  <video hidden controls playsinline muted={autoplay} preload="none" tabindex="0" aria-label={title}></video>
 </div>
 
 <script>
@@ -27,7 +27,10 @@ const playLabel = locale === 'ko' ? `${title} ${labels.play}` : `${labels.play} 
     const player = cover.nextElementSibling;
     if (!(player instanceof HTMLVideoElement)) continue;
     const play = () => {
-      if (!player.hasAttribute('src')) player.src = cover.href;
+      if (!player.hasAttribute('src')) {
+        player.poster = cover.querySelector('img')?.src ?? '';
+        player.src = cover.href;
+      }
       cover.hidden = true;
       player.hidden = false;
       return player.play();

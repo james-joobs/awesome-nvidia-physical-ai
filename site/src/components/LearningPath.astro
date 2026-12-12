@@ -50,8 +50,14 @@ if (advanced) steps.push({ id: 'advanced-lab', label: labels.advanced });
         ))}
       </nav>
     </div>
-    <section class="path-lessons" aria-labelledby="lesson-list-title">
+    <section data-course={course.slug} class="path-lessons" aria-labelledby="lesson-list-title">
       <h2 id="lesson-list-title">{labels.lessons}</h2>
+      <div class="tracking" hidden>
+        <progress max={course.lessons.length} value="0" aria-labelledby="lesson-list-title"></progress>
+        <span role="status"></span>
+        <small>{locale === 'ko' ? '이 브라우저에 저장됩니다.' : 'Saved in this browser.'}</small>
+        <a class="plain-link" data-next>{locale === 'ko' ? '다음 실습으로' : 'Next unfinished lesson'} <Icon name="right" size={16}/></a>
+      </div>
       <ol class="lesson-list">
         {course.lessons.map((lesson, index) => {
           const [name, check] = lesson[locale];
@@ -65,6 +71,7 @@ if (advanced) steps.push({ id: 'advanced-lab', label: labels.advanced });
                 </span>
                 <Icon name="right" size={19} />
               </a>
+              <label hidden><input type="checkbox" value={lesson.route} aria-label={(locale === 'ko' ? '완료 표시 · ' : 'Mark complete · ') + name} />{locale === 'ko' ? '완료' : 'Done'}</label>
             </li>
           );
         })}
@@ -82,7 +89,46 @@ if (advanced) steps.push({ id: 'advanced-lab', label: labels.advanced });
   </LessonLanding>
 </Base>
 
+<script>
+  import {readProgress, saveProgress} from '../lib/progress.mjs';
+  const section = document.querySelector<HTMLElement>('[data-course]')!;
+  const slug = section.dataset.course!;
+  const tracking = section.querySelector<HTMLElement>('.tracking')!;
+  const boxes = Array.from(section.querySelectorAll<HTMLInputElement>('input'));
+  const refresh = () => {
+    try {
+      const done = readProgress(localStorage, slug, boxes.map(box => box.value));
+      boxes.forEach(box => { box.checked = done.includes(box.value); });
+      tracking.querySelector('progress')!.value = done.length;
+      tracking.querySelector('[role=status]')!.textContent = done.length + ' / ' + boxes.length;
+      const next = tracking.querySelector<HTMLAnchorElement>('[data-next]')!;
+      const pending = boxes.find(box => !box.checked);
+      next.hidden = !pending;
+      if (pending) next.href = pending.closest('li')!.querySelector('a')!.href;
+      tracking.hidden = false;
+    } catch { tracking.hidden = true; }
+    boxes.forEach(box => { box.parentElement!.hidden = tracking.hidden; });
+  };
+  section.addEventListener('change', () => {
+    try { saveProgress(localStorage, slug, boxes.filter(box => box.checked).map(box => box.value)); }
+    catch {
+      tracking.querySelector('small')!.textContent = document.documentElement.lang === 'ko' ? '저장할 수 없습니다.' : 'Could not save progress.';
+    }
+    refresh();
+  });
+  refresh();
+  window.addEventListener('pageshow', refresh);
+  window.addEventListener('storage', refresh);
+</script>
 <style>
+  .tracking:not([hidden]), .lesson-list label:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-height:44px; font-size:.9rem; }
+  .tracking { padding-block:10px; color:var(--muted); }
+  .tracking progress, .lesson-list input { accent-color:var(--accent); }
+  .tracking a { margin-left:auto; min-height:44px; }
+  .tracking a[hidden] { display:none; }
+  .lesson-list input { width:18px; height:18px; margin:0; }
+  .lesson-list label { width:fit-content; cursor:pointer; }
+
   .path-lessons { margin-bottom: 24px; }
   .path-lessons h2 { padding-bottom: 10px; border-bottom: 1px solid var(--edge); font-size: 1.45rem; line-height: 1.25; }
   .path-facts { border-block-start: 1px solid var(--edge); margin-block: 16px; font-size: .875rem; }

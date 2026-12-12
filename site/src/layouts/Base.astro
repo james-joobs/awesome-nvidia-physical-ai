@@ -31,6 +31,10 @@ const activeTopic = page.startsWith('topics/') || Boolean(topicForPage(page));
     <link rel="canonical" href={absolute(pageUrl(locale, page))} />
     {languages.map((lang) => <link rel="alternate" hreflang={lang} href={absolute(pageUrl(lang, page))} />)}
     <link rel="alternate" hreflang="x-default" href={absolute(pageUrl('en', page))} />
+    <link rel="sitemap" href={absolute(pageUrl('en') + 'sitemap.xml')} />
+    <meta property="og:locale" content={locale === 'ko' ? 'ko_KR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:site_name" content={brand} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={absolute(socialImage)} />

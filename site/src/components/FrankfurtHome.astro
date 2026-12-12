@@ -25,7 +25,7 @@ const labels = locale === 'ko' ? {
       <h2 id="hero-title">{labels.title}<br /><em>{labels.accent}</em></h2>
       <p class="intro">{labels.intro}</p>
     </header>
-    <div class="view"><RealityHighresViewer locale={locale} compact /></div>
+    <div class="view"><RealityHighresViewer locale={locale} compact deferPoster /></div>
     <nav class="next" aria-label={labels.next}>
       <a class="button button-primary" data-continue-rgb href={lesson + '#first-look'}>{labels.rgb} <Icon name="right" size={17} /></a>
       <a class="plain-link" href={lesson + '#inspect-data'}>{labels.code} <Icon name="right" size={16} /></a>
