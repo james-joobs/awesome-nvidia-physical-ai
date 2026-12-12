@@ -2,7 +2,7 @@ export const homeCopy = {
   en: {
     description: 'Explore robotics, physics engines, world models, and autonomous driving through NVIDIA tools. Start with a recorded experiment or browser lab, then use the code and guides to run your own.',
     siteTour: 'Site tour video',
-    tourDescription: 'Explore the demos, learning paths and searchable tool catalog in a short site tour.',
+    tourDescription: 'Watch four demos, rotate the 3D street view, search for a lab and resume a lesson in 48 seconds. Edited for 1.5× playback.',
     journey: 'Start at your level',
     stages: {
       browser: ['Start in the browser', 'Judge a GR00T trial without installing anything.'],
@@ -41,7 +41,7 @@ export const homeCopy = {
   ko: {
     description: '로보틱스, 물리 엔진, 월드 모델, 자율주행을 NVIDIA 도구로 배워 보세요. 실행 영상과 브라우저 실습에서 시작해, 코드와 가이드로 직접 실험할 수 있습니다.',
     siteTour: '사이트 둘러보기 영상',
-    tourDescription: '데모와 학습 경로, 도구 카탈로그를 짧은 영상으로 둘러봅니다.',
+    tourDescription: '네 분야의 데모와 Reality View의 3D 시점 조작, 실습 검색과 학습 이어하기를 48초에 담았습니다. 영상은 1.5배속으로 편집했습니다.',
     journey: '지금 환경에서 시작하기',
     stages: {
       browser: ['브라우저에서 시작하기', 'GR00T가 물체를 제대로 옮겼는지 판정합니다.'],

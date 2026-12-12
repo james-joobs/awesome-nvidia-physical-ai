@@ -1,22 +1,25 @@
 # Site tour videos / 사이트 둘러보기 영상
 
-Updated **2026-11-20**. Both videos show the website itself, with short captions in the matching language. They begin in light mode and finish in dark mode.
+Updated 2026-12-12 · 1600 × 960 · 30 fps · H.264 MP4 · No audio / 무음
 
-| Language / 언어 | Video | Length | Format |
+| Language / 언어 | Watch / 재생 | Download / 파일 | Duration / 길이 |
 | --- | --- | --- | --- |
-| English | [MP4](physical-ai-pages-walkthrough-en.mp4) | 69.7 s | 1600 × 900, H.264, no audio |
-| 한국어 | [MP4](physical-ai-pages-walkthrough-ko.mp4) | 69.7 s | 1600 × 900, H.264, 무음 |
+| English | [Site tour](https://james-joobs.github.io/awesome-nvidia-physical-ai/tour/) | [MP4](physical-ai-pages-walkthrough-en.mp4) | 48.0 s |
+| 한국어 | [사이트 둘러보기](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/tour/) | [MP4](physical-ai-pages-walkthrough-ko.mp4) | 48.2 s |
 
-The page capture is edited at **1.3× speed**. This also speeds up the lab videos playing inside the page; use each lab’s original video and logs for timing measurements. The existing home and README tour links open the matching language at `/tour/` and `/ko/tour/`. Small JPEG posters and `preload="metadata"` keep the tour page light before playback. The MP4s are stored directly in Git, without LFS.
+The tours play at **1.5× speed**, including the demos shown on screen. For timing measurements, use the original lab videos and logs.
 
-사이트 화면을 다시 촬영해 **1.3배속**으로 편집했습니다. 페이지 안에서 재생되는 실습 영상도 함께 빨라지므로, 실행 시간은 각 실습의 원본 영상과 로그에서 확인하세요. 기존 홈·README의 링크를 통해 각 언어 영상으로 이동할 수 있습니다. 작은 JPEG 미리보기와 메타데이터 사전 로딩으로 재생 전 전송량을 줄였습니다. LFS 없이 일반 Git 파일로 관리합니다.
+사이트와 화면 속 데모를 **1.5배속**으로 편집했습니다. 실험에 걸린 시간은 각 실습의 원본 영상과 로그에서 확인하세요.
 
-| Approximate time | Shown on screen / 화면 내용 |
-| --- | --- |
-| 00:00–00:10 | Home, topic menu and gallery / 홈·분야 메뉴·갤러리 |
-| 00:10–00:20 | WorldGen free-view scene / WorldGen 자유 시점 장면 |
-| 00:20–00:27 | Fixed route vs sensor navigation / 경유점·센서 주행 비교 |
-| 00:27–00:45 | Stop at a closing gate and continue / 차단벽 정지·재출발 |
-| 00:45–00:53 | Moving-box detour / 이동 장애물 우회 |
-| 00:53–01:02 | Data flow and execution commands / 동작 원리·실행 명령 |
-| 01:02–01:10 | Catalog search and dark mode / 카탈로그 검색·다크 모드 |
+| Approx. start / 시작 | English | 한국어 |
+| --- | --- | --- |
+| 00:00 | GR00T cube placement | GR00T로 큐브를 그릇에 놓기 |
+| 00:06 | Newton cloth simulation | Newton 천 시뮬레이션 |
+| 00:10 | WorldGen 3D lab | WorldGen으로 만든 3D 실험실 |
+| 00:14 | Frankfurt driving demo | 프랑크푸르트 주행 데모 |
+| 00:19 | Reality View orbit, chase and camera RGB | Reality View 자유 시점, 차량 추적, 실사 RGB |
+| 00:30 | Search for Reality View | Reality View 검색 |
+| 00:34 | Select a learning path and mark a lesson complete | 학습 경로 선택과 완료 표시 |
+| 00:39 | Resume the next lesson from home | 홈에서 다음 실습 이어하기 |
+
+[KITScenes and vehicle credits / 주행 데이터 및 차량 모델 출처](../../site/public/showcase/reality-kitscenes/ATTRIBUTION.txt)
