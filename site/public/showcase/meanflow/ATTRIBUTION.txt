@@ -1,0 +1,11 @@
+DSEC: A Stereo Event Camera Dataset for Driving Scenarios (RA-L, 2021)
+Mathias Gehrig, Willem Aarents, Daniel Gehrig, Davide Scaramuzza
+https://dsec.ifi.uzh.ch/
+https://dsec.ifi.uzh.ch/dsec-datasets/download/
+
+The media in this directory are adaptations of thun_00_a rectified RGB.
+Changes include tone mapping, disparity reprojection, motion compensation,
+learned residual correction, cropping and encoding. The reference images
+use only tone mapping, cropping and encoding. No endorsement is implied.
+Source and adapted images and videos: Creative Commons Attribution-ShareAlike 4.0
+https://creativecommons.org/licenses/by-sa/4.0/

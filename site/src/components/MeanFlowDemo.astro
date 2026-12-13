@@ -1,0 +1,116 @@
+---
+import { showcaseMedia } from '../lib/showcase.mjs';
+import { repositoryFile } from '../lib/catalog.mjs';
+const ko = Astro.props.locale === 'ko';
+const dir = showcaseMedia('meanflow/');
+const code = repositoryFile('labs/nurec-rgb-reality/road/highres/meanflow/dsec.py');
+const base = ko ? '재투영' : 'Reprojection';
+const blend = ko ? '보정 후' : 'Refined';
+const real = ko ? '실제 사진' : 'Photograph';
+const scores = [
+  [base, '25.77', '0.7859'],
+  [ko ? '직전 사진 정렬' : 'Aligned previous photo', '29.45', '0.8686'],
+  ['Flow Matching', '24.77', '0.7844'],
+  ['MeanFlow', '25.73', '0.8020'],
+  [ko ? '모델 없이 합성' : 'Blend without a model', '29.86', '0.8717'],
+  [ko ? 'MeanFlow 합성' : 'MeanFlow blend', '29.89', '0.8733'],
+];
+---
+<section id="meanflow" aria-labelledby="thun-title" data-dir={dir}>
+  <strong>DSEC · THUN / RGB</strong>
+  <h2 id="thun-title">{ko ? '왼쪽 카메라의 사진을 가리면?' : 'What would the left camera see?'}</h2>
+  <p>{ko ? '스위스 툰을 달리는 차에서 오른쪽 카메라로 찍은 사진을 왼쪽 시점으로 옮겼습니다. 직전 사진을 움직임에 맞춰 정렬하고 MeanFlow로 보정한 뒤, 주차된 차와 가로수 가장자리가 어떻게 달라지는지 보세요.' : 'We shifted the right camera’s image to the left viewpoint on a drive through Thun. Watch the edges of parked cars and trees as we blend in the motion-aligned previous photo and detail from MeanFlow.'}</p>
+  <div class="choices">
+    {[[blend,'combined'],[base,'base']].map(([label,key],i) =>
+      <button type="button" data-movie={key} aria-pressed={i === 0 ? 'true':'false'}>{label}</button>)}
+  </div>
+  <video controls playsinline muted loop preload="none" poster={dir+'120-combined.webp'} src={dir+'combined.mp4'} width="1280" height="720" aria-label={ko ? '툰 도로 복원 영상' : 'Reconstructed drive in Thun'}></video>
+  <h3>{ko ? '같은 순간을 실제 사진과 비교해 보세요' : 'Check the prediction against the photograph'}</h3>
+  <div class="choices">
+    <select aria-label={ko?'프레임':'Frame'}>
+      {[40,120,200].map(i => <option value={i} selected={i===120}>{ko?'프레임':'Frame'} {i}</option>)}
+    </select>
+    <select aria-label={ko?'비교 대상':'Compare against'}>
+      {[[real,'target'],[base,'base'],['MeanFlow','mf']].map(([label,key]) => <option value={key}>{label}</option>)}
+    </select>
+  </div>
+  <div class="split">
+    <img loading="lazy" width="1280" height="720" src={dir+'120-target.webp'} alt={real}/>
+    <img loading="lazy" width="1280" height="720" src={dir+'120-combined.webp'} alt={blend}/>
+    <span>{blend}</span><span>{real}</span>
+    <input type="range" min="0" max="100" value="50" aria-label={ko?'왼쪽 보정 화면의 너비':'Width of refined image on the left'}/>
+  </div>
+  <details>
+    <summary>{ko?'어떻게 복원했을까요? · 238장 평가 결과':'How it works · Results across 238 frames'}</summary>
+    <p>{ko?'직전 좌우 사진에서 같은 물체가 가로로 얼마나 떨어져 보이는지 구합니다. 이 차이를 현재 오른쪽 사진에 맞춰 옮기면 왼쪽 시점의 초안이 나옵니다. 직전 왼쪽 사진을 이 초안에 정렬하고, MeanFlow 출력과 정렬한 사진의 차이에서 고주파 성분만 30% 더했습니다. 현재 왼쪽 사진은 예측을 마친 뒤 채점에만 썼습니다.':'The previous stereo pair tells us how far objects shift horizontally between cameras. We move that disparity field with the right camera and reproject the current image. We align the previous left photo to this estimate, then add 30% of the high-frequency difference between MeanFlow and that aligned photo. The current left photo stays hidden until scoring.'}</p>
+    <table><thead><tr><th>{ko?'방법':'Method'}</th><th>PSNR (dB)</th><th>SSIM</th></tr></thead>
+      <tbody>{scores.map(([name,p,s]) => <tr><th scope="row">{name}</th><td>{p}</td><td>{s}</td></tr>)}</tbody>
+    </table>
+    <p>{ko?'두 점수 모두 높을수록 실사에 가깝습니다. 프랑크푸르트에서 학습한 모델을 그대로 썼습니다. 직전 사진을 정렬했을 때 가장 크게 개선됐습니다. 같은 합성법에서 MeanFlow를 추가한 효과는 약 0.03 dB였습니다. 이 구간에서 합성법도 조정했습니다. 모델 없이 합성한 행은 MeanFlow 대신 재투영 화면에서 디테일을 가져온 결과입니다.':'Higher scores indicate a closer match. Both models used frozen Frankfurt weights. Aligning the previous photo made the largest difference. Adding MeanFlow to the blend gained about 0.03 dB. We also tuned the blend on this sequence. The no-model blend takes detail from the reprojection instead of MeanFlow.'}</p>
+    <p>{ko?'좌우 1,440×1,080 RGB 사진 239쌍에 같은 밝기 곡선을 적용했습니다. 첫 쌍으로 초기화한 뒤 중앙 1,280×720을 압축 전에 평가했습니다. 한 시점씩 가리는 실험이라 왼쪽 카메라가 계속 끊긴 상황과는 다릅니다.':'We used 239 pairs of 1,440×1,080 RGB frames with the same tone curve. After initializing on the first pair, we scored the central 1,280×720 crop before encoding. This tests one missing frame at a time, with a fresh real pair for the next step.'}</p>
+    <a href={code}>{ko?'복원·평가 코드':'Replay and scoring code'}</a> · <a href="https://dsec.ifi.uzh.ch/dsec-datasets/download/">DSEC / thun_00_a</a>
+  </details>
+  <small><a href="https://dsec.ifi.uzh.ch/">DSEC</a> · Gehrig et al. (2021) · <a href={dir+'ATTRIBUTION.txt'}>{ko?'사진·영상 가공 내역':'Media adaptations'}</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('#meanflow');
+  if (root) {
+    const dir = root.dataset.dir!;
+    const video = root.querySelector('video')!;
+    let position = 0;
+    let resume = false;
+    const buttons = root.querySelectorAll('button');
+    buttons.forEach(button => button.onclick = () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      if (video.readyState >= 1 || !video.currentSrc) {
+        position = video.currentTime;
+        resume = !video.paused;
+      }
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      video.onloadedmetadata = () => {
+        video.currentTime = position;
+        if (resume) video.play().catch(() => {});
+      };
+      video.poster = dir + '120-' + button.dataset.movie + '.webp';
+      video.preload = "auto";
+      video.src = dir + button.dataset.movie + '.mp4';
+      video.load();
+    });
+    const [frame, mode] = root.querySelectorAll('select');
+    const [right, left] = root.querySelectorAll('img');
+    const split = root.querySelector<HTMLElement>('.split')!;
+    frame.onchange = mode.onchange = () => {
+      left.src = dir + frame.value + '-combined.webp';
+      right.src = dir + frame.value + '-' + mode.value + '.webp';
+      right.alt = mode.selectedOptions[0].text;
+      split.querySelectorAll('span')[1].textContent = right.alt;
+    };
+    const range = root.querySelector('input')!;
+    range.oninput = () => split.style.setProperty('--cut',range.value+'%');
+  }
+</script>
+<style>
+  section{margin-block:3rem;scroll-margin-top:7rem;min-width:0}
+  strong,a{color:var(--accent)}
+  h2,h3{margin:1rem 0;font-weight:650;line-height:1.3}
+  h3{margin-top:2rem}
+  p{line-height:1.75;margin:.8rem 0;word-break:keep-all}
+  video,img{width:100%;height:auto;display:block;aspect-ratio:16/9}
+  .choices{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+  button,select{font:inherit;font-size:.92rem;color:var(--text);background:var(--surface);border:1px solid var(--field-edge);padding:.6rem .85rem;min-height:44px;cursor:pointer}
+  button[aria-pressed=true]{background:var(--accent-fill);color:var(--ink);font-weight:650;border-color:transparent}
+  .split{position:relative;--cut:50%;overflow:hidden}
+  .split img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+  .split:after{content:'';position:absolute;inset:0 auto 0 var(--cut);width:2px;background:white;pointer-events:none}
+  span{position:absolute;top:.6rem;left:.6rem;color:white;background:#101410da;font-size:.8rem;padding:.25rem .5rem}
+  span+span{left:auto;right:.6rem}
+  input{position:absolute;inset:0;z-index:1;appearance:none;background:transparent;width:100%;height:100%;margin:0;cursor:ew-resize}
+  input::-webkit-slider-thumb{appearance:none;width:32px;height:32px;border-radius:50%;border:3px solid white;background:#76b900}
+  input:focus-visible{outline:3px solid var(--accent-fill);outline-offset:-4px}
+  details{margin:1rem 0;border-block:1px solid var(--edge);padding:1rem 0}
+  summary{cursor:pointer;font-weight:600}
+  table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+  td,th{padding:.55rem .25rem;border-bottom:1px solid var(--edge);text-align:right}
+  th:first-child{text-align:left}
+  small{color:var(--muted)}
+</style>

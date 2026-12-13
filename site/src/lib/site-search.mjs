@@ -20,6 +20,12 @@ export function siteSearchEntries(locale) {
   const recordings = [...grids, ...clips].map((item) => doc('lab', item, `labs/${item.id}`));
   const labs = [
     frankfurt,
+    {
+      kind: 'lab', title: ko ? '스위스 툰 도로 복원 · MeanFlow' : 'Reconstruct a street in Thun · MeanFlow',
+      description: ko ? '오른쪽 카메라로 왼쪽 시점을 복원하고 실제 사진과 비교합니다.' : 'Predict the left view from stereo RGB history and check it against a real photograph.',
+      search: 'DSEC Thun Switzerland stereo RGB 스위스 툰 도로 스테레오 카메라 MeanFlow Flow Matching Reality View',
+      url: lessonUrl(locale, 'labs/nurec-rgb-reality#meanflow'),
+    },
     ...recordings,
     doc('lab', workbenchProject, workbenchProject.page),
     ...workflows.map((item) => doc('lab', item, `workflows/${item.slug}`)),
