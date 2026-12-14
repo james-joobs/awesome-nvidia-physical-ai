@@ -21,6 +21,12 @@ export function siteSearchEntries(locale) {
   const labs = [
     frankfurt,
     {
+      kind: 'lab', title: ko ? '360° 도로 주행 · 카메라 6대' : '360° drive · Six cameras',
+      description: ko ? '한 장면에서 시간축 보정 전후와 고해상도 기준 화면을 비교합니다.' : 'Turn around and compare temporal refinement with the full-resolution panorama.',
+      search: 'KITScenes 360 Reality View RGB MeanFlow panorama 파노라마 시간축 보정',
+      url: lessonUrl(locale, 'labs/nurec-rgb-reality#ring'),
+    },
+    {
       kind: 'lab', title: ko ? '스위스 툰 도로 복원 · MeanFlow' : 'Reconstruct a street in Thun · MeanFlow',
       description: ko ? '오른쪽 카메라로 왼쪽 시점을 복원하고 실제 사진과 비교합니다.' : 'Predict the left view from stereo RGB history and check it against a real photograph.',
       search: 'DSEC Thun Switzerland stereo RGB 스위스 툰 도로 스테레오 카메라 MeanFlow Flow Matching Reality View',

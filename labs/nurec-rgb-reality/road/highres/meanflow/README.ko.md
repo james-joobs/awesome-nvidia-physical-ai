@@ -75,3 +75,17 @@ stereo/metrics.json에 프레임별 RGB PSNR, 밝기 SSIM, 채널 평균 절대 
 입력과 정답에 같은 밝기 변환(x의 0.68제곱, x는 0~1)을 적용한다. 현재 왼쪽 사진은 예측 후 채점하고 다음 시점에 활용한다. 첫 쌍과 번호가 끊긴 뒤의 첫 쌍은 초기화에만 쓴다. 픽셀 이동량은 DIS로 추정하므로 가려진 부분이나 가까운 물체에서 오차가 난다. 한 구간으로 합성법을 조정하고 평가했으므로 독립 벤치마크가 아니다.
 
 [DSEC 출처와 가공 내역](../../../../../site/public/showcase/meanflow/ATTRIBUTION.txt) · 툰 이미지와 영상은 CC BY-SA 4.0으로 제공한다.
+
+## 360° 카메라 6대 · KITScenes
+
+[데이터 이용 조건과 출처](../../../../../site/public/showcase/ring/ATTRIBUTION.txt)를 먼저 확인한다. 위에서 만든 mf.pt가 있는 작업 폴더에서 실행한다. fetch_kit.py에 필요한 huggingface_hub와 Pillow도 설치한다.
+
+```bash
+python "$code/../fetch_kit.py" --out . --preserve-jpeg --revision e6cdac8eb56b2a8ee329cd31b16800cda53ef3e0 \
+  --scene 02be7d74-6f74-9167-c8a2-84fc961c0fbd --first 45 --last 85 --stride 1
+python "$code/ring.py"
+```
+
+원본 JPEG를 다시 저장하면 압축 오차가 생긴다. 위 명령의 --preserve-jpeg 옵션은 원본 JPEG를 재인코딩 없이 sources에 복사한다. 카메라 내부 파라미터와 촬영 순서는 이 구간에 맞췄다. 렌즈 중심이 달라 근거리 물체가 겹칠 수 있다. 이 데모에서는 촬영 위치를 따라가며 시선 방향을 회전한다.
+
+ring/stats.json에서 각 프레임의 base(단순 확대), control(이전 고해상도 무늬와 역투영), final(MeanFlow 잔차 추가)을 비교한다. 점수 순서는 RGB PSNR, 밝기 SSIM, 평균 절대 오차다. 45번은 초기화용이며 이후 40장에 대해 원본 파노라마를 절반으로 줄여 복원한다. 단일 구간에서 방법을 조정했으며 영상이 연속으로 누락될 때의 성능을 뜻하지 않는다.

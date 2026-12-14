@@ -1,0 +1,83 @@
+---
+import { showcaseMedia } from '../lib/showcase.mjs';
+import { repositoryFile } from '../lib/catalog.mjs';
+const ko = Astro.props.locale === 'ko';
+const dir = showcaseMedia('ring/');
+const t = (a:string,b:string) => ko?a:b;
+---
+<section id="ring" data-url={dir} aria-labelledby="ring-title">
+  <strong>KITScenes · 360° RGB</strong>
+  <h2 id="ring-title">{t('카메라 6대로 한 바퀴 둘러보기','Look around a six-camera drive')}</h2>
+  <p>{t('재생한 뒤 화면을 옆으로 끌어 보세요. 뒤쪽 흰색 밴을 찾았다면 일시 정지하고 보정 전후를 바꿔 보세요.','Press play and drag sideways to find the white van behind you. Pause and switch views to inspect its edges.')}</p>
+  <div class="row">
+    {[[t('시간축 보정','Temporal'),'final'],[t('보정 전','Baseline'),'base'],[t('고해상도 기준','Full detail'),'reference']].map(([text,k],i)=>
+      <button type="button" data-track={k} aria-pressed={i===0?'true':'false'}>{text}</button>)}
+  </div>
+  <div class="screen">
+    <img src={dir+'poster.webp'} loading="lazy" alt={t('도로 전체 파노라마','Panorama of the drive')} width="3840" height="560"/>
+    <canvas tabindex="0" aria-label={t('화살표 키 또는 드래그로 회전','Drag or use arrow keys to look around')}></canvas>
+    <button type="button" data-open>{t('360° 재생','Play 360°')}</button>
+    <output hidden></output>
+  </div>
+  <video hidden muted playsinline loop preload="none"></video>
+  <div data-panel hidden>
+    <div class="row">
+      <button type="button" data-play data-start={t('재생','Play')} data-stop={t('정지','Pause')}>{t('재생','Play')}</button>
+      <input type="range" min="0" max="39" step="1" value="0" aria-label={t('주행 프레임','Drive frame')}/>
+      <span>1 / 40</span>
+    </div>
+    <div class="row">
+      {[t('전방','Front'),t('우측','Right'),t('후방','Rear'),t('좌측','Left')].map((label,i)=><button data-angle={i} type="button">{label}</button>)}
+      <button type="button" data-zoom aria-pressed="false">2×</button>
+    </div>
+  </div>
+  <p data-error hidden>{t('브라우저에서 360° 재생을 시작할 수 없습니다.','360° playback is unavailable in this browser.')} <a href={dir+'final.mp4'}>{t('파노라마 영상 열기','Open the panoramic video')}</a></p>
+  <small>{t('촬영 위치에서 좌우로 360° 회전합니다. 위아래는 카메라가 담은 범위까지 볼 수 있습니다. 화면 갱신 속도와 촬영 속도(10 fps)는 다릅니다.','Rotate 360° from the camera position. Vertical tilt is limited by camera coverage. Display FPS is separate from the 10 fps capture rate.')}</small>
+  <details>
+    <summary>{t('무엇을 보정했나요? · 화질과 속도','What changed? · Quality and speed')}</summary>
+    <p>{t('3,504×2,272 RGB 사진 246장을 사용했습니다. 렌즈 정보와 약 60° 간격의 카메라 방향으로 좌우 영상을 연결했습니다. 가까운 물체는 카메라 위치 차이 때문에 경계에서 겹쳐 보일 수 있습니다.','We stitched 246 RGB photos at 3,504×2,272 using the camera intrinsics and approximate 60° headings. Near objects can double at seams because the lenses occupy different positions.')}</p>
+    <p>{t('기준 파노라마를 가로·세로 절반으로 줄인 뒤, 다시 확대했을 때 사라진 무늬를 복원하는 실험입니다. 직전 고해상도 화면을 현재 위치에 맞추고 움직임이 일치하는 곳에서만 디테일과 MeanFlow 보정값을 섞습니다. 마지막으로 축소했을 때 입력과 다시 일치하도록 세 번 조정합니다.','We halve both dimensions of the reference panorama, then try to recover lost detail. We align the previous full-resolution frame and blend its texture and a MeanFlow residual where motion agrees. Three back-projection steps bring the result back into agreement with the low-resolution input.')}</p>
+    <p>{t('초기화에 쓴 첫 시점을 제외한 40개 시점에서 압축 전 3,840×560 기준 영상과 비교했습니다.','We scored 40 frames against the 3,840×560 reference before encoding, after one initialization frame.')}</p>
+    <table>
+      <thead><tr><th>{t('복원 방식','Method')}</th><th>PSNR (dB)</th><th>SSIM</th></tr></thead>
+      <tbody>
+        <tr><td>{t('단순 확대','Bicubic')}</td><td>36.76</td><td>0.9488</td></tr>
+        <tr><td>{t('모델 없이 보정','Without model')}</td><td>37.45</td><td>0.9555</td></tr>
+        <tr><td>{t('MeanFlow 포함','With MeanFlow')}</td><td>37.46</td><td>0.9556</td></tr>
+      </tbody>
+    </table>
+    <p>{t('모델을 추가한 차이는 0.01 dB입니다. 개선 대부분은 직전 화면의 무늬를 정렬하고 현재 입력에 맞춰 다시 투영하는 과정에서 나왔습니다. 선명도가 우선이면 고해상도 기준 화면을 선택하세요.', 'MeanFlow contributed 0.01 dB. Most of the gain came from aligning prior detail and projecting the result back to the input. Choose Full detail for the sharpest view.')}</p>
+    <p>{t('데스크톱 Chrome에서 800×450 화면을 드래그할 때 기존 3D 뷰어는 60.0 FPS, 파노라마는 보정 전후 모두 59.6 FPS를 기록했습니다. 서로 다른 장면과 렌더러의 화면 갱신 속도이며 기기별로 달라집니다.', 'In a desktop Chrome drag test at 800×450, the previous 3D viewer drew 60.0 fps and both panorama modes drew 59.6 fps. These are display rates for different scenes and renderers. Results vary by device.')}</p>
+    <p>{t('결과는 미리 계산했습니다. 브라우저에서는 같은 방식으로 세 영상을 회전합니다.','The correction runs offline. All three videos use the same browser renderer.')}</p>
+    <a href={repositoryFile('labs/nurec-rgb-reality/road/highres/meanflow/ring.py')}>{t('재현 코드','Replay code')}</a>
+  </details>
+  <small><a href="https://kitscenes.org/multimodal/">KITScenes Multimodal</a> · KIT / FZI · <a href={dir+'ATTRIBUTION.txt'}>Voxel51 · CC BY-NC 4.0</a></small>
+</section>
+<script>
+  import { setupRing } from '../lib/ring-replay';
+  const root=document.querySelector<HTMLElement>('#ring');
+  if(root) setupRing(root);
+</script>
+<style>
+  section{min-width:0;scroll-margin-top:7rem;margin:3rem 0}
+  strong,a{color:var(--accent)}
+  h2{margin:.75rem 0;line-height:1.3}
+  p{line-height:1.7;margin:.75rem 0;word-break:keep-all}
+  .row{display:flex;gap:.35rem;align-items:center;margin:.7rem 0;flex-wrap:wrap;font-size:.88rem}
+  button{font:inherit;cursor:pointer;color:var(--text);background:var(--surface);border:1px solid var(--edge);min-height:44px;padding:.5rem .7rem}
+  button[aria-pressed=true],[data-open]{color:var(--ink);background:var(--accent-fill);font-weight:650}
+  input{min-width:60px;flex:1;accent-color:var(--accent-fill)}
+  .screen{position:relative;aspect-ratio:16/9;background:black;overflow:hidden}
+  img,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  canvas{cursor:grab;touch-action:none}
+  canvas:active{cursor:grabbing}
+  [data-open]{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:none;padding:.8rem 1.5rem}
+  output{position:absolute;top:8px;right:8px;color:#fff;background:#000b;padding:.3rem .6rem;font-size:.8rem;pointer-events:none}
+  small{display:block;color:var(--muted);line-height:1.6;margin-top:.6rem}
+  details{margin:1rem 0;border-block:1px solid var(--edge);padding:1rem 0}
+  summary{font-weight:600;cursor:pointer}
+  table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+  td,th{border-bottom:1px solid var(--edge);padding:.55rem .25rem;text-align:right}
+  :is(td,th):first-child{text-align:left}
+  @media(max-width:480px){.screen{aspect-ratio:4/3}button{padding:.4rem .48rem}}
+</style>

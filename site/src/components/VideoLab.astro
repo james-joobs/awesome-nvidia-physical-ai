@@ -11,6 +11,7 @@ import LabRecordings from './LabRecordings.astro';
 import SplatExplorer from './SplatExplorer.astro';
 import RgbRealityViewer from './RgbRealityViewer.astro';
 import JointRealityViewer from './JointRealityViewer.astro';
+import RingReplay from './RingReplay.astro';
 import MeanFlowDemo from './MeanFlowDemo.astro';
 import RealityHighresViewer from './RealityHighresViewer.astro';
 import HumanGaussianViewer from './HumanGaussianViewer.astro';
@@ -60,7 +61,7 @@ const preparation = {
 const steps = [
   ...(hasViewer ? [{ id: demoAnchor, label: ko ? '3D 데모' : '3D demo' }] : []),
   ...(isPlacement ? [{ id: 'first-exercise', label: startLabel }] : []),
-  ...(id === 'nurec-rgb-reality' ? [{ id: 'meanflow', label: ko ? '툰 · MeanFlow 비교' : 'Thun · MeanFlow' }] : []),
+  ...(id === 'nurec-rgb-reality' ? [{ id: 'ring', label: ko ? '360° RGB 주행' : '360° RGB drive' }, { id: 'meanflow', label: ko ? '툰 · MeanFlow 비교' : 'Thun · MeanFlow' }] : []),
   { id: 'example-run', label: isPlacement ? (ko ? '성공·실패 영상 비교' : 'Compare success and a miss') : exampleLabel },
   ...(id === 'nurec-rgb-reality' ? [
     { id: 'joint-geometry', label: ko ? 'PandaSet 노면 비교' : 'PandaSet road comparison' },
@@ -82,6 +83,7 @@ const steps = [
       {hasViewer && <a class="button button-primary" href={`#${demoAnchor}`}>{id === 'human-4d-gaussian' ? (ko ? 'RGB·3D 비교 실습' : 'Compare RGB and 3D') : (ko ? '3D 공간 직접 둘러보기' : 'Explore the 3D scene')}</a>}
       {isPlacement && <a class="button button-primary" href="#first-exercise">{startLabel}<Icon name="down" size={16} /></a>}
       <a class:list={isPlacement ? 'plain-link' : ['button', ['nurec-rgb-reality', 'rgb-reality-view', 'spatial-reconstruction', 'worldgen-scenes', 'human-4d-gaussian'].includes(id) ? 'button-secondary' : 'button-primary']} href="#run">{labels.run}<Icon name="down" size={16} /></a>
+      {id === 'nurec-rgb-reality' && <a class="plain-link" href="#ring">360° RGB <Icon name="down" size={16} /></a>}
       {id === 'nurec-rgb-reality' && <a class="plain-link" href="#meanflow">{ko ? '스위스 도로 복원 비교' : 'Compare Swiss street views'} <Icon name="down" size={16} /></a>}
       {id === 'nurec-rgb-reality' && <a class="plain-link" href={pageUrl(locale, frankfurtGuide.page)}>
         {ko ? '프랑크푸르트 구현 실습' : 'Build the Frankfurt demo'} <Icon name="right" size={16} />
@@ -98,6 +100,7 @@ const steps = [
       href="#example-run" label={exampleLabel} />
     {isPlacement && <PlacementExercise locale={locale} />}
     {id === 'nurec-rgb-reality' && <RealityHighresViewer locale={locale} />}
+    {id === 'nurec-rgb-reality' && <RingReplay locale={locale} />}
     {id === 'nurec-rgb-reality' && <MeanFlowDemo locale={locale} />}
     {id === 'nurec-rgb-reality' && <LabRecordings locale={locale} id={id} clip={clip} evidence={evidence}/>}
     {id === 'nurec-rgb-reality' && <JointRealityViewer locale={locale} />}

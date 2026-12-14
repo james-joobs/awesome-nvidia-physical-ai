@@ -1,6 +1,7 @@
 """Download only camera RGB from Voxel51's public KITScenes release."""
 import argparse
 import json
+import shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -20,6 +21,7 @@ def main():
     parser.add_argument("--last", type=int, default=95)
     parser.add_argument("--stride", type=int, default=3)
     parser.add_argument("--revision")
+    parser.add_argument("--preserve-jpeg", action="store_true", help="Keep the downloaded JPEG bytes in sources")
     args = parser.parse_args()
     revision = args.revision or HfApi().dataset_info(REPO).sha
     card = hf_hub_download(REPO, "samples.json", repo_type="dataset", revision=revision)
@@ -40,7 +42,12 @@ def main():
         name = f"{frame:03d}-{camera}.jpg"
         with Image.open(file) as image:
             w, h = image.size
-            image.convert("RGB").save(native / name, quality=96)
+            if args.preserve_jpeg:
+                if image.format != "JPEG":
+                    raise ValueError("Expected JPEG input")
+                shutil.copyfile(file, native / name)
+            else:
+                image.convert("RGB").save(native / name, quality=96)
             small = image.convert("RGB")
             small.thumbnail((1440, 960), Image.Resampling.LANCZOS)
             small.save(images / name, quality=94)

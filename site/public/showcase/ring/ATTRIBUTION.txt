@@ -1,0 +1,12 @@
+KITScenes Multimodal, KIT (MRT) and FZI Research Center for Information Technology
+Schwarzkopf, Immel et al., The Road Ahead in Autonomous Driving: The KITScenes Multimodal Dataset
+https://kitscenes.org/multimodal/
+https://arxiv.org/abs/2606.02956
+FiftyOne release by Harpreet Sahota and Voxel51
+https://huggingface.co/datasets/Voxel51/kitscenes-multimodal
+Revision e6cdac8eb56b2a8ee329cd31b16800cda53ef3e0
+Scene 02be7d74-6f74-9167-c8a2-84fc961c0fbd, ring cameras, frames 45–85.
+Anonymized RGB adapted by spherical reprojection, blending, tone mapping,
+downsampling, temporal refinement and video encoding. Educational use.
+Imagery and adaptations: CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+Subject to KITScenes dataset terms https://huggingface.co/datasets/KIT-MRT/KITScenes-Multimodal
