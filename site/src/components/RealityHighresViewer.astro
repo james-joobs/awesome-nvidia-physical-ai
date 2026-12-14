@@ -12,6 +12,7 @@ const compactLabels = ko ? {
   start: 'Explore in 3D', video: 'Watch the demo', credits: 'KITScenes · CC BY-NC 4.0 · Vehicle credits',
 };
 const routes = [
+  ...(compact ? [] : [{ id: 'fusion', name: ko ? '360° + 3DGS · Volvo' : '360° + 3DGS · Volvo', time: '4.0 s', poster: 'reality-kitscenes/fusion/poster.webp' }]),
   { id: 'tram', name: ko ? '트램이 지나는 교차로' : 'Tram and intersections', time: '19.5 s', poster: 'reality-kitscenes-surround.jpg' },
   { id: 'avenue', name: ko ? '가로수길과 양방향 차량' : 'Tree-lined avenue', time: '27.0 s', poster: 'reality-kitscenes/avenue/poster.jpg' },
   { id: 'bridge', name: ko ? '도심 교량' : 'Downtown bridge', time: '7.2 s', poster: 'reality-kitscenes.jpg' },
@@ -23,12 +24,13 @@ const views = [
 ---
 <section id="frankfurt-3d" class:list={['scene', { compact }]} data-hq-viewer data-locale={locale}
   data-hq-base={routes[0].base}
+  data-hq-panorama={showcaseMedia('ring/final.mp4')}
   data-hq-car={showcaseMedia('nurec-rgb-reality/volvo-s90.glb')}
   data-hq-canvas-label={ko ? '프랑크푸르트 도로 3D 뷰어' : 'Frankfurt road 3D viewer'}
   aria-label={compact ? compactLabels.name : undefined} aria-labelledby={compact ? undefined : 'frankfurt-heading'}>
   {compact ? <div class="scene-caption"><strong>{compactLabels.route}</strong><span>{compactLabels.location}</span></div> : <>
   <h2 id="frankfurt-heading">{ko ? '프랑크푸르트 3D 주행' : 'Drive through Frankfurt in 3D'}</h2>
-  <p>{ko ? '세 구간을 달리며 Volvo 추적 시점, 자유 시점, 실제 전·측·후방 카메라를 바꿔 보세요.' : 'Take three routes and switch between a Volvo chase view, free orbit, and the original front, side, and rear camera views.'}</p>
+  <p>{ko ? '360° 구간에서 3D를 시작하고 Volvo 주위를 드래그하세요. 위에서 내려다보거나 파노라마를 꺼서 3DGS만 비교할 수 있습니다.' : 'Start the 360° route and drag around the Volvo. Try the overhead view or turn off the panorama to inspect the 3DGS reconstruction.'}</p>
   <p><a href={pageUrl(locale, frankfurtGuide.page)}>{ko ? '구현 원리와 실습 따라 하기' : 'How it works and how to rebuild it'}</a></p>
   <div class="routes" role="group" aria-label={ko ? '주행 구간' : 'Driving route'}>
     {routes.map((route, index) => <button type="button" data-hq-route={route.id} data-base={route.base}
@@ -41,10 +43,12 @@ const views = [
     <div role="group" aria-label={ko ? '보기 방식' : 'View mode'}>
       <button type="button" data-hq-mode="chase" aria-pressed="true">{ko ? 'Volvo 추적' : 'Volvo chase'}</button>
       <button type="button" data-hq-mode="orbit" aria-pressed="false">{ko ? '자유 시점' : 'Free orbit'}</button>
+      <button type="button" data-hq-mode="above" aria-pressed="false">{ko ? '위에서 보기' : 'Overhead'}</button>
       <button type="button" data-hq-mode="calibrated" aria-pressed="false">{ko ? '3D 카메라' : '3D cameras'}</button>
       <button type="button" data-hq-mode="rgb" aria-pressed="false">{ko ? '실사 RGB' : 'Camera RGB'}</button>
       <div class="overlays" data-hq-overlays>
-        <label data-hq-inset-option><input type="checkbox" data-hq-inset checked={!compact} /> {ko ? '실사 추적 창' : 'RGB tracking inset'}</label>
+        <label data-hq-layer hidden><input type="checkbox" data-hq-blend checked /> {ko ? '360° 파노라마' : '360° panorama'}</label>
+        <label data-hq-inset-option><input type="checkbox" data-hq-inset /> {ko ? '실사 추적 창' : 'RGB tracking inset'}</label>
         <label data-hq-track-option hidden><input type="checkbox" data-hq-track checked /> {ko ? '추적 표시' : 'Show tracks'}</label>
         <label data-hq-route-option>
           <input type="checkbox" data-hq-route-line /> {ko ? '촬영 경로 표시' : 'Show recorded path'}
@@ -87,6 +91,7 @@ const views = [
     <a href="https://huggingface.co/datasets/Voxel51/kitscenes-multimodal">Voxel51</a> ·
     <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> ·
     <a href={showcaseMedia('reality-kitscenes/ATTRIBUTION.txt')}>{ko ? '출처와 변경 사항' : 'Credits and changes'}</a> ·
+    <a href="#ring">{ko ? '같은 구간의 360° 원본 비교' : 'Compare the 360° source'}</a> ·
     <a href="#joint-geometry">{ko ? 'PandaSet 비교' : 'PandaSet comparison'}</a>
     </>}
   </p>
@@ -150,6 +155,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-hq-viewer]')) {
     close();
     root.dataset.hqBase = route.dataset.base;
     poster.src = route.dataset.poster!;
+    if (route.dataset.hqRoute === 'fusion') previousState = { mode: 'orbit', direction: 'front' };
     for (const item of routes) item.setAttribute('aria-pressed', String(route === item));
     if (reopen) void open();
   });
@@ -164,6 +170,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-hq-viewer]')) {
   .routes, .views > div, .controls { display: flex; flex-wrap: wrap; gap: .5rem; }
   .routes { margin-bottom: .75rem; }
   .routes button, .views button, .controls button { min-height: 44px; padding: .5rem .75rem; background: var(--surface); border: 1px solid var(--edge); border-radius: 5px; color: var(--text); cursor: pointer; font-size: .85rem; }
+  .views [hidden] { display: none; }
   .routes button { display: flex; flex-wrap: wrap; flex: 1 1 140px; align-items: center; justify-content: space-between; gap: .3rem; text-align: left; }
   .routes span { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   button[aria-pressed="true"] { border-color: #76b900; box-shadow: inset 0 -2px #76b900; }

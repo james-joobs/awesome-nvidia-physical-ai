@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { SparkRenderer } from '@sparkjsdev/spark';
+import { panoramaLayer } from './panorama.js';
 import { loadRoadAtlas } from '../viewer.js';
 
 const groundUp = new THREE.Vector3(0, 0, 1);
@@ -185,6 +186,16 @@ export async function mountHighresViewer(root, signal, initial) {
     releases.push(() => controls.dispose());
 
     const { frames } = surround;
+    const fusion = surround.source_scene === '02be7d74-6f74-9167-c8a2-84fc961c0fbd';
+    q('layer').hidden = !fusion;
+    q('inset').checked = !fusion && !root.classList.contains('compact');
+    const pano = fusion ? panoramaLayer(scene, root.dataset.hqPanorama, q('blend'), scenery.group.children[0].material.uniforms.image.value) : null;
+    if (pano) {
+      releases.push(() => pano.dispose());
+      controls.maxPolarAngle = Math.PI * .49;
+      controls.minDistance = 3.2;
+      controls.maxDistance = 14;
+    }
     const path = road.manifest.scene_fit.front_path;
     if (frames.length !== path.length || path.length < 2) throw new Error('Invalid route length');
     const route = new THREE.Line(new THREE.BufferGeometry().setFromPoints(path.map(({pose}) =>
@@ -200,7 +211,7 @@ export async function mountHighresViewer(root, signal, initial) {
     const sourceTag = q('source-tag');
     const modes = [...root.querySelectorAll('[data-hq-mode]')];
     const directions = [...root.querySelectorAll('[data-hq-camera]')];
-    let mode = initial?.mode ?? 'chase', direction = initial?.direction ?? 'front';
+    let mode = initial?.mode ?? (fusion ? 'orbit' : 'chase'), direction = initial?.direction ?? 'front';
     let playing = false, last = 0, sourceTime = 0, tireGaps = [];
     let requested, shown, trackData, trackRequest;
     let trackError = false, visibleTracks = 0;
@@ -278,11 +289,13 @@ export async function mountHighresViewer(root, signal, initial) {
       const position = lerpAxis(a, b, 3, blend);
       const forward = lerpAxis(a, b, 2, blend).normalize();
       const left = new THREE.Vector3().crossVectors(groundUp, forward).normalize();
+      pano?.pose(position, forward, lerpAxis(a, b, 0, blend),
+        THREE.MathUtils.lerp(path[lo].frame, path[hi].frame, blend));
       tireGaps = placeOnRoad(car, shadow, road, tireContacts, position, forward);
       const floor = road.heightAt(car.position.x, car.position.y);
-      car.visible = mode === 'chase' || mode === 'orbit';
+      car.visible = mode === 'chase' || mode === 'orbit' || mode === 'above';
       shadow.visible = car.visible;
-      controls.enabled = mode === 'orbit' || mode === 'chase';
+      controls.enabled = car.visible;
       const adjust = controls.enabled;
 
       const before = frames[lo].cameras[direction], after = frames[hi].cameras[direction];
@@ -303,7 +316,16 @@ export async function mountHighresViewer(root, signal, initial) {
           controls.target.copy(position).addScaledVector(forward, 1.8);
           controls.target.z = floor+.95;
         } else {
-          if (!orbitAnchor || restartOrbit) {
+          if (restartOrbit || !orbitAnchor) controls.update();
+          if ((mode === 'above' || fusion) && (!orbitAnchor || restartOrbit)) {
+            const above = mode === 'above';
+            controls.target.copy(car.position).addScaledVector(forward, above ? 0 : .8);
+            controls.target.z = floor + .78;
+            camera.position.copy(car.position)
+              .addScaledVector(left, (above ? 0 : 3.7) + Number(offset.value))
+              .addScaledVector(forward, above ? -.06 : -5.6);
+            camera.position.z = floor + (above ? 9 : 3.0) + Number(lift.value);
+          } else if (!orbitAnchor || restartOrbit) {
             camera.position.copy(position).addScaledVector(left, 3.8+Number(offset.value))
               .addScaledVector(forward, -6.0);
             camera.position.z = floor+3.0+Number(lift.value);
@@ -354,7 +376,7 @@ export async function mountHighresViewer(root, signal, initial) {
       play.textContent = state ? (ko ? '일시 정지' : 'Pause') : (ko ? '재생' : 'Play');
     };
     time.max = String(duration);
-    time.value = '0';
+    time.value = fusion ? String(duration/2) : '0';
     offset.value = '0';
     lift.value = '.35';
     on(time, 'input', () => updatePose());
@@ -411,12 +433,14 @@ export async function mountHighresViewer(root, signal, initial) {
     releases.push(() => intersection.disconnect());
     let clock = 0;
     renderer.setAnimationLoop(now => {
+      pano?.update(playing, visible && !document.hidden);
       if (!visible || document.hidden) { last = 0; return; }
       if (playing) {
         // Accumulate wall time even when the slider rounds smaller steps.
         if (last) clock += Math.min((now-last)/1000, .15);
         else clock = Number(time.value);
         last = now;
+        if (fusion && clock >= duration) clock %= duration;
         time.value = String(Math.min(clock, duration));
         updatePose();
         if (clock >= duration) setPlaying(false);
@@ -430,7 +454,7 @@ export async function mountHighresViewer(root, signal, initial) {
     root.highresViewState = () => ({
       position: camera.position.toArray(), frame: Number(time.value), duration, mode, direction,
       sourceTime, visibleTracks: source.hidden ? 0 : visibleTracks, tireGaps,
-      vehicle: car.visible, routeVisible: route.visible,
+      panorama: !!pano && q('blend').checked, vehicle: car.visible, routeVisible: route.visible,
       gaussians: road.manifest.scene_fit.gaussians,
     });
     releases.push(() => delete root.highresViewState);

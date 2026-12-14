@@ -6,11 +6,12 @@ Choose a route from the [public Voxel51 sample of KITScenes Multimodal](https://
 
 | Route | Time | What you can see |
 | --- | ---: | --- |
+| 360° + 3DGS | 4.0 s | Orbit the Volvo and compare the panorama layer from above |
 | Tram and intersections | 19.5 s | Tram, cyclists, pedestrians and crossing traffic |
 | Tree-lined avenue | 27.0 s | Oncoming and parked vehicles along a residential street |
 | Downtown bridge | 7.2 s | The original scene with the added chase and surround views |
 
-LoMa matches static RGB features. COLMAP bundle adjustment fits the six cameras. Mask2Former separates road, sky and traffic. The road uses RGB reprojected onto a ground surface, the sky uses a directional RGB texture, and gsplat reconstructs the remaining static scene. All 936 camera views registered across the three routes. Camera files in the source are 3504 × 2272. The browser serves smaller copies when you choose **Camera RGB**.
+LoMa matches static RGB features. COLMAP bundle adjustment fits the six cameras. Mask2Former separates road, sky and traffic. The road uses RGB reprojected onto a ground surface, the sky uses a directional RGB texture, and gsplat reconstructs the remaining static scene. All 1,062 camera views registered across the four routes. Camera files in the source are 3504 × 2272. The browser serves smaller copies when you choose **Camera RGB**.
 
 The Volvo is a reference model. Four contact points come from the tire mesh and follow the road surface. Choose **Camera RGB** or enable the **RGB tracking inset** to see [RT-DETR](https://huggingface.co/PekingU/rtdetr_r50vd) detections linked across frames by box motion and crop appearance. Each camera has its own track IDs. IDs can change after an occlusion. **Show recorded path** displays the camera route. Invisible or distant surfaces may remain soft in 3D.
 
@@ -22,6 +23,7 @@ The commands below recreate the bridge. For the longer routes, add the fetch opt
 
 | Route | `--scene` | `--first` | `--last` | `--stride` | Training arguments |
 | --- | --- | ---: | ---: | ---: | --- |
+| 360° + 3DGS | 02be7d74-6f74-9167-c8a2-84fc961c0fbd | 45 | 85 | 2 | `--steps 5600 --max-width 1440` |
 | Tram and intersections | `03ed2585-0729-92ad-98af-fdd9ac1c3a80` | 2 | 197 | 5 | `--steps 10500` |
 | Tree-lined avenue | `04a39028-c434-6cff-b3f4-9f8dbb9aa078` | 2 | 272 | 3 | `--steps 16500 --max-width 1440 --grow-grad2d .00018` |
 
@@ -60,3 +62,9 @@ python "$HQ_CODE/package.py" --input "$HQ_WORK/data" --sfm "$HQ_WORK/sfm" \
 ```
 
 [Source, license and changes](../../../../site/public/showcase/reality-kitscenes/ATTRIBUTION.txt) · [KITScenes paper](https://arxiv.org/abs/2606.02956).
+
+### Orbit the Volvo
+
+Fetch the 360° route with `--preserve-jpeg`. Use the reconstruction, training and export steps above with the table settings and skip the bridge contact pass. Copy the road package into `site/public/showcase/reality-kitscenes/fusion/road`. The [panorama pass](meanflow/ring.py) uses the same scene with stride 1. Its 40 corrected frames cover frames 46–85. The first view uses the nearest panorama.
+
+The viewer projects the synchronized panorama behind the splats, using a distant shell and the ground plane for gaps. The road atlas and 3DGS provide parallax. The Volvo is a scale reference. Drag to orbit, zoom with the wheel or pinch, then switch to Overhead. Turn off the panorama to compare at the same pose. Above the roofline and near moving objects, expect incomplete coverage and stitching errors.

@@ -29,6 +29,9 @@ def main():
     out=args.output
     out.mkdir(parents=True,exist_ok=True)
     fit=json.loads((args.fit/"fit.json").read_text())
+    # Training telemetry stays with the private fit.
+    for field in ("device", "training_seconds", "max_allocated_gib"):
+        fit.pop(field, None)
     scene_source = args.fit
     if args.cleaned_lane:
         scene_source = args.cleaned_lane

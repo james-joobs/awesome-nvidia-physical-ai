@@ -9,7 +9,7 @@ from PIL import Image
 
 CAMERAS = {"front", "front_left", "front_right", "rear", "rear_left", "rear_right"}
 ROUTES = {"bridge": ("", 150, 7.2, 20), "tram": ("tram", 240, 19.5, 20),
-          "avenue": ("avenue", 546, 27.0, 18)}
+          "avenue": ("avenue", 546, 27.0, 18), "fusion": ("fusion", 126, 4.0, 18)}
 
 
 def verify_route(package, views, seconds, minimum_psnr):
@@ -75,7 +75,7 @@ def main(package=None, route="bridge"):
     for clip in ("reality-kitscenes", "reality-road-novel", "reality-kitscenes-surround"):
         assert (data/(clip+".mp4")).stat().st_size > 10000
         assert (data/(clip+".jpg")).stat().st_size > 1000
-    print("KITSCENES_NOVEL_VIEW_OK: three reconstructions, six synchronized camera views per route, and recordings")
+    print("KITSCENES_NOVEL_VIEW_OK: four reconstructions, six synchronized camera views per route, and recordings")
 
 
 if __name__ == "__main__":

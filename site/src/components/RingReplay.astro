@@ -9,6 +9,7 @@ const t = (a:string,b:string) => ko?a:b;
   <strong>KITScenes · 360° RGB</strong>
   <h2 id="ring-title">{t('카메라 6대로 한 바퀴 둘러보기','Look around a six-camera drive')}</h2>
   <p>{t('재생한 뒤 화면을 옆으로 끌어 보세요. 뒤쪽 흰색 밴을 찾았다면 일시 정지하고 보정 전후를 바꿔 보세요.','Press play and drag sideways to find the white van behind you. Pause and switch views to inspect its edges.')}</p>
+  <a class="plain-link" href="#frankfurt-3d">{t('Volvo 밖에서 같은 구간 보기 ↑','Explore this drive outside the Volvo ↑')}</a>
   <div class="row">
     {[[t('시간축 보정','Temporal'),'final'],[t('보정 전','Baseline'),'base'],[t('고해상도 기준','Full detail'),'reference']].map(([text,k],i)=>
       <button type="button" data-track={k} aria-pressed={i===0?'true':'false'}>{text}</button>)}
