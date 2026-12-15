@@ -7,15 +7,15 @@ import { frankfurtGuide } from '../lib/learning.mjs';
 const { locale } = Astro.props;
 const lesson = pageUrl(locale, frankfurtGuide.page);
 const labels = locale === 'ko' ? {
-  subject: 'NVIDIA 피지컬 AI 실습실', topic: '자율주행',
-  title: '프랑크푸르트 도로를', accent: '3D로 둘러보세요',
-  intro: '차량에 달린 카메라 6대가 찍은 교차로입니다. 화면을 드래그해 차선을 다른 각도에서 보고, 실사 RGB로 바꿔 트램을 찾아보세요.',
-  next: '프랑크푸르트 실습 이어가기', rgb: '촬영에 쓴 RGB 보기', code: '코드로 따라 하기',
+  subject: 'Reality View', topic: '실시간 3D · 프랑크푸르트',
+  title: '차는 멈춰도', accent: '시점은 움직입니다',
+  intro: '도로를 골라 3D를 시작하세요. 멈춰 있는 볼보 주위를 드래그하면 시점 각도와 FPS가 바뀝니다. 카메라 6대로 미리 복원한 도로를 지금 이 기기에서 실시간으로 그립니다.',
+  next: 'Reality View 실습', rgb: '360° 실습 열기', code: '코드로 따라 하기',
 } : {
-  subject: 'NVIDIA Physical AI Labs', topic: 'Autonomous driving',
-  title: 'Explore a Frankfurt street', accent: 'in 3D',
-  intro: 'Six vehicle-mounted cameras captured this intersection. Drag to see the lanes from a new angle, then switch to camera RGB to find the tram.',
-  next: 'Continue the Frankfurt lab', rgb: 'See the camera RGB', code: 'Follow the code',
+  subject: 'Reality View', topic: 'Real-time 3D · Frankfurt',
+  title: 'Pause the drive.', accent: 'Keep looking around.',
+  intro: 'Pick a road and start 3D. Drag around the parked Volvo and watch the angle and FPS change. Six cameras captured the scene. Your browser renders each new view in real time.',
+  next: 'Continue the Frankfurt lab', rgb: 'Explore the 360° lab', code: 'Follow the code',
 };
 ---
 <section class="feature" aria-labelledby="hero-title">
@@ -27,7 +27,7 @@ const labels = locale === 'ko' ? {
     </header>
     <div class="view"><RealityHighresViewer locale={locale} compact deferPoster /></div>
     <nav class="next" aria-label={labels.next}>
-      <a class="button button-primary" data-continue-rgb href={lesson + '#first-look'}>{labels.rgb} <Icon name="right" size={17} /></a>
+      <a class="button button-primary" data-continue-rgb href={pageUrl(locale, 'labs/nurec-rgb-reality') + '#frankfurt-3d'}>{labels.rgb} <Icon name="right" size={17} /></a>
       <a class="plain-link" href={lesson + '#inspect-data'}>{labels.code} <Icon name="right" size={16} /></a>
     </nav>
   </div>
@@ -37,11 +37,10 @@ const labels = locale === 'ko' ? {
   const link = document.querySelector<HTMLAnchorElement>('[data-continue-rgb]');
   if (link) {
     const viewer = link.closest('section')?.querySelector<HTMLElement>('[data-hq-viewer]');
-    const time = viewer?.querySelector<HTMLInputElement>('[data-hq-time]');
+
     const sync = () => {
       const url = new URL(link.href);
-      if (viewer?.dataset.hqReady && time) url.searchParams.set('time', time.value);
-      else url.searchParams.delete('time');
+      if (viewer?.dataset.hqRouteId) url.searchParams.set('route', viewer.dataset.hqRouteId);
       link.href = url.href;
     };
     for (const event of ['click', 'auxclick', 'contextmenu', 'focus']) link.addEventListener(event, sync);

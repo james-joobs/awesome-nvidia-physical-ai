@@ -187,16 +187,22 @@ export async function mountHighresViewer(root, signal, initial) {
 
     const { frames } = surround;
     const fusion = surround.source_scene === '02be7d74-6f74-9167-c8a2-84fc961c0fbd';
-    q('layer').hidden = !fusion;
-    q('inset').checked = !fusion && !root.classList.contains('compact');
-    const pano = fusion ? panoramaLayer(scene, root.dataset.hqPanorama, q('blend'), scenery.group.children[0].material.uniforms.image.value) : null;
+    const path = road.manifest.scene_fit.front_path;
+    const routeId = root.dataset.hqRouteId;
+    const featured = root.dataset.featured === 'true';
+    const panoramic = !root.classList.contains('compact') || featured;
+    q('layer').hidden = !panoramic;
+    q('inset').checked = false;
+    const video = root.dataset.hqPanorama + (fusion ? 'final' : routeId) + '.mp4';
+    const pano = panoramic ? panoramaLayer(scene, video, q('blend'),
+      scenery.group.children[0].material.uniforms.image.value,
+      fusion ? 46 : path[0].frame, path.at(-1).frame) : null;
     if (pano) {
       releases.push(() => pano.dispose());
       controls.maxPolarAngle = Math.PI * .49;
       controls.minDistance = 3.2;
       controls.maxDistance = 14;
     }
-    const path = road.manifest.scene_fit.front_path;
     if (frames.length !== path.length || path.length < 2) throw new Error('Invalid route length');
     const route = new THREE.Line(new THREE.BufferGeometry().setFromPoints(path.map(({pose}) =>
       new THREE.Vector3(pose[0][3], pose[1][3], road.heightAt(pose[0][3], pose[1][3])+.045))),
@@ -278,6 +284,25 @@ export async function mountHighresViewer(root, signal, initial) {
       if (future) lookahead.src = base+'road/'+future;
     };
 
+    const spin = q('spin');
+    const meter = q('meter'), rate = q('rate'), chart = q('chart'), angle = q('angle');
+    const setSpin = enabled => {
+      controls.autoRotate = enabled;
+      controls.autoRotateSpeed = 2.5;
+      spin.setAttribute('aria-pressed', String(enabled));
+    };
+    const stopSpin = () => setSpin(false);
+    setSpin(featured && mode === 'orbit' && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+    controls.addEventListener('start', stopSpin);
+    releases.push(() => controls.removeEventListener('start', stopSpin));
+    on(spin, 'click', () => {
+      if (mode !== 'orbit') {
+        mode = 'orbit';
+        updatePose(true);
+        updateButtons();
+      }
+      setSpin(!controls.autoRotate);
+    });
     const updatePose = (restartOrbit = false) => {
       const t = Number(time.value);
       const upcoming = frames.findIndex(frame => frame.time > t);
@@ -296,6 +321,7 @@ export async function mountHighresViewer(root, signal, initial) {
       car.visible = mode === 'chase' || mode === 'orbit' || mode === 'above';
       shadow.visible = car.visible;
       controls.enabled = car.visible;
+      meter.hidden = !car.visible && mode !== "calibrated";
       const adjust = controls.enabled;
 
       const before = frames[lo].cameras[direction], after = frames[hi].cameras[direction];
@@ -316,8 +342,8 @@ export async function mountHighresViewer(root, signal, initial) {
           controls.target.copy(position).addScaledVector(forward, 1.8);
           controls.target.z = floor+.95;
         } else {
-          if (restartOrbit || !orbitAnchor) controls.update();
-          if ((mode === 'above' || fusion) && (!orbitAnchor || restartOrbit)) {
+          if (restartOrbit || !orbitAnchor) controls.update(0);
+          if ((mode === 'above' || panoramic) && (!orbitAnchor || restartOrbit)) {
             const above = mode === 'above';
             controls.target.copy(car.position).addScaledVector(forward, above ? 0 : .8);
             controls.target.z = floor + .78;
@@ -338,7 +364,7 @@ export async function mountHighresViewer(root, signal, initial) {
           }
           orbitAnchor = position;
         }
-        controls.update();
+        controls.update(0);
       }
       camera.updateProjectionMatrix();
 
@@ -376,7 +402,7 @@ export async function mountHighresViewer(root, signal, initial) {
       play.textContent = state ? (ko ? '일시 정지' : 'Pause') : (ko ? '재생' : 'Play');
     };
     time.max = String(duration);
-    time.value = fusion ? String(duration/2) : '0';
+    time.value = featured && routeId === 'bridge' ? '5' : (fusion || featured) ? String(duration/2) : '0';
     offset.value = '0';
     lift.value = '.35';
     on(time, 'input', () => updatePose());
@@ -389,6 +415,7 @@ export async function mountHighresViewer(root, signal, initial) {
     on(routeLine, 'change', () => updatePose());
     for (const input of [offset, lift]) on(input, 'input', () => updatePose(true));
     for (const button of modes) on(button, 'click', () => {
+      stopSpin();
       mode = button.dataset.hqMode;
       updatePose(true);
       updateButtons();
@@ -432,29 +459,60 @@ export async function mountHighresViewer(root, signal, initial) {
     intersection.observe(stage);
     releases.push(() => intersection.disconnect());
     let clock = 0;
+    const samples = [], history = [];
+    let sampled = -Infinity, started = null, previousDraw;
+    function resetMeter() {
+      samples.length = history.length = 0;
+      previousDraw = started = null;
+      sampled = -Infinity;
+      rate.textContent = '–';
+      chart.setAttribute('points','');
+    }
+    resetMeter();
+    function record(now) {
+      if (started === null) started = now;
+      samples.push(now);
+      while (samples.length && samples[0] <= now - 1000) samples.shift();
+      if (now - sampled < 125) return;
+      sampled = now;
+      const delta = camera.position.clone().sub(controls.target);
+      const heading = Math.atan2(delta.y, delta.x) - car.rotation.z - Math.PI;
+      angle.textContent = car.visible ? ((Math.round(heading*180/Math.PI)%360+360)%360)+'°' : '3D';
+      if (now - started < 1000) return;
+      rate.textContent = String(samples.length);
+      history.push(samples.length);
+      if (history.length > 20) history.shift();
+      const max = Math.max(60, ...history);
+      chart.setAttribute('points', history.map((v,i) =>
+        (56 - (history.length-1-i)*2.9)+','+(19-18*v/max)).join(' '));
+    }
     renderer.setAnimationLoop(now => {
       pano?.update(playing, visible && !document.hidden);
-      if (!visible || document.hidden) { last = 0; return; }
+      if (!visible || document.hidden) { last = 0; if (started !== null) resetMeter(); return; }
       if (playing) {
         // Accumulate wall time even when the slider rounds smaller steps.
         if (last) clock += Math.min((now-last)/1000, .15);
         else clock = Number(time.value);
         last = now;
-        if (fusion && clock >= duration) clock %= duration;
+        if (panoramic && clock >= duration) clock %= duration;
         time.value = String(Math.min(clock, duration));
         updatePose();
         if (clock >= duration) setPlaying(false);
       }
       if (!canvas.hidden) {
-        if (controls.enabled) controls.update();
+        if (controls.enabled) controls.update(previousDraw == null ? 0 : Math.min(.1,(now-previousDraw)/1000));
+        previousDraw = now;
         renderer.render(scene, camera);
+        record(now);
+      } else if (started !== null) {
+        resetMeter();
       }
     });
     on(time, 'input', () => { clock = Number(time.value); });
     root.highresViewState = () => ({
       position: camera.position.toArray(), frame: Number(time.value), duration, mode, direction,
       sourceTime, visibleTracks: source.hidden ? 0 : visibleTracks, tireGaps,
-      panorama: !!pano && q('blend').checked, vehicle: car.visible, routeVisible: route.visible,
+      panorama: !!pano?.ready, vehicle: car.visible, routeVisible: route.visible,
       gaussians: road.manifest.scene_fit.gaussians,
     });
     releases.push(() => delete root.highresViewState);

@@ -89,3 +89,14 @@ python "$code/ring.py"
 원본 JPEG를 다시 저장하면 압축 오차가 생긴다. 위 명령의 --preserve-jpeg 옵션은 원본 JPEG를 재인코딩 없이 sources에 복사한다. 카메라 내부 파라미터와 촬영 순서는 이 구간에 맞췄다. 렌즈 중심이 달라 근거리 물체가 겹칠 수 있다. 이 데모에서는 촬영 위치를 따라가며 시선 방향을 회전한다.
 
 ring/stats.json에서 각 프레임의 base(단순 확대), control(이전 고해상도 무늬와 역투영), final(MeanFlow 잔차 추가)을 비교한다. 점수 순서는 RGB PSNR, 밝기 SSIM, 평균 절대 오차다. 45번은 초기화용이며 이후 40장에 대해 원본 파노라마를 절반으로 줄여 복원한다. 단일 구간에서 방법을 조정했으며 영상이 연속으로 누락될 때의 성능을 뜻하지 않는다.
+
+## 다른 구간의 360° 배경 만들기
+
+[구간별 다운로드 설정](../README.en.md#reproduce)으로 준비한 각 데이터 폴더에서 실행한다. 현재 폴더에 input.json, sources, 앞에서 학습한 mf.pt가 필요하다. 트램 교차로는 5프레임마다, 교량과 가로수길은 3프레임마다 사진을 가져왔으므로 인코딩 속도도 각각 2와 10/3으로 맞춘다.
+
+```bash
+python "$code/route_ring.py" panorama
+ffmpeg -framerate 10/3 -i panorama/%03d.jpg -an -c:v libx264 -crf 25 -preset slow -g 5 -pix_fmt yuv420p -movflags +faststart bridge.mp4
+```
+
+브라우저는 촬영 경로의 시간을 기준으로 배경 영상을 동기화한다. FPS는 최근 1초 동안 3D 장면을 그린 횟수다. 주행을 일시 정지해도 카메라를 돌리면 시점이 계속 바뀐다.

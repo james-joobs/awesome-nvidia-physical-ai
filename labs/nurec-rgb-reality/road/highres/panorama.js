@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 // Fill gaps and feather the distant horizon. Beyond the observed elevation band,
 // retain the reconstructed sky. Intersect downward rays with the road.
-export function panoramaLayer(scene, url, toggle, sky) {
+export function panoramaLayer(scene, url, toggle, sky, first, last) {
   const video = document.createElement('video');
   video.muted = true;
   video.playsInline = true;
@@ -82,20 +82,22 @@ export function panoramaLayer(scene, url, toggle, sky) {
   video.onseeked = sync;
   video.onerror = () => { toggle.checked = false; toggle.disabled = true; };
   video.src = url;
+
   toggle.checked = true;
   toggle.disabled = false;
   return {
+    get ready() { return mesh.visible; },
     pose(position, forward, right, frame) {
       uniforms.origin.value.copy(position);
       uniforms.heading.value.copy(forward);
       uniforms.rightAxis.value.copy(right).normalize();
       uniforms.upAxis.value.crossVectors(right,forward).normalize();
-      target = THREE.MathUtils.clamp((frame-46)/10,0,3.9);
+      target = THREE.MathUtils.clamp((frame-first)/10,0,(last-first)/10);
       sync();
     },
     update(playing, visible) {
       horizon.visible = mesh.visible = toggle.checked && video.readyState >= 2;
-      const run = playing && visible && toggle.checked && target < 3.9;
+      const run = playing && visible && toggle.checked && target < (last-first)/10;
       if (active !== run) {
         active = run;
         if (active) video.play().catch(() => { active = false; });

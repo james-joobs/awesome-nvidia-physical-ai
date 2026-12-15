@@ -58,6 +58,7 @@ const resources = [
         <button aria-label={ko ? '검색' : 'Search'}><Icon name="search" size={23}/></button>
       </form>
       <div class="terms">{['Reality View', 'Isaac Sim', 'Bosch'].map(term => <a href={search + '?q=' + encodeURIComponent(term)}>{term}</a>)}</div>
+      <a class="plain-link" href="#frankfurt-3d">{ko ? 'Reality View · 실시간 3D로 도로 4곳 둘러보기' : 'Reality View · Explore four roads in real-time 3D'} <Icon name="down" size={16}/></a>
       <a data-continue-path class="plain-link" hidden></a>
     </header>
     <div data-explorer>

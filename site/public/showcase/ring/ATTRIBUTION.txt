@@ -10,3 +10,11 @@ Anonymized RGB adapted by spherical reprojection, blending, tone mapping,
 downsampling, temporal refinement and video encoding. Educational use.
 Imagery and adaptations: CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
 Subject to KITScenes dataset terms https://huggingface.co/datasets/KIT-MRT/KITScenes-Multimodal
+
+Additional panoramic layers for the reconstructed Volvo routes, same
+KITScenes release and license. See ../reality-kitscenes/ATTRIBUTION.txt.
+Bridge (00fc1b9b-005e-554c-7733-c4c0adeca015): frames 23–95, stride 3.
+Tram (03ed2585-0729-92ad-98af-fdd9ac1c3a80): frames 2–197, stride 5.
+Avenue (04a39028-c434-6cff-b3f4-9f8dbb9aa078): frames 2–272, stride 3.
+Six RGB views per timestamp, reprojected, tone mapped, temporally
+refined and encoded. The first frame initializes temporal history.
