@@ -4,6 +4,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
+from functools import partial
 from html import escape
 from html.parser import HTMLParser
 from email.utils import parsedate_to_datetime
@@ -19,7 +20,7 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 from zoneinfo import ZoneInfo
 
-from research_queue import update_queue
+from research_queue import canonical_url, update_queue
 
 
 KST = ZoneInfo("Asia/Seoul")
@@ -88,9 +89,12 @@ def fetch(url, json_response=True, with_headers=False):
         token = os.environ.get("GH_TOKEN")
         if token:
             headers["Authorization"] = "Bearer " + token
-    for attempt in range(2):
+    # Keep the slower Atom search isolated from the other 200+ sources.
+    arxiv = urlsplit(url).hostname == "export.arxiv.org"
+    attempts = 3 if arxiv else 2
+    for attempt in range(attempts):
         try:
-            with urlopen(Request(url, headers=headers), timeout=15) as response:
+            with urlopen(Request(url, headers=headers), timeout=45 if arxiv else 15) as response:
                 if not allowed_url(response.geturl()):
                     raise ValueError("unexpected source redirect")
                 data = response.read(MAX_BYTES + 1)
@@ -102,16 +106,16 @@ def fetch(url, json_response=True, with_headers=False):
                     parsed = json.loads(data) if json_response else ElementTree.fromstring(data)
                 return (parsed, dict(response.headers)) if with_headers else parsed
         except HTTPError as error:
-            if attempt or error.code not in {429, 500, 502, 503, 504}:
+            if attempt + 1 == attempts or error.code not in {429, 500, 502, 503, 504}:
                 raise
             delay = error.headers.get("Retry-After", "4")
             if not delay.isdigit() or int(delay) > 30:
                 raise
             sleep(max(4, int(delay)))
         except (TimeoutError, URLError):
-            if attempt:
+            if attempt + 1 == attempts:
                 raise
-            sleep(4)
+            sleep(4 * 2**attempt)
 
 
 def entry(key, title, url, date, detail, revision="", **metadata):
@@ -314,6 +318,12 @@ def arxiv_papers(cutoff, continuation=None):
             if root.tag != "{http://www.w3.org/2005/Atom}feed":
                 raise ValueError("unexpected arXiv response root")
             nodes = root.findall("{*}entry")
+            total = root.findtext("{*}totalResults")
+            offset = root.findtext("{*}startIndex")
+            if offset is not None and int(offset) != params["start"]:
+                raise ValueError("arXiv returned another page")
+            if total is not None and len(nodes) < min(100, int(total) - params["start"]):
+                raise ValueError("incomplete arXiv page")
             if any("api/errors" in xml_text(node, "id") for node in nodes):
                 raise ValueError("arXiv returned an API error entry")
         except (OSError, ValueError, KeyError, TypeError, AttributeError, ElementTree.ParseError) as error:
@@ -361,6 +371,8 @@ class ProjectHTML(ResearchHTML):
         self.scopes = []
         self.anchor = None
         self.resource_links = []
+        self.title = ""
+        self.in_title = False
         self.heading = ""
         self.in_heading = False
         super().__init__(text)
@@ -372,12 +384,16 @@ class ProjectHTML(ResearchHTML):
             labels = " ".join((tag, values.get("id", ""), values.get("class", "")))
             blocked = bool(re.search(r"footer|navbar|\bnav\b|compar|baseline|reference|acknowledg|related", labels, re.I))
             self.scopes.append((tag, blocked))
+        if tag == "title" and not self.title:
+            self.in_title = True
         if tag == "h1" and not self.heading:
             self.in_heading = True
         if tag == "a" and values.get("href") and not any(block for _, block in self.scopes):
             self.anchor = [values["href"], ""]
 
     def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
         if tag == "h1":
             self.in_heading = False
         if tag == "a" and self.anchor:
@@ -390,29 +406,58 @@ class ProjectHTML(ResearchHTML):
                     break
 
     def handle_data(self, text):
+        if self.in_title:
+            self.title += text
         if self.in_heading:
             self.heading += text
         if self.anchor:
             self.anchor[1] += text
 
 
-def official_project(url, paper_id, known_artifacts, _cutoff):
-    if not allowed_url(url, {"research.nvidia.com"}) or not urlsplit(url).path.startswith("/labs/"):
+def project_page_url(url):
+    path = urlsplit(url).path
+    return (allowed_url(url, {"research.nvidia.com"}) and path.startswith("/labs/")
+            and len(path.strip("/").split("/")) >= 3 and not path.rstrip("/").lower().endswith(".pdf"))
+
+
+def official_project(url, paper_id, known_artifacts, _cutoff, *, expected_title=""):
+    if not project_page_url(url):
         raise ValueError("unexpected watched project URL")
     page = ProjectHTML(fetch(url, "text"))
-    title = " ".join(page.heading.split())
+    # SIL embeds its project via a shared shell. Never follow an arbitrary iframe.
+    sil = re.fullmatch(r"/labs/sil/projects/([A-Za-z0-9_-]+)/?", urlsplit(url).path)
+    if sil and page.frames:
+        wrapper = f"https://research.nvidia.com/labs/sil/shared/index.html?target=projects/{sil[1]}"
+        if any(urljoin(url, frame) == wrapper for frame in page.frames):
+            page = ProjectHTML(fetch(f"https://research.nvidia.com/labs/sil/projects/{sil[1]}/main.html", "text"))
+        elif not page.heading.strip():
+            raise ValueError("unrecognized SIL project wrapper")
+    title = " ".join(page.heading.split()) or " ".join(page.title.split())
     if not title:
-        raise ValueError("watched project has no heading")
-    if paper_id and not any(paper_id in link for link in page.links):
-        raise ValueError("watched project's known paper link disappeared")
+        raise ValueError("watched project has no title")
+    papers = {key for link in page.links if (key := canonical_url(urljoin(url, link))) and key.startswith("arxiv:")}
+    if paper_id and f"arxiv:{paper_id}" not in papers:
+        # A local PDF or a pending paper button can replace the arXiv link.
+        # Require the full stored project title and reject conflicting IDs.
+        def normalized(value):
+            return re.sub(r"[\W_]+", "", value.casefold())
+        if papers or not normalized(expected_title) or normalized(title) != normalized(expected_title):
+            raise ValueError("watched project's known paper link disappeared")
     code, models, datasets = set(), set(), set()
     for href, text in page.resource_links:
         link = urljoin(url, href)
-        label = " ".join(text.split()).strip().lower()
+        label = " ".join(text.split()).lower().lstrip("💻🤗 ")
+        # Material icons can contribute a second "code" before the button text.
+        if re.fullmatch(r"(?:code )?code(?: on github| \((?:kaolin|evaluation)\))?", label):
+            label = "code"
         if not allowed_url(link, {"github.com", "huggingface.co"}):
             continue
         target = urlsplit(link)
-        if target.hostname == "github.com" and re.fullmatch(r"(?:view |get |our |source )?(?:code|github|source code)(?: repository)?", label):
+        if link in known_artifacts and target.hostname == "github.com":
+            code.add(link)
+        elif link in known_artifacts and target.path.startswith("/datasets/"):
+            datasets.add(link)
+        elif target.hostname == "github.com" and re.fullmatch(r"(?:view |get |our |source )?(?:code|github|source code)(?: repository)?", label):
             if re.fullmatch(r"/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/.*)?", target.path):
                 code.add(link)
         elif target.hostname == "huggingface.co" and re.fullmatch(r"(?:view |get |download |our )?(?:model|models|model weights|weights|checkpoints|hugging face)(?: checkpoints)?", label):
@@ -429,7 +474,7 @@ def official_project(url, paper_id, known_artifacts, _cutoff):
                   identity_urls=identity, related_urls=identity, code_urls=sorted(code),
                   model_urls=sorted(models), dataset_urls=sorted(datasets),
                   published_at=None, date_kind="unknown",
-                  discovery_eligible=bool(set(artifacts) - set(known_artifacts)),
+                  discovery_eligible=bool(set(map(canonical_url, artifacts)) - set(map(canonical_url, known_artifacts))),
                   baseline_reason="first project watch snapshot; only new resource links enter review")]
 
 
@@ -445,17 +490,19 @@ def project_sources(previous):
             continue
         links = {link for event in history for field in ("code_urls", "model_urls", "dataset_urls")
                  for link in event.get("record", {}).get(field, [])}
+        # Earlier discoveries can store artifact links only in project provenance.
+        links.update(link for link in project.get("urls", [])
+                     if allowed_url(link, {"github.com", "huggingface.co"}))
         paper = pid.removeprefix("arxiv:") if pid.startswith("arxiv:") else None
         for url in project.get("urls", []):
-            path = urlsplit(url).path
-            if allowed_url(url, {"research.nvidia.com"}) and path.startswith("/labs/") and len(path.strip("/").split("/")) >= 3:
-                candidates[url] = (checks.get(url, ""), paper, tuple(sorted(links)))
+            if project_page_url(url):
+                candidates[url] = (checks.get(url, ""), paper, tuple(sorted(links)), project.get("title", ""))
     # Persisted per-URL attempts make the cap fair even when only today's
     # selected watch sources appear in state['sources'].
     selected = sorted(candidates, key=lambda url: (candidates[url][0], url))[:40]
     for url in selected:
-        _, paper, links = candidates[url]
-        yield f"NVIDIA 프로젝트 재확인 · {url}", official_project, (url, paper, links)
+        _, paper, links, title = candidates[url]
+        yield f"NVIDIA 프로젝트 재확인 · {url}", partial(official_project, expected_title=title), (url, paper, links)
 
 
 def js_string(literal):
@@ -798,7 +845,11 @@ def collect(previous, now, inputs):
             # Sources already enforce their date windows when dates exist.
             # Undated official pages are admitted by first discovery, not by
             # an invented publication date.
-            if old != record and (old or record.get("discovery_eligible") is not False):
+            changed = old != record
+            if old and record.get("source_kind") == "official_project":
+                # Eligibility changes once a resource is known, even if the page did not.
+                changed = old["revision"] != record["revision"]
+            if changed and (old or record.get("discovery_eligible") is not False):
                 changes.append({**record, "source": name, "detected": now.isoformat()})
             known[key] = record
         states[name] = {"last_success": saved.get("last_success") if error else scan_started,

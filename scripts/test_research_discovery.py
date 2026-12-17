@@ -241,6 +241,79 @@ class ResearchDiscoveryTests(unittest.TestCase):
         self.assertEqual(len(second["queue"]["events"]), 1)
         self.assertEqual(next(iter(second["queue"]["events"].values()))["status"], "pending")
 
+    def test_arxiv_retries_transient_timeouts_then_reads_atom(self):
+        url = "https://export.arxiv.org/api/query?start=0"
+        with patch.object(monitor, "sleep") as pause, patch.object(monitor, "urlopen") as request:
+            response = request.return_value
+            response.__enter__.return_value = response
+            response.geturl.return_value = url
+            response.read.return_value = b'<feed xmlns="http://www.w3.org/2005/Atom"/>'
+            request.side_effect = [TimeoutError(), TimeoutError(), response]
+            self.assertTrue(monitor.fetch(url, False).tag.endswith("feed"))
+            self.assertEqual([call.kwargs["timeout"] for call in request.call_args_list], [45, 45, 45])
+            self.assertEqual([call.args[0] for call in pause.call_args_list], [4, 8])
+
+    def test_arxiv_timeout_or_partial_page_retains_cursor_and_watermark(self):
+        now = datetime(2026, 12, 17, tzinfo=UTC)
+        prior = (now - timedelta(days=2)).isoformat()
+        cursor = dict(kind="arxiv", start=100, cutoff=prior, scan_started=prior)
+        state = {"sources": {"papers": {"last_success": prior, "continuation": cursor}}}
+        incomplete = ElementTree.fromstring('<feed xmlns="http://www.w3.org/2005/Atom">'
+                                            '<totalResults>130</totalResults><startIndex>100</startIndex></feed>')
+        with patch.object(monitor, "fetch", side_effect=[TimeoutError(), incomplete]):
+            for reason in ("TimeoutError", "ValueError"):
+                state = monitor.collect(state, now, [("papers", monitor.arxiv_papers, ())])
+                source = state["sources"]["papers"]
+                self.assertEqual(source["error"], reason)
+                self.assertEqual(source["continuation"], cursor)
+                self.assertEqual(source["last_success"], prior)
+
+    def test_sil_reads_only_matching_project_shell(self):
+        wrapper = '<title>BirdDreams</title><iframe src="../../shared/index.html?target=projects/birddreams"></iframe>'
+        body = '<h1>BirdDreams</h1><a href="https://github.com/NVIDIA/bird">GitHub</a>'
+        with patch.object(monitor, "fetch", side_effect=[wrapper, body]) as fetch:
+            row, = monitor.official_project(BIRD_PROJECT, None, (), None)
+            self.assertEqual(row["code_urls"], ["https://github.com/NVIDIA/bird"])
+            self.assertEqual(fetch.call_args.args[0], BIRD_PROJECT + "main.html")
+        with patch.object(monitor, "fetch", return_value=wrapper.replace("projects/birddreams", "projects/other")) as fetch:
+            with self.assertRaises(ValueError):
+                monitor.official_project(BIRD_PROJECT, None, (), None)
+            fetch.assert_called_once()
+
+    def test_paper_without_link_needs_full_title_and_no_conflicting_id(self):
+        html = '<h1>Rover Interaction-Preserving Video Reshooting</h1><a href="local.pdf">Paper</a>'
+        title = "Rover: Interaction-Preserving Video Reshooting"
+        with patch.object(monitor, "fetch", return_value=html):
+            row, = monitor.official_project(BIRD_PROJECT, "2612.04354", (), None, expected_title=title)
+            self.assertFalse(row["discovery_eligible"])
+            with self.assertRaises(ValueError):
+                monitor.official_project(BIRD_PROJECT, "2612.04354", (), None, expected_title="Rover")
+        with patch.object(monitor, "fetch", return_value=html + f'<a href="{BIRD_PAPER}">Other</a>'):
+            with self.assertRaises(ValueError):
+                monitor.official_project(BIRD_PROJECT, "2612.04354", (), None, expected_title=title)
+
+    def test_watch_excludes_pdfs_and_recognizes_prior_project_links(self):
+        repo = "https://github.com/NVlabs/Flora"
+        urls = [BIRD_PROJECT, BIRD_PROJECT + "assets/main.PDF?dl=1", repo]
+        prior = {"queue": {"projects": {"p": {"urls": urls}}, "events": {"e": {"project_id": "p"}}}}
+        (_, query, args), = monitor.project_sources(prior)
+        page = f'<title>Flora</title><h1></h1><a href="{repo}/tree/master">💻 Code on GitHub</a>'
+        with patch.object(monitor, "fetch", return_value=page):
+            row, = query(*args, None)
+            self.assertEqual(row["title"], "Flora")
+            self.assertEqual(row["code_urls"], [repo + "/tree/master"])
+            self.assertFalse(row["discovery_eligible"])
+
+    def test_repeated_resource_does_not_trigger_second_discovery(self):
+        repo = "https://github.com/nv-tlabs/rover"
+        page = f'<h1>Rover</h1><a href="{repo}">Code</a>'
+        now = datetime(2026, 12, 17, tzinfo=UTC)
+        with patch.object(monitor, "fetch", return_value=page):
+            first = monitor.collect({}, now, [("watch", monitor.official_project, (BIRD_PROJECT, None, ()))])
+            second = monitor.collect(first, now, [("watch", monitor.official_project, (BIRD_PROJECT, None, (repo,)))])
+        self.assertEqual((first["changes"], second["changes"]), (1, 0))
+        self.assertEqual(len(second["queue"]["events"]), 1)
+
     def test_one_malformed_source_does_not_abort_other_sources(self):
         def broken(_cutoff):
             raise AttributeError("unexpected upstream shape")
