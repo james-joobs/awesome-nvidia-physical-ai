@@ -163,7 +163,7 @@ jobs:
        (github.event_name == 'workflow_dispatch' && inputs.review_preview == true && github.ref != 'refs/heads/main')) &&
       needs.plan.outputs.needed == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 50
     permissions:
       contents: read
       pull-requests: read
@@ -183,7 +183,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/lab-checks"
           "$RUNNER_TEMP/lab-checks/bin/python" -m pip install --disable-pip-version-check -r labs/requirements-check.txt
-      - name: Verify new candidates and prepare bilingual edits
+      - name: Verify sources and copyedit English and Korean weekly cards
         id: prepare
         env:
           GH_TOKEN: ${{ github.token }}

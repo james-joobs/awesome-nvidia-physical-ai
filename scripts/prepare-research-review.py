@@ -223,7 +223,7 @@ def verify_repo(repo):
     return {
         "kind": "repo", "url": info["html_url"], "title": info["full_name"], "topic": topic,
         "terms": terms, "license": license_url, "revision": revision,
-        "date": head["commit"]["committer"]["date"][:10],
+        "date": head["commit"]["committer"]["date"][:10], "excerpt": info.get("description"),
     }
 
 
@@ -244,7 +244,7 @@ def verify_release(url):
     return {
         "kind": "release", "url": info["html_url"], "title": f"{repo} {info['tag_name']}",
         "prerelease": info["prerelease"], "terms": terms, "license": license_url,
-        "date": info["published_at"][:10],
+        "date": info["published_at"][:10], "excerpt": info.get("body"),
     }
 
 
@@ -258,7 +258,6 @@ def verify_hub(url):
     if info["private"] or info.get("gated") not in (False, "auto", "manual", True) or not SHA.fullmatch(info["sha"]):
         return None
     card = info.get("cardData") or {}
-    terms = HUB_LICENSES.get(card.get("license"))
     license_file = next((item["rfilename"] for item in info["siblings"]
                          if re.fullmatch(r"LICENSE(?:\.md|\.txt)?", item["rfilename"], re.I)), None)
     extension = (r"\.(parquet|tar(?:\.gz)?|zip|jsonl|hdf5|npz|mp4|arrow)$" if kind == "dataset"
@@ -266,6 +265,12 @@ def verify_hub(url):
     if not any(re.search(extension, item["rfilename"], re.I) for item in info["siblings"]):
         return None
     official = f"{HF}/{directory or ''}{name}"
+    license_id = card.get("license")
+    if isinstance(license_id, list):
+        if len(license_id) != 1:
+            raise ManualVerification("Check how the listed licenses apply to each file", official)
+        license_id = license_id[0]
+    terms = HUB_LICENSES.get(license_id) if isinstance(license_id, str) else None
     license_link = card.get("license_link", "")
     if (
         not terms and isinstance(license_link, str)
@@ -479,9 +484,15 @@ def editorial_role(record, lang):
     if not edit:
         return clean(record["topic"][lang]) if "topic" in record else ""
     content = edit[("en", "ko")[lang]]
-    return (f"{clean(content['input'].rstrip('.'))} → {clean(content['output'].rstrip('.'))}. "
-            + clean(content["look"]) + " · "
-            + link(("공식 자료" if lang else "Official source") + " · " + edit["section"], edit["source"]))
+    text = clean(content["summary"])
+    if "input" in content:
+        # Keep detailed flows, but don't repeat a one-word pair already stated in the sentence.
+        pair = [content[key].rstrip(".") for key in ("input", "output")]
+        if not all(len(value.split()) == 1 and value.lower() in text.lower() for value in pair):
+            text += " · " + " → ".join(clean(value) for value in pair)
+    if edit["source"] != record["url"]:
+        text += " · " + link(("공식 자료" if lang else "Official source") + " · " + edit["section"], edit["source"])
+    return text
 
 
 def _render(record, lang):
@@ -492,7 +503,8 @@ def _render(record, lang):
     topic = editorial_role(record, lang)
     if kind == "release":
         status = ("프리릴리스" if ko else "Pre-release") if record["prerelease"] else ("릴리스" if ko else "Release")
-        return f"- **{title}** · {status} · {record['date']} · {official} · {terms}"
+        description = f" · {topic}" if record.get("editorial") else ""
+        return f"- **{title}**{description} · {status} · {record['date']} · {official} · {terms}"
     if kind == "repo":
         details = "공개 저장소 코드" if ko else "Repository code"
         recent = link(record["date"], f"{url}/commit/{record['revision']}")
@@ -682,13 +694,16 @@ def weekly_entry(record):
     title = " ".join(record["title"].split())
     entry_id = sha256(record["url"].encode()).hexdigest()[:16]
     en, ko = record.get("topic", ("Upstream release", "공식 릴리스"))
+    metadata = {"en": "", "ko": ""}
     if kind == "release":
         en = "Pre-release" if record["prerelease"] else en
         ko = "프리릴리스" if record["prerelease"] else ko
         en, ko = (f"{text} · {record['date']}" for text in (en, ko))
+        metadata = {"en": en, "ko": ko}
     elif kind in ("model", "dataset"):
         access = ("Access agreement required", "이용 조건 동의 필요") if record["gated"] else ("Downloadable", "다운로드 가능")
         en, ko = (f"{text} · {label}" for text, label in zip((en, ko), access))
+        metadata = {"en": access[0] + ".", "ko": access[1] + "."}
     artifacts = []
     localized_en, localized_ko = {"summary": en}, {"summary": ko}
     if "license" in record:
@@ -720,11 +735,15 @@ def weekly_entry(record):
     if edit := record.get("editorial"):
         for lang, local in (("en", localized_en), ("ko", localized_ko)):
             content = edit[lang]
-            local["summary"] = content["output"]
-            local["flow"] = [content["input"], content["output"]]
-            local["detail"] = " ".join(filter(None, (content["look"], local.get("detail"))))
-        artifacts.insert(0, {"url": edit["source"], "en": "Official source · " + edit["section"],
-                             "ko": "공식 자료 · " + edit["section"]})
+            local["summary"] = content["summary"]
+            if "input" in content:
+                local["flow"] = [content["input"], content["output"]]
+            detail = " ".join(filter(None, (metadata[lang], content.get("look"), local.get("detail"))))
+            if detail:
+                local["detail"] = detail
+        if edit["source"] != (record.get("project_url") or record["url"]):
+            artifacts.insert(0, {"url": edit["source"], "en": "Official source · " + edit["section"],
+                                 "ko": "공식 자료 · " + edit["section"]})
     return {
         "id": entry_id, "kind": kind, "title": title,
         "source": record.get("project_url") or record["url"],
@@ -757,24 +776,21 @@ def save_weekly_edition(path, edition_date, records, thumbnail_dir=None):
 
 
 def prepare_editorial(records, queue, checked, port):
-    """Defer the related event when its research or model draft lacks evidence."""
+    """Only publish paired, copyedited descriptions. Defer related events together."""
     failed, blocked_ids = set(), set()
     for record in records:
-        if record["kind"] not in ("model", "research"):
+        if blocked_ids.intersection(record.get("_event_ids", [])):
             continue
-        evidence = evidence_for(record, request, Page)
-        draft = None
-        if evidence:
-            try:
-                draft = draft_entry(record, evidence, port)
-            except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError):
-                pass
-        if draft:
-            record["editorial"] = draft
-            continue
+        evidence = []
+        try:
+            evidence = evidence_for(record, request, Page)
+            if evidence:
+                record["editorial"] = draft_entry(record, evidence, port)
+                continue
+            reason = "No readable official description"
+        except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError) as error:
+            reason = f"Bilingual copy needs review ({type(error).__name__})"
         failed.add((record["kind"], record["url"]))
-        reason = ("Bilingual input/output explanation needs review" if evidence
-                  else "Official source lacks readable input/output evidence")
         record_review(queue, record, "deferred", checked, reason)
         for eid in record.get("_event_ids", []):
             queue["events"][eid]["verification_notes"] = [
@@ -809,6 +825,8 @@ def main():
         texts = {path: (catalog[lang] if index == 0 else Path(path).read_text())
                  for lang, paths in enumerate(PATHS) for index, path in enumerate(paths)}
         selected = protect_curated_updates(selected, texts, queue, state["checked"])
+        if selected and args.edition and not args.editorial_port:
+            parser.error("Weekly editions require bilingual editing")
         if args.editorial_port:
             selected = prepare_editorial(selected, queue, state["checked"], args.editorial_port)
     review_state = args.review_state or args.body.with_name("review-state.json")
@@ -856,7 +874,7 @@ def main():
                      f"{clean(evidence['discovery_source'])} · checked {evidence['checked']}")
     editorial = [item for item in selected if "editorial" in item]
     if editorial:
-        lines.extend(["", "## Research and model drafts · 연구·모델 초안", ""])
+        lines.extend(["", "## Edited weekly descriptions · 영문·한국어 윤문본", ""])
         for item in editorial:
             lines.extend([f"### {clean(item['title'])}", "",
                           f"- EN · {editorial_role(item, 0)}",

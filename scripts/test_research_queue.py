@@ -174,14 +174,22 @@ class QueueTests(unittest.TestCase):
 
 
 class ReviewTests(unittest.TestCase):
+    def test_multiple_dataset_licenses_remain_for_manual_review(self):
+        hub = {"private": False, "gated": False, "sha": "a" * 40,
+               "siblings": [{"rfilename": "train.parquet"}],
+               "cardData": {"license": ["mit", "cc-by-4.0"]}}
+        with patch.object(review, "request", return_value=hub), self.assertRaises(review.ManualVerification):
+            review.verify_hub("https://huggingface.co/datasets/nvidia/example")
+
+
     def test_editorial_draft_updates_the_two_public_surfaces(self):
         record = {"kind": "model", "title": "NVIDIA/sample-model", "topic": ("Robotics", "로봇"),
                   "url": "https://huggingface.co/nvidia/sample-model", "gated": True,
                   "terms": "NVIDIA Open Model License", "license": REPO + "/LICENSE"}
         source = record["url"] + "/blob/" + "a" * 40 + "/README.md"
         copy = {
-            "en": {"input": "An RGB frame", "output": "The next waypoint", "look": "Compare the trajectory example."},
-            "ko": {"input": "RGB 프레임 한 장", "output": "다음 경유점", "look": "궤적 예제에서 다음 좌표를 확인하세요."},
+            "en": {"summary": "The model predicts the next waypoint from an RGB frame.", "input": "An RGB frame", "output": "The next waypoint", "look": "Compare the trajectory example."},
+            "ko": {"summary": "RGB 프레임 한 장으로 다음 경유점을 예측합니다.", "input": "RGB 프레임 한 장", "output": "다음 경유점", "look": "궤적 예제에서 다음 좌표를 확인하세요."},
             "source": source, "section": "Inference",
         }
         with patch.object(review, "evidence_for", return_value=[(source, "Inference", "evidence")]), \
@@ -194,6 +202,43 @@ class ReviewTests(unittest.TestCase):
         entry = review.weekly_entry(record)
         self.assertEqual(entry["ko"]["flow"], ["RGB 프레임 한 장", "다음 경유점"])
         self.assertEqual(entry["artifacts"][0]["url"], source)
+        self.assertIn("이용 조건 동의 필요", entry["ko"]["detail"])
+        self.assertEqual(entry["en"]["summary"], copy["en"]["summary"])
+
+    def test_briefs_keep_release_and_access_metadata_in_both_locales(self):
+        for kind in ("repo", "release", "dataset"):
+            record = {"kind": kind, "url": REPO, "title": "Example", "terms": "MIT",
+                      "license": REPO + "/LICENSE", "gated": True, "prerelease": True,
+                      "revision": "b" * 40, "date": "2026-12-11",
+                      "editorial": {"source": REPO, "section": "Overview",
+                                    "en": {"summary": "The tool captures robot motion."},
+                                    "ko": {"summary": "로봇 동작을 기록합니다."}}}
+            entry = review.weekly_entry(record)
+            for index, lang in enumerate(("en", "ko")):
+                with self.subTest(kind=kind, lang=lang):
+                    text = review.render(record, index)
+                    self.assertIn(record["license"], text)
+                    self.assertIn(entry[lang]["summary"], text)
+                    self.assertNotIn("flow", entry[lang])
+                    if kind == "release":
+                        self.assertIn(record["date"], entry[lang]["detail"])
+                        self.assertIn(("Pre-release", "프리릴리스")[index], text)
+                    if kind == "dataset":
+                        self.assertIn(("Access agreement required", "이용 조건 동의 필요")[index],
+                                      entry[lang]["detail"])
+
+    def test_failed_copyedit_defers_only_affected_event(self):
+        queue = update_queue({}, [observation()], NOW)
+        seed = pending_records(queue, NOW)[0]
+        failed = {"kind": "dataset", "url": PROJECT, "_event_ids": seed["_event_ids"]}
+        passed = {"kind": "repo", "url": REPO}
+        with patch.object(review, "evidence_for", return_value=[(PROJECT, "About", "example")]), \
+                patch.object(review, "draft_entry", side_effect=[ValueError("untrusted text"), {"en": {}, "ko": {}}]):
+            self.assertEqual(review.prepare_editorial([failed, passed], queue, NOW, 8097), [passed])
+        event = queue["events"][seed["_event_ids"][0]]
+        self.assertEqual(event["status"], "deferred")
+        self.assertNotIn("untrusted text", event["reason"])
+        self.assertNotIn("editorial", failed)
 
     def test_shared_event_stays_pending_for_manual_editorial_review(self):
         queue = update_queue({}, [observation()], NOW)
