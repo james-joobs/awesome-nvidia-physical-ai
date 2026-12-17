@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/isaac-ros.md)
 
-Isaac ROS packages connect accelerated perception, localization and manipulation to ROS 2. The Perceptor reference workflow shows how individually reusable nodes form a complete robot perception stack.
+With Isaac ROS packages, you can use accelerated perception, localization and manipulation in ROS 2. The Perceptor reference workflow shows how individually reusable nodes form a complete robot perception stack.
 
 ![Isaac Perceptor data flow](https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-3.1/resources/isaac_ros_docs/repositories_and_packages/isaac_perceptor/perceptor_diagram.png)
 
@@ -32,7 +32,7 @@ Confirm topic remaps, timestamp synchronization, camera calibration and TF conne
 
 ## License and availability
 
-Package terms vary; check licenses for each repository and distribution.
+Package terms vary. Check the license for each repository and distribution.
 
 ## Official references
 

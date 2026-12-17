@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/nemo-helix.md)
 
-Control plane for agent evaluation, optimization and security testing.
+NeMo Helix coordinates agent evaluation, optimization and security testing.
 
 ## Architecture and data flow
 
@@ -13,7 +13,7 @@ flowchart LR
     N0["Agent and versioned task fixtures"] --> N1["Helix run"] --> N2["Execution and scoring plugins"] --> N3["Comparison and tuning"]
 ```
 
-Guide illustration based on the official sources below.
+This illustration summarizes the official sources listed below.
 
 ## Physical AI example
 
@@ -25,7 +25,7 @@ Version the harness, prompts, graders and fixtures. Review the supported plugin 
 
 ## License and availability
 
-Apache-2.0 repository code. Model weights, external services and dependencies can have separate terms.
+The repository uses Apache-2.0 for its code. Model weights, external services and dependencies may have different terms.
 
 ## Official sources
 

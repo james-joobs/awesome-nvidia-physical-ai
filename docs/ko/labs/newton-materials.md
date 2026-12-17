@@ -4,7 +4,7 @@
 
 ### 잘 휘어지는 물체는 어떻게 표현할까요?
 
-단단한 상자는 위치와 회전으로 움직임을 나타낼 수 있습니다. 천은 서로 연결된 많은 점이 각자 움직여야 합니다. Newton은 힘을 받아 변하는 점의 위치를 계산하고, 천이 늘어나거나 구부러지는 정도와 바닥 접촉 등을 반영합니다. XPBD와 VBD는 이를 푸는 방식이 다릅니다. 공식 예제의 재료 설정과 세부 계산 횟수도 달라서, 여기서는 움직임을 비교하고 솔버의 성능 순위를 매기지는 않습니다. [공식 천 예제](https://github.com/newton-physics/newton/blob/main/newton/examples/cloth/example_cloth_hanging.py) · [케이블 예제](https://github.com/newton-physics/newton/blob/main/newton/examples/cable/example_cable_twist.py)
+단단한 상자는 위치와 회전만 알면 움직임을 나타낼 수 있습니다. 천은 휘고 늘어나기 때문에 서로 연결된 점들이 각각 어떻게 움직이는지 알아야 합니다. Newton은 힘을 받아 변하는 점의 위치를 계산하고, 천이 늘어나거나 구부러지는 정도와 바닥 접촉 등을 반영합니다. XPBD와 VBD는 이를 푸는 방식이 다릅니다. 공식 예제마다 재료 설정과 세부 계산 횟수도 다릅니다. 이 결과로 솔버의 성능 순위를 매기기는 어려우니 천이 움직이는 모양을 비교해 보세요. [공식 천 예제](https://github.com/newton-physics/newton/blob/main/newton/examples/cloth/example_cloth_hanging.py) · [케이블 예제](https://github.com/newton-physics/newton/blob/main/newton/examples/cable/example_cable_twist.py)
 
 ![메시와 물성, 고정점으로 힘을 계산하고 점의 새 위치를 구한 뒤 USD에 저장하는 흐름](../../../assets/lessons/newton-materials/pipeline.ko.svg)
 
@@ -46,10 +46,10 @@ python labs/physics/capture_gui.py ./runs/newton-materials-001 ./runs/newton-gui
   /path/to/ffmpeg --plan ./runs/newton-materials-001/takes.json --viz kit
 ```
 
-녹화에 사용한 GUI는 Isaac Lab으로 실행한 Isaac Sim `6.1.0.0`입니다. [GUI 사용 준비](../onboarding/isaac-sim-tools.md) · [실습 CLI 안내](../../../labs/cli/README.ko.md)
+녹화할 때는 Isaac Lab에서 Isaac Sim `6.1.0.0`의 GUI를 열었습니다. [GUI 사용 준비](../onboarding/isaac-sim-tools.md) · [실습 CLI 안내](../../../labs/cli/README.ko.md)
 
 ## 결과 확인하기
 
-천이 늘어나고 접히며 바닥에 놓이는 모습과 케이블 강성에 따른 변화를 비교하세요. `verify`는 움직이는 점과 저장 파일을 검사하고, `capture.json`은 GUI 촬영 정보를 담습니다.
+천이 늘어나고 접히면서 바닥에 내려앉는 모습을 살펴보세요. 케이블은 강성에 따라 움직임이 어떻게 달라지는지 비교하세요. `verify`는 움직이는 점과 저장 파일을 검사하고, `capture.json`은 GUI 촬영 정보를 담습니다.
 
 [실행 상세](../../../labs/newton-materials/recorded.json) · [접촉·마찰·반발 실험](physics.md) · [Newton 동작 원리](../newton.md)

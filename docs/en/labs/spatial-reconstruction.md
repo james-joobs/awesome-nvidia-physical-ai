@@ -4,7 +4,7 @@
 
 ## How do camera images become a space you can explore?
 
-Explore a CARLA fountain plaza reconstructed with **fVDB Gaussian Splatting**. Orbit, pan and move closer in the 3D viewer, or watch the saved video.
+We reconstructed a plaza in CARLA with **fVDB Gaussian Splatting**. Circle the fountain, pan across the plaza or move closer in the 3D viewer. You can also watch the recording.
 
 ![Input and output flow](../../../assets/lessons/spatial-worlds/reconstruction.en.svg)
 
@@ -89,6 +89,6 @@ This helper assumes those inputs are our 90° CARLA cameras. Change the focal le
 python3 labs/spatial-reconstruction/check.py
 ```
 
-The checker validates saved cameras, model parameters and videos. Compare the reference and reconstruction, especially reflections, distant buildings and surfaces outside the capture range. [Run details](../../../labs/spatial-reconstruction/recorded.json).
+The checker validates saved cameras, model parameters and videos. Compare reflections and distant buildings in the reference and reconstructed views. Move beyond the capture area to see how surfaces look from an unobserved angle. [Run details](../../../labs/spatial-reconstruction/recorded.json).
 
 The repository includes camera metadata, code, metrics, compressed recordings and the browser preview. [Media provenance and license scope](../../../site/public/showcase/SPATIAL-CREDITS.md) · [Generate an indoor scene](scene-generation.md) · [fVDB theory](../fvdb-reality-capture.md).

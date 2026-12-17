@@ -4,13 +4,13 @@
 
 ## How does a prompt become a place you can look around?
 
-WorldGen first generates the **appearance of a 360° scene**, then estimates how far its surfaces are from the camera. Those two arrays become a persistent Gaussian scene and a colored mesh. A renderer can then move the camera through this saved geometry. In this lab, you will create a robotics laboratory from text, then expand an image into a surrounding room. An additional forest run shows what changes outdoors.
+WorldGen generates a **360° panorama** and estimates the distance from the camera to each surface. It converts the two arrays into a Gaussian scene and a colored mesh. You can move the camera through that saved geometry to see the room from new angles. Try creating a robotics lab from text and extending a single image into a living room. Compare both interiors with the forest trail to see how the method works outdoors.
 
 ![WorldGen input, panorama, distance and 3D rendering pipeline](../../../assets/lessons/worldgen/flow.en.svg)
 
 ### 1. Generate appearance, then estimate geometry
 
-For text input, FLUX.1-dev and WorldGen's panorama LoRA generate an **RGB array of shape `[800, 1600, 3]`**. The horizontal axis covers 360° and the vertical axis covers 180°. A panorama is still an image; it has no explicit 3D surface positions yet.
+For text input, FLUX.1-dev and WorldGen's panorama LoRA generate an **RGB array of shape `[800, 1600, 3]`**. The horizontal axis covers 360° and the vertical axis covers 180°. At this point you know the color in each direction, but you still need depth to locate each surface in 3D.
 
 DA-2 reads that panorama and predicts a **distance array `[800, 1600]`**. Each value describes distance along the pixel's viewing ray, unlike camera-plane Z depth in the Replicator lab. WorldGen scales this estimate so its maximum is **20**. This is an arbitrary normalization of inferred geometry, **not a measurement in meters**.
 

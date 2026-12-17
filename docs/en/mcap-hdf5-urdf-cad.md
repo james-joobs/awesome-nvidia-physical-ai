@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/mcap-hdf5-urdf-cad.md)
 
-These formats and representations carry different Physical AI artifacts. MCAP stores time-stamped messages, HDF5 stores structured numerical data, URDF describes a robot, and CAD describes engineered geometry.
+A robot simulation uses several file formats, each for a different kind of data. MCAP stores time-stamped messages, HDF5 stores structured numerical data, URDF describes a robot, and CAD describes engineered geometry.
 
 ## How it works
 

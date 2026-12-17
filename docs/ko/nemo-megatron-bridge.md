@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/nemo-megatron-bridge.md)
 
-NeMo Megatron Bridge는 Hugging Face와 Megatron Core 사이에서 체크포인트를 변환합니다. Megatron Core에서 분산 학습을 시작하는 데 필요한 모델별 설정도 제공합니다.
+NeMo Megatron Bridge는 Hugging Face와 Megatron Core의 체크포인트를 양방향으로 변환합니다. Megatron Core에서 분산 학습을 시작하는 데 필요한 모델별 설정도 제공합니다.
 
 ![Megatron Bridge 프로젝트 개요](https://raw.githubusercontent.com/NVIDIA-NeMo/Megatron-Bridge/main/Repo-Mbridge.png)
 
@@ -22,7 +22,7 @@ Bridge는 지원 Hugging Face 모델의 가중치와 구성을 Megatron Core 표
 
 ## 공개 범위와 라이선스
 
-저장소 코드는 Apache-2.0입니다. 모델 가중치, 외부 서비스와 의존성에는 별도 조건이 적용될 수 있습니다.
+저장소 코드에는 Apache-2.0이 적용됩니다. 모델 가중치와 외부 서비스, 의존성은 이용 조건이 다를 수 있습니다.
 
 ## 공식 자료
 

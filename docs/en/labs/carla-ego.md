@@ -4,13 +4,13 @@
 
 ## What is moving, and what does the camera measure?
 
-Explore city streets, a rainy junction, a sunset suburb and a foggy highway through **CARLA RGB cameras**. The four-view recording makes the different scenes easy to compare.
+Compare four **CARLA RGB camera** views side by side. Drive through city streets, a rainy junction, a suburb at sunset and a foggy highway.
 
 ![Input and output flow](../../../assets/lessons/spatial-worlds/ego.en.svg)
 
 ### The driver and the camera have different jobs
 
-CARLA **Traffic Manager** controls the vehicle using the simulated road network and traffic states. The RGB camera records the view from the car; it is not the controller’s input. [Traffic Manager documentation](https://carla.readthedocs.io/en/0.9.16/adv_traffic_manager/)
+CARLA **Traffic Manager** controls the vehicle using the simulated road network and traffic states. The RGB camera records the view from the car. Traffic Manager drives without using those images. [Traffic Manager documentation](https://carla.readthedocs.io/en/0.9.16/adv_traffic_manager/)
 
 One simulation tick advances time by `0.05 s`. Two attached cameras capture that same tick: ego at `(0.3, 0, 1.45) m` relative to the vehicle, and chase at `(-6, 0, 3) m`. The original RGB sensor buffer has shape `[540, 960, 4]`, with `uint8` BGRA channels. `capture.py` removes alpha and reverses BGR to RGB before writing video. A frame ID pairs an image with the vehicle's measured position and speed.
 
@@ -80,6 +80,6 @@ The packaging step adds platform/map labels, reduces video size, and makes the f
 
 Watch the videos or run `check.py` without a GPU to validate the saved frames and vehicle positions. [Run details](../../../labs/carla-ego/recorded.json).
 
-Use [CARLA → fVDB reconstruction](spatial-reconstruction.md) to turn known camera views into an actual 3DGS scene. Use [Alpamayo inference](world-driving.md) to inspect a learned model's outputs, then the [AlpaSim guide](../workflows/alpasim-closed-loop.md) for policy evaluation with the required scene access. These are separate execution paths.
+To build a 3DGS scene, follow [CARLA → fVDB reconstruction](spatial-reconstruction.md) using the known camera views. To inspect a learned model’s predictions, try [Alpamayo inference](world-driving.md). Follow the [AlpaSim guide](../workflows/alpasim-closed-loop.md) for policy evaluation with the required scene access. Run each experiment separately.
 
 **Credits:** [CARLA](https://github.com/carla-simulator/carla/tree/0.9.16) · [Asset and media terms](../../../site/public/showcase/SPATIAL-CREDITS.md).

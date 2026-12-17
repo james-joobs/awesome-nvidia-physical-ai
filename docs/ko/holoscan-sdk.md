@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/holoscan-sdk.md)
 
-Holoscan SDK는 센서 수집과 가속 처리, 시각화를 연결해 지연을 제어하는 스트리밍 애플리케이션을 구성합니다.
+Holoscan SDK로 센서 데이터를 수집하고 가속 처리한 뒤 시각화하는 스트리밍 앱을 만들 수 있습니다. 이 과정에서 각 단계의 지연을 제어할 수 있습니다.
 
 ![Holoscan 4.0 애플리케이션과 프래그먼트](https://docscontent.nvidia.com/dims4/default/911ae77/2147483647/strip/true/crop/1834x714+0+0/resize/1440x561!/quality/90/?url=https%3A%2F%2Fk3-prod-nvidia-docs.s3.us-west-2.amazonaws.com%2Fbrightspot%2Fsphinx%2F0000019d-4b57-dcf2-ab9d-6b5fc9eb0000%2Fholoscan%2Farchive%2F4.0.0%2F_images%2Fcore_concepts_application.png)
 
@@ -31,7 +31,7 @@ flowchart LR
 
 ## 공개 범위와 라이선스
 
-Apache-2.0; 외부 구성 요소 별도. 모델, 데이터, 의존성 및 배포 서비스에는 별도 조건이 적용될 수 있으므로 사용 전 각 출처를 확인합니다.
+Holoscan SDK 코드에는 Apache-2.0이 적용됩니다. 함께 쓰는 모델과 데이터, 외부 라이브러리, 호스팅 서비스의 이용 조건은 각 제공처에서 확인하세요.
 
 ## 공식 자료
 

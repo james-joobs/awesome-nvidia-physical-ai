@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/fvdb-reality-capture.md)
 
-Reconstruct a 3D Gaussian scene from photos and camera poses, render a new viewpoint, and choose an export for the next step.
+Use fVDB Reality Capture to reconstruct a 3D Gaussian scene from photos and camera poses. Render a new view, then choose the export format your next tool needs.
 
 ## How do captured photos produce a new viewpoint?
 

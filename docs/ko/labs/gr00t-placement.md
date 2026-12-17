@@ -4,7 +4,7 @@
 
 ### 카메라 영상이 어떻게 로봇 동작으로 바뀔까요?
 
-Isaac Sim이 가상 카메라 영상과 로봇 상태를 만들고, Arena가 GR00T N1.6-DROID가 받는 형식으로 관측값을 묶습니다. 여기에 “큐브를 집어 그릇에 놓아라”라는 작업 지시를 더합니다. 아래 표에서 큐브를 본 카메라 영상이 어떤 입력을 거쳐 그리퍼 명령이 되는지 따라가 보세요.
+Isaac Sim이 가상 카메라 영상과 로봇 상태를 생성합니다. Arena는 이 관측값을 GR00T N1.6-DROID의 입력 형식에 맞춰 묶습니다. 여기에 “큐브를 집어 그릇에 놓아라”라는 작업 지시를 더합니다. 큐브가 찍힌 영상이 어떻게 그리퍼 명령으로 바뀌는지 표에서 따라가 보세요.
 
 | 전달하는 데이터 | 하는 일 | 다음 단계에서 쓰는 곳 |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Isaac Sim이 가상 카메라 영상과 로봇 상태를 만들고, Arena가 GR0
 
 ### GR00T 내부에서는 어떤 계산을 할까요?
 
-이 실습의 DROID 체크포인트는 GR00T N1.6-3B를 DROID 데이터로 미세 조정한 모델입니다. 먼저 시각·언어 모델이 카메라 영상과 지시문을 숫자 표현으로 바꿉니다. 행동을 생성하는 부분은 그 표현과 로봇 상태를 조건으로 받아, 처음에 샘플링한 노이즈를 여러 번 갱신해 연속적인 동작 시퀀스를 만듭니다. 이런 방식으로 입력과 맞는 행동을 생성하도록 학습하는 기법이 **플로 매칭(flow matching)**입니다. 모델 내부의 갱신은 한 번의 행동 예측을 만드는 과정이고, 아래 로그의 스텝은 시뮬레이터가 실제로 동작을 적용한 제어 시점입니다. [NVIDIA N1.6 모델 구조](https://huggingface.co/nvidia/GR00T-N1.6-3B#model-architecture) · [DROID 체크포인트](https://huggingface.co/nvidia/GR00T-N1.6-DROID)
+이 실습의 DROID 체크포인트는 GR00T N1.6-3B를 DROID 데이터로 미세 조정한 모델입니다. 먼저 시각·언어 모델이 카메라 영상과 지시문을 숫자 표현으로 바꿉니다. 행동을 생성하는 부분은 그 표현과 로봇 상태를 조건으로 받아, 처음에 샘플링한 노이즈를 여러 번 갱신해 연속적인 동작 시퀀스를 만듭니다. 이런 방식으로 입력과 맞는 행동을 생성하도록 학습하는 기법이 **플로 매칭(flow matching)**입니다. 모델이 내부에서 여러 번 값을 갱신해야 행동 예측 하나가 나옵니다. 아래 로그의 스텝은 시뮬레이터가 실제로 동작을 적용할 때마다 올라갑니다. [NVIDIA N1.6 모델 구조](https://huggingface.co/nvidia/GR00T-N1.6-3B#model-architecture) · [DROID 체크포인트](https://huggingface.co/nvidia/GR00T-N1.6-DROID)
 
 정책이 여러 시점의 동작을 한꺼번에 제안해도, 실행기는 설정된 구간만 적용한 뒤 새 관측을 받아 다시 추론합니다. 팔이 움직이면 카메라에 보이는 장면과 관절 상태가 달라지므로, 화면에 나온 행동을 그대로 재생하는 것과 달리 이후 동작을 다시 정할 수 있습니다. 관절 순서와 정규화는 체크포인트의 설정 및 어댑터가 맞춰야 합니다. [Arena의 GR00T 실행 구조](https://isaac-sim.github.io/IsaacLab-Arena/release/0.3.1/pages/quickstart/running_a_real_policy/gr00t.html) · [GR00T 입력·출력 설정](https://github.com/NVIDIA/Isaac-GR00T/blob/main/getting_started/data_config.md)
 
@@ -89,9 +89,9 @@ python labs/gr00t-placement/check_result.py \
 
 ## 테스트 결과
 
-큐브를 **드는 것**과 **그릇에 놓는 것**을 구분해 보세요. 앞선 70초 예제는 그릇에 놓았지만, 이후 두 시도에서는 집어 든 뒤 그릇을 놓쳤습니다. [이후 시도 영상, 2배속](https://james-joobs.github.io/awesome-nvidia-physical-ai/showcase/gr00t-transfer-check.mp4).
+큐브를 **드는 것**과 **그릇에 놓는 것**을 구분해 보세요. 앞선 70초 예제에서 로봇은 큐브를 그릇에 넣었습니다. 이후 두 번의 시도에서는 큐브를 집어 들었지만 그릇에 넣지 못했습니다. [이후 시도 영상, 2배속](https://james-joobs.github.io/awesome-nvidia-physical-ai/showcase/gr00t-transfer-check.mp4).
 
-집어 드는 순간에 멈추지 말고 마지막 위치와 `object_on_destination` 판정까지 확인하세요. GPU 없이 동봉한 기록을 검사할 수 있습니다.
+영상을 끝까지 보고 큐브의 마지막 위치가 `object_on_destination` 판정과 일치하는지 확인하세요. GPU 없이 동봉한 기록을 검사할 수 있습니다.
 
 ```sh
 python3 labs/gr00t-placement/check_result.py labs/gr00t-placement/recorded-24s.jsonl

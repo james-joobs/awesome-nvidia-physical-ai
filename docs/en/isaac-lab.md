@@ -7,13 +7,13 @@
   <sub><a href="https://github.com/isaac-sim/IsaacLab">Official Isaac Lab repository banner</a></sub>
 </p>
 
-Isaac Lab organizes batched simulation into robot learning environments. It provides task interfaces for observations, actions, rewards and resets, and delegates stepping, articulation state and sensors to the selected backend.
+Isaac Lab lets robots practice the same task in many simulated environments at once. It provides task interfaces for observations, actions, rewards and resets, and delegates stepping, articulation state and sensors to the selected backend.
 
 ## How does one policy learn from 512 simulated robots?
 
 ### Connect the environment and policy one step at a time
 
-The task defines what counts as an **observation** and how to apply an **action**. The policy outputs a joint action and physics advances the state. The environment returns a new observation, a reward, and termination information. The training algorithm updates the policy using sequences collected across many environments.
+The task defines what counts as an **observation** and how to apply an **action**. The policy sends a command to the joints, and the physics engine calculates the next state. The environment returns a new observation, a reward, and termination information. The training algorithm updates the policy using sequences collected across many environments.
 
 ### Read the first array dimension
 
@@ -34,7 +34,7 @@ The release targets Python 3.12, PyTorch 2.11 with CUDA 13.0, Newton 1.6.1, and 
 | `DirectRLEnv` | Task code supplies explicit routines for applying actions, forming observations and rewards, and resetting environments. This gives the task tighter control of its execution loop. |
 | Policy runner | The learning stack consumes the batched environment interface and writes policy checkpoints. The simulator substep and policy step can run at different rates. |
 
-Guide diagram based on the official references below.
+This diagram summarizes the official references listed below.
 
 ```mermaid
 flowchart LR

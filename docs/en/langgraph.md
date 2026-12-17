@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/langgraph.md)
 
-LangGraph runs stateful workflows whose next step can depend on the result of a prior node. A Physical AI application can use it to orchestrate offline video or dataset tools.
+LangGraph keeps track of workflow state so each node can choose what happens next based on earlier results. A Physical AI application can use it to orchestrate offline video or dataset tools.
 
 ## How it works
 
@@ -19,7 +19,7 @@ flowchart LR
     P -.-> C
 ```
 
-*Guide diagram based on the official references below.*
+*This diagram summarizes the official references listed below.*
 
 ## A practical workflow
 

@@ -4,15 +4,15 @@
 
 ## Why a live sensor also needs an up-to-date map
 
-The previous controller could add new range hits to its obstacle map, but **never removed them**. A moving barrier can leave a wall of old observations behind it. Even after the physical route opens, A* may still see an impassable wall.
+Watch the barrier move aside. The previous controller added each sensor hit to its obstacle map and **never removed it**. Even when the passage opens, A* may still treat those old readings as a solid wall.
 
-This lab keeps the actual Isaac Sim 6.2 Physics Raycast Sensor and wheel-driven AMR. It updates map cells from fresh observations, stops when necessary, and replans when a passage changes. The robot receives no obstacle position or motion schedule.
+The wheeled robot uses the same simulated Physics Raycast Sensor in Isaac Sim 6.2 as in the previous lab. Now the controller updates the map with every scan. The robot can stop, wait and plan a new route as a passage changes. It gets no advance information about where or when obstacles will move.
 
 ![Fresh scan, updated map, stop decisions and wheel control](../../../assets/lessons/worldgen-dynamic-navigation/flow.en.svg)
 
 ### 1. Distinguish a current hit from an old memory
 
-The input is still **180 horizontal ranges**, measured to 2.5 m, read at 10 Hz. A stored cell now has a location and a time:
+The sensor measures distances up to 2.5 m along **180 horizontal rays**. At 10 Hz, the controller reads those distances and records where and when it last detected each obstacle point.
 
 ```text
 ranges:       float[180]       current distances in metres
@@ -142,7 +142,7 @@ Watch the robot brake when the gate closes, wait, then resume after fresh scans 
 
 ![Rerouting around a moving box](../../../assets/lessons/worldgen-dynamic-navigation/cart.en.svg)
 
-When the box enters the first detour, the controller chooses another route. The sensor-gap case shows the robot stopping until measurements return. [Observation example](../../../labs/worldgen-dynamic-navigation/evidence/clearing-example.json) · [Initial USD scenes](https://james-joobs.github.io/awesome-nvidia-physical-ai/showcase/worldgen-dynamic-navigation-scenes.zip).
+When the box enters the first detour, the controller chooses another route. When sensor data cuts out, the robot stops and waits for fresh readings. [Observation example](../../../labs/worldgen-dynamic-navigation/evidence/clearing-example.json) · [Initial USD scenes](https://james-joobs.github.io/awesome-nvidia-physical-ai/showcase/worldgen-dynamic-navigation-scenes.zip).
 
 ```bash
 python3 labs/worldgen-dynamic-navigation/test_navigation.py

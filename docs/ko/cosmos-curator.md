@@ -2,7 +2,7 @@
 
 [전체 목록](../../README.ko.md) · [English](../en/cosmos-curator.md)
 
-Cosmos Curator는 원본 영상에서 필요한 클립을 고르고 주석을 달아 데이터셋을 만듭니다. 큐레이션 레시피에 처리 단계를 지정하면 Cosmos-Xenna가 Ray 워커로 실행합니다.
+Cosmos Curator는 원본 영상에서 필요한 클립을 골라 주석을 달고 데이터셋으로 묶습니다. 큐레이션 레시피에 처리 단계를 지정하면 Cosmos-Xenna가 Ray 워커로 실행합니다.
 
 ## 긴 영상이 검색·학습에 쓸 클립이 되기까지
 

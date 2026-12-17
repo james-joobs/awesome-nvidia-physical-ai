@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/isaac-lab-arena.md)
 
-Isaac Lab-Arena는 재사용 가능한 요소를 조합해 로봇 정책 평가 환경을 만듭니다. 작업을 고정한 상태에서 장면, 로봇 기종 또는 정책을 바꿔 실패가 어느 조건과 관련 있는지 추적할 수 있습니다.
+Isaac Lab-Arena에서는 여러 작업에 공통으로 쓰는 요소를 조합해 로봇 정책을 평가할 환경을 만듭니다. 작업을 고정한 상태에서 장면, 로봇 기종 또는 정책을 바꿔 실패가 어느 조건과 관련 있는지 추적할 수 있습니다.
 
 NVIDIA는 CoRL 2026에서 **0.4 개발자 프리뷰**를 발표했습니다. Arena의 재사용 가능한 평가 구성 요소와 병렬 실행을 기반으로 합니다. [NVIDIA 공식 발표](https://blogs.nvidia.com/blog/robotics-simulation-advancements-corl/)
 
@@ -25,7 +25,7 @@ Arena에서는 장면·로봇·작업 지시와 성공 조건을 조합합니다
 | 작업 (Task) | 물체를 지정 영역으로 옮기는 등 달성할 결과를 정의합니다. 정책을 비교할 때는 성공 조건을 고정합니다. |
 | `ArenaEnvBuilder`와 정책 평가 | 세 입력을 Isaac Lab ManagerBasedRLEnv로 컴파일해 등록합니다. 정책 어댑터와 평가 러너가 이 환경에서 행동을 입력하고 결과를 기록합니다. |
 
-아래 공식 자료를 바탕으로 이 가이드에서 재구성한 그림입니다.
+아래 공식 자료를 참고해 그린 개념도입니다.
 
 ```mermaid
 flowchart LR

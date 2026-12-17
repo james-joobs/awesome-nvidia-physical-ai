@@ -2,7 +2,7 @@
 
 **English** · [한국어](../../ko/workflows/isaac-sim-first-cube.md) · [Isaac Sim guide](../isaac-sim.md)
 
-Drop the same cube twice to find out **what makes it move and what lets it touch the floor**. Start with the prepared scene, then build the same setup yourself.
+Drop the cube in the prepared scene, then rebuild the setup and drop it again. **Which settings make the cube fall, and which ones make it collide with the floor?**
 
 ## Why does the same cube pass through the floor in one run?
 
@@ -44,6 +44,6 @@ The two variants use the same starting height, floor, camera, and gravity. Only 
 
 ## Compare the two runs
 
-The cube should pass through the floor with **WithoutCollider** and come to rest on it with **WithCollider**. On the RTX 5090 test in Isaac Sim 6.2.0, the enabled cube’s center settled at 0.50 m above the floor after 2.5 simulated seconds.
+The cube should pass through the floor with **WithoutCollider** and come to rest on it with **WithCollider**. We tested the cube with its collider enabled on an RTX 5090 in Isaac Sim 6.2.0. Its center settled 0.50 m above the floor after 2.5 simulated seconds.
 
 Next, replace the plane with a measured workbench asset. [Workbench CAD to Isaac Sim](workbench-cad-to-isaac-sim.md)

@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/rtx-dgx-spark.md)
 
-RTX는 렌더링과 가속 계산에 사용하는 GPU 제품군입니다. DGX Spark는 GB10 Grace Blackwell과 통합 메모리를 탑재한 독립형 시스템입니다. 피지컬 AI 개발에서 각 장비가 맡을 역할은 다릅니다.
+RTX는 렌더링과 연산 가속에 쓰는 GPU 제품군입니다. DGX Spark는 GB10 Grace Blackwell과 통합 메모리를 탑재한 독립형 시스템입니다. 피지컬 AI 개발에서 각 장비가 맡을 역할은 다릅니다.
 
 ![DGX Spark GB10 패키지](https://www.nvidia.com/content/nvidiaGDC/us/en_US/products/workstations/dgx-spark/_jcr_content/root/responsivegrid/nv_container_5347712/nv_image.coreimg.png/1792558737455/nvidia-gb10-grace-blackwell-superchip-2x.png)
 
@@ -22,7 +22,7 @@ RTX 워크스테이션에서는 호환 시뮬레이터와 렌더링 워크로드
 
 ## 공개 범위와 라이선스
 
-하드웨어·제품; 오픈소스 프로젝트 아님. 사용 전 해당 버전과 모델·데이터·바이너리·의존성의 조건을 각각 확인합니다.
+하드웨어 제품으로 오픈소스 프로젝트에 해당하지 않습니다. 사용할 버전을 확인한 뒤 모델, 데이터, 바이너리, 의존성의 이용 조건을 각각 살펴보세요.
 
 ## 공식 자료
 

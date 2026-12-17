@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/isaac-rlpt.md)
 
-Isaac Lab documents an experimental reinforcement learning post-training integration for pretrained vision-language-action models. RLinf runs the policy, simulation and update workers while Isaac Lab supplies task observations, actions, rewards and resets.
+Isaac Lab has an experimental integration for post-training a pretrained vision-language-action model with reinforcement learning. RLinf runs the policy, simulation and update workers while Isaac Lab supplies task observations, actions, rewards and resets.
 
 ## Architecture
 
@@ -12,7 +12,7 @@ Isaac Lab documents an experimental reinforcement learning post-training integra
 | Rollout worker | Runs the VLA model and collects multi-step experience by exchanging observations and actions with the environment. |
 | Actor worker | Updates the policy using an RL objective such as PPO in the documented example. The base model and RL checkpoint remain separate inputs for evaluation. |
 
-Guide diagram based on the official references below.
+This diagram summarizes the official references listed below.
 
 ```mermaid
 flowchart LR

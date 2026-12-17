@@ -7,7 +7,7 @@
   <sub><a href="https://github.com/NVIDIA-NeMo/Switchyard/blob/88fe33e323d48bedc82b4c55920b6764548411fd/assets/logo.png">Official NeMo Switchyard logo banner</a></sub>
 </p>
 
-Model routing for LLM agents and applications.
+NeMo Switchyard routes requests from agents and applications to the appropriate language model.
 
 ![Switchyard components](https://raw.githubusercontent.com/NVIDIA-NeMo/Switchyard/main/docs/assets/switchyard-components.png)
 
@@ -15,7 +15,7 @@ The official diagram separates the host or gateway from model selection and upst
 
 ## Architecture and data flow
 
-Switchyard separates model choice from the application’s task logic. A host gives the routing library a request, a pool of available models and a strategy. Task routing can ask a model to classify the request, and stage routing can take recent tool activity into account. The host handles requested upstream calls and consumes the routing outcome. Gateway integrations can translate OpenAI and Anthropic request, response and streaming formats.
+With Switchyard, you can change how you select a model without changing the task logic in your application. A host gives the routing library a request, a pool of available models and a strategy. Task routing can ask a model to classify the request, and stage routing can take recent tool activity into account. The host handles requested upstream calls and consumes the routing outcome. Gateway integrations can translate OpenAI and Anthropic request, response and streaming formats.
 
 ### Where does a request go after video analysis?
 
@@ -31,7 +31,7 @@ Measure cost and latency per successfully completed report. Verify tool calls, s
 
 ## License and availability
 
-Apache-2.0 repository code. Model weights, external services and dependencies can have separate terms.
+The repository uses Apache-2.0 for its code. Model weights, external services and dependencies may have different terms.
 
 ## Official sources
 

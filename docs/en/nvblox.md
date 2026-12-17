@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/nvblox.md)
 
-Nvblox is a GPU mapping library. The core C++ library operates on geometry and poses, and the Isaac ROS package adds topics, TF and navigation integration.
+Nvblox builds maps on the GPU. The core C++ library operates on geometry and poses, and the Isaac ROS package adds topics, TF and navigation integration.
 
 ![Nvblox mapping system diagram](https://media.githubusercontent.com/media/nvidia-isaac/nvblox/public/docs/images/system_diagram.png)
 
@@ -26,7 +26,7 @@ Check depth scale and pose direction with a single frame. Monitor stale voxels, 
 
 ## License and availability
 
-Source is public; scope of mixed repository licenses unverified. Verify the exact version and the terms of any models, datasets, binaries and dependencies before use.
+The source is public. The repository lists multiple licenses, and their individual scopes remain unverified. Verify the exact version and the terms of any models, datasets, binaries and dependencies before use.
 
 ## Official references
 

@@ -2,7 +2,7 @@
 
 [← Back to catalog](../../README.md) · [한국어](../ko/isaac-ros-deploy.md)
 
-Isaac ROS Deploy executes learned policies as ROS 2 nodes or inside a ros2_control loop. It consumes a LEAPP bundle and maps the policy interface to the observation and command channels of a simulated or physical robot.
+Isaac ROS Deploy runs a trained policy as a ROS 2 node or inside a ros2_control loop. It consumes a LEAPP bundle and maps the policy interface to the observation and command channels of a simulated or physical robot.
 
 ## Architecture and data flow
 

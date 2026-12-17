@@ -6,7 +6,7 @@
   <img src="../../assets/microduck/wordmark.svg" alt="Microduck" width="240">
 </p>
 
-Microduck is a small biped built by Pollen Robotics, Hugging Face’s robotics team. NVIDIA’s Isaac Lab 3.0 walkthrough uses it to show how a walking policy goes from GPU-parallel simulation to ONNX evaluation and then to the robot’s onboard controller. [Pollen Robotics press kit and wordmark](https://pollen-robotics.com/microduck/press-kit/) · [NVIDIA walkthrough on Hugging Face](https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real)
+Pollen Robotics, the robotics team at Hugging Face, built Microduck, a small bipedal robot. NVIDIA’s Isaac Lab 3.0 walkthrough uses it to show how a walking policy goes from GPU-parallel simulation to ONNX evaluation and then to the robot’s onboard controller. [Pollen Robotics press kit and wordmark](https://pollen-robotics.com/microduck/press-kit/) · [NVIDIA walkthrough on Hugging Face](https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real)
 
 [Try it in your browser](https://huggingface.co/spaces/pollen-robotics/microduck-simulator) · [Evaluate a policy in Arena](https://huggingface.co/spaces/pollen-robotics/microduck-arena) · [Explore ONNX policies](https://huggingface.co/pollen-robotics/microduck-policies)
 
@@ -20,7 +20,7 @@ Microduck is a small biped built by Pollen Robotics, Hugging Face’s robotics t
 
 | Stage | What each tool does |
 |---|---|
-| Set up the task | The Isaac Lab Microduck contribution defines the robot, observations, joint targets, rewards, and resets. The flat task is a starting point. The rough task adds uneven ground, slopes, and stairs. [Task source](https://github.com/isaac-sim/IsaacLab/tree/main/source/isaaclab_tasks/isaaclab_tasks/contrib/microduck) |
+| Set up the task | The Isaac Lab Microduck contribution defines the robot, observations, joint targets, rewards, and resets. Start on flat ground. The rough terrain task adds uneven ground, slopes, and stairs. [Task source](https://github.com/isaac-sim/IsaacLab/tree/main/source/isaaclab_tasks/isaaclab_tasks/contrib/microduck) |
 | Train in simulation | Isaac Lab runs parallel environments with Newton and the MJWarp solver. The backlash preset uses Better Actuator Models (BAM) to reproduce servo behavior, including gear play. Variation in friction, mass, and command latency exposes the policy to conditions it may encounter on the robot. [NVIDIA walkthrough](https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real) |
 | Replay and export | Train with RSL-RL, then replay a checkpoint in the Newton visualizer. Isaac Lab’s playback exports `policy.onnx`. The example maps 61 observations to 14 joint-position targets. Match the order, normalization, and action scaling when moving the policy between runtimes. [NVIDIA export instructions](https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real#4-evaluate-the-microduck-walking-policy-and-export-it-to-onnx) |
 | Evaluate and deploy | Submit a compatible ONNX file to Microduck Arena for server-side scoring on a common course. On configured hardware, the Rust runtime loads the ONNX policy and drives the servos. [Arena submission guide](https://github.com/pollen-robotics/microduck-arena/blob/main/docs/guides/train-a-policy.md) · [Onboard policy commands](https://github.com/pollen-robotics/microduck/blob/main/docs/robot/cheatsheet.md) |

@@ -2,7 +2,7 @@
 
 [← Back to catalog](../../README.md) · [한국어](../ko/dexmimicgen.md)
 
-DexMimicGen extends demonstration generation to bimanual dexterous tasks. It preserves relationships between two end effectors where the arms need to work together, and orders subtasks when one arm must complete an action before the other starts.
+DexMimicGen generates demonstrations for tasks that require dexterity in both hands. It preserves relationships between two end effectors where the arms need to work together, and orders subtasks when one arm must complete an action before the other starts.
 
 ## Architecture and data flow
 

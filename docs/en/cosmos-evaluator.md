@@ -2,7 +2,7 @@
 
 [Catalog](../../README.md) · [한국어](../ko/cosmos-evaluator.md)
 
-Cosmos Evaluator applies separate checks to synthetic video. A pipeline can call one checker directly or submit several through the orchestration service.
+Cosmos Evaluator checks individual properties of synthetic videos. A pipeline can call one checker directly or submit several through the orchestration service.
 
 ## Read the official service architecture
 

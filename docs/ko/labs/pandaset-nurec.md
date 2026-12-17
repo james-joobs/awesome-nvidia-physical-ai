@@ -1,6 +1,6 @@
 # 실사 도로를 복원하고 Volvo를 중심으로 둘러보기
 
-**RGB + LiDAR 비교 실험입니다.** 외부 센서 정보 없이 사진에서 카메라를 추정하고 마우스로 조작하는 새 실습은 [RGB 전용 도로 복원](rgb-reality-view.md)을 보세요.
+**RGB + LiDAR 비교 실험입니다.** 외부 센서 정보 없이 사진만으로 카메라 위치를 추정하고 마우스로 시점을 바꿔 보려면 [RGB 전용 도로 복원](rgb-reality-view.md)을 보세요.
 
 [실습 목록](../../../labs/README.ko.md) · [English](../../en/labs/pandaset-nurec.md)
 
@@ -127,7 +127,7 @@ python3 labs/pandaset-nurec/package.py --input "$PANDASET_ROOT" \
 
 ## 결과 확인
 
-원래 전방 카메라 사진, NuRec 복원, Harmonizer 보정을 차례로 비교하세요. 차선·건물 경계와 움직이는 차량을 살펴보면 차이를 찾기 쉽습니다.
+전방 카메라로 찍은 원본 사진과 NuRec으로 복원한 화면을 비교하세요. 같은 장면에 Harmonizer를 적용하면 무엇이 달라지나요? 차선·건물 경계와 움직이는 차량을 살펴보면 차이를 찾기 쉽습니다.
 
 ```bash
 python3 labs/pandaset-nurec/check.py --decode-video

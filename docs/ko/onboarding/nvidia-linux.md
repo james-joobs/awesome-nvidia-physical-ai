@@ -11,7 +11,7 @@ nvidia-smi
 nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total,utilization.gpu --format=csv
 ```
 
-예상한 GPU 이름과 드라이버 버전이 보이는지 먼저 확인하고, 다른 작업이 VRAM을 얼마나 쓰고 있는지도 봅니다. `x86_64`와 `aarch64`는 설치 파일이 다릅니다. 사용하려는 [Isaac Sim 릴리스의 시스템 요구사항](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/installation/requirements.html)에서 OS, GPU, 드라이버, DGX Spark 주의사항을 확인하세요.
+GPU 이름과 드라이버 버전이 예상과 맞는지 확인하세요. 다른 작업이 VRAM을 얼마나 쓰고 있는지도 살펴봅니다. `x86_64`와 `aarch64`는 설치 파일이 다릅니다. 사용하려는 [Isaac Sim 릴리스의 시스템 요구사항](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/installation/requirements.html)에서 OS, GPU, 드라이버, DGX Spark 주의사항을 확인하세요.
 
 ![Linux 터미널에서 OS, RTX GPU, NVIDIA 드라이버, CUDA 컴파일러를 확인한 화면](../../../assets/lessons/workbench/gpu-terminal.webp)
 
@@ -87,7 +87,7 @@ scp gpu-lab:awesome-nvidia-physical-ai/runs/workbench-live/check/report.json .
 
 ## 컨테이너에서 GPU 확인하기
 
-Docker와 호스트 드라이버를 먼저 확인하고 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)을 설치합니다. 아래는 직접 관리하는 rootful Docker의 설정입니다. 런타임 설정은 Docker 설정 파일을 수정하며, 데몬을 재시작하면 실행 중인 작업이 중단될 수 있습니다. rootless Docker는 공식 안내의 별도 절차를 사용하세요.
+Docker와 호스트 드라이버를 먼저 확인하고 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)을 설치합니다. 아래 명령은 직접 관리하는 rootful Docker 환경에서 사용하세요. 이 명령으로 런타임을 설정하면 Docker 설정 파일이 바뀝니다. 데몬을 재시작하면 실행 중인 작업이 중단될 수 있습니다. rootless Docker는 공식 안내의 별도 절차를 사용하세요.
 
 ```sh
 sudo nvidia-ctk runtime configure --runtime=docker

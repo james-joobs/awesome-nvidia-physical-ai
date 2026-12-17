@@ -2,7 +2,7 @@
 
 [← Back to catalog](../../README.md) · [한국어](../ko/leapp.md)
 
-LEAPP exports the computation around a trained policy alongside the model. It captures tensor operations for observation construction, policy inference and command processing, then packages executable artifacts and a description of their inputs and outputs.
+LEAPP exports a trained policy together with the computations that run before and after inference. It captures tensor operations for observation construction, policy inference and command processing, then packages executable artifacts and a description of their inputs and outputs.
 
 ## Architecture and data flow
 

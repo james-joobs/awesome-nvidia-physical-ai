@@ -2,11 +2,11 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/ros-2.md)
 
-ROS 2 provides the application communication layer for robot nodes, including the Isaac ROS packages. Nodes exchange typed messages over middleware.
+ROS 2 lets robot nodes communicate, including nodes from the Isaac ROS packages. Nodes exchange typed messages over middleware.
 
 ## How it works
 
-A publisher writes data to a named topic and subscribers consume compatible messages. Services support request/reply; actions support longer operations with feedback and cancellation. QoS policies determine compatibility and delivery behavior. TF connects coordinate frames, and a rosbag records messages for replay.
+A publisher writes data to a named topic and subscribers consume compatible messages. Use services for requests that need a reply and actions for longer operations that need feedback and cancellation. QoS policies determine compatibility and delivery behavior. TF connects coordinate frames, and a rosbag records messages for replay.
 
 ```mermaid
 flowchart LR
@@ -17,7 +17,7 @@ flowchart LR
     B --> P
 ```
 
-*Guide diagram based on the official references below.*
+*This diagram summarizes the official references listed below.*
 
 ## A practical workflow
 

@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/isaac-ros-visual-slam.md)
 
-Isaac ROS Visual SLAM은 카메라로 로봇의 움직임을 추정하는 cuVSLAM을 ROS 2 컴포넌트로 제공합니다.
+Isaac ROS Visual SLAM은 카메라 영상에서 로봇의 움직임을 추정하는 cuVSLAM을 ROS 2 컴포넌트로 제공합니다.
 
 ![오도메트리와 Nav2 연결](https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-5.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_visual_slam/vslam_odometry_nav2_diagram.png)
 
@@ -26,7 +26,7 @@ Isaac ROS Visual SLAM은 카메라로 로봇의 움직임을 추정하는 cuVSLA
 
 ## 공개 범위와 라이선스
 
-Apache-2.0; cuVSLAM은 별도 약관.
+코드에는 Apache-2.0이 적용됩니다. cuVSLAM은 별도 약관을 따릅니다.
 
 ## 공식 자료
 

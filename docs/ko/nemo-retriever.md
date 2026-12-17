@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/nemo-retriever.md)
 
-NeMo Retriever는 문서에서 텍스트와 이미지를 추출해 검색할 수 있게 합니다. 에이전트가 매뉴얼의 절차나 도면처럼 답변에 인용할 근거를 찾는 데 쓸 수 있습니다.
+NeMo Retriever는 문서에서 텍스트와 이미지를 추출해 검색할 수 있도록 색인을 만듭니다. 에이전트가 매뉴얼의 절차나 도면처럼 답변에 인용할 근거를 찾는 데 쓸 수 있습니다.
 
 ![NeMo Retriever 추출 파이프라인](https://docs.nvidia.com/nemo/retriever/extraction/images/overview-extraction.png)
 
@@ -22,7 +22,7 @@ NeMo Retriever는 문서에서 텍스트와 이미지를 추출해 검색할 수
 
 ## 공개 범위와 라이선스
 
-저장소 코드는 Apache-2.0입니다. 모델 가중치, 외부 서비스와 의존성에는 별도 조건이 적용될 수 있습니다.
+저장소 코드에는 Apache-2.0이 적용됩니다. 모델 가중치와 외부 서비스, 의존성은 이용 조건이 다를 수 있습니다.
 
 ## 공식 자료
 

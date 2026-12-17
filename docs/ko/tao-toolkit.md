@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/tao-toolkit.md)
 
-TAO Toolkit은 비전 모델을 작업별 데이터에 맞춰 학습하고 배포용으로 내보내는 워크플로를 제공합니다.
+TAO Toolkit에서는 작업에 맞춘 데이터로 비전 모델을 학습한 뒤 배포용으로 내보낼 수 있습니다.
 
 ![TAO Toolkit 개요](https://docs.nvidia.com/tao/tao-toolkit/latest/_images/tao_overview_image.png)
 
@@ -26,7 +26,7 @@ TAO Toolkit은 비전 모델을 작업별 데이터에 맞춰 학습하고 배�
 
 ## 공개 범위와 라이선스
 
-제품·SDK; 모델과 구성 요소별 조건 확인. 사용 전 해당 버전과 모델·데이터·바이너리·의존성의 조건을 각각 확인합니다.
+사용할 TAO Toolkit 버전을 기준으로 모델, 데이터셋, 바이너리, 의존 패키지 등 구성 요소별 이용 조건을 확인하세요.
 
 ## 공식 자료
 

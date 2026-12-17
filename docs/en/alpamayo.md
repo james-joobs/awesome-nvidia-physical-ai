@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/alpamayo.md)
 
-Alpamayo is a family of reasoning and action models for autonomous driving. The R1 research architecture is a useful concrete example. Check the model card before carrying that architecture or input contract over to another release.
+Alpamayo is a family of reasoning and action models for autonomous driving. R1 illustrates how one research model works. Check the model card for each release before assuming it uses the same architecture or inputs.
 
 ![Alpamayo-R1 model architecture](https://arxiv.org/html/2511.00088v2/main_arch_1.png)
 
@@ -25,7 +25,7 @@ These two fields come from the first entry in NVIDIA’s **Alpamayo 2 Super** pu
 }
 ```
 
-The ID identifies a PhysicalAI-AV clip. The anchor `t0_us` is **2 seconds** from the start of that clip. The loader aligns images and ego position and rotation to that time. The trajectory profile uses six cameras and four frames per camera. At 10 Hz, the requested image times here are 1.7, 1.8, 1.9, and 2.0 seconds. The loader also retains the timestamps returned by decoding. [Pinned validation manifest](https://github.com/NVlabs/alpamayo2/blob/59776920bbd981f2c989213bba5ee8594e71ed1d/examples/public_golden_validation_samples.json) · [Data loader](https://github.com/NVlabs/alpamayo2/blob/59776920bbd981f2c989213bba5ee8594e71ed1d/src/alpamayo2_super/load_physical_aiavdataset.py)
+The ID tells the loader which PhysicalAI-AV clip to open. The reference time `t0_us` is **2 seconds** from the start of that clip. The loader aligns images and ego position and rotation to that time. The trajectory profile uses six cameras and four frames per camera. At 10 Hz, the requested image times here are 1.7, 1.8, 1.9, and 2.0 seconds. The loader also retains the timestamps returned by decoding. [Pinned validation manifest](https://github.com/NVlabs/alpamayo2/blob/59776920bbd981f2c989213bba5ee8594e71ed1d/examples/public_golden_validation_samples.json) · [Data loader](https://github.com/NVlabs/alpamayo2/blob/59776920bbd981f2c989213bba5ee8594e71ed1d/src/alpamayo2_super/load_physical_aiavdataset.py)
 
 ### Read input arrays and predicted outputs
 

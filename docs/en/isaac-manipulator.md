@@ -2,7 +2,7 @@
 
 [← Back to catalog](../../README.md) · [한국어](../ko/isaac-manipulator.md)
 
-Isaac for Manipulation is a reference architecture for coordinating robot-arm perception, planning and execution in ROS 2. Individual packages contribute depth, object poses, obstacle maps and trajectories, which the workflow brings together for tasks such as picking and placing.
+Isaac for Manipulation shows how to connect perception, planning and execution for a robot arm in ROS 2. Individual packages contribute depth, object poses, obstacle maps and trajectories, which the workflow brings together for tasks such as picking and placing.
 
 ## Architecture and data flow
 

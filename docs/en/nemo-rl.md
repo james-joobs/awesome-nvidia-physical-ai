@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/nemo-rl.md)
 
-Distributed SFT and reinforcement learning for supported LLMs and VLMs.
+NeMo RL distributes supervised fine-tuning (SFT) and reinforcement learning across GPUs for supported LLMs and VLMs.
 
 ![NeMo RL architecture](https://raw.githubusercontent.com/NVIDIA-NeMo/RL/main/docs/assets/RL_diagram.png)
 
@@ -22,7 +22,7 @@ Validate the reward against human labels and check reward gains against task acc
 
 ## License and availability
 
-Apache-2.0 repository code. Model weights, external services and dependencies can have separate terms.
+The repository uses Apache-2.0 for its code. Model weights, external services and dependencies may have different terms.
 
 ## Official sources
 

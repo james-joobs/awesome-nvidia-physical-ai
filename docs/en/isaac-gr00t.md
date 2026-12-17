@@ -7,7 +7,7 @@
   <sub><a href="https://github.com/NVIDIA/Isaac-GR00T/blob/7aa0bca50f1097f8b17f5c274c98264b72a1419f/media/header_compress.png">Official Isaac GR00T repository wordmark</a></sub>
 </p>
 
-The Isaac GR00T repository contains the software for adapting, evaluating and serving a robot policy. The N1.7 checkpoint is one input to this workflow. The repository also defines the dataset schema, embodiment-specific preprocessing and interfaces for evaluating or deploying a trained policy.
+Use the Isaac GR00T repository to adapt a policy to your robot, evaluate it and serve it. The N1.7 checkpoint is one input to this workflow. The repository also defines the dataset schema, embodiment-specific preprocessing and interfaces for evaluating or deploying a trained policy.
 
 N1.7 reached general availability on July 7, 2026. NVIDIA announced GR00T 2 and GR00T 2 Turbo at CoRL in November 2026. Its research page lists December 2026 for the GR00T 2 code. [N1.7 GA](https://github.com/NVIDIA/Isaac-GR00T/commit/1a1837f20538b7d7e21f977a11a5aee14f99803c) · [GR00T 2 research](https://research.nvidia.com/labs/gear/gr00t-2/)
 
@@ -25,7 +25,7 @@ The official N1.7 architecture identifies the tensors that the repository’s da
 
 ![The official Unitree G1 demo illustrates a hardware rollout. The repository documents different whole-body interfaces for the G1 and G1 SONIC configurations.](https://media.githubusercontent.com/media/NVIDIA/Isaac-GR00T/main/media/unitree_g1.gif)
 
-The official Unitree G1 demo illustrates a hardware rollout. The repository documents different whole-body interfaces for the G1 and G1 SONIC configurations. [Official figure source](https://github.com/NVIDIA/Isaac-GR00T)
+The official demo shows the policy running on a physical Unitree G1. The repository documents different whole-body interfaces for the G1 and G1 SONIC configurations. [Official figure source](https://github.com/NVIDIA/Isaac-GR00T)
 
 ## Worked example
 

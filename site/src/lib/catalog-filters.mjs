@@ -60,7 +60,7 @@ export function availability(terms, commit, kind) {
 export const catalogCopy = {
   en: {
     title: 'Physical AI catalog',
-    description: 'Search projects, model checkpoints, datasets, and platforms. Each entry links to its source and available guides.',
+    description: 'Search for a project, model checkpoint, dataset or platform. Follow an entry to its official source or a related guide.',
     browse: 'Browse by',
     featured: 'Featured',
     allProjects: 'Full catalog',
@@ -84,7 +84,7 @@ export const catalogCopy = {
     none: 'No matches. Try a different search or clear a filter.',
     more: 'Show more results',
     showing: 'Showing {visible} of {matches} matching entries',
-    termsNote: 'Filters use the catalog’s recorded terms. Check each entry for the scope of the license and the access requirements.',
+    termsNote: 'The filters reflect the terms recorded in the catalog. Check the official source to see what the license covers and whether you need to request access.',
     commit: 'Latest commit',
     review: 'Mixed, custom, or unverified terms',
     statuses: {
@@ -98,7 +98,7 @@ export const catalogCopy = {
   },
   ko: {
     title: '피지컬 AI 카탈로그',
-    description: '프로젝트, 모델 체크포인트, 데이터셋, 플랫폼을 검색할 수 있습니다. 검색 결과에서 공식 자료와 가이드를 확인하세요.',
+    description: '프로젝트나 모델 체크포인트, 데이터셋, 플랫폼을 찾아보세요. 각 항목에서 공식 자료와 관련 가이드로 이동할 수 있습니다.',
     browse: '둘러보기',
     featured: '추천',
     allProjects: '전체 카탈로그',

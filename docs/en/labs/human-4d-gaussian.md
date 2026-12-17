@@ -2,9 +2,9 @@
 
 [한국어](../../ko/labs/human-4d-gaussian.md) · [Lab source](../../../labs/human-4d-gaussian/) · [NVIDIA GPU setup](../onboarding/nvidia-linux.md)
 
-Turn a single-camera motion video into an animated 3D representation. Explore the **31.9-second dance reconstruction** above, then follow **RGB → motion estimation → multiview generation → 4D Gaussian training → browser playback** with your own video.
+Turn a single-camera video into a moving 3D model. Pause the **31.9-second dance reconstruction** and rotate the model to see the same pose from the side. With your own video, follow **RGB → motion estimation → multiview generation → 4D Gaussian training → browser playback**.
 
-Source: **지숭이_Jisoong — [체포하겠어🚨🚨](https://www.youtube.com/shorts/rWS8uli1-m0)**. The original plays through YouTube; the 3D viewer has its own playback controls.
+Source: **지숭이_Jisoong — [체포하겠어🚨🚨](https://www.youtube.com/shorts/rWS8uli1-m0)**. YouTube plays the original. Use the separate controls in the 3D viewer to find the same pose.
 
 ## How it works
 
@@ -36,7 +36,7 @@ source RGB + estimated motion
   → multiview RGB + foreground masks
 ```
 
-The original camera keeps its observed RGB training target. Side and rear appearance is generated; inspect clothing, hands and view direction before fitting the views together. The [source README](../../../labs/human-4d-gaussian/README.md) records the generation presets.
+Use the recorded RGB frames as the training target for the original camera. The side and rear views are generated. Check the clothing, hands and viewing direction before fitting the views together. The [source README](../../../labs/human-4d-gaussian/README.md) records the generation presets.
 
 ### 3. Make the Gaussians move
 
@@ -73,7 +73,7 @@ RGB → MoGe-3 → depth + normals
 combine with RGB losses → update Gaussian parameters
 ```
 
-Generated-view guidance receives less weight than the observed camera. Rendering uses gsplat; the interactive browser uses Spark/Three.js.
+Training gives the recorded view more weight than the generated views. The renderer uses gsplat, while the browser viewer uses Spark/Three.js.
 
 ## Run the lab
 
@@ -133,7 +133,7 @@ python3 labs/human-4d-gaussian/pipeline.py --root "$HUMAN_4D_ROOT" multiview
   --name offset --out "$HUMAN_4D_ROOT/diagnostics/offset-views.jpg"
 ```
 
-Review front, side and rear contact sheets. A visible face missing from its mask becomes a background target during training; a front-facing face in a rear-view image gives contradictory geometry. Fix these inputs before continuing.
+Review front, side and rear contact sheets. If a mask leaves out the face, the model learns to treat it as background. If a generated rear view shows the person facing the camera, the views disagree about the pose. Fix these inputs before continuing.
 
 ### 5. Train and refine a short interval
 

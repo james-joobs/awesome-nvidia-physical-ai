@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/pytorch.md)
 
-PyTorch는 이 목록의 여러 모델에서 사용하는 텐서 연산, 자동 미분, 신경망 구성 요소를 제공합니다.
+이 목록에 있는 여러 모델은 PyTorch로 텐서를 연산하고 자동 미분을 수행하며 신경망을 구성합니다.
 
 ![PyTorch 자동 미분 연산 그래프](https://docs.pytorch.org/tutorials/_images/comp-graph.png)
 

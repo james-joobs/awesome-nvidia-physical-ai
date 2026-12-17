@@ -15,8 +15,8 @@ const others=primary===clip?extra:[clip,...extra.filter(r=>r!==primary)];
     ? (ko ? '같은 과제에서 성공과 실패 비교하기' : 'Compare a successful placement and a miss')
     : (ko ? '시연 영상' : 'Watch the demo')}</h2>
   {placement && <p>{ko
-    ? '두 영상에서 큐브를 드는 순간과 그릇에 놓인 상태로 끝나는지를 각각 확인하세요. 촬영 시도와 설정은 서로 다릅니다.'
-    : 'Watch for two moments in each recording. When does the cube lift, and where does it end up? The recordings use different trials and settings.'}</p>}
+    ? '두 영상에서 각각 큐브가 언제 들리고 마지막에 어디에 놓이는지 보세요. 두 실험은 시작 조건과 설정이 다릅니다.'
+    : 'Watch when the cube lifts and where it lands in each recording. The two trials used different settings.'}</p>}
   <div id={primary.id} class="primary-recording">
     {placement ? <h3>{ko ? '성공 · 큐브를 그릇에 놓음' : 'Success · The cube stays in the bowl'}</h3>
       : primary !== clip && <h3>{primary[locale].title}</h3>}
@@ -28,7 +28,7 @@ const others=primary===clip?extra:[clip,...extra.filter(r=>r!==primary)];
       <h3>{ko ? '실패 · 큐브를 들었지만 그릇에 놓지 못함' : 'Miss · The cube lifts but never settles in the bowl'}</h3>
       <div class="video-preview"><ShowcaseVideo locale={locale} clip={r} title={r[locale].title} /></div>
     </div>)}
-    <a class="button button-primary" href="#decision-data">{ko ? '다음 · 판정 데이터 읽기' : 'Next · Read the decision data'} <Icon name="right" size={16} /></a>
+    <a class="button button-primary" href="#decision-data">{ko ? '다음 · 판정 데이터 읽기' : 'Next · Check the trial logs'} <Icon name="right" size={16} /></a>
   </div> : others.length>0&&<details class="more-recordings">
     <summary><span>{ko?'비교·확장 영상':'More demos and comparisons'} <small>{others.length}</small></span><Icon name="chevron" size={17}/></summary>
     <div class="recording-grid">{others.map(r=><article id={r.id} class="recording-card">

@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/isaac-ros-dnn-inference.md)
 
-Isaac ROS DNN Inference connects ROS 2 data to neural inference runtimes. The graph can use a TensorRT node or a Triton node, depending on deployment.
+Isaac ROS DNN Inference passes data from ROS 2 to a neural network runtime. The graph can use a TensorRT node or a Triton node, depending on deployment.
 
 ![DNN inference node graph](https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-5.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_dnn_inference/isaac_ros_dnn_inference_nodegraph.png)
 
@@ -14,7 +14,7 @@ Isaac ROS DNN Inference connects ROS 2 data to neural inference runtimes. The gr
 
 ## How it works
 
-The encoder converts image data into a model tensor with a fixed layout, normalization and input name. The inference node evaluates the network and emits output tensors. A model-specific decoder turns those tensors into ROS messages such as detections. NITROS negotiation can preserve compatible accelerated buffers between nodes.
+The encoder converts image data into a model tensor with a fixed layout, normalization and input name. The inference node runs the network and passes its output tensors to the decoder. A model-specific decoder turns those tensors into ROS messages such as detections. NITROS negotiation can preserve compatible accelerated buffers between nodes.
 
 ## A practical workflow
 
@@ -26,7 +26,7 @@ Check tensor names, shape profiles, color channel order, model engine compatibil
 
 ## License and availability
 
-Apache-2.0 code; runtime and models separate.
+The code uses Apache-2.0. Check the separate terms for runtime and models.
 
 ## Official references
 

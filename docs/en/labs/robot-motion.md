@@ -4,7 +4,7 @@
 
 ### Turn a tool pose into a path for every joint
 
-The goal specifies the tool’s position and orientation, and the starting state specifies the arm joints. The robot model maps joint values to the tool and link positions. cuRobo finds joint configurations that reach the goal and a path that avoids collision along the way. Adding an obstacle changes which intermediate configurations are feasible even when the goal stays fixed. [cuRobo documentation](https://curobo.org/) · [Lab planner](../../../labs/robot-motion/plan.py)
+Set the initial joint values for the arm, then tell cuRobo where the tool should end up and which way it should point. The robot model uses the joint values to locate the tool and each link. cuRobo finds joint configurations that reach the goal and a path that avoids collision along the way. Add an obstacle and watch how the arm has to change its path to reach the same goal. [cuRobo documentation](https://curobo.org/) · [Lab planner](../../../labs/robot-motion/plan.py)
 
 | Output | How to read it |
 | --- | --- |
@@ -65,6 +65,6 @@ You can also start by opening the [AutoData replay scene](../../../labs/robot-mo
 
 ## Check the result
 
-In the recorded run, the original tool center entered the new obstacle and the replanned path avoided it. The paths had 24 and 26 waypoints with the same endpoints. AutoData got three successful demonstrations in six attempts. Its replay reported three successes, and the audit finds each first success frame. [Recorded results](../../../labs/robot-motion/recorded.json)
+The original path took the tool center through the new obstacle. After replanning, the arm went around it. The waypoint count rose from 24 to 26, but the start and end positions stayed the same. Three of AutoData’s six attempts succeeded. All three succeeded again on replay. The audit identifies the first frame that meets the success criteria in each demonstration. [Recorded results](../../../labs/robot-motion/recorded.json)
 
 For a closer collision review, inspect the arm’s collision spheres along the path. [Full-arm check](../../../labs/robot-motion/replan-2026-11-19.json).

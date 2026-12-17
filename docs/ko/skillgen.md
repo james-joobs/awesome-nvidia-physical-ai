@@ -2,7 +2,7 @@
 
 [← 목록으로](../../README.ko.md) · [English](../en/skillgen.md)
 
-SkillGen은 재사용 가능한 국소 스킬과 그 사이의 이동 계획을 결합해 시연을 만듭니다. 연구는 SkillMimicGen이라는 이름으로 발표됐습니다. Isaac Lab 튜토리얼은 큐브 쌓기 등의 작업에서 Isaac Lab Mimic과 cuRobo를 연동해 생성 워크플로를 구현합니다.
+SkillGen은 재사용할 수 있는 국소 스킬을 조합하고 스킬 사이를 어떻게 이동할지 계획해 시연을 만듭니다. 연구는 SkillMimicGen이라는 이름으로 발표됐습니다. Isaac Lab 튜토리얼은 큐브 쌓기 등의 작업에서 Isaac Lab Mimic과 cuRobo를 연동해 생성 워크플로를 구현합니다.
 
 ## 아키텍처와 데이터 흐름
 

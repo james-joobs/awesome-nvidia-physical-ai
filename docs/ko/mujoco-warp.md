@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/mujoco-warp.md)
 
-MuJoCo Warp는 MuJoCo 동역학을 NVIDIA Warp로 CUDA에서 실행합니다. 동일 로봇과 작업을 수천 개의 독립 환경에서 동시에 반복하는 작업에 맞춰 배치 상태를 구성합니다.
+MuJoCo Warp는 NVIDIA Warp를 이용해 MuJoCo 동역학 계산을 CUDA에서 실행합니다. 상태를 배치로 묶으면 같은 로봇으로 같은 작업을 수천 개의 독립 환경에서 동시에 반복할 수 있습니다.
 
 ## 아키텍처
 
@@ -13,7 +13,7 @@ MuJoCo Warp는 MuJoCo 동역학을 NVIDIA Warp로 CUDA에서 실행합니다. �
 | `mjw.step`과 그래프 캡처 | Warp 커널이 기구학, 충돌, 제약, 적분, 센서 데이터를 계산합니다. GPU 스텝을 반복할 때 캡처·재생으로 커널 호출 비용을 줄일 수 있습니다. |
 | 연동 경계 | 네이티브 MuJoCo Warp와 MJX의 impl="warp" 경로는 Warp 구현에 서로 다른 인터페이스를 제공합니다. Newton은 자체 Model과 State API에서 MuJoCo 기반 솔버를 노출합니다. |
 
-아래 공식 자료를 바탕으로 이 가이드에서 재구성한 그림입니다.
+아래 공식 자료를 참고해 그린 개념도입니다.
 
 ```mermaid
 flowchart LR

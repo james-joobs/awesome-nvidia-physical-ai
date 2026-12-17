@@ -4,7 +4,7 @@
 
 [All labs](../../../labs/README.md) · [한국어](../../ko/labs/pandaset-nurec.md)
 
-Turn measured driving data into an ego-centered view. PandaSet supplies real camera images, LiDAR and camera poses. NuRec reconstructs the surroundings; an independently rendered **Volvo S90 Recharge** shows the ego position. Watch the saved example first, then reproduce the scene on a GPU.
+Use PandaSet camera images, LiDAR and camera poses to reconstruct the road around the vehicle. NuRec renders the surroundings. A separate **Volvo S90 Recharge** model marks the camera car’s position. Watch the saved example first, then reproduce the scene on a GPU.
 
 ## How it works
 
@@ -125,7 +125,7 @@ python3 labs/pandaset-nurec/package.py --input "$PANDASET_ROOT" \
 
 ## Check the result
 
-Compare the original front-camera image, the reconstructed view and Harmonizer’s output. Look at lane edges, building outlines and moving traffic.
+Pick a lane edge, a building outline or a moving car in the front-camera image. Find it in the reconstruction and again after Harmonizer. What changed?
 
 ```bash
 python3 labs/pandaset-nurec/check.py --decode-video

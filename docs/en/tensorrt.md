@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/tensorrt.md)
 
-TensorRT builds optimized inference engines from supported networks and runs those engines on NVIDIA devices. The public repository contains plugins, samples and related code.
+TensorRT optimizes supported networks for inference and runs the resulting engines on NVIDIA devices. The public repository contains plugins, samples and related code.
 
 ![TensorRT object lifetimes](https://docs.nvidia.com/deeplearning/tensorrt/latest/_images/trt-object-lifetimes.svg)
 
@@ -30,7 +30,7 @@ Verify compatibility with the runtime and target GPU, chosen precision, dynamic 
 
 ## License and availability
 
-Repository: Apache-2.0; this does not cover the entire TensorRT binary SDK. Models, data, dependencies and hosted services may have separate terms; check each source before use.
+Apache-2.0 covers the repository code. It does not cover the entire TensorRT binary SDK. Models, data, dependencies and hosted services may have separate terms. Check each source before use.
 
 ## Official references
 

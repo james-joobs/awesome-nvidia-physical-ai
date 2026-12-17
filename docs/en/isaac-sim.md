@@ -7,7 +7,7 @@
   <sub><a href="https://github.com/isaac-sim/IsaacSim/blob/7c206f75bdadd9e05fc457f19863ca4c3f0cb693/source/deprecated/isaacsim.replicator.domain_randomization/python/nodes/icons/isaac-sim.svg">Official Isaac Sim icon</a></sub>
 </p>
 
-Isaac Sim is a robotics simulation application that composes OpenUSD scenes, advances robot and object dynamics, and exposes simulated sensors. The same scene can be used for a ROS 2 integration test, a Replicator dataset job, or an Isaac Lab task with the appropriate setup.
+In Isaac Sim, you can build an OpenUSD scene, simulate how robots and objects move and read data from virtual sensors. The same scene can be used for a ROS 2 integration test, a Replicator dataset job, or an Isaac Lab task with the appropriate setup.
 
 New to Isaac Sim? [Try the falling-cube exercise](workflows/isaac-sim-first-cube.md) to see how a rigid body and a collider work together.
 
@@ -15,7 +15,7 @@ New to Isaac Sim? [Try the falling-cube exercise](workflows/isaac-sim-first-cube
 
 ### From stage to rendered view
 
-A USD stage contains the robot, objects, colliders, and cameras as prims. When the simulation runs, PhysX advances contacts and joint motion. RTX renders that state from the camera, and Replicator can read color, depth, and labels for the same view.
+A USD stage contains the robot, objects, colliders, and cameras as prims. When you press Play, PhysX computes contacts and joint motion. RTX renders that state from the camera, and Replicator can read color, depth, and labels for the same view.
 
 ### Read the saved state and camera data
 
@@ -36,7 +36,7 @@ The [workbench USD](../../labs/scene-to-data/workbench_scene.usda) contains `/Wo
 | Sensors and renderer | Camera and RTX sensor pipelines consume the composed scene and poses. Camera imagery, LiDAR outputs and physics-derived contact measurements represent different sensor paths. |
 | External consumers | ROS 2 can exchange commands and publish observations. Replicator combines render products with annotators and writers. Isaac Lab reads simulator state and applies actions inside a learning environment. |
 
-Guide diagram based on the official references below.
+This diagram summarizes the official references listed below.
 
 ```mermaid
 flowchart LR

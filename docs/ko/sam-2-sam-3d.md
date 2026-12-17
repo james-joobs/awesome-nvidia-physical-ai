@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/sam-2-sam-3d.md)
 
-SAM 2는 이미지와 영상에서 물체를 분할합니다. SAM 3D Objects는 영상 단서에서 물체의 3D 형상과 외관을 추정합니다. 재구성에서 두 모델이 맡는 단계가 다릅니다.
+SAM 2는 이미지와 영상에서 물체를 분할합니다. SAM 3D Objects는 이미지 속 물체의 3D 형상과 외관을 추정합니다. 재구성에서 두 모델이 맡는 단계가 다릅니다.
 
 ![SAM 2 모델과 메모리](https://raw.githubusercontent.com/facebookresearch/sam2/main/assets/model_diagram.png)
 

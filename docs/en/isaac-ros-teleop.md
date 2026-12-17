@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/isaac-ros-teleop.md)
 
-Isaac ROS Teleop connects an operator’s XR input to supported robot teleoperation bringups.
+Isaac ROS Teleop lets an operator control a supported robot remotely with an XR device.
 
 ![Unitree G1 teleoperation demo](https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-5.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_physical_ai/isaac_ros_unitree_g1_teleop_bringup/unitree-g1-teleop-hero.gif)
 
@@ -22,7 +22,7 @@ Confirm versions, mappings, calibration, network latency and any stop or reset b
 
 ## License and availability
 
-Apache-2.0; device software separate.
+The code uses Apache-2.0. Check the separate terms for device software.
 
 ## Official references
 

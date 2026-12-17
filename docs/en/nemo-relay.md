@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/nemo-relay.md)
 
-Agent call tracing, middleware and governance.
+NeMo Relay traces agent calls and lets middleware enforce policies along the way.
 
 ## Architecture and data flow
 
@@ -13,7 +13,7 @@ flowchart LR
     N0["Agent model and tool calls"] --> N1["Scope and policy middleware"] --> N2["Lifecycle events"] --> N3["Trace exporter"]
 ```
 
-Guide illustration based on the official sources below.
+This illustration summarizes the official sources listed below.
 
 ## Physical AI example
 
@@ -25,7 +25,7 @@ Check the harness integration and event coverage. Use stable run IDs and avoid i
 
 ## License and availability
 
-Apache-2.0 repository code. Model weights, external services and dependencies can have separate terms.
+The repository uses Apache-2.0 for its code. Model weights, external services and dependencies may have different terms.
 
 ## Official sources
 

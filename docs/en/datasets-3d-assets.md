@@ -2,7 +2,7 @@
 
 [Catalog](../../README.md) · [한국어](../ko/datasets-3d-assets.md)
 
-These resources supply reusable geometry, scenes, or objects for simulation. Choose a package by the simulator and task. A warehouse scenario, a graspable prop, and a library of MJCF objects have different integration requirements.
+You can reuse these objects, scenes and other geometry in simulation. Choose a package by the simulator and task. A warehouse scenario, a graspable prop, and a library of MJCF objects have different integration requirements.
 
 ## From catalog to usable scene
 

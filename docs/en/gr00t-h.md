@@ -2,7 +2,7 @@
 
 [← Back to catalog](../../README.md) · [한국어](../ko/gr00t-h.md)
 
-GR00T-H adapts the GR00T VLA stack for medical robotics research. The repository documents GR00T-H-N1.7 and the earlier N1.6-derived GR00T-H checkpoint, with different model terms. The N1.7 medical model is post-trained on a surgical subset of Open-H rather than every modality and robot in the full dataset.
+GR00T-H adapts the GR00T vision-language-action (VLA) model for medical robotics research. The repository documents GR00T-H-N1.7 and the earlier N1.6-derived GR00T-H checkpoint, with different model terms. The N1.7 medical model is post-trained on a surgical subset of Open-H rather than every modality and robot in the full dataset.
 
 ## Architecture and data flow
 

@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/foundationpose.md)
 
-FoundationPose는 학습 때 보지 못한 물체의 6D 자세를 추정하고 추적합니다. CAD 메시나 참조 영상이 대상 물체의 형상 정보를 제공합니다.
+FoundationPose는 학습할 때 본 적 없는 물체의 6D 자세도 추정하고 추적합니다. 물체의 형상 정보는 CAD 메시나 참조 영상에서 얻습니다.
 
 ![FoundationPose 기법 구성도](https://nvlabs.github.io/FoundationPose/static/images/pipeline.jpg)
 
@@ -26,7 +26,7 @@ FoundationPose는 학습 때 보지 못한 물체의 6D 자세를 추정하고 �
 
 ## 공개 범위와 라이선스
 
-연구 저장소 코드는 비상업적 사용 제한; 별도 배포 모델은 별도 조건. 사용 전 해당 버전과 모델·데이터·바이너리·의존성의 조건을 각각 확인합니다.
+연구 저장소의 코드는 비상업적 용도로만 사용할 수 있습니다. 따로 배포하는 모델에는 별도 조건이 적용됩니다. 사용할 버전을 확인한 뒤 모델, 데이터, 바이너리, 의존성의 이용 조건을 각각 살펴보세요.
 
 ## 공식 자료
 

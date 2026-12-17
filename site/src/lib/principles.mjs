@@ -24,7 +24,7 @@ const tracks = [
   {
     id: 'setup', icon: 'terminal', theme: 'lime',
     en: { title: 'Set up your environment', description: 'Check the GPU and driver first, then learn how to open a stage in the GUI and run a capture from the terminal.' },
-    ko: { title: '환경 설정', description: 'GPU와 드라이버를 확인한 뒤 GUI에서 장면을 열고 터미널에서 캡처를 실행하는 흐름을 익힙니다.' },
+    ko: { title: '환경 설정', description: 'GPU와 드라이버를 확인한 뒤 GUI에서 장면을 열고 터미널에서 촬영을 시작하세요.' },
     read: ['onboarding/nvidia-linux', 'onboarding/isaac-sim-tools'],
     practice: [
       lab('workflows/isaac-sim-first-cube#open-the-scene', 'Open and play a USD scene', 'USD 장면을 열고 재생하기'),
@@ -47,7 +47,7 @@ const tracks = [
   {
     id: 'synthetic-data',
     en: { description: 'Build and capture a CAD scene first. Follow with RGB-D reconstruction, then explore advanced capture or reconstruction from photos.' },
-    ko: { description: 'CAD를 장면으로 바꿔 촬영하는 흐름부터 읽으세요. 깊이로 점군을 만들고, 심화 촬영이나 사진 기반 복원으로 확장합니다.' },
+    ko: { description: 'CAD 파일을 시뮬레이션 장면으로 바꿔 촬영하는 법을 익히세요. 깊이 데이터로 점군을 만든 뒤 심화 촬영이나 사진으로 3D 공간을 복원하는 실습을 고르세요.' },
     read: [
       'tools/openusd', 'workflows/workbench-cad-to-isaac-sim', 'tools/replicator', 'labs/workbench-capstone',
       'labs/scene-to-data', 'labs/replicator-outputs', 'tools/fvdb-reality-capture',
@@ -73,7 +73,7 @@ const tracks = [
   {
     id: 'autonomous-driving',
     en: { description: 'Reconstruct the scene and read the policy output first. Evaluate a closed-loop drive before exploring rewards and policy updates.' },
-    ko: { description: '주행 장면 복원과 정책의 궤적 출력부터 읽으세요. 폐루프 주행을 평가한 뒤 보상 계산과 정책 갱신을 살펴봅니다.' },
+    ko: { description: '주행 장면을 복원하고 정책이 예측한 경로를 읽어 보세요. 폐루프에서 주행을 평가한 뒤 보상을 계산하고 정책을 갱신하는 방법을 살펴봅니다.' },
     read: ['labs/nurec-rgb-reality', 'labs/rgb-reality-view', 'labs/carla-ego', 'tools/nurec', 'labs/pandaset-nurec', 'tools/alpamayo', 'labs/reality-view', 'workflows/alpasim-closed-loop', 'tools/alpagym', 'tools/cosmos-rl'],
     practice: [
       lab('labs/nurec-rgb-reality#explore', 'Inspect the RGB-only NuRec, Harmonizer and Alpamayo pipeline', 'RGB 전용 NuRec·Harmonizer·Alpamayo 실습 살펴보기'),
@@ -86,7 +86,7 @@ const tracks = [
   {
     id: 'world-models',
     en: { description: 'Distinguish generated worlds, reconstructed 3DGS and procedural geometry first, then explore video generation, data curation and model serving.' },
-    ko: { description: '세계 생성·3DGS 복원·절차적 기하 구조를 먼저 구분합니다. 이어 영상 생성, 데이터 정제와 모델 연결로 확장합니다.' },
+    ko: { description: '모델로 만든 공간과 3DGS로 복원한 공간, 규칙에 따라 생성한 구조물을 비교합니다. 이어서 영상 생성과 데이터 정제, 모델 연결 방법을 살펴봅니다.' },
     read: ['tools/spatial-worlds', 'labs/worldgen-scenes', 'labs/worldgen-isaac', 'labs/worldgen-navigation', 'labs/worldgen-dynamic-navigation', 'labs/spatial-reconstruction', 'labs/human-4d-gaussian', 'labs/scene-generation', 'tools/cosmos-curator', 'tools/cosmos', 'labs/world-driving', 'tools/cosmos-data-factory', 'tools/metropolis-vss', 'tools/nemo-switchyard'],
     practice: [
       lab('labs/human-4d-gaussian#explore', 'Compare human motion and Gaussian rendering', '인체 동작과 Gaussian 렌더링 비교하기'),
@@ -178,14 +178,14 @@ export function principleProgress(page) {
 export const principlesCopy = {
   en: {
     nav: 'How the tools work', title: 'How Physical AI tools work',
-    intro: 'Read the diagrams and data examples in order for the field you want to learn, then follow the linked lab.',
+    intro: 'Choose a field to see the suggested reading order. Follow the diagrams and data examples, then try the lab.',
     all: (count) => `All ${count} theory guides`,
     choose: 'Choose a field', count: (count) => `${count} guides`,
     practice: 'Try it next', home: 'Home',
   },
   ko: {
     nav: '동작 원리 가이드', title: '피지컬 AI 도구의 동작 원리',
-    intro: '관심 분야를 골라 그림과 데이터 예시를 순서대로 읽고, 해당 실습으로 이어가세요.',
+    intro: '관심 분야를 고르면 추천 순서대로 그림과 데이터 예시를 보면서 실습까지 따라갈 수 있습니다.',
     all: (count) => `동작 원리 ${count}개 모두 보기`,
     choose: '분야 선택', count: (count) => `가이드 ${count}개`,
     practice: '이어서 할 실습', home: '홈',

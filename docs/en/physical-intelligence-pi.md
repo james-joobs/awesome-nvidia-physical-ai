@@ -2,7 +2,7 @@
 
 [← Robot foundation model catalog](../../CATALOG.md#robot-foundation-models-and-vlas) · [한국어](../ko/physical-intelligence-pi.md)
 
-Physical Intelligence’s π series uses camera observations, language instructions, and robot state to generate robot actions. The openpi repository publishes inference and fine-tuning code and checkpoints for three model variants. The Pi API beta offers hosted fine-tuning and inference. Release and access information was checked on November 13, 2026.
+Physical Intelligence’s π models generate robot actions from camera observations, language instructions and the robot’s current state. The openpi repository publishes inference and fine-tuning code and checkpoints for three model variants. The Pi API beta offers hosted fine-tuning and inference. Release and access information was checked on November 13, 2026.
 
 ## Models and availability
 

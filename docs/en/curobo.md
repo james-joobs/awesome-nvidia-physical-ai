@@ -2,7 +2,7 @@
 
 [← Back to catalog](../../README.md) · [한국어](../ko/curobo.md)
 
-cuRobo generates motions for a robot to reach a target pose under geometric and robot constraints. It takes a robot model, a description of the environment and a start state, and returns a planned trajectory for a separate controller to execute. The cuRobo and cuRoboV2 publications describe different planner designs.
+cuRobo plans how a robot can reach a target pose within the limits of its geometry and motion. It takes a robot model, a description of the environment and a start state, and returns a planned trajectory for a separate controller to execute. The cuRobo and cuRoboV2 publications describe different planner designs.
 
 ## How can one obstacle change a joint trajectory?
 

@@ -2,13 +2,13 @@
 
 [← All projects](../../README.md) · [한국어](../ko/nurec.md)
 
-Omniverse NuRec reconstructs a captured scene as a neural representation so a simulator can render sensor observations from new viewpoints. An AV pipeline typically converts driving logs into NCore, trains or initializes a Gaussian representation and exports a USDZ artifact for rendering.
+Omniverse NuRec turns a recorded scene into a neural representation that a simulator can use to render sensor views from new positions. An AV pipeline typically converts driving logs into NCore, trains or initializes a Gaussian representation and exports a USDZ artifact for rendering.
 
 ## How can we render a drive from a new camera position?
 
 ### Calibration and 3D Gaussian splatting
 
-**Intrinsics**, such as focal length and the image center, determine where a 3D point projects into the image. **Extrinsics** describe where the camera sits and points relative to the vehicle or world. Known viewpoints let the reconstruction fit a scene to observations from several frames.
+**Intrinsics**, such as focal length and the image center, determine where a 3D point projects into the image. **Extrinsics** describe where the camera sits and points relative to the vehicle or world. Once you know each viewpoint, you can match surfaces across frames to reconstruct a single scene.
 
 3D Gaussian splatting represents a scene with many ellipsoid-like Gaussians with positions, shapes, color, and opacity. Rendering projects them into the requested view and composites the image. To study a camera moved 0.2 m upward, first check that the reconstructed view matches the original footage at its original pose. Then compare the lane markings and objects in the two rendered views. [NuRec documentation](https://docs.nvidia.com/nurec/) · [AlpaSim closed-loop guide](workflows/alpasim-closed-loop.md)
 
@@ -43,7 +43,7 @@ The public NuRec SDK contains reconstruction and rendering libraries, training s
 
 [Follow a closed-loop AlpaSim evaluation using a prepared NuRec scene](workflows/alpasim-closed-loop.md).
 
-[Start from RGB only: COLMAP → NVIDIA 3DGUT → an interactive road viewer on one RTX 5090](labs/rgb-reality-view.md). Camera calibration and poses are estimated from photos; no LiDAR or supplied depth enters this separate open-source workflow.
+[Start from RGB only: COLMAP → NVIDIA 3DGUT → an interactive road viewer on one RTX 5090](labs/rgb-reality-view.md). This separate open-source workflow estimates camera calibration and poses from photos. It needs neither LiDAR nor depth data as input.
 
 [Try the self-authored road lab: NuRec novel views, Harmonizer A/B and an Alpamayo route overlay](labs/reality-view.md).
 

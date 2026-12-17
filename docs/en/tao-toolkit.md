@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/tao-toolkit.md)
 
-TAO Toolkit provides predefined workflows for adapting vision models to task-specific data and exporting them for deployment.
+TAO Toolkit includes workflows for adapting vision models to your data and exporting them for deployment.
 
 ![TAO Toolkit overview](https://docs.nvidia.com/tao/tao-toolkit/latest/_images/tao_overview_image.png)
 
@@ -26,7 +26,7 @@ Check class definitions, dataset format, train/test scene leakage and real camer
 
 ## License and availability
 
-Product/SDK; check model and component terms. Verify the exact version and the terms of any models, datasets, binaries and dependencies before use.
+For the version of TAO Toolkit you use, check the terms of each component, including models, datasets, binaries and dependencies.
 
 ## Official references
 

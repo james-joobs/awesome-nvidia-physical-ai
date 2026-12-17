@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/deepstream.md)
 
-DeepStream은 GStreamer 플러그인 그래프로 영상 스트림을 가속 처리합니다. 노드 사이에는 영상 버퍼와 메타데이터가 전달됩니다.
+DeepStream은 GStreamer 플러그인을 그래프로 연결해 영상 스트림을 가속 처리합니다. 노드끼리는 영상 버퍼와 메타데이터를 주고받습니다.
 
 ![DeepStream 그래프 아키텍처](https://docs.nvidia.com/deepstream/_fern-files/_img/5fdf8ab2ed4a2aeaffbd54df8069478f95071121dbf460cf0ebff3a293da95e2.webp)
 
@@ -30,7 +30,7 @@ RTSP 애플리케이션에서는 소스와 하드웨어 디코더가 프레임�
 
 ## 공개 범위와 라이선스
 
-제품 SDK; 공개 샘플과 바이너리의 조건 별도. 사용 전 해당 버전과 모델·데이터·바이너리·의존성의 조건을 각각 확인합니다.
+제품 SDK의 공개 샘플과 바이너리는 이용 조건이 다릅니다. 사용할 버전을 확인한 뒤 모델, 데이터, 바이너리, 의존성의 이용 조건을 각각 살펴보세요.
 
 ## 공식 자료
 

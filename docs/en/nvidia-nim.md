@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/nvidia-nim.md)
 
-Model-specific inference services for use by agents and pipelines.
+NVIDIA NIM packages models as inference services that agents and pipelines can call.
 
 ## Architecture and data flow
 
@@ -13,7 +13,7 @@ flowchart LR
     N0["Video application"] --> N1["Model-specific inference API"] --> N2["Model and inference runtime"] --> N3["Structured model output"]
 ```
 
-Guide illustration based on the official sources below.
+This illustration summarizes the official sources listed below.
 
 ## Physical AI example
 

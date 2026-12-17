@@ -2,7 +2,7 @@
 
 [All labs](../../../labs/README.md) · [한국어](../../ko/labs/rgb-reality-view.md)
 
-Turn camera RGB into a 3D road scene with NVIDIA 3DGUT. Orbit around the Volvo reference, inspect road-user detections, then reproduce the workflow on one RTX 5090.
+Use NVIDIA 3DGUT to reconstruct a road in 3D from RGB photos. Rotate the view around the Volvo reference model and check which road users the detector found. You can repeat the experiment on one RTX 5090.
 
 ## How it works
 
@@ -154,7 +154,7 @@ Use a fresh output folder for a different capture.
 
 ### 4. Bring your own camera footage
 
-For one RGB video, FFmpeg extracts frames and the same RGB-only stages recover its cameras. Start with overlapping, translated views of a mostly static road; spinning in place or filming textureless surfaces gives weak geometry.
+For a single video, FFmpeg extracts the frames. The same RGB pipeline estimates the camera poses from them. Move the camera along a mostly static road and keep some overlap between views. Rotating in place or filming featureless surfaces makes depth hard to estimate.
 
 ```bash
 python3 labs/rgb-reality-view/pipeline.py \
@@ -172,6 +172,6 @@ The saved example reconstructs 162 RGB images with one RTX 5090. [Run details](.
 python3 labs/rgb-reality-view/check.py --decode-video
 ```
 
-Check that orbit changes the viewing camera and path playback advances time. Reconstruction runs on the NVIDIA GPU; interactive rendering runs in the browser.
+Drag to change the camera angle. Start playback and check that the time advances. The NVIDIA GPU reconstructs the scene. Your browser renders each new viewpoint.
 
 Continue with the [RGB-only NuRec, Harmonizer and Alpamayo lab](nurec-rgb-reality.md).

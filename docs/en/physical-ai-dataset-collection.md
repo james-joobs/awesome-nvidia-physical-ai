@@ -2,7 +2,7 @@
 
 [Catalog](../../README.md) · [한국어](../ko/physical-ai-dataset-collection.md)
 
-NVIDIA's Physical AI collection is a discovery entry point for datasets. The collection groups resources for robotics, autonomous driving, simulation and other physical AI tasks. The individual cards specify file layout, access and intended use.
+Browse NVIDIA’s Physical AI collection for datasets on robotics, autonomous driving, simulation and other physical AI tasks. The individual cards specify file layout, access and intended use.
 
 ## Choose by the artifact you need
 

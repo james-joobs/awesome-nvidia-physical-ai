@@ -4,13 +4,13 @@
 
 ## From a distance measurement to a wheel command
 
-The previous robot followed a route we supplied. Here the **only destination is `[1.3, 0]`**. An Isaac Sim 6.2 Physics Raycast Sensor measures the surroundings. Our small Python planner turns those measurements into an occupancy grid, inflates obstacles to allow for the robot's width, and finds a route with A*. Wheel drives and PhysX produce the actual motion.
+In the previous run, we supplied the robot’s route. This time, **give it just the destination `[1.3, 0]`**. An Isaac Sim 6.2 Physics Raycast Sensor measures the surroundings. The Python planner turns those measurements into an occupancy grid. It expands each obstacle to leave room for the robot’s width, then uses A* to find a route. Wheel drives and PhysX produce the actual motion.
 
 ![Scan, grid, route and physical motion](../../../assets/lessons/worldgen-navigation/flow.en.svg)
 
 ### 1. What does the sensor return?
 
-A scanner sits 0.25 m above the chassis frame, approximately **0.48 m above the test floor**. It casts **180 horizontal rays across 360°**, 2° apart, with a 2.5 m maximum range. The sensor runs with the physics steps; the controller reads a complete frame every six steps, or **10 Hz** at 60 physics steps/s. This is an ideal, instantaneous physics-range model, not a rotating RTX LiDAR or a camera model.
+A scanner sits 0.25 m above the chassis frame, approximately **0.48 m above the test floor**. It casts **180 horizontal rays across 360°**, 2° apart, with a 2.5 m maximum range. The sensor takes a reading at each physics step. The controller reads a full frame every six steps, or **10 Hz** at 60 physics steps/s. This is an ideal, instantaneous physics-range model, not a rotating RTX LiDAR or a camera model.
 
 The native `isaacsim.sensors.experimental.physics.RaycastSensor` produces per-ray depths and world-space hit positions. Our program does not supply obstacle locations to the planner. [NVIDIA Physics Raycast Sensor](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/sensors/isaacsim_sensors_physics_raycast.html)
 
@@ -32,7 +32,7 @@ For a robot near `[-1.3, 0]`, the central ray points along +X. The recorded firs
 }
 ```
 
-This says that something intersects the beam 1.075 m away. It does **not** identify a box by name. The front face of the test box happens to lie at X=-0.225 m. Other rays see different parts of that face; a miss returns the configured maximum range and must not become an occupied cell.
+This says that something intersects the beam 1.075 m away. It does **not** identify a box by name. The front face of the test box happens to lie at X=-0.225 m. Other rays hit different parts of that face. When a ray misses, the sensor returns its maximum range. Leave that cell unoccupied.
 
 [Inspect the recorded ray sample](../../../labs/worldgen-navigation/evidence/scan-example.json).
 
@@ -67,7 +67,7 @@ The controller selects a short look-ahead point from the newly calculated path, 
   → a new sensor frame → a revised plan
 ```
 
-The maximum forward speed remains 0.32 m/s. An additional forward-range guard suppresses forward motion below 0.46 m. A missing/stale scan or an unavailable route makes the robot stop. The guard is an educational fallback, not a certified safety function.
+The maximum forward speed remains 0.32 m/s. An additional forward-range guard suppresses forward motion below 0.46 m. The robot stops if a scan is missing or stale, or if the planner cannot find a route. The guard is an educational fallback, not a certified safety function.
 
 The ego pose comes directly from the simulator. **There is no SLAM or real wheel odometry**. The generated WorldGen room still supplies appearance; the floor and boxes are explicit colliders. Low objects below the horizontal sensing plane, stairs and arbitrary generated furniture are outside this exercise's coverage.
 
@@ -145,6 +145,6 @@ python3 labs/worldgen-navigation/check.py
 python3 labs/worldgen-navigation/check.py --run runs/worldgen-navigation/sensor-lower
 ```
 
-The first two commands check the planner and saved example. The third checks your own run. [Run details](../../../labs/worldgen-navigation/recorded.json) · [Media credits](../../../site/public/showcase/SPATIAL-CREDITS.md).
+Use the first two commands to test the planner on the saved example. Run the third command on your own results. [Run details](../../../labs/worldgen-navigation/recorded.json) · [Media credits](../../../site/public/showcase/SPATIAL-CREDITS.md).
 
 **Next: [react to moving obstacles and clear old observations](worldgen-dynamic-navigation.md).**

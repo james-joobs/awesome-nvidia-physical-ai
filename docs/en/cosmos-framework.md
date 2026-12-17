@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/cosmos-framework.md)
 
-Training, post-training, evaluation and serving recipes for Cosmos 3.
+Cosmos Framework includes recipes for training, post-training, evaluating and serving Cosmos 3 models.
 
 ## Architecture and data flow
 
@@ -13,7 +13,7 @@ flowchart LR
     N0["Supported checkpoint and task data"] --> N1["Cosmos training recipe"] --> N2["Adapted checkpoint"] --> N3["Evaluation and serving"]
 ```
 
-Guide illustration based on the official sources below.
+This illustration summarizes the official sources listed below.
 
 ## Physical AI example
 

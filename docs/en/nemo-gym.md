@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/nemo-gym.md)
 
-Tool-using agent rollout environments and verifiers.
+NeMo Gym gives agents an environment where they can use tools to complete tasks. Verifiers score the results.
 
 ![NeMo Gym environment overview](https://raw.githubusercontent.com/NVIDIA-NeMo/Gym/main/fern/assets/images/product_overview.png)
 
@@ -22,7 +22,7 @@ Pin task data, tool schema and verifier version. Review individual environment a
 
 ## License and availability
 
-Apache-2.0 repository code. Model weights, external services and dependencies can have separate terms.
+The repository uses Apache-2.0 for its code. Model weights, external services and dependencies may have different terms.
 
 ## Official sources
 

@@ -21,8 +21,8 @@ const depthColor = (depth) => {
 ---
 <figure class="pixel-sample" data-pixel-sample>
   <figcaption>{ko ? '픽셀 하나로 읽는 RGB·깊이·라벨' : 'Read RGB, depth, and a label at one pixel'}</figcaption>
-  <p>{ko ? '저장된 작업대의 첫 프레임에서 큐브와 상판 경계의 3 × 3 픽셀을 확대했습니다. RGB 칸을 눌러 같은 좌표를 비교하세요.'
-    : 'This is a 3 × 3 crop across the cube and tabletop in the first saved workbench frame. Select an RGB cell to compare the same coordinates.'}</p>
+  <p>{ko ? '작업대의 첫 프레임에서 큐브와 상판이 맞닿는 부분을 3 × 3 픽셀로 잘라 확대했습니다. RGB 칸을 눌러 같은 위치의 깊이와 라벨을 확인하세요.'
+    : 'This 3 × 3 crop shows where the cube meets the tabletop in the first saved frame. Select an RGB pixel to see its depth and label.'}</p>
   <div class="channels">
     {channels.map((channel, type) => (
       <div>

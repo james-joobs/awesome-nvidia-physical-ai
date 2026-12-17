@@ -45,7 +45,7 @@ const preparation = isWorkbench
   ? (ko ? '저장된 데이터는 Python 3.12로 검사합니다. 새 촬영에는 RTX GPU와 Isaac Sim 6.2가 필요합니다.'
     : 'Use Python 3.12 to check the saved data. For a new capture, use an RTX GPU and Isaac Sim 6.2.')
   : guide.slug === 'alpasim-closed-loop'
-    ? (ko ? '공식 예제 기준. Linux, NVIDIA GPU, Docker, NuRec 접근 권한이 필요합니다.'
+    ? (ko ? '공식 예제를 실행하려면 Linux, NVIDIA GPU, Docker와 NuRec 접근 권한이 필요합니다.'
       : 'Official example. Requires Linux, an NVIDIA GPU, Docker, and NuRec access.')
     : entry.preparation;
 ---

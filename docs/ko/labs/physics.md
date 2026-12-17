@@ -4,7 +4,7 @@
 
 ### 화면에 보이는 모양과 물체가 닿는 모양
 
-**메시**는 화면에 그릴 표면, **충돌체**는 물리 엔진이 거리와 접촉을 계산하는 형상입니다. 단순한 상자 충돌체를 쓰면 계산이 가벼워지지만 실제 물체와 위치나 크기가 어긋날 수 있습니다. **강체**를 적용한 물체의 상태에는 위치·방향·속도 등이 들어 있습니다. 엔진은 한 스텝 동안 중력으로 상태를 바꾼 뒤, 접촉이 발견되면 물체가 겹쳐 들어가지 않도록 접촉 반응을 계산합니다. 마찰은 접촉면을 따라 미끄러지는 움직임에, 반발계수는 닿은 뒤 튀어 오르는 움직임에 영향을 줍니다. [Isaac Sim 물리 구성 요소](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/physics/simulation_fundamentals.html#simulation-components)
+화면에 보이는 표면은 **메시**입니다. 물리 엔진은 **충돌체**라는 별도 형상으로 물체 사이의 거리와 접촉을 계산합니다. 단순한 상자 충돌체를 쓰면 계산이 가벼워지지만 실제 물체와 위치나 크기가 어긋날 수 있습니다. **강체**를 적용한 물체의 상태에는 위치·방향·속도 등이 들어 있습니다. 엔진은 한 스텝 동안 중력으로 상태를 바꾼 뒤, 물체가 서로 닿으면 겹치지 않도록 접촉 반응을 계산합니다. 마찰은 접촉면을 따라 미끄러지는 움직임에, 반발계수는 닿은 뒤 튀어 오르는 움직임에 영향을 줍니다. [Isaac Sim 물리 구성 요소](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/physics/simulation_fundamentals.html#simulation-components)
 
 ### 두 높이의 차이는 어떤 데이터에 나타나나요?
 
@@ -35,7 +35,7 @@ python labs/physics/capture_gui.py labs/physics/scenes ./runs/physics "$(command
   --plan labs/physics/takes.json --takes simready offset --viz kit
 ```
 
-뉴턴과 PhysX의 계산을 숫자로 비교하려면 [공통 설정 `scene.json`](../../../labs/physics/scene.json)을 읽는 [PhysX](../../../labs/physics/run_physx.py)·[Newton](../../../labs/physics/run_newton.py) 스크립트를 각 엔진의 Python 환경에서 실행합니다. 두 스크립트는 결과 폴더 경로를 인자로 받고 위치 배열을 저장합니다. [SimReady 검증](https://github.com/NVIDIA/simready-foundation/blob/main/nv_core/sr_specs/docs/guides/validate_workflow.md) · [PhysX](https://docs.omniverse.nvidia.com/kit/docs/omni_physics/latest/dev_guide/simulation_control/simulation_control.html) · [Newton XPBD](https://newton-physics.github.io/newton/latest/api/_generated/newton.solvers.SolverXPBD.html)
+Newton과 PhysX가 계산한 위치를 수치로 비교하려면 [공통 설정 `scene.json`](../../../labs/physics/scene.json)을 읽는 [PhysX](../../../labs/physics/run_physx.py)·[Newton](../../../labs/physics/run_newton.py) 스크립트를 각 엔진의 Python 환경에서 실행합니다. 두 스크립트 모두 결과 폴더 경로를 인자로 받습니다. 실행이 끝나면 각 폴더에 위치 배열이 저장됩니다. [SimReady 검증](https://github.com/NVIDIA/simready-foundation/blob/main/nv_core/sr_specs/docs/guides/validate_workflow.md) · [PhysX](https://docs.omniverse.nvidia.com/kit/docs/omni_physics/latest/dev_guide/simulation_control/simulation_control.html) · [Newton XPBD](https://newton-physics.github.io/newton/latest/api/_generated/newton.solvers.SolverXPBD.html)
 
 ## 테스트 결과
 

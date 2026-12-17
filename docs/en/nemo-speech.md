@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/nemo-speech.md)
 
-Speech model training and inference, including ASR and TTS.
+NeMo Speech trains and runs speech models, including automatic speech recognition (ASR) and text-to-speech (TTS) models.
 
 ## Architecture and data flow
 
@@ -13,7 +13,7 @@ flowchart LR
     N0["Timestamped microphone samples"] --> N1["Audio preprocessing"] --> N2["Speech recognition model"] --> N3["Transcript and clip alignment"]
 ```
 
-Guide illustration based on the official sources below.
+This illustration summarizes the official sources listed below.
 
 ## Physical AI example
 
@@ -25,7 +25,7 @@ Measure word or command error rate in the target noise and microphone conditions
 
 ## License and availability
 
-Apache-2.0 repository code. Model weights, external services and dependencies can have separate terms.
+The repository uses Apache-2.0 for its code. Model weights, external services and dependencies may have different terms.
 
 ## Official sources
 

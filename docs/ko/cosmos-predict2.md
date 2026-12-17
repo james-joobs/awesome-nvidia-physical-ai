@@ -2,7 +2,7 @@
 
 [전체 목록](../../README.ko.md) · [English](../en/cosmos-predict2.md)
 
-Cosmos Predict2는 주어진 조건에서 시각적 월드 상태를 생성합니다. 아카이브된 공식 저장소에는 Text2Image와 Video2World 체크포인트, 로봇 영상 및 행동 조건을 위해 후학습한 예제가 따로 있습니다.
+Cosmos Predict2는 입력 조건에 맞춰 장면을 이미지나 영상으로 생성합니다. 아카이브된 공식 저장소에는 Text2Image와 Video2World 체크포인트, 로봇 영상 및 행동 조건을 위해 후학습한 예제가 따로 있습니다.
 
 ## 공식 아키텍처와 입력 규격
 

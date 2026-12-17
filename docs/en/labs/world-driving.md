@@ -1,6 +1,6 @@
 # Try Cosmos video generation and an Alpamayo driving-model interface
 
-Create a short video from an Isaac Sim image, then run a separate driving model on six camera views from a self-authored intersection. You can inspect the saved model products without a GPU. These are two independent experiments: the Cosmos video is not fed into Alpamayo.
+How does camera motion change a video when the starting image stays the same? Compare two clips Cosmos generated from one Isaac Sim image. In a separate experiment, Alpamayo uses six camera views of an intersection we built. You can inspect both sets of results without a GPU.
 
 ## How it works
 
@@ -120,7 +120,7 @@ Open `evidence/prediction-scene/alpamayo-trajectory.usda` to replay the 64 predi
 
 ### Compare the right things
 
-- **Cosmos:** compare the initial and last frames, cube direction, camera motion and object identity. Report a prompt-following failure even when `sample_outputs.json` says `success`.
+- **Cosmos:** compare the first and last frames. Did the cube and camera move in the directions you requested? Check that the objects stayed recognizable. Record any missed instruction even if `sample_outputs.json` says `success`.
 - **Alpamayo:** check that all weights loaded, the saved tensors are finite, and positions use the documented ego frame. A plausible explanation and a curved path do not establish safe driving.
 
 

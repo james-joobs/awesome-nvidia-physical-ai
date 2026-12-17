@@ -2,7 +2,7 @@
 
 [Catalog](../../README.md) · [한국어](../ko/cdf-auto-labeling.md)
 
-CDF Auto Labeling composes annotation tasks over images and videos. Its runner executes selected stage services in a defined order over a shared scene directory.
+CDF Auto Labeling lets you combine annotation tasks for images and videos. Its runner executes selected stage services in a defined order over a shared scene directory.
 
 ## Read the official architecture
 

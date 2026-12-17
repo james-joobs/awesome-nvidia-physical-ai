@@ -2,13 +2,13 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/alpagym.md)
 
-AlpaGym은 자율주행 정책을 AlpaSim의 폐루프 경험과 Cosmos-RL의 분산 정책 갱신에 연결합니다.
+AlpaGym은 자율주행 정책을 AlpaSim에 연결해 폐루프 주행을 시뮬레이션합니다. 이렇게 얻은 주행 경험으로 Cosmos-RL이 여러 장치에서 정책을 갱신합니다.
 
 ## 폐루프 주행은 어떻게 학습용 점수가 될까요?
 
 ### 실제 테스트 실행 설정 읽기
 
-공식 2 GPU 스모크 테스트는 `clipgt-a309e228-26e1-423e-a44c-cb00aa7378cb` 장면 하나를 지정합니다. `control_timestep_us=200000`은 제어 간격이 0.2초, `n_sim_steps=30`은 총 30스텝이라는 뜻입니다. `force_gt_duration_us=1600000`이면 처음 1.6초에는 기록된 자차 움직임을 적용합니다. 이 설정은 평가에 쓸 스텝을 `expected_valid_steps=22`로 둡니다. 실제 주행할 때는 에피소드가 완료되었는지와 유효 스텝 수를 함께 확인합니다. [공식 스모크 설정](https://github.com/NVlabs/alpagym/blob/972d160eed0e23d388497851504a3a233fec5879/packages/policies/alpamayo_r1/src/alpagym_alpamayo_r1/configs/experiment/alpamayo_1_5_local_2gpu_smoke.yaml)
+공식 스모크 테스트에서는 GPU 2개로 실행할 장면을 `clipgt-a309e228-26e1-423e-a44c-cb00aa7378cb` 하나로 고정합니다. `control_timestep_us=200000`은 제어 간격이 0.2초, `n_sim_steps=30`은 총 30스텝이라는 뜻입니다. `force_gt_duration_us=1600000`이면 처음 1.6초에는 기록된 자차 움직임을 적용합니다. 이 설정은 평가에 쓸 스텝을 `expected_valid_steps=22`로 둡니다. 실제 주행할 때는 에피소드가 완료되었는지와 유효 스텝 수를 함께 확인합니다. [공식 스모크 설정](https://github.com/NVlabs/alpagym/blob/972d160eed0e23d388497851504a3a233fec5879/packages/policies/alpamayo_r1/src/alpagym_alpamayo_r1/configs/experiment/alpamayo_1_5_local_2gpu_smoke.yaml)
 
 ### 보상 함수의 공식 테스트 예시
 
@@ -21,7 +21,7 @@ AlpaGym은 자율주행 정책을 AlpaSim의 폐루프 경험과 Cosmos-RL의 �
 | 충돌 발생 `collision_any` | 1.0 | −5.0 | −5.0 |
 | 합계 | | | **−5.5** |
 
-실제 학습에서는 구성 프로필이 가중치를 정합니다. 주행 결과에서 점수를 계산해 Cosmos RL로 전달하고, 학습한 정책으로 다음 주행 경험을 모읍니다. 합계만 높아졌다면 어떤 항목이 바뀌었는지 개별 지표도 확인하세요. [공식 보상 테스트](https://github.com/NVlabs/alpagym/blob/972d160eed0e23d388497851504a3a233fec5879/packages/runtime/src/alpagym_runtime/rewards/tests/test_compute.py) · [학습 프로세스와 롤아웃](cosmos-rl.md) · [AlpaSim 평가 실습](workflows/alpasim-closed-loop.md)
+실제로 학습할 때는 설정 프로필에서 항목별 가중치를 정합니다. 주행 결과에서 점수를 계산해 Cosmos RL로 전달하고, 학습한 정책으로 다음 주행 경험을 모읍니다. 총점이 올랐다면 어떤 항목에서 점수가 올랐는지 개별 지표를 확인하세요. [공식 보상 테스트](https://github.com/NVlabs/alpagym/blob/972d160eed0e23d388497851504a3a233fec5879/packages/runtime/src/alpagym_runtime/rewards/tests/test_compute.py) · [학습 프로세스와 롤아웃](cosmos-rl.md) · [AlpaSim 평가 실습](workflows/alpasim-closed-loop.md)
 
 ## 작동 방식
 
@@ -54,7 +54,7 @@ flowchart LR
 
 ## 공개 범위와 라이선스
 
-Apache-2.0 코드; 의존성·모델 별도. 모델, 데이터, 의존성 및 배포 서비스에는 별도 조건이 적용될 수 있으므로 사용 전 각 출처를 확인합니다.
+AlpaGym 코드에는 Apache-2.0이 적용됩니다. 함께 쓰는 모델과 데이터, 외부 라이브러리, 호스팅 서비스의 이용 조건은 각 제공처에서 확인하세요.
 
 ## 공식 자료
 

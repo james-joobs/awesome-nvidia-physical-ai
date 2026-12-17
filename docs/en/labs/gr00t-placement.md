@@ -14,7 +14,7 @@ Isaac Sim produces the virtual camera views and robot state. Arena packages them
 
 ### What happens inside GR00T?
 
-The lab uses the DROID checkpoint, a version of GR00T N1.6-3B fine-tuned on DROID. A vision-language model first turns the camera views and instruction into numeric representations. Conditioned on those representations and the robot state, the action head starts with sampled noise and updates it iteratively to produce a sequence of continuous commands. The training method for learning that transformation is called **flow matching**. Those internal updates produce one action prediction. The steps in the log below count actions applied in the simulated control loop. [NVIDIA N1.6 architecture](https://huggingface.co/nvidia/GR00T-N1.6-3B#model-architecture) · [DROID checkpoint](https://huggingface.co/nvidia/GR00T-N1.6-DROID)
+The lab uses the DROID checkpoint, a version of GR00T N1.6-3B fine-tuned on DROID. A vision-language model first turns the camera views and instruction into numeric representations. The action head takes those representations and the robot state as inputs. It starts with a sample of noise and refines it over several steps into a sequence of continuous commands. The model learns this transformation through **flow matching**. Those internal updates produce one action prediction. The steps in the log below count actions applied in the simulated control loop. [NVIDIA N1.6 architecture](https://huggingface.co/nvidia/GR00T-N1.6-3B#model-architecture) · [DROID checkpoint](https://huggingface.co/nvidia/GR00T-N1.6-DROID)
 
 The policy proposes a sequence of actions. The runner applies a configured portion, reads a fresh observation, and queries the policy again. The camera views and joint state change after the arm moves, so subsequent actions can respond to that change. Match the arm’s joint order and normalization to the checkpoint and adapter. [Arena GR00T walkthrough](https://isaac-sim.github.io/IsaacLab-Arena/release/0.3.1/pages/quickstart/running_a_real_policy/gr00t.html) · [GR00T modality configuration](https://github.com/NVIDIA/Isaac-GR00T/blob/main/getting_started/data_config.md)
 
@@ -89,9 +89,9 @@ The [GUI recorder](../../../labs/gr00t-placement/record_gui.py) saves the video,
 
 ## Check the result
 
-Watch for two separate milestones: lifting the cube and leaving it in the bowl. The earlier 70-second examples reached placement; two later attempts lifted but missed the bowl. [Watch the later attempt, 2× playback](https://james-joobs.github.io/awesome-nvidia-physical-ai/showcase/gr00t-transfer-check.mp4).
+Watch where the cube ends up after the gripper lifts it. The robot placed it in the bowl in the earlier 70-second examples. In two later attempts, it lifted the cube but missed the bowl. [Watch the later attempt, 2× playback](https://james-joobs.github.io/awesome-nvidia-physical-ai/showcase/gr00t-transfer-check.mp4).
 
-Compare the end position and `object_on_destination` result, rather than stopping the review when the gripper lifts. Run the bundled checks without a GPU:
+Compare the cube’s final position with the `object_on_destination` result. You can run these checks without a GPU.
 
 ```sh
 python3 labs/gr00t-placement/check_result.py labs/gr00t-placement/recorded-24s.jsonl

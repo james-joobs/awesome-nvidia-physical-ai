@@ -15,7 +15,7 @@ const icons = { research: 'layers', model: 'robot', dataset: 'database', repo: '
       <div>
         <p class="issue-label">{home && <>{labels.latest}<span aria-hidden="true"> / </span></>}<time datetime={edition.date}>{editionDate(locale, edition.date)}</time></p>
         {home ? <h2 id="weekly-title">{labels.title}</h2> : <h1 id="weekly-title">{labels.title}</h1>}
-        <p>{home ? (locale === 'ko' ? '매주 금요일, 새 연구와 모델에서 무엇이 달라졌는지 살펴보고 관련 실습으로 이어가세요.' : 'Every Friday, see what changed in new models and research, then try a related lab.') : labels.intro}</p>
+        <p>{home ? (locale === 'ko' ? '매주 금요일에 새로 소개하는 연구와 모델을 살펴보고 관련 실습을 따라 해 보세요.' : 'Catch up on new research and model releases every Friday, then try a related lab.') : labels.intro}</p>
       </div>
       <nav aria-label={labels.nav}>
         {home && <a class="plain-link" href={pageUrl(locale, "topics")}>{labels.browseLabs}<Icon name="right" size={16} /></a>}

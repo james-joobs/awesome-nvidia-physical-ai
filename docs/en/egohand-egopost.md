@@ -2,7 +2,7 @@
 
 [← Back to catalog](../../README.md) · [한국어](../ko/egohand-egopost.md)
 
-EgoHand reconstructs a person’s hands from head-mounted video. EgoPost hosts the post-processing code for this workflow in Isaac Capture. The reconstruction can be inspected in the camera frame or transformed into a world frame when the camera trajectory is available.
+EgoHand reconstructs a person’s hands from video recorded with a head-mounted camera. EgoPost hosts the post-processing code for this workflow in Isaac Capture. The reconstruction can be inspected in the camera frame or transformed into a world frame when the camera trajectory is available.
 
 ## Architecture and data flow
 

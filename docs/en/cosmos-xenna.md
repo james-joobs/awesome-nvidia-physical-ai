@@ -2,20 +2,20 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/cosmos-xenna.md)
 
-Ray-based distributed stage execution used by curation pipelines.
+Cosmos Xenna distributes the stages of a data curation pipeline across Ray workers.
 
 > **Limited maintenance**
 
 ## Architecture and data flow
 
-The library creates Ray actors for stage workers and uses an orchestrator to move data between them. The streaming autoscaler allocates resources across stages based on throughput. NeMo Curator documents an executor based on Xenna. Cosmos Curator also has Ray Data paths.
+Each stage worker runs as a Ray actor. The orchestrator passes data between workers. The streaming autoscaler allocates resources across stages based on throughput. NeMo Curator documents an executor based on Xenna. Cosmos Curator also has Ray Data paths.
 
 ```mermaid
 flowchart LR
     N0["Ray source tasks"] --> N1["CPU decode workers"] --> N2["GPU tagging workers"] --> N3["Curated clip records"]
 ```
 
-Guide illustration based on the official sources below.
+This illustration summarizes the official sources listed below.
 
 ## Physical AI example
 
@@ -27,7 +27,7 @@ The upstream repository announces limited maintenance. Confirm the execution bac
 
 ## License and availability
 
-Apache-2.0 repository code. Model weights, external services and dependencies can have separate terms.
+The repository uses Apache-2.0 for its code. Model weights, external services and dependencies may have different terms.
 
 ## Official sources
 

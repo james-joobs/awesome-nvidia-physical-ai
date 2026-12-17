@@ -8,7 +8,7 @@ STEP 파일을 Isaac Sim이 읽는 형상으로 변환한 뒤, 큐브가 상판�
 
 ### 변환과 장면 구성을 따로 하기
 
-STEP에는 CAD 형상과 부품 구조가 있고, HOOPS 변환기를 거치면 USD에서 쓸 형상이 만들어집니다. 변환한 작업대 에셋을 참조하는 별도 장면에 배치 좌표, 충돌체, 카메라를 추가합니다. 여러 실험이 작업대 에셋의 형상은 공유하면서 조명이나 로봇 자세를 따로 설정할 수 있습니다. [AIF Pipeline Samples](https://github.com/NVIDIA-Omniverse/aif-pipeline-samples) · [OpenUSD 참조 예제](https://openusd.org/release/tut_referencing_layers.html)
+STEP 파일에는 CAD 형상과 부품 구조가 들어 있습니다. HOOPS 변환기로 이 형상을 USD에서 쓸 수 있게 바꿉니다. 변환한 작업대 에셋을 참조하는 별도 장면에 배치 좌표, 충돌체, 카메라를 추가합니다. 여러 실험이 작업대 에셋의 형상은 공유하면서 조명이나 로봇 자세를 따로 설정할 수 있습니다. [AIF Pipeline Samples](https://github.com/NVIDIA-Omniverse/aif-pipeline-samples) · [OpenUSD 참조 예제](https://openusd.org/release/tut_referencing_layers.html)
 
 | 단계 | 파일 | 확인할 정보 |
 | --- | --- | --- |
@@ -79,4 +79,4 @@ uv run aif-pipeline validate ./usd_converted/workbench.usdc ./validation_reports
 
 - [OpenUSD](../openusd.md)는 장면 구성에, [OpenUSD Exchange SDK](https://github.com/NVIDIA-Omniverse/usd-exchange)는 USD 교환 파이프라인을 구현하거나 수정할 때 사용합니다. 입력이 작업대 영상이라면 [SimFoundry](https://github.com/NVlabs/SimFoundry)에서 별도로 시작할 수 있습니다.
 - AIF 샘플 코드는 MIT입니다. CAD 변환기, Kit/Isaac Sim 배포물, CAD·로봇·자산 파일은 각자의 이용 조건이 적용됩니다. [AIF 라이선스](https://github.com/NVIDIA-Omniverse/aif-pipeline-samples/blob/41038967ef0a2459b128a225161f8d59beb3b424/LICENSE) · [Isaac Sim 라이선스 범위](../isaac-sim.md)
-- **검증 상태** · 공식 예제와 명령을 대조했습니다. 작업대 통합 절차의 RTX 워크스테이션 실행 검증은 아직 하지 않았습니다.
+- **검증 상태** · 공식 예제와 명령을 대조했습니다. RTX 워크스테이션에서 작업대 통합 절차 전체를 실행해 보지는 않았습니다.

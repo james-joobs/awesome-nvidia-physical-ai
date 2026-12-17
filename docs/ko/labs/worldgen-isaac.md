@@ -4,7 +4,7 @@
 
 ## 생성한 공간에 로봇을 넣으려면 무엇이 필요할까요?
 
-앞에서 만든 실험실은 RGB와 추정 거리로 표현한 표면입니다. 이번에는 이 표면을 **Isaac Sim 6.2**로 가져와 크기 기준을 정하고, 충돌을 검사한 뒤 이동 로봇을 주행시킵니다. 생성한 메시는 공간의 겉모습을 담당하고, 따로 설정한 충돌체가 접촉을 계산합니다.
+앞에서 RGB와 추정 거리로 실험실의 표면을 만들었습니다. 이제 이 표면을 **Isaac Sim 6.2**로 가져와 크기를 맞추고 충돌을 검사한 뒤 이동 로봇을 운전해 보세요. 화면에는 생성한 메시가 보이지만 물리 엔진은 별도로 설정한 충돌체로 접촉을 계산합니다.
 
 ![생성한 표면에서 크기 보정·충돌 검사·실시간 제어까지](../../../assets/lessons/worldgen-isaac/flow.ko.svg)
 
@@ -147,13 +147,13 @@ Isaac Sim 6.2 실행기는 물리 계산과 화면 그리기를 나누고 [공�
 python3 labs/worldgen-isaac/check.py
 ```
 
-동봉한 크기 설정, 낙하 실험, 충돌 광선, 실제 장애물 접촉, 우회 주행의 도착 위치, 코드와 공개 영상의 해시를 확인합니다. 아래 영상에서 소스와 전체 실행 기록으로 이어갈 수 있습니다. 직접 실행한 새 결과는 다음처럼 검사합니다.
+검사 코드는 저장된 크기 설정과 낙하 실험 결과를 읽고 충돌 광선과 실제 장애물 접촉을 확인합니다. 우회한 로봇의 도착 위치도 검사하고 코드와 공개 영상의 해시를 대조합니다. 아래 영상에서 소스와 전체 실행 기록으로 이어갈 수 있습니다. 직접 실행한 새 결과는 다음처럼 검사합니다.
 
 ```bash
 python3 labs/worldgen-isaac/check.py --run runs/worldgen-isaac/detour
 ```
 
-고정 경유점 대신 센서가 경로를 선택하도록 [다음 실습](worldgen-navigation.md)에서 확장해 보세요. [WorldGen 생성](worldgen-scenes.md) · [Isaac Sim 원리](../isaac-sim.md) · [영상 출처](../../../site/public/showcase/SPATIAL-CREDITS.md).
+고정 경유점 없이 센서 측정값으로 경로를 찾도록 [다음 실습](worldgen-navigation.md)에서 확장해 보세요. [WorldGen 생성](worldgen-scenes.md) · [Isaac Sim 원리](../isaac-sim.md) · [영상 출처](../../../site/public/showcase/SPATIAL-CREDITS.md).
 
 
 [다음 실습: 센서로 장애물을 보고 우회하기](worldgen-navigation.md).

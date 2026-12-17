@@ -4,7 +4,7 @@
 
 ## See the RGB photos that captured the intersection
 
-The tram route spans 19.5 seconds. Six vehicle-mounted cameras supply one set of photos every half second, for **240 RGB photos across 40 timestamps**. The original photos are 3504 × 2272 pixels. The Volvo in the 3D view is a reference model placed along the driven route. The green tram in the front-camera photo was recorded on location.
+The tram route spans 19.5 seconds. We took one photo from each of six vehicle cameras every half second. That gave us **240 RGB photos across 40 timestamps**. The original photos are 3504 × 2272 pixels. The Volvo in the 3D view is a reference model placed along the driven route. The green tram in the front-camera photo was recorded on location.
 
 ![Front camera at 0.0 and 2.0 seconds, with track ID 2 marking the same tram](../../../assets/lessons/frankfurt-reality/tram-track.webp)
 
@@ -135,7 +135,7 @@ ln -sfn "$PWD/site/dist" "$FRANKFURT_WORK/preview/awesome-nvidia-physical-ai"
 python -m http.server 8128 --bind 127.0.0.1 --directory "$FRANKFURT_WORK/preview"
 ```
 
-Open `http://127.0.0.1:8128/awesome-nvidia-physical-ai/labs/nurec-rgb-reality/#frankfurt-3d`, choose **Tram and intersections**, and press **Start 3D**. Play part of the route, switch to **Camera RGB**, and check that rear and side photos change with the timeline. Use **Free orbit** to see the Volvo tires on the road. Stop the preview with **Ctrl+C**.
+Open `http://127.0.0.1:8128/awesome-nvidia-physical-ai/labs/nurec-rgb-reality/#frankfurt-3d`, choose **Tram and intersections**, and press **Start 3D**. Play a few seconds of the route, then switch to **Camera RGB**. Move the time slider and check that the side and rear photos update together. In **Free orbit**, rotate the camera to see where the Volvo’s tires touch the road. Stop the preview with **Ctrl+C**.
 
 If the preview runs over SSH, forward port 8128 in a second local terminal before opening the address above. Replace `user@gpu-host` with your SSH login.
 

@@ -4,11 +4,11 @@
 
 ### 무엇을 보고 발을 움직일까요?
 
-Isaac Lab의 과제는 로봇에게 목표 속도를 주고, 로봇 자세와 움직임을 관측값으로 구성합니다. 정책은 숫자로 표현된 관측값을 읽고 관절에 보낼 동작을 계산합니다. Newton은 발이 바닥에 닿는 위치와 힘, 몸이 균형을 잃는지 등을 물리적으로 계산합니다. 다음 스텝에서는 그 결과가 새 관측값이 됩니다. [Isaac Lab Microduck 설정](https://isaac-sim.github.io/IsaacLab/main/source/how-to/train_microduck.html)
+Isaac Lab에서 로봇의 목표 속도를 정합니다. 로봇의 자세와 움직임을 관측해 숫자로 나타냅니다. 정책은 이 관측값을 읽고 각 관절을 어떻게 움직일지 계산합니다. Newton은 발이 바닥에 닿는 위치와 힘, 몸이 균형을 잃는지 등을 물리적으로 계산합니다. 다음 스텝에서는 그 결과가 새 관측값이 됩니다. [Isaac Lab Microduck 설정](https://isaac-sim.github.io/IsaacLab/main/source/how-to/train_microduck.html)
 
 ### 512개 연습장에서 한 정책이 배우는 과정
 
-이 실습은 512개 환경에서 같은 정책을 실행해 여러 관측·행동·보상 기록을 모읍니다. **보상**은 목표 속도 추종 같은 동작이 과제의 기준에 얼마나 맞았는지를 나타내는 숫자입니다. RSL-RL은 모은 경험으로 정책의 가중치를 갱신합니다. 종료 조건을 충족하거나 시간 제한에 도달한 에피소드는 초기화해 다음 시도를 시작합니다. [NVIDIA의 Microduck 학습 파이프라인](https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real)
+이 실습은 512개 환경에서 같은 정책을 실행해 여러 관측·행동·보상 기록을 모읍니다. **보상**은 로봇이 목표 속도를 얼마나 잘 따라갔는지처럼 과제의 기준에 맞춰 동작을 평가한 점수입니다. RSL-RL은 모은 경험으로 정책의 가중치를 갱신합니다. 종료 조건을 충족하거나 시간 제한에 도달한 에피소드는 초기화해 다음 시도를 시작합니다. [NVIDIA의 Microduck 학습 파이프라인](https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real)
 
 ```json
 { "iteration": 499, "mean_reward": 32.69, "mean_episode_length": 421.18 }
@@ -44,7 +44,7 @@ bash labs/microduck/play.sh "$ISAAC_LAB_DIR" "$CHECKPOINT"
 
 내 실행에서는 보상이 학습 초반보다 올라가는지, 로봇이 목표 속도로 걷는지 확인합니다. 보상은 주어진 목표를 얼마나 잘 따랐는지 나타내는 점수입니다.
 
-**GPU 없이 기존 학습 기록 읽기** · 이 레포 폴더에서 아래 명령을 실행합니다. 학습을 다시 돌리지 않고 저장된 로그의 앞·뒤 50회 평균을 계산합니다.
+**GPU 없이 기존 학습 기록 읽기** · 이 레포 폴더에서 아래 명령을 실행합니다. 학습을 다시 실행할 필요는 없습니다. 저장된 로그에서 처음과 마지막 50회의 평균을 각각 계산합니다.
 
 ```sh
 python3 labs/microduck/read_training.py labs/microduck/training-metrics.txt ./runs/microduck-metrics

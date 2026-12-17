@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/nemoclaw.md)
 
-OpenShell-based reference stack for running supported agents.
+NemoClaw provides a reference setup for running supported agents in OpenShell.
 
 ## Architecture and data flow
 
@@ -13,7 +13,7 @@ flowchart LR
     N0["Host CLI"] --> N1["Blueprint and OpenShell sandbox"] --> N2["Supported agent"] --> N3["Video and document services"]
 ```
 
-Guide illustration based on the official sources below.
+This illustration summarizes the official sources listed below.
 
 ## Physical AI example
 
@@ -25,7 +25,7 @@ Review agent compatibility, sandbox policy, network destinations and inference p
 
 ## License and availability
 
-Apache-2.0 repository code. Model weights, external services and dependencies can have separate terms.
+The repository uses Apache-2.0 for its code. Model weights, external services and dependencies may have different terms.
 
 ## Official sources
 

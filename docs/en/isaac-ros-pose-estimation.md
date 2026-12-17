@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/isaac-ros-pose-estimation.md)
 
-The pose estimation packages estimate a rigid object’s translation and orientation. Their different model backends have different input contracts.
+Pose estimation packages compute a rigid object’s translation and orientation. The required inputs depend on the model you choose.
 
 ![Pose estimation node graph](https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-5.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_pose_estimation/isaac_ros_pose_estimation_nodegraph.png)
 
@@ -22,7 +22,7 @@ Verify depth units, mesh scale and origin, frame convention, symmetry, mask qual
 
 ## License and availability
 
-Apache-2.0 code; models separate.
+The code uses Apache-2.0. Check the separate terms for models.
 
 ## Official references
 

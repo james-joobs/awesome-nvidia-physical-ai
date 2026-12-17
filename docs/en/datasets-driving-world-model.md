@@ -2,7 +2,7 @@
 
 [Catalog](../../README.md) · [한국어](../ko/datasets-driving-world-model.md)
 
-The catalog includes recorded driving sensors, reconstructed scenes, synthetic physical interactions, and video reasoning benchmarks. Use the dataset type to decide what a valid input or evaluation looks like.
+These datasets include sensor recordings from real drives, reconstructed scenes, synthetic physical interactions and benchmarks for reasoning about video. Use the dataset type to decide what a valid input or evaluation looks like.
 
 ## Select by the work you are doing
 

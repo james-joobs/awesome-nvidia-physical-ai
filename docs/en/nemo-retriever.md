@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/nemo-retriever.md)
 
-Multimodal extraction, indexing and retrieval of document evidence.
+NeMo Retriever extracts text and images from documents, indexes them and retrieves evidence for a query.
 
 ![NeMo Retriever extraction pipeline](https://docs.nvidia.com/nemo/retriever/extraction/images/overview-extraction.png)
 
@@ -22,7 +22,7 @@ Check document revision, page-level provenance and retrieval accuracy. Visual ev
 
 ## License and availability
 
-Apache-2.0 repository code. Model weights, external services and dependencies can have separate terms.
+The repository uses Apache-2.0 for its code. Model weights, external services and dependencies may have different terms.
 
 ## Official sources
 

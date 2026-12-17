@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/isaac-ros-visual-slam.md)
 
-Isaac ROS Visual SLAM wraps cuVSLAM as a ROS 2 component for estimating robot motion from cameras.
+Isaac ROS Visual SLAM packages cuVSLAM as a ROS 2 component that estimates robot motion from camera images.
 
 ![Odometry and Nav2 interfaces](https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-5.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_visual_slam/vslam_odometry_nav2_diagram.png)
 
@@ -26,7 +26,7 @@ Check image/IMU time alignment, calibration, TF, feature quality and drift. Repe
 
 ## License and availability
 
-Apache-2.0; cuVSLAM has separate terms.
+The code uses Apache-2.0. Separate terms apply to cuVSLAM.
 
 ## Official references
 

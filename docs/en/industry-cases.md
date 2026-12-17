@@ -2,7 +2,7 @@
 
 [한국어](../ko/industry-cases.md) · [Search and filter on GitHub Pages](https://james-joobs.github.io/awesome-nvidia-physical-ai/industry-cases/)
 
-See how companies use NVIDIA Physical AI in vehicles, factories, robots and field equipment. Each case links to the announcement or technical material and records the scope of the published work. The collection was reviewed on December 2, 2026.
+How do companies use NVIDIA Physical AI in vehicles, factories, robots and field equipment? Each case describes what the company has announced or tested and links to the original announcement or technical material. Last reviewed December 2, 2026.
 
 [Autonomous driving and vehicle computing](#driving) · [Manufacturing, logistics and digital twins](#manufacturing) · [Robotics and world models](#robotics) · [Engineering and healthcare](#engineering) · [Agriculture and construction](#field)
 
@@ -17,7 +17,7 @@ See how companies use NVIDIA Physical AI in vehicles, factories, robots and fiel
 
 **Bosch Mobility**
 
-Bosch is combining NVIDIA’s compute, sensor and safety platforms with its vehicle integration expertise to develop the Bosch ADAS Integration Platform automated.
+Bosch is building its ADAS Integration Platform automated around NVIDIA’s compute, sensor and safety platforms.
 
 **Published status.** Bosch is targeting a 2028 start of production for the computer. Customer vehicles and an on-road launch schedule were not disclosed.
 
@@ -27,7 +27,7 @@ Bosch is combining NVIDIA’s compute, sensor and safety platforms with its vehi
 
 #### How the technology fits
 
-Hyperion covers the reference sensor and compute architecture. Halos supplies a safety framework. Bosch’s contribution is product integration and industrial-scale supply of the onboard computer. The 2025 announcement named DRIVE AGX Thor for Bosch’s ADAS platform. The 2026 production-development notice did not identify onboard driving models or an OEM customer.
+Hyperion specifies a reference design for the sensors and computer. Halos provides the safety framework. Bosch integrates these components into an onboard computer it can supply at scale. Bosch named DRIVE AGX Thor in its 2025 ADAS announcement. Its 2026 production plans left the driving models and OEM customer unspecified.
 
 #### Workflow
 
@@ -51,7 +51,7 @@ Hyperion covers the reference sensor and compute architecture. Halos supplies a 
 
 **Volvo Cars**
 
-Volvo Cars plans to combine Hyperion, Halos OS and Alpamayo Stack with its own vehicle engineering and safety systems.
+Volvo Cars plans to integrate Hyperion, Halos OS and Alpamayo Stack into its own vehicle designs and safety systems.
 
 **Published status.** The announcement covers future Volvo cars and does not specify a vehicle-by-vehicle rollout.
 
@@ -66,7 +66,7 @@ Volvo Cars plans to combine Hyperion, Halos OS and Alpamayo Stack with its own v
 
 **Mercedes-Benz**
 
-MB.DRIVE ASSIST PRO combines navigation and driver assistance on a stack that includes MB.OS, Hyperion, Halos and Alpamayo.
+With MB.DRIVE ASSIST PRO, drivers choose a destination and get assistance along the route. The system uses MB.OS, Hyperion, Halos and Alpamayo.
 
 **Published status.** Mercedes-Benz announced SAE Level 2 driver assistance, with ordering expected in Germany in the first half of 2027. Its L3 and L4 development is a separate program.
 
@@ -81,7 +81,7 @@ MB.DRIVE ASSIST PRO combines navigation and driver assistance on a stack that in
 
 **Volkswagen Group · Porsche · CARIAD · Voxel51**
 
-Porsche is leading a shared Volkswagen Group workflow that checks fleet recordings, reconstructs selected scenes with NuRec and uses Cosmos Data Factory to expand the scenarios available for regression tests.
+Porsche leads a Volkswagen Group effort to turn fleet recordings into regression tests. Teams check the recordings, reconstruct selected scenes with NuRec and use Cosmos Data Factory to generate more scenarios.
 
 **Published status.** The collaborators published an initial workflow. The announced reductions in repeated road testing and development time are projections.
 
@@ -91,7 +91,7 @@ Porsche is leading a shared Volkswagen Group workflow that checks fleet recordin
 
 #### How the technology fits
 
-FiftyOne is used to select relevant recordings and check calibration and camera–LiDAR synchronization. NuRec reconstructs selected scenes. Cosmos Data Factory can expand the test set, and teams can feed failures back into the next round of scenario selection. The shared pipeline runs on Microsoft Azure.
+Teams use FiftyOne to find relevant recordings, check calibration and verify camera–LiDAR synchronization. NuRec reconstructs the scenes, and Cosmos Data Factory can add variations. A failed regression test helps the team decide which scenes to examine next. The pipeline runs on Microsoft Azure.
 
 #### Workflow
 
@@ -119,7 +119,7 @@ FiftyOne is used to select relevant recordings and check calibration and camera�
 
 **Volkswagen Commercial Vehicles**
 
-Volkswagen Commercial Vehicles showed an ID. Buzz AD vehicle platform built around a common Hyperion sensor and computing architecture for multiple autonomous driving systems.
+Volkswagen Commercial Vehicles demonstrated how the ID. Buzz AD can support several autonomous driving systems with the same Hyperion sensors and computing architecture.
 
 **Published status.** The announcement covers the vehicle platform shown at GTC Berlin.
 
@@ -134,7 +134,7 @@ Volkswagen Commercial Vehicles showed an ID. Buzz AD vehicle platform built arou
 
 **Bolt·Lucid**
 
-Bolt selected Alpamayo Stack for a European robotaxi program starting with future Hyperion-based Lucid vehicles.
+Bolt chose Alpamayo Stack for its European robotaxi program. It plans to start with Lucid vehicles built on Hyperion.
 
 **Published status.** Madrid data collection is targeted for 2027 and remains subject to regulatory approval.
 
@@ -149,7 +149,7 @@ Bolt selected Alpamayo Stack for a European robotaxi program starting with futur
 
 **Einride**
 
-Einride is building the next Einride Driver on Hyperion, using Alpamayo and Halos for its driving stack and Cosmos world models for development and validation.
+Einride is building the next version of Einride Driver on Hyperion. Alpamayo and Halos form part of the driving software, while Cosmos world models help engineers develop and test it.
 
 **Published status.** Public-road introduction for the new configuration is targeted for the second half of 2027.
 
@@ -165,7 +165,7 @@ Einride is building the next Einride Driver on Hyperion, using Alpamayo and Halo
 
 **Nissan·Wayve**
 
-Nissan and Wayve showed a vehicle pairing Wayve’s driving software with NVIDIA’s Hyperion architecture.
+Nissan and Wayve demonstrated a robotaxi running Wayve’s driving software on NVIDIA’s Hyperion architecture.
 
 **Published status.** The vehicle was presented as part of a Level 4 development program.
 
@@ -180,7 +180,7 @@ Nissan and Wayve showed a vehicle pairing Wayve’s driving software with NVIDIA
 
 **Wayve·Stellantis**
 
-The partners plan to combine Stellantis vehicles and Wayve driving software with NVIDIA technology for development and validation in France.
+In France, the partners plan to develop and validate Wayve driving software on Stellantis vehicles using NVIDIA technology.
 
 **Published status.** The partners announced a staged testing and deployment effort.
 
@@ -195,7 +195,7 @@ The partners plan to combine Stellantis vehicles and Wayve driving software with
 
 **BYD**
 
-BYD is using the Hyperion compute and sensor reference architecture for a next-generation Level 4 vehicle program.
+BYD chose Hyperion as the reference design for the sensors and computer in its next generation of Level 4 vehicles.
 
 **Published status.** NVIDIA announced platform adoption and development.
 
@@ -210,7 +210,7 @@ BYD is using the Hyperion compute and sensor reference architecture for a next-g
 
 **Geely**
 
-Geely chose NVIDIA’s Hyperion production-ready compute and sensor architecture for a next-generation automated vehicle program.
+Geely chose Hyperion’s production-ready sensor and computing design for its next generation of automated vehicles.
 
 **Published status.** NVIDIA announced platform adoption and development.
 
@@ -225,7 +225,7 @@ Geely chose NVIDIA’s Hyperion production-ready compute and sensor architecture
 
 **Isuzu·TIER IV**
 
-The partners are using DRIVE AGX Thor, a component of Hyperion, to develop an autonomous bus.
+Isuzu and TIER IV are developing an autonomous bus around DRIVE AGX Thor, the vehicle computer in Hyperion.
 
 **Published status.** The announced program is joint Level 4 bus development.
 
@@ -240,7 +240,7 @@ The partners are using DRIVE AGX Thor, a component of Hyperion, to develop an au
 
 **Uber**
 
-Uber and NVIDIA are working with vehicle manufacturers and driving-stack developers on Hyperion-based robotaxis. A separate Cosmos data factory effort supports AV data curation.
+Uber and NVIDIA are working with vehicle manufacturers and driving software developers on Hyperion-based robotaxis. A separate Cosmos data factory project supports autonomous driving data curation.
 
 **Published status.** Service availability and the driving software depend on the partner and market.
 
@@ -255,7 +255,7 @@ Uber and NVIDIA are working with vehicle manufacturers and driving-stack develop
 
 **Hyundai Motor · Kia**
 
-The group plans to combine vehicle fleet data and software-defined vehicle development with Hyperion and NVIDIA’s training, simulation and validation tools.
+Hyundai Motor and Kia plan to use fleet data and NVIDIA’s training, simulation and validation tools to develop software-defined vehicles with Hyperion.
 
 **Published status.** The program covers planned L2 and above features in selected vehicles and exploration of greater L4 cooperation with Motional.
 
@@ -270,7 +270,7 @@ The group plans to combine vehicle fleet data and software-defined vehicle devel
 
 **Kakao Mobility · Kia**
 
-Kakao Mobility plans to pair its driving software with Kia purpose-built vehicles, Hyperion, DRIVE AGX Thor and Halos.
+Kakao Mobility plans to run its driving software in Kia purpose-built vehicles equipped with Hyperion, DRIVE AGX Thor and Halos.
 
 **Published status.** The partners announced a development effort aimed at future mobility services in Korea.
 
@@ -285,7 +285,7 @@ Kakao Mobility plans to pair its driving software with Kia purpose-built vehicle
 
 **Aptiv**
 
-Aptiv is combining its vehicle software and sensor integration capabilities with the NVIDIA DRIVE platform.
+Aptiv is integrating vehicle sensors and its own software with NVIDIA DRIVE.
 
 **Published status.** The companies announced expanded development cooperation.
 
@@ -304,7 +304,7 @@ Aptiv is combining its vehicle software and sensor integration capabilities with
 
 **Siemens**
 
-Siemens uses PCB design data to build an assembly twin and generates normal and defective examples with Cosmos Data Factory for optical inspection preparation.
+Siemens builds a digital twin of a circuit board assembly from PCB design files. Engineers use Cosmos Data Factory to generate images of intact and defective boards for optical inspection.
 
 **Published status.** Siemens publicized testing at its Erlangen plant. The announcement did not quantify factory-wide deployment or yield improvement.
 
@@ -314,7 +314,7 @@ Siemens uses PCB design data to build an assembly twin and generates normal and 
 
 #### How the technology fits
 
-Teamcenter provides the board design and bill of materials. Process Preparation X normalizes that information into an assembly twin. Generating inspection examples from the twin gives engineers images of missing or misplaced components before they have enough defective physical boards to study.
+Teamcenter supplies the board design and bill of materials. Process Preparation X converts both into a digital twin of the assembly. Engineers can generate images of missing or misplaced parts even when they have few defective boards to inspect.
 
 #### Workflow
 
@@ -340,7 +340,7 @@ Teamcenter provides the board design and bill of materials. Process Preparation 
 
 **PepsiCo**
 
-PepsiCo uses Siemens Digital Twin Composer and NVIDIA Omniverse to recreate machinery, conveyors and operator routes and test proposed factory changes.
+Before moving equipment, PepsiCo tests proposed layouts in Siemens Digital Twin Composer and NVIDIA Omniverse. The virtual factory includes machinery, conveyors and the routes operators follow.
 
 **Published status.** PepsiCo reported a 20% throughput increase in an initial deployment.
 
@@ -355,7 +355,7 @@ PepsiCo uses Siemens Digital Twin Composer and NVIDIA Omniverse to recreate mach
 
 **BMW Group**
 
-BMW uses Omniverse-based virtual plants for layout planning, equipment review and coordination before changing production sites.
+Before changing a production site, BMW teams use Omniverse to plan the layout, review equipment and coordinate work in a virtual plant.
 
 **Published status.** BMW reported use and expansion of the planning workflow.
 
@@ -370,7 +370,7 @@ BMW uses Omniverse-based virtual plants for layout planning, equipment review an
 
 **BMW · Figure**
 
-Figure 02 inserted sheet-metal components into fixtures. The separate Figure 03 project focuses on ordering parts for logistics work.
+Figure 02 placed sheet-metal parts in fixtures on the production line. In a separate logistics project, the team is studying how Figure 03 can put parts in the required order.
 
 **Published status.** BMW says the Figure 02 trial supported production of more than 30,000 BMW X3 vehicles over roughly ten months.
 
@@ -395,7 +395,7 @@ The Figure 02 trial tested whether a humanoid could pick up and place sheet meta
 
 **KION · NavVis**
 
-KION and NavVis capture real facility geometry and use Omniverse, Mega and Isaac Sim to develop warehouse automation and robot workflows.
+KION and NavVis scan warehouses and use the resulting geometry in Omniverse, Mega and Isaac Sim to develop automation systems and plan how robots will work.
 
 **Published status.** The partners published a digital-twin workflow.
 
@@ -416,7 +416,7 @@ Digit moves totes to a conveyor in Georgia. Agility uses Isaac Sim and Isaac Lab
 
 #### How the technology fits
 
-The Georgia site uses Digit alongside existing automation to move containers onto conveyors. Agility Arc manages the robot fleet. Agility is introducing IGX Thor and Halos as part of Digit 5’s person-detection safety system.
+In Georgia, Digit works alongside existing automation to lift totes onto conveyors. Agility Arc manages the fleet. Agility plans to use IGX Thor and Halos to help Digit 5 detect people.
 
 #### Official sources and media
 
@@ -435,7 +435,7 @@ The Georgia site uses Digit alongside existing automation to move containers ont
 
 **Amazon Robotics**
 
-Amazon used a digital twin to develop Blue Jay, a multi-arm robot system, and trialed it in a South Carolina fulfillment facility.
+Amazon designed its multi-arm Blue Jay system in a digital twin, then tested it at a fulfillment facility in South Carolina.
 
 **Published status.** Amazon’s February 2026 update says Blue Jay is no longer in operation.
 
@@ -454,7 +454,7 @@ Amazon simulated the equipment layout and workflow before running the live trial
 
 **Foxconn**
 
-Foxconn used Omniverse technologies to design, simulate and optimize the layout for a Houston AI infrastructure manufacturing facility.
+Foxconn used Omniverse to design, simulate and refine the layout of a Houston facility that manufactures AI infrastructure.
 
 **Published status.** NVIDIA showcased the factory design workflow.
 
@@ -469,7 +469,7 @@ Foxconn used Omniverse technologies to design, simulate and optimize the layout 
 
 **Foxconn · ABB Robotics**
 
-Foxconn is piloting ABB RobotStudio HyperReality for precision metal assembly, using a simulated workcell to test the process.
+Foxconn is testing precision metal assembly in a virtual workcell built with ABB RobotStudio HyperReality.
 
 **Published status.** ABB and NVIDIA describe an early pilot.
 
@@ -484,7 +484,7 @@ Foxconn is piloting ABB RobotStudio HyperReality for precision metal assembly, u
 
 **Foxconn · Skild AI**
 
-Foxconn and Skild AI are applying general robot intelligence to dual-arm manipulators for high-precision work on Blackwell production lines.
+Foxconn and Skild AI are adapting a general-purpose robot policy for precision assembly with two robot arms on Blackwell production lines.
 
 **Published status.** NVIDIA disclosed the development partnership.
 
@@ -499,7 +499,7 @@ Foxconn and Skild AI are applying general robot intelligence to dual-arm manipul
 
 **TSMC**
 
-TSMC uses Omniverse to support fab design and construction and Isaac to develop robots for specific operations at its Phoenix site.
+TSMC plans fab layouts and construction in Omniverse. It uses Isaac to develop robots for specific tasks at the Phoenix site.
 
 **Published status.** NVIDIA identifies design and robotics development uses.
 
@@ -514,7 +514,7 @@ TSMC uses Omniverse to support fab design and construction and Isaac to develop 
 
 **Wistron**
 
-Wistron uses NVIDIA AI and Omniverse for digital testing and validation of systems it assembles in Fort Worth.
+Wistron uses NVIDIA AI and Omniverse to test and validate virtual copies of the systems it assembles in Fort Worth.
 
 **Published status.** NVIDIA described the validation workflow.
 
@@ -529,7 +529,7 @@ Wistron uses NVIDIA AI and Omniverse for digital testing and validation of syste
 
 **Samsung Electronics · Lightwheel**
 
-Lightwheel is calibrating Newton so Samsung can train assembly robots to handle cables in a physics simulation.
+Lightwheel is tuning how Newton simulates cables so Samsung can train assembly robots to handle them.
 
 **Published status.** The disclosed result is a simulation development workflow.
 
@@ -544,7 +544,7 @@ Lightwheel is calibrating Newton so Samsung can train assembly robots to handle 
 
 **Caterpillar**
 
-Caterpillar demonstrated an operator assistant on Jetson Thor, uses Omniverse for factory layout and material flow, and is developing autonomous tasks with Alpamayo 2 Edge.
+Caterpillar demonstrated an operator assistant running on Jetson Thor. Its engineers plan factory layouts and material flow in Omniverse and use Alpamayo 2 Edge to develop autonomous equipment.
 
 **Published status.** Operator-assistance demos, factory twin pilots and equipment autonomy work are at different stages.
 
@@ -561,13 +561,13 @@ Caterpillar demonstrated an operator assistant on Jetson Thor, uses Omniverse fo
 
 **Corning · Roboflow**
 
-The collaboration combines Cosmos-generated synthetic defect images and Jetson edge computing for inspection of optical cable components.
+The partners generate images of optical cable defects with Cosmos and run inspections on Jetson at the production site.
 
 **Published status.** Roboflow reported 95% fewer false rejects in its inspection case study.
 
 #### How the technology fits
 
-Existing cameras first flag images. A second-stage RF-DETR model, trained on H100 GPUs and deployed on Jetson Orin NX, checks the flagged regions against Corning’s defect criteria. The yield and false-reject improvements are reported by the integration partner for its case study.
+Existing cameras flag images for a second check. An RF-DETR model trained on H100 GPUs runs on Jetson Orin NX and checks those regions against Corning’s defect criteria. The integration partner reported the improvements in yield and false rejects in its case study.
 
 #### Workflow
 
@@ -592,7 +592,7 @@ Existing cameras first flag images. A second-stage RF-DETR model, trained on H10
 
 **GrayMatter Robotics · Performance Composites**
 
-GrayMatter integrated Isaac Sim, Isaac Lab and Newton into Factory SuperIntelligence for applications including surface finishing at Performance Composites.
+GrayMatter added Isaac Sim, Isaac Lab and Newton to its Factory SuperIntelligence platform. One application is robotic surface finishing at Performance Composites.
 
 **Published status.** NVIDIA disclosed the integrated tools and the application.
 
@@ -607,7 +607,7 @@ GrayMatter integrated Isaac Sim, Isaac Lab and Newton into Factory SuperIntellig
 
 **Schaeffler · Agility Robotics**
 
-Agility’s Isaac Sim and Isaac Lab workflow develops and validates Digit behaviors used in material handling at Schaeffler’s South Carolina plant.
+Agility trains and tests Digit in Isaac Sim and Isaac Lab for material handling at Schaeffler’s South Carolina plant.
 
 **Published status.** NVIDIA identified a live material-handling application.
 
@@ -626,7 +626,7 @@ Agility’s Isaac Sim and Isaac Lab workflow develops and validates Digit behavi
 
 **LG Electronics**
 
-LG and NVIDIA link real factory data, Cosmos augmentation, GR00T training and simulation evaluation for its CLOiD humanoid. The robot uses Jetson AGX Thor onboard.
+LG and NVIDIA use factory recordings and Cosmos to generate training examples for CLOiD. They train the humanoid with GR00T, evaluate it in simulation and run its policy on an onboard Jetson AGX Thor.
 
 **Published status.** LG confirmed testing in a Tennessee production process. NVIDIA identified parts handling and assembly in December.
 
@@ -636,7 +636,7 @@ LG and NVIDIA link real factory data, Cosmos augmentation, GR00T training and si
 
 #### How the technology fits
 
-Factory-floor recordings capture the task, the parts and how they are handled. Cosmos adds variation to the training material. Simulation provides an evaluation stage before testing the task with physical hardware. LG has not disclosed the number of lines in the trial or the sustained operating scale.
+Recordings show which parts workers handle and how they move them. Cosmos generates variations on those examples. The team evaluates each task in simulation before trying it on the robot. LG has not disclosed how many lines took part or the scale of sustained operations.
 
 #### Workflow
 
@@ -663,7 +663,7 @@ Factory-floor recordings capture the task, the parts and how they are handled. C
 
 **Boston Dynamics · Hyundai Motor Group**
 
-Boston Dynamics is using Isaac Lab to develop dexterity and locomotion policies for Atlas and is integrating Jetson Thor into the robot.
+Boston Dynamics trains Atlas in Isaac Lab to move and handle objects. The team is also integrating Jetson Thor into the robot.
 
 **Published status.** The robot training center opened separately for manufacturing tasks.
 
@@ -679,7 +679,7 @@ Boston Dynamics is using Isaac Lab to develop dexterity and locomotion policies 
 
 **ABB Robotics**
 
-ABB combines its RobotStudio commissioning environment with Omniverse simulation and synthetic data in RobotStudio HyperReality.
+With RobotStudio HyperReality, ABB engineers can test robot installations virtually using Omniverse simulation and synthetic data in RobotStudio.
 
 **Published status.** ABB reported an initial assembly pilot.
 
@@ -695,7 +695,7 @@ ABB combines its RobotStudio commissioning environment with Omniverse simulation
 
 **FANUC**
 
-FANUC is integrating Omniverse and Isaac into virtual commissioning and supports OpenUSD digital models for factory twins.
+FANUC is adding Omniverse and Isaac to its virtual commissioning tools. Its OpenUSD robot models let engineers place robots in a digital twin of a factory.
 
 **Published status.** NVIDIA reported integration work for manufacturing simulation.
 
@@ -710,7 +710,7 @@ FANUC is integrating Omniverse and Isaac into virtual commissioning and supports
 
 **Yaskawa**
 
-Yaskawa is integrating Omniverse and Isaac to validate robot applications and production lines before deployment.
+Yaskawa is adding Omniverse and Isaac to its tools so engineers can test robot tasks and entire production lines before deployment.
 
 **Published status.** NVIDIA announced integration work.
 
@@ -725,7 +725,7 @@ Yaskawa is integrating Omniverse and Isaac to validate robot applications and pr
 
 **KUKA**
 
-KUKA is bringing Omniverse libraries and Isaac simulation into digital twins for virtual commissioning of robot applications and production lines.
+KUKA is using Omniverse libraries and Isaac simulation to test robot tasks and production lines in a digital twin before commissioning.
 
 **Published status.** NVIDIA announced integration work.
 
@@ -740,7 +740,7 @@ KUKA is bringing Omniverse libraries and Isaac simulation into digital twins for
 
 **Franka Robotics**
 
-Franka uses GR00T-enabled workflows to simulate, train and validate new behaviors for robots.
+Franka uses GR00T to simulate new robot behaviors, train policies and test how well they work.
 
 **Published status.** NVIDIA disclosed the development workflow.
 
@@ -755,7 +755,7 @@ Franka uses GR00T-enabled workflows to simulate, train and validate new behavior
 
 **NEURA Robotics**
 
-NEURA uses GR00T-enabled simulation and training for robot behaviors and unveiled next-generation humanoids using Jetson Thor.
+NEURA uses GR00T to simulate and train robot behaviors. It also unveiled next-generation humanoids that run on Jetson Thor.
 
 **Published status.** NVIDIA identified robot demonstrations and development uses.
 
@@ -770,7 +770,7 @@ NEURA uses GR00T-enabled simulation and training for robot behaviors and unveile
 
 **Humanoid**
 
-Humanoid integrated Jetson Thor and is using GR00T-enabled workflows to simulate, train and validate robot behavior.
+Humanoid added Jetson Thor to its robot and uses GR00T to simulate, train and test robot behaviors.
 
 **Published status.** NVIDIA disclosed the hardware integration and training workflow.
 
@@ -785,7 +785,7 @@ Humanoid integrated Jetson Thor and is using GR00T-enabled workflows to simulate
 
 **AGIBOT**
 
-AGIBOT integrated Genie Sim 3.0 with Isaac Sim and separately announced adoption of GR00T N models.
+AGIBOT connected Genie Sim 3.0 to Isaac Sim. In a separate announcement, it said it had adopted GR00T N models.
 
 **Published status.** The disclosures cover simulator integration and model adoption.
 
@@ -801,7 +801,7 @@ AGIBOT integrated Genie Sim 3.0 with Isaac Sim and separately announced adoption
 
 **Universal Robots · Skild AI**
 
-Skild AI and Universal Robots aim to embed a common robot intelligence layer in collaborative industrial systems.
+Skild AI and Universal Robots aim to give industrial collaborative robots a shared policy they can use across tasks.
 
 **Published status.** NVIDIA disclosed the partnership.
 
@@ -816,7 +816,7 @@ Skild AI and Universal Robots aim to embed a common robot intelligence layer in 
 
 **FieldAI**
 
-FieldAI uses Cosmos world models for data generation and Isaac simulation frameworks to evaluate general robot policies.
+FieldAI generates training data with Cosmos world models and tests general-purpose robot policies in Isaac simulations.
 
 **Published status.** NVIDIA described the development workflow.
 
@@ -837,7 +837,7 @@ World Labs is using Isaac Sim to validate its generative world models.
 
 #### How the technology fits
 
-The published roles are distinct. The generative model creates a world, and Isaac Sim is used for validation. The source does not specify an asset format or conversion pipeline.
+World Labs generates a scene with its world model and tests that scene in Isaac Sim. The announcement leaves the asset format and conversion steps unspecified.
 
 #### Official sources and media
 
@@ -860,7 +860,7 @@ Disney developed Kamino on NVIDIA Warp and integrated it into Newton to train ro
 
 #### How the technology fits
 
-Kamino is a GPU-accelerated physics simulator built on Warp and integrated into Newton. Disney used it to train policies for Olaf and BDX Droids. NVIDIA describes training goals such as quieter impacts and thermal management for Olaf and navigation for the droids.
+Kamino runs physics simulations on the GPU. NVIDIA describes how Disney used the simulator to train Olaf to soften the sound of impacts and manage heat, and the BDX Droids to navigate.
 
 #### Official sources and media
 
@@ -878,7 +878,7 @@ Kamino is a GPU-accelerated physics simulator built on Warp and integrated into 
 
 **PTC · FANUC America**
 
-PTC announced a route from Onshape CAD to OpenUSD and Isaac Sim for validating robot designs, with FANUC America among the named engineering teams.
+PTC announced a workflow for checking Onshape robot designs in Isaac Sim. Engineers export the CAD model as OpenUSD. PTC named FANUC America among the participating teams.
 
 **Published status.** PTC announced the design-to-simulation integration.
 
@@ -897,7 +897,7 @@ PTC announced a route from Onshape CAD to OpenUSD and Isaac Sim for validating r
 
 **Samsung Electronics**
 
-Samsung combines predicted effective material properties with GPU-accelerated simulation and is working with NVIDIA libraries to speed other parts of semiconductor engineering.
+Samsung feeds predicted effective material properties into GPU simulations. It is also working with NVIDIA libraries to speed up other steps in semiconductor engineering.
 
 **Published status.** Published speedups apply to specific benchmarks, not general chip design.
 
@@ -912,7 +912,7 @@ Samsung combines predicted effective material properties with GPU-accelerated si
 
 **Honda**
 
-Honda runs vehicle aerodynamic simulations with Synopsys Ansys Fluent on NVIDIA Grace Blackwell.
+Honda simulates airflow around vehicles with Synopsys Ansys Fluent running on NVIDIA Grace Blackwell.
 
 **Published status.** NVIDIA reported a 34× improvement in its comparison with a CPU run.
 
@@ -927,7 +927,7 @@ Honda runs vehicle aerodynamic simulations with Synopsys Ansys Fluent on NVIDIA 
 
 **Rivian · Dassault Systèmes**
 
-Rivian uses Dassault Systèmes’ SIMULIA Abaqus and PowerFlow on NVIDIA infrastructure to support vehicle simulation testing.
+Rivian runs Dassault Systèmes’ SIMULIA Abaqus and PowerFlow on NVIDIA infrastructure to simulate vehicle behavior.
 
 **Published status.** NVIDIA identified an engineering application.
 
@@ -942,7 +942,7 @@ Rivian uses Dassault Systèmes’ SIMULIA Abaqus and PowerFlow on NVIDIA infrast
 
 **Ansys**
 
-Ansys adopted the Omniverse Blueprint for computer-aided engineering digital twins and applied it to accelerated Fluent simulations.
+Ansys uses the Omniverse Blueprint for engineering digital twins to visualize the results of accelerated Fluent simulations.
 
 **Published status.** NVIDIA published a high-resolution automotive simulation benchmark.
 
@@ -957,7 +957,7 @@ Ansys adopted the Omniverse Blueprint for computer-aided engineering digital twi
 
 **Cadence · Ascendance**
 
-Ascendance uses Cadence Fidelity on NVIDIA GPUs to evaluate hybrid electric propulsion and vertical takeoff and landing scenarios.
+Ascendance runs Cadence Fidelity on NVIDIA GPUs to study airflow during vertical takeoff and landing and evaluate hybrid electric propulsion.
 
 **Published status.** NVIDIA described the engineering use and its time-to-result.
 
@@ -972,7 +972,7 @@ Ascendance uses Cadence Fidelity on NVIDIA GPUs to evaluate hybrid electric prop
 
 **GE HealthCare**
 
-GE HealthCare plans to use NVIDIA simulation, model and edge compute tools to develop autonomous imaging workflows.
+GE HealthCare plans to use NVIDIA simulation tools, models and onboard computing to develop autonomous imaging systems.
 
 **Published status.** The announcement covers development cooperation.
 
@@ -987,7 +987,7 @@ GE HealthCare plans to use NVIDIA simulation, model and edge compute tools to de
 
 **Medtronic · Cosmo Pharmaceuticals**
 
-Medtronic and Cosmo Pharmaceuticals announced Holoscan and IGX integration to support third-party development and evaluation for GI Genius.
+Medtronic and Cosmo Pharmaceuticals announced plans to integrate Holoscan and IGX so third parties can develop and test software for GI Genius.
 
 **Published status.** The 2023 announcement covers the platform and planned technology integration.
 
@@ -1002,7 +1002,7 @@ Medtronic and Cosmo Pharmaceuticals announced Holoscan and IGX integration to su
 
 **Applied Materials**
 
-Applied Materials uses NVIDIA libraries to speed Ginestra simulations so engineers can evaluate candidate materials before physical trials.
+Engineers at Applied Materials use NVIDIA libraries to run Ginestra simulations faster so they can compare materials before testing physical samples.
 
 **Published status.** NVIDIA reported up to 10× acceleration against CPU-only simulation for the stated comparison.
 
@@ -1017,7 +1017,7 @@ Applied Materials uses NVIDIA libraries to speed Ginestra simulations so enginee
 
 **XRlabs · Lenox Hill Hospital**
 
-XRlabs uses Holoscan and IGX Thor to combine imaging and navigation for instrument tracking and anatomy overlays.
+XRlabs combines images and navigation data on Holoscan and IGX Thor to track instruments and overlay anatomy on the surgical view.
 
 **Published status.** NVIDIA reported first-in-human use at Lenox Hill Hospital.
 
@@ -1032,7 +1032,7 @@ XRlabs uses Holoscan and IGX Thor to combine imaging and navigation for instrume
 
 **Rovex**
 
-Rovex powers its robots with Jetson AGX Orin and uses Isaac Sim to generate synthetic data and test hospital transport scenarios.
+Rovex tests hospital transport tasks and generates synthetic data in Isaac Sim. Its robots run on Jetson AGX Orin.
 
 **Published status.** NVIDIA described the simulation and edge-computing workflow.
 
@@ -1051,7 +1051,7 @@ Rovex powers its robots with Jetson AGX Orin and uses Isaac Sim to generate synt
 
 **Aigen**
 
-Aigen uses Jetson Orin NX in Element field robots and combines recorded field data with Cosmos in its Alchemy world model.
+Aigen’s Element robots run on Jetson Orin NX. Its Alchemy world model uses field recordings and Cosmos.
 
 **Published status.** NVIDIA disclosed both the onboard and training-data uses.
 
@@ -1066,7 +1066,7 @@ Aigen uses Jetson Orin NX in Element field robots and combines recorded field da
 
 **Bonsai Robotics**
 
-Bonsai World uses Cosmos and accelerated computing to create conditions agricultural machines can encounter after deployment.
+Bonsai World uses Cosmos and accelerated computing to recreate conditions that agricultural machines may encounter in the field.
 
 **Published status.** NVIDIA reported simulation use for edge cases.
 
@@ -1081,7 +1081,7 @@ Bonsai World uses Cosmos and accelerated computing to create conditions agricult
 
 **Burro**
 
-Burro uses deployed fleet data with Isaac Sim to evaluate towing, transport and vegetation management.
+Burro runs tests in Isaac Sim using data from its fleet to evaluate towing, transport and vegetation management.
 
 **Published status.** NVIDIA reported more than 800 robots deployed across 17 countries.
 
@@ -1096,7 +1096,7 @@ Burro uses deployed fleet data with Isaac Sim to evaluate towing, transport and 
 
 **Bedrock Robotics**
 
-Bedrock runs machine-learning models at the edge on Jetson to automate excavation equipment.
+Bedrock automates excavation by running machine learning models on Jetson inside the equipment.
 
 **Published status.** The company reported deployments at commercial jobsites in Nevada and Texas.
 

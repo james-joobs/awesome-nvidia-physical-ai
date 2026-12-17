@@ -20,15 +20,15 @@ export const toolGuides = [
     'Compare explorable 3D worlds, measured Gaussian scenes, procedural geometry, and action-conditioned video.',
     ['Choose the scene input', 'prompt · photograph · calibrated views · random seed', 'Different inputs lead to different kinds of uncertainty.'],
     ['Keep the representation explicit', '3DGS · mesh/materials · collider · RGB video', 'A video is not a reusable 3D scene, and a splat is not a collision surface.'],
-    ['Render, inspect and simulate', 'Spark browser view · Blender · CARLA ego camera', 'Use our recordings and code; check model terms before running a generative checkpoint.'],
+    ['Render, inspect and simulate', 'Spark browser view · Blender · CARLA ego camera', 'Check the recordings and code, then read the terms for the model weights before running a generative checkpoint.'],
   ], [
     '사진으로 찍은 공간을 돌려 보고 싶나요, 새 공간을 만들고 싶나요? 결과가 3DGS, 메시, 영상 중 무엇인지부터 확인해 보세요.',
     ['장면을 만들 입력 고르기', '프롬프트 · 사진 · 카메라 정보가 있는 여러 시점 · 시드', '입력에 따라 새로 생성하는 부분과 추정해야 할 부분이 달라집니다.'],
     ['출력 형식 구분하기', '3DGS · 메시/재질 · 충돌체 · RGB 영상', '영상은 재사용할 3D 공간이 아니며 splat만으로 충돌을 계산할 수도 없습니다.'],
-    ['그려 보고 직접 확인하기', 'Spark 브라우저 · Blender · CARLA 운전자 카메라', '직접 실행한 영상·코드를 살펴보고 생성 모델은 가중치 조건을 확인한 뒤 실행합니다.'],
+    ['그려 보고 직접 확인하기', 'Spark 브라우저 · Blender · CARLA 운전자 카메라', '실험 영상과 코드를 살펴보세요. 생성 모델을 실행하기 전에는 가중치 이용 조건을 확인하세요.'],
   ]),
   guide('simready', 'simulation', referenceSections, 'SimReady', [
-    'Read the physical and semantic properties that turn a USD asset into a simulation input.',
+    'Which USD properties tell the simulator how an object moves and what label the camera should record?',
     ['Visual asset', 'USD mesh and materials', 'These describe the shape and its appearance.'],
     ['Author simulation properties', 'collider · mass · class label', 'Add the properties the solver and camera annotators will read.'],
     ['Test it in a scene', 'contact position · class pixels', 'Drop a probe and check what the camera labels.'],
@@ -39,7 +39,7 @@ export const toolGuides = [
     ['장면에 넣어 확인', '접촉 위치 · 라벨 픽셀', '물체가 어디에 닿고 카메라가 어떤 픽셀에 라벨을 붙이는지 봅니다.'],
   ]),
   guide('newton', 'simulation', ['release', ...referenceSections], 'Newton', [
-    'Follow rigid-body state through a Newton step and compare its saved poses with PhysX.',
+    'Step through a rigid-body simulation in Newton and compare the recorded poses with PhysX at the same instant.',
     ['Build the physics model', 'bodies · colliders · joints', 'Set geometry and initial poses.'],
     ['Advance time', 'contacts + solver + Δt', 'The solver computes the next configuration.'],
     ['Inspect the states', 'newton-poses.npy', 'Compare equivalent bodies and timestamps across runs.'],
@@ -50,7 +50,7 @@ export const toolGuides = [
     ['저장된 상태 확인', 'newton-poses.npy', '같은 강체와 시점의 좌표를 골라 두 실행을 비교합니다.'],
   ]),
   guide('openusd', 'synthetic-data', referenceSections, 'OpenUSD', [
-    'Trace how reusable asset references and scene edits produce the USD stage Isaac Sim opens.',
+    'Reference the same asset in several scenes. See how USD combines those references with edits when Isaac Sim opens the stage.',
     ['Reusable asset', 'workbench.usdc', 'Store the workbench geometry in its own file.'],
     ['Compose the scene', 'reference + placement opinions', 'Place the asset and author scene-specific properties.'],
     ['Inspect the result', 'stage · prim paths · units', 'Check what the simulator actually reads.'],
@@ -72,7 +72,7 @@ export const toolGuides = [
     ['결과 묶어서 저장', '라이터 또는 Python → 프레임 파일', '프레임 번호와 라벨 매핑을 함께 보관합니다.'],
   ]),
   guide('isaac-lab', 'robotics', ['release', ...referenceSections], 'Isaac Lab', [
-    'Follow observations, actions, rewards, and resets through parallel robot training environments.',
+    'See how one policy learns from observations, actions and rewards across parallel robot environments, and when each environment resets.',
     ['Task and state', 'robot model + command + observations', 'The task defines sensors, controls, and success criteria.'],
     ['Step many environments', 'policy action → physics → reward', 'Each environment produces its next observation.'],
     ['Update and replay', 'rollouts → RL update → checkpoint', 'The training library updates shared policy weights.'],
@@ -83,7 +83,7 @@ export const toolGuides = [
     ['정책 학습과 재생', '롤아웃 → 가중치 갱신 → 체크포인트', '학습 라이브러리가 공용 정책을 갱신합니다.'],
   ]),
   guide('isaac-capture', 'robotics', pipelineSections, 'Isaac Capture', [
-    'Understand how tracked human poses become robot commands and synchronized demonstrations.',
+    'See how motion tracking turns a human pose into robot commands. Pair each command with the camera frame recorded at that moment.',
     ['Track the operator', 'device pose + timestamp', 'The device reports hand or controller motion.'],
     ['Retarget the motion', 'device coordinates → robot commands', 'Retargeting adapts motion to the robot’s joints and limits.'],
     ['Save a demonstration', 'aligned observations and actions', 'Check coordinate frames and timestamp alignment before training.'],
@@ -94,7 +94,7 @@ export const toolGuides = [
     ['시연으로 저장', '시점을 맞춘 관측과 행동', '학습에 쓰기 전 좌표계와 타임스탬프가 맞는지 봅니다.'],
   ]),
   guide('autodata', 'robotics', pipelineSections, 'AutoData', [
-    'See how a seed demonstration becomes new simulator-checked training examples.',
+    'Record one demonstration. Move the object and see which new demonstrations pass the simulator’s checks.',
     ['Start from demonstrations', 'seed episode + object poses', 'Locate action segments such as grasp and placement.'],
     ['Generate for a new scene', 'retargeted segment → simulation', 'Adapt the segments to rearranged objects and execute them.'],
     ['Save successful attempts', 'episodes + success counters', 'Use the task checks to decide which attempts to keep.'],
@@ -127,7 +127,7 @@ export const toolGuides = [
     ['새 시점에서 렌더링', '장면 에셋 + 요청 카메라 → 영상', '새 카메라 배치나 가상 차량 위치에서 다시 렌더링합니다.'],
   ]),
   guide('cosmos-curator', 'world-models', ['architecture', 'example', 'related-tools'], 'Cosmos Curator', [
-    'Follow raw recordings through clipping, filtering, and annotation to a training dataset.',
+    'Turn raw recordings into a training dataset by trimming clips, filtering them and adding labels.',
     ['Raw recordings', 'video files + source metadata', 'Keep a link to the original recording.'],
     ['Curate the clips', 'segment → filter → annotate', 'Run stages suited to the dataset and document their settings.'],
     ['Review retained clips', 'clips + metadata + rejection reasons', 'Check accepted and rejected examples before training.'],
@@ -138,7 +138,7 @@ export const toolGuides = [
     ['남긴 데이터 검토', '클립 + 메타데이터 + 제외 사유', '학습을 시작하기 전에 통과·탈락 사례를 표본으로 확인합니다.'],
   ]),
   guide('cosmos-data-factory', 'world-models', ['architecture', 'example', 'related-tools'], 'Cosmos Data Factory', [
-    'Trace a blueprint from data sources through generation and quality checks to an exported dataset.',
+    'Pick a data source in the blueprint. See which generated clips pass the quality checks and end up in the exported dataset.',
     ['Choose data and controls', 'source clip + generation conditions', 'Pick a blueprint for the sample you need.'],
     ['Run stages', 'curation → generation → evaluation', 'The workflow connects the selected tools and models.'],
     ['Export traceable samples', 'generated files + provenance', 'Keep originals, settings, and checks linked to each sample.'],
@@ -160,7 +160,7 @@ export const toolGuides = [
     ['질문에 답변', '찾은 영상 구간 → 답변 + 시각', '인용된 구간이 실제로 답변의 근거가 되는지 확인합니다.'],
   ]),
   guide('fvdb-reality-capture', 'synthetic-data', ['outputs', 'official-sources'], 'fVDB Reality Capture', [
-    'Reconstruct a scene from calibrated photos, render another viewpoint, and compare the available exports.',
+    'Reconstruct a scene from calibrated photos and move the camera. Compare the file formats you can export.',
     ['Load a calibrated capture', 'COLMAP images + camera poses + sparse points', 'Each image is associated with a viewpoint in the scene.'],
     ['Fit a Gaussian scene', 'render → compare with source → update', 'Optimize splat parameters against the source images.'],
     ['Render and export', 'reconstructed_model.ply · USD · triangle mesh', 'Choose an export based on the downstream use.'],
@@ -171,18 +171,18 @@ export const toolGuides = [
     ['새 시점 렌더링과 내보내기', 'reconstructed_model.ply · USD · 삼각형 메시', '다음에 장면을 어떻게 쓸지에 맞춰 출력을 고릅니다.'],
   ]),
   guide('alpamayo', 'autonomous-driving', ['release', 'architecture', 'example', 'verification', 'license', 'official-sources'], 'Alpamayo', [
-    'Read the public 2 Super inference sample from camera and ego history through reasoning and future waypoints.',
+    'In the public Alpamayo 2 Super example, see how camera frames and the vehicle’s recent motion inform the model’s reasoning and predicted waypoints.',
     ['Prepare the observation', 'clip_id + t0_us → cameras and ego history', 'Select a common instant for the visual and motion inputs.'],
     ['Reason and predict motion', 'vision-language context → action expert', 'The action expert samples future positions and rotations.'],
     ['Inspect predictions', 'reasoning + 64 waypoints + minADE', 'Compare trajectory geometry with the recorded future and review the reasoning.'],
   ], [
-    '교차로 영상과 자차 움직임을 주면 다음 경로가 좌표로 나옵니다. Alpamayo 2 Super 공식 예제에서 설명과 미래 궤적을 읽어 보세요.',
+    '교차로 영상과 최근 차량 움직임을 입력하면 Alpamayo 2 Super가 다음 경로를 좌표로 예측합니다. 공식 예제에서 모델이 제시한 설명과 예측 경로를 함께 보세요.',
     ['관측 시점 정하기', 'clip_id + t0_us → 영상과 자차 이동 기록', '영상과 자차 입력을 같은 기준 시각에 맞춥니다.'],
     ['주행 상황 해석과 궤적 예측', '시각·언어 특징 → 궤적 생성 모듈', '미래 위치와 회전을 시점별로 예측합니다.'],
     ['결과 읽기', '판단 설명 + 64개 경유점 + minADE', '기록된 주행과 예측 경로를 비교하고 설명을 검토합니다.'],
   ]),
   guide('alpagym', 'autonomous-driving', ['architecture', 'example', 'verification', 'license', 'official-sources', 'related-tools'], 'AlpaGym', [
-    'Trace a configured AlpaSim rollout through reward calculation and Cosmos-RL policy updates.',
+    'Run a driving policy in AlpaSim. See how AlpaGym scores the drive and how Cosmos-RL uses that reward to update the policy.',
     ['Resolve the run', 'scene_ids + policy + reward config', 'Choose scenes, an adapter, and the scoring terms.'],
     ['Collect a closed-loop drive', 'observation ↔ policy trajectory', 'AlpaSim advances the vehicle and returns the next observation.'],
     ['Score and update', 'episode metrics → reward → Cosmos-RL', 'Combine measured terms and use the returned trajectories for training.'],
@@ -207,7 +207,7 @@ export const toolGuides = [
     ['출력 사용', '뷰포트 · 촬영 이미지 · 장면 데이터', '화면에서 움직임을 보거나 데이터 파일로 검사합니다.'],
   ]),
   guide('nvidia-physx', 'simulation', referenceSections, 'PhysX', [
-    'Understand how gravity and contact change a rigid body and how to read the resulting poses.',
+    'Drop a cube and compare its position and orientation before and after contact. See how gravity and collisions affect a rigid body.',
     ['Initial state', 'rigid body + geometry + gravity', 'Define which objects can move and how they contact.'],
     ['Solve contacts', 'collision candidates → contact response', 'Advance motion with the step size and material parameters.'],
     ['Read the body state', 'physx-poses.npy', 'Compare positions at matching times.'],
@@ -218,7 +218,7 @@ export const toolGuides = [
     ['강체 상태 읽기', 'physx-poses.npy', '같은 시점의 물체 좌표를 골라 비교합니다.'],
   ]),
   guide('nvidia-warp', 'simulation', ['release', ...referenceSections], 'Warp', [
-    'Follow particle arrays from a Python launch through CUDA kernels to simulation and viewer outputs.',
+    'Start with particle arrays in Python. See how Warp runs CUDA kernels on the GPU and displays the resulting motion.',
     ['Prepare arrays', 'particle positions + velocities', 'Store one position and velocity per particle.'],
     ['Launch GPU kernels', 'spatial grid → contacts → integration', 'Find nearby particles and compute the next state.'],
     ['Measure and draw', 'full arrays + sampled viewport', 'The viewer draws a subset and the script reports all-particle statistics.'],
@@ -229,7 +229,7 @@ export const toolGuides = [
     ['측정과 화면 출력', '전체 배열 + 표시용 표본', '뷰어는 일부를 그리고 검사 코드는 전체 입자의 통계를 구합니다.'],
   ]),
   guide('curobo', 'robotics', pipelineSections, 'cuRobo', [
-    'Compare how a fixed target and a changed obstacle produce different joint trajectories.',
+    'Keep the target fixed and move an obstacle. How does the planned motion of each joint change?',
     ['Specify the problem', 'start joints + target pose + world geometry', 'Fix the target and choose which obstacles to include.'],
     ['Optimize a motion', 'kinematics + collision checks → waypoints', 'Find joint states that reach the goal and clear the obstacle.'],
     ['Verify in saved data', 'motion.npz · result.json', 'Read the planned joints separately from tool-center coordinates.'],
@@ -240,18 +240,18 @@ export const toolGuides = [
     ['저장된 경로 검사', 'motion.npz · result.json', '관절 값과 로봇 팔 끝의 좌표를 각각 읽습니다.'],
   ]),
   guide('isaac-lab-arena', 'robotics', referenceSections, 'Isaac Lab-Arena', [
-    'Follow one robot policy episode through task setup, policy adaptation, and milestone scoring.',
+    'Set up a robot task, adapt the policy inputs and see how the evaluator scores each step of the trial.',
     ['Compose a task', 'scene + embodiment + task criteria', 'Specify objects, the robot, and how the task completes.'],
     ['Execute the policy', 'observations → policy adapter → actions', 'Arena connects the model and simulated robot for evaluation.'],
     ['Read the episode', 'progress.events + success', 'Check lift and stable placement by reading independent events.'],
   ], [
-    '로봇 팔이 큐브를 집었어도 그릇 밖에 놓으면 실패입니다. Isaac Lab-Arena에서 평가 과제와 모델 실행, 성공 판정이 이어지는 순서를 확인하세요.',
+    '로봇 팔이 큐브를 집어도 그릇 밖에 놓으면 실패입니다. Isaac Lab-Arena에서 과제를 설정하고 정책을 실행한 뒤 어떤 조건으로 성공을 판정하는지 살펴보세요.',
     ['과제 구성', '장면 + 로봇 + 판정 조건', '물체, 로봇, 과제 완료 조건을 지정합니다.'],
     ['정책 실행', '관측 → 정책 어댑터 → 행동', 'Arena가 모델과 가상 로봇을 연결해 평가를 진행합니다.'],
     ['에피소드 읽기', 'progress.events + success', '들기와 안정적으로 놓기를 기록에서 따로 확인합니다.'],
   ]),
   guide('cosmos-rl', 'world-models', ['architecture', 'example', 'verification', 'license', 'official-sources', 'related-tools'], 'Cosmos RL', [
-    'See how the rollout and trainer roles exchange scored experience in AlpaGym.',
+    'See how AlpaGym sends scored driving runs to the trainer and gets an updated policy back.',
     ['Request experience', 'scene/start + rollout settings', 'The trainer requests candidate runs for the training problem.'],
     ['Collect and score', 'policy actions + environment → reward', 'A rollout worker gathers the episode and its score.'],
     ['Update the policy', 'scored experience → training step', 'The trainer updates policy weights and logs the result.'],

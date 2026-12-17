@@ -4,13 +4,13 @@
 
 ## 자동차와 카메라는 각각 무엇을 할까요?
 
-도시 도로, 비 오는 교차로, 해 질 무렵 주택가, 안개 낀 고속도로를 **CARLA RGB 카메라**로 살펴봅니다. 네 화면을 함께 보며 환경마다 달라지는 풍경을 비교하세요.
+도시 도로, 비 오는 교차로, 해 질 무렵 주택가, 안개 낀 고속도로를 **CARLA RGB 카메라**로 살펴봅니다. 네 화면을 나란히 놓고 날씨와 시간대에 따라 운전석에서 보이는 풍경이 어떻게 달라지는지 비교하세요.
 
 ![입력과 출력의 흐름](../../../assets/lessons/spatial-worlds/ego.ko.svg)
 
 ### 운전하는 프로그램과 영상을 찍는 센서를 구분해 봅시다
 
-CARLA의 **Traffic Manager**는 시뮬레이터의 도로와 교통 상태를 읽고 차량을 제어합니다. RGB 카메라는 차에서 보이는 풍경을 기록하며 제어기의 입력은 아닙니다. [Traffic Manager 공식 설명](https://carla.readthedocs.io/en/0.9.16/adv_traffic_manager/)
+CARLA의 **Traffic Manager**는 시뮬레이터의 도로와 교통 상태를 읽고 차량을 제어합니다. RGB 카메라는 차에서 보이는 풍경만 기록합니다. 제어기는 이 영상을 입력으로 쓰지 않습니다. [Traffic Manager 공식 설명](https://carla.readthedocs.io/en/0.9.16/adv_traffic_manager/)
 
 한 스텝마다 가상 시간이 `0.05초`씩 흐릅니다. 차량 기준 `(0.3, 0, 1.45)m`에 운전자 카메라를, `(-6, 0, 3)m`에 뒤따라가는 카메라를 달아 같은 스텝을 촬영합니다. 원본 센서 버퍼는 `[540, 960, 4]` 모양의 `uint8` 배열입니다. BGRA 순서이므로 알파를 빼고 BGR을 RGB로 바꾼 뒤 영상에 씁니다. 프레임 번호로 그 순간의 차량 위치·속도와 연결합니다.
 
@@ -78,7 +78,7 @@ python3 labs/carla-ego/check.py
 
 ## 결과를 검사하고 다음 실습으로 이어 가기
 
-GPU 없이 영상을 보고 `check.py`로 저장된 프레임과 차량 위치를 검사할 수 있습니다. [실행 상세](../../../labs/carla-ego/recorded.json).
+GPU가 없어도 영상을 볼 수 있습니다. `check.py`로 저장된 프레임과 차량 위치도 확인할 수 있습니다. [실행 상세](../../../labs/carla-ego/recorded.json).
 
 [CARLA → fVDB 복원 실습](spatial-reconstruction.md)에서는 여러 시점의 영상으로 실제 3DGS 공간을 만듭니다. 학습 모델의 출력은 [Alpamayo 실습](world-driving.md)에서, 필요한 장면 접근 권한을 갖춘 정책 평가는 [AlpaSim 가이드](../workflows/alpasim-closed-loop.md)에서 이어 갈 수 있습니다. 서로 독립된 실행 경로입니다.
 

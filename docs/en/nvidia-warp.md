@@ -7,13 +7,13 @@
   <sub><a href="https://github.com/NVIDIA/warp/blob/416577971d0c39e8ea2fbe6d0894229b749125cd/README.md">Representative simulation image from the official NVIDIA Warp repository</a></sub>
 </p>
 
-Warp compiles numerical Python kernels to code that runs in parallel on CPUs or CUDA GPUs. It supplies arrays, geometric operations and automatic differentiation that simulation projects can use to implement their own computations.
+Warp compiles numerical kernels written in Python so they can run in parallel on CPUs or CUDA GPUs. It supplies arrays, geometric operations and automatic differentiation that simulation projects can use to implement their own computations.
 
 ## How does Python move thousands of particles on a GPU?
 
 ### Dispatch a kernel from Python
 
-Python prepares the arrays and dispatches work. A Warp **kernel** performs per-particle work in parallel on the GPU. The DEM example searches a spatial grid for neighbors, computes contact forces, and advances position and velocity.
+Python prepares the arrays and dispatches work. A Warp **kernel** runs the calculations for individual particles in parallel on the GPU. The DEM example searches a spatial grid for neighbors, computes contact forces, and advances position and velocity.
 
 ### Read the full array and the viewer sample
 
@@ -32,7 +32,7 @@ The [recorded GPU run](../../labs/warp-particles/recorded.json) computes `65536`
 | `wp.array` / interop | Host code allocates the arrays and chooses placement. The Warp/PyTorch bridge can share compatible memory, so device placement and synchronization matter when one framework hands off a buffer. |
 | `wp.Tape` | Tape records differentiable kernel launches and references to arrays. Backward launches use the required forward values and accumulate gradients in gradient buffers. |
 
-Guide diagram based on the official references below.
+This diagram summarizes the official references listed below.
 
 ```mermaid
 flowchart LR

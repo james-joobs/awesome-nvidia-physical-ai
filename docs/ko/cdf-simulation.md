@@ -2,7 +2,7 @@
 
 [전체 목록](../../README.ko.md) · [English](../en/cdf-simulation.md)
 
-CDF Simulation은 Isaac Sim과 Replicator로 라벨이 붙은 PCB 검사 장면을 렌더링합니다. 준비된 USD 장면과 기판 메타데이터로 부품 위치를 정하고, 작업 설정에서 조명, 카메라, 스캔 범위와 결함 종류를 선택합니다.
+CDF Simulation은 Isaac Sim과 Replicator로 PCB 검사 장면을 렌더링하고 라벨을 붙입니다. 준비된 USD 장면과 기판 메타데이터로 부품 위치를 정하고, 작업 설정에서 조명, 카메라, 스캔 범위와 결함 종류를 선택합니다.
 
 ## 공식 렌더링 결과 읽기
 

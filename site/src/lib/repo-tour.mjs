@@ -1,7 +1,7 @@
 export const tourCopy = {
   en: {
     title: 'See how the tools fit together',
-    description: 'Choose a goal and trace it through the datasets, catalog, guides, and result checks.',
+    description: 'Pick a project. Find the data and tools in the catalog, follow the guide and check your results.',
     shortcut: 'See the repo in action',
     goals: 'Choose a goal',
     stages: ['Data and assets', 'Catalog', 'Hands-on guide', 'Result check'],
@@ -12,9 +12,9 @@ export const tourCopy = {
     reset: 'Back to start',
   },
   ko: {
-    title: '예제로 도구 연결 살펴보기',
-    description: '목표를 고르면 필요한 데이터와 도구를 찾아 실습하고, 결과를 확인하기까지의 흐름을 볼 수 있습니다.',
-    shortcut: '레포 활용 흐름 보기',
+    title: '실습에 어떤 도구가 필요할까요?',
+    description: '해 보고 싶은 실습을 고르세요. 카탈로그에서 데이터와 도구를 찾는 법부터 실험 결과를 확인하는 법까지 안내합니다.',
+    shortcut: '실습 과정 미리 보기',
     goals: '목표 고르기',
     stages: ['데이터·에셋', '카탈로그', '실습 가이드', '결과 확인'],
     play: '흐름 재생',
@@ -78,7 +78,7 @@ export const tourPaths = [
       goal: '자율주행 정책 평가',
       steps: [
         ['주행 데이터', 'NuRec 주행 데이터셋에서 예제 장면을 고릅니다.', '주행 데이터셋 찾기'],
-        ['NuRec', '새로운 카메라 시점에서도 렌더링할 수 있게 장면을 복원합니다.', '카탈로그에서 NuRec 찾기'],
+        ['NuRec', '주행 장면을 복원해 촬영하지 않은 각도에서도 볼 수 있게 합니다.', '카탈로그에서 NuRec 찾기'],
         ['AlpaSim', '복원한 장면에서 기준 주행 정책을 실행합니다.', 'AlpaSim 실습 따라 하기'],
         ['충돌·도로 이탈 지표', '주행 영상과 평가 지표를 함께 살펴봅니다.', '평가 결과 파일 찾기'],
       ],

@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/moge.md)
 
-MoGe predicts dense geometry from a single RGB image. Output contracts differ by model generation, so the repository’s checkpoint examples are the starting point.
+MoGe estimates dense geometry from one RGB image. Outputs vary by model generation. Check the example for your checkpoint in the repository.
 
 ![MoGe method overview](https://raw.githubusercontent.com/microsoft/MoGe/main/assets/overview_simplified.png)
 

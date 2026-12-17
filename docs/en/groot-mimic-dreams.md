@@ -2,7 +2,7 @@
 
 [← Back to catalog](../../README.md) · [한국어](../ko/groot-mimic-dreams.md)
 
-GR00T-Mimic and GR00T-Dreams both expand robot-learning data, with different inputs. The published Mimic blueprint augments recorded demonstrations in simulation. The DreamGen implementation of Dreams generates robot videos with a Cosmos world model and infers corresponding action labels.
+GR00T-Mimic and GR00T-Dreams use different sources to generate more training data for robots. The published Mimic blueprint augments recorded demonstrations in simulation. The DreamGen implementation of Dreams generates robot videos with a Cosmos world model and infers corresponding action labels.
 
 ## Architecture and data flow
 

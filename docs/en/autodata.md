@@ -7,7 +7,7 @@
   <sub><a href="https://isaac-sim.github.io/AutoData/main/pages/workflows/humanoid_dexmimicgen/step_3_generate_dataset.html">Representative G1 dataset generation image from the official AutoData guide</a></sub>
 </p>
 
-AutoData expands a small set of successful robot demonstrations into simulated trajectories. A task definition tells the generator how to reset a scene, identify the reference object and judge success. The generated dataset contains robot actions and observations from replay in the simulator.
+AutoData uses a handful of successful robot demonstrations to generate trajectories in simulation. A task definition tells the generator how to reset a scene, identify the reference object and judge success. The generated dataset contains robot actions and observations from replay in the simulator.
 
 ## How does a source demonstration become a new one?
 

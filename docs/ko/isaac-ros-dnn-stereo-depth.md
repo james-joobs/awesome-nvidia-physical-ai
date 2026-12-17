@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/isaac-ros-dnn-stereo-depth.md)
 
-스테레오 깊이 패키지는 보정된 카메라 두 대으로 깊이를 추정합니다. 공식 문서에서는 처리 속도와 정확도를 기준으로 여러 모델을 비교합니다.
+스테레오 깊이 패키지는 보정한 카메라 두 대의 영상을 비교해 깊이를 추정합니다. 공식 문서에서는 처리 속도와 정확도를 기준으로 여러 모델을 비교합니다.
 
 ![ESS ROS 노드 그래프](https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-5.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_dnn_stereo_depth/isaac_ros_ess_nodegraph.png)
 
@@ -18,7 +18,7 @@
 
 ## 사용 순서
 
-스테레오 카메라로 거리를 알고 있는 상자를 여러 위치에서 촬영합니다. 상자 중앙과 가림 경계, 반사면의 깊이 값을 비교합니다. 동일 프레임을 후보 모델별로 재생해 지연과 유효 픽셀 비율을 확인합니다.
+상자와 스테레오 카메라 사이의 거리를 직접 재고 위치를 바꿔 가며 촬영합니다. 상자 중앙과 가림 경계, 반사면의 깊이 값을 비교합니다. 동일 프레임을 후보 모델별로 재생해 지연과 유효 픽셀 비율을 확인합니다.
 
 ## 검증할 항목
 
@@ -26,7 +26,7 @@
 
 ## 공개 범위와 라이선스
 
-코드 Apache-2.0; 모델 별도.
+코드에는 Apache-2.0이 적용됩니다. 모델의 이용 조건은 별도로 확인하세요.
 
 ## 공식 자료
 

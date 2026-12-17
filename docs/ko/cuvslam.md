@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/cuvslam.md)
 
-cuVSLAM은 별도 패키지인 Isaac ROS Visual SLAM이 사용하는 CUDA 가속 오도메트리·매핑 라이브러리입니다. 네이티브 및 Python 인터페이스도 제공합니다.
+Isaac ROS Visual SLAM은 CUDA로 오도메트리와 매핑 연산을 가속하는 cuVSLAM 라이브러리를 사용합니다. cuVSLAM을 직접 호출할 수 있는 네이티브 인터페이스와 Python 인터페이스도 있습니다.
 
 ![cuVSLAM Python 워크플로](https://media.githubusercontent.com/media/nvidia-isaac/cuVSLAM/main/examples/assets/pycuvslam_overview.jpg)
 
@@ -22,7 +22,7 @@ cuVSLAM은 별도 패키지인 Isaac ROS Visual SLAM이 사용하는 CUDA 가속
 
 ## 공개 범위와 라이선스
 
-NVIDIA Community License; NVIDIA 플랫폼 제한이 있는 공개 코드, ROS 래퍼와 별도. 사용 전 해당 버전과 모델·데이터·바이너리·의존성의 조건을 각각 확인합니다.
+공개 코드는 NVIDIA Community License에 따라 NVIDIA 플랫폼에서만 사용할 수 있습니다. ROS 래퍼에는 별도 조건이 적용됩니다. 사용할 버전을 확인한 뒤 모델, 데이터, 바이너리, 의존성의 이용 조건을 각각 살펴보세요.
 
 ## 공식 자료
 

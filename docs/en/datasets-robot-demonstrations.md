@@ -2,7 +2,7 @@
 
 [Catalog](../../README.md) · [한국어](../ko/datasets-robot-demonstrations.md)
 
-These datasets cover real teleoperation, simulated trajectories, grasps and benchmark tasks. The useful unit for policy training is usually an episode with synchronized observations and actions, tied to an embodiment and task.
+These datasets include demonstrations from real teleoperation, simulated trajectories, grasps and benchmark tasks. The useful unit for policy training is usually an episode with synchronized observations and actions, tied to an embodiment and task.
 
 ## Compare concrete schemas
 

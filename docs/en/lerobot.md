@@ -2,7 +2,7 @@
 
 [← Back to catalog](../../README.md) · [한국어](../ko/lerobot.md)
 
-LeRobot combines robot and teleoperator interfaces, episode storage, policy training and evaluation. Its dataset is the boundary between collection and learning: a policy selects observations and actions by feature names and time offsets declared in the dataset and training configuration.
+With LeRobot, you can connect a robot and teleoperator, save demonstrations as episodes and use the dataset to train and evaluate policies. The policy picks observations and actions by matching feature names and time offsets in the dataset and training configuration.
 
 ## Architecture and data flow
 

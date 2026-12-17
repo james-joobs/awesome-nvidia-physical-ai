@@ -7,7 +7,7 @@
   <sub><a href="https://developer.nvidia.com/blog/announcing-nemo-fast-development-of-speech-and-language-models/">Official NVIDIA NeMo launch artwork</a></sub>
 </p>
 
-Infrastructure for model customization, evaluation, guardrails and inference.
+NeMo Platform helps you customize and evaluate models, configure guardrails and run inference.
 
 ![NeMo microservices topology](https://docs.nvidia.com/nemo/microservices/25.4.0/_images/architecture-topology.png)
 

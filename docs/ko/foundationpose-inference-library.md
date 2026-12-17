@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/foundationpose-inference-library.md)
 
-FoundationPose의 초기 자세 추정과 추적을 C ABI와 Python 바인딩으로 배포할 수 있는 라이브러리입니다.
+이 라이브러리를 쓰면 C ABI와 Python 바인딩으로 FoundationPose의 초기 자세 추정과 추적 기능을 배포할 수 있습니다.
 
 ## 작동 방식
 
@@ -36,7 +36,7 @@ flowchart LR
 
 ## 공개 범위와 라이선스
 
-코드 Apache-2.0; 모델 가중치 별도.
+코드에는 Apache-2.0이 적용됩니다. 모델 가중치의 이용 조건은 별도로 확인하세요.
 
 ## 공식 자료
 

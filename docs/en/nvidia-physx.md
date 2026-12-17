@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/nvidia-physx.md)
 
-PhysX provides scene queries and physical simulation for collision shapes, rigid bodies, and articulated mechanisms. In Isaac Sim, authored USD physics settings become objects managed by the physics backend.
+PhysX handles scene queries and simulates collision shapes, rigid bodies and articulated mechanisms. In Isaac Sim, authored USD physics settings become objects managed by the physics backend.
 
 ## Where do friction and contact show up in the data?
 
@@ -23,7 +23,7 @@ The [recorded friction runs](../../labs/physics/recorded.json) use coefficients 
 | GPU dynamics and broad phase | The scene can enable GPU rigid-body dynamics and GPU broad phase independently. The supported shapes and feature behavior are version specific. |
 | `simulate` / `fetchResults` | The simulation advances actor state and collects results and callbacks for the application. Geometry queries such as raycasts read the scene through a separate interface. |
 
-Guide diagram based on the official references below.
+This diagram summarizes the official references listed below.
 
 ```mermaid
 flowchart LR

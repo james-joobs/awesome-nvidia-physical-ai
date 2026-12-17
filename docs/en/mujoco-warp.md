@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/mujoco-warp.md)
 
-MuJoCo Warp brings MuJoCo-style dynamics to CUDA using NVIDIA Warp. Its batched layout targets workloads such as thousands of independent rollouts of the same robot and task.
+MuJoCo Warp uses NVIDIA Warp to run MuJoCo dynamics on CUDA. Its batched layout targets workloads such as thousands of independent rollouts of the same robot and task.
 
 ## Architecture
 
@@ -13,7 +13,7 @@ MuJoCo Warp brings MuJoCo-style dynamics to CUDA using NVIDIA Warp. Its batched 
 | `mjw.step` and graph capture | Warp kernels evaluate kinematics, collision, constraints, integration, and sensor data. Capture and replay can reduce launch overhead for a repeated GPU step. |
 | Integration boundary | Native MuJoCo Warp and MJX with `impl="warp"` provide different interfaces to the Warp implementation. Newton exposes a MuJoCo-based solver through its own Model and State API. |
 
-Guide diagram based on the official references below.
+This diagram summarizes the official references listed below.
 
 ```mermaid
 flowchart LR

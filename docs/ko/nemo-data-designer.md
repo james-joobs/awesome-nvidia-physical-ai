@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/nemo-data-designer.md)
 
-NeMo Data Designer는 원하는 데이터 형식과 소량의 예시를 바탕으로 합성 데이터를 만듭니다.
+NeMo Data Designer에 원하는 데이터 형식과 예시 몇 건을 넣으면 그에 맞는 합성 데이터를 만듭니다.
 
 ![Data Designer 아키텍처](https://arxiv.org/html/2609.17699v1/figures/ndd_architecture_diagram.png)
 
@@ -22,7 +22,7 @@ NeMo Data Designer는 원하는 데이터 형식과 소량의 예시를 바탕�
 
 ## 공개 범위와 라이선스
 
-저장소 코드는 Apache-2.0입니다. 모델 가중치, 외부 서비스와 의존성에는 별도 조건이 적용될 수 있습니다.
+저장소 코드에는 Apache-2.0이 적용됩니다. 모델 가중치와 외부 서비스, 의존성은 이용 조건이 다를 수 있습니다.
 
 ## 공식 자료
 

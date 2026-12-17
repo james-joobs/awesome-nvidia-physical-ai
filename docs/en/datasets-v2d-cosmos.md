@@ -2,7 +2,7 @@
 
 [Catalog](../../README.md) · [한국어](../ko/datasets-v2d-cosmos.md)
 
-The entries serve different roles in V2D and Cosmos workflows. Some provide motion and actions, some are conditioning examples, and some are held out for evaluation.
+Choose a V2D or Cosmos dataset according to the task. Some provide motion and actions, some are conditioning examples, and some are held out for evaluation.
 
 ## Match the artifact to the recipe
 

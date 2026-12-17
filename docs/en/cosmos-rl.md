@@ -2,13 +2,13 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/cosmos-rl.md)
 
-Distributed reinforcement learning infrastructure used by AlpaGym.
+AlpaGym uses Cosmos-RL to distribute reinforcement learning across GPUs.
 
 > **Limited maintenance**
 
 ![Cosmos RL worker architecture](https://raw.githubusercontent.com/nvidia-cosmos/cosmos-rl/main/assets/rl_infra.svg)
 
-The figure separates rollout production, policy updates and controller messages. [Official figure source](https://github.com/nvidia-cosmos/cosmos-rl)
+The diagram shows which workers collect rollouts, which update the policy and where the controller sends messages. [Official figure source](https://github.com/nvidia-cosmos/cosmos-rl)
 
 ## Which process collects experience and which updates the policy?
 
@@ -34,7 +34,7 @@ The upstream repository reports limited maintenance and points to the Cosmos 3 e
 
 ## License and availability
 
-Apache-2.0 repository code. Model weights, external services and dependencies can have separate terms.
+The repository uses Apache-2.0 for its code. Model weights, external services and dependencies may have different terms.
 
 ## Official sources
 

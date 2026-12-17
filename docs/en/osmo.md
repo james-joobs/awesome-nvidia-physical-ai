@@ -2,7 +2,7 @@
 
 [Catalog](../../README.md) · [한국어](../ko/osmo.md)
 
-OSMO schedules containerized physical AI workloads. A workflow declares task dependencies and resource needs. A pool determines where tasks can execute, and artifacts link stages that can run on different machines.
+OSMO schedules physical AI jobs that run in containers. A workflow declares task dependencies and resource needs. A pool determines where tasks can execute, and artifacts link stages that can run on different machines.
 
 ## Read the deployment architecture
 

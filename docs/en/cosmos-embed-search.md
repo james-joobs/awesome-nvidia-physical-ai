@@ -2,7 +2,7 @@
 
 [← All projects](../../README.md) · [한국어](../ko/cosmos-embed-search.md)
 
-Cosmos Dataset Search (CDS) indexes video and text so users can retrieve candidate clips from a large corpus. Cosmos Embed NIM projects supported text and video inputs into a shared vector space.
+Cosmos Dataset Search (CDS) indexes video and text to help you find clips in a large collection. Cosmos Embed NIM projects supported text and video inputs into a shared vector space.
 
 ## Read the official service diagram
 

@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/foundationstereo.md)
 
-FoundationStereo estimates dense disparity between rectified stereo images. Calibration converts disparity to metric depth.
+FoundationStereo compares rectified stereo images to estimate disparity at each pixel. Calibration converts disparity to metric depth.
 
 ![FoundationStereo network overview](https://nvlabs.github.io/FoundationStereo/static/images/overview.jpg)
 
@@ -34,7 +34,7 @@ Keep camera calibration and baseline fixed when comparing models. Measure valid 
 
 ## License and availability
 
-Research code has non-commercial restrictions; check separately distributed commercial models. Verify the exact version and the terms of any models, datasets, binaries and dependencies before use.
+The research code is for noncommercial use. Check the terms of any commercial models distributed separately. Verify the exact version and the terms of any models, datasets, binaries and dependencies before use.
 
 ## Official references
 

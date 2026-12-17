@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/cdf-orchestration.md)
 
-CDF Orchestration은 Kubernetes에서 참조 블루프린트를 Airflow DAG로 실행합니다. 빌드한 Airflow 컨트롤러 이미지에 DAG와 플러그인을 묶습니다. 개별 작업은 추론 서비스를 배포하거나 배치 처리를 실행할 수 있습니다.
+CDF Orchestration은 예제 워크플로를 Airflow DAG로 정의하고 Kubernetes에서 실행합니다. 빌드할 때 DAG와 플러그인을 Airflow 컨트롤러 이미지에 넣습니다. 각 작업은 추론 서비스를 배포하거나 데이터를 일괄 처리할 수 있습니다.
 
 ## 공식 제어 및 실행 흐름
 

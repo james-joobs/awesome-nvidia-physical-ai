@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/physicsnemo.md)
 
-PhysicsNeMo is a framework for building and evaluating learned models of physical systems. Its CFD recipes illustrate how a trained surrogate predicts quantities such as pressure or velocity for a new geometry from prior simulations.
+Use PhysicsNeMo to build and evaluate models that learn how physical systems behave. Its CFD recipes illustrate how a trained surrogate predicts quantities such as pressure or velocity for a new geometry from prior simulations.
 
 ## Architecture
 
@@ -13,7 +13,7 @@ PhysicsNeMo is a framework for building and evaluating learned models of physica
 | Training, checkpoint and inference | The model learns from simulation fields. Inference reuses the checkpoint and normalization data with the target STL and conditions, returning surface or volume predictions for analysis. |
 | Analysis and solver comparison | Point-wise fields and integrated quantities such as drag offer complementary evaluations. The recipe also includes parallel execution options for large point sets. |
 
-Guide diagram based on the official references below.
+This diagram summarizes the official references listed below.
 
 ```mermaid
 flowchart LR

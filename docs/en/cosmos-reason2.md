@@ -2,7 +2,7 @@
 
 [Catalog](../../README.md) · [한국어](../ko/cosmos-reason2.md)
 
-Cosmos Reason2 is a vision-language model family for physical common sense and embodied reasoning. Its repository provides prompts, inference examples and utilities. Fetch the weights and choose a compatible inference runtime separately.
+Cosmos Reason2 models use vision and language to reason about physical common sense and actions in context. Its repository provides prompts, inference examples and utilities. Fetch the weights and choose a compatible inference runtime separately.
 
 ## Follow the information through the model
 

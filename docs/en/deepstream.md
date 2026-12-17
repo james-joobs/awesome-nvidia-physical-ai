@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/deepstream.md)
 
-DeepStream assembles GStreamer plugins into GPU-accelerated pipelines for continuous video analytics. Its main interface is a graph of video buffers and metadata.
+DeepStream uses GStreamer plugins to analyze continuous video streams on the GPU. Its main interface is a graph of video buffers and metadata.
 
 ![DeepStream graph architecture](https://docs.nvidia.com/deepstream/_fern-files/_img/5fdf8ab2ed4a2aeaffbd54df8069478f95071121dbf460cf0ebff3a293da95e2.webp)
 
@@ -22,7 +22,7 @@ For an RTSP application, a source and hardware decoder produce frames. `nvstream
 
 ## A practical workflow
 
-Attach two cameras to a facility detector. Start with recording output and overlayed boxes; verify per-source timestamps and IDs. Then publish object metadata for a downstream application. Measure per-camera freshness after increasing the batch size or adding a slow stream.
+Connect two cameras to a facility detector. Record the output with boxes overlaid, then verify each camera’s timestamps and IDs. Then publish object metadata for a downstream application. Measure per-camera freshness after increasing the batch size or adding a slow stream.
 
 ## What to verify
 
@@ -30,7 +30,7 @@ Profile decode, batch wait, preprocessing, inference and output separately. Conf
 
 ## License and availability
 
-Product SDK; samples and binaries have separate terms. Verify the exact version and the terms of any models, datasets, binaries and dependencies before use.
+The SDK samples and binaries have separate terms. Verify the exact version and the terms of any models, datasets, binaries and dependencies before use.
 
 ## Official references
 

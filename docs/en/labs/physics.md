@@ -4,7 +4,7 @@
 
 ### Visible geometry and contact geometry
 
-A **mesh** describes what the renderer draws. A **collider** is the geometry the physics engine uses to calculate distances and contacts. A simple box collider can save work, but its position and dimensions have to match the object closely enough for the task. A **rigid body** has state including position, orientation, and velocity. At each step, the engine advances motion under gravity and resolves contacts when shapes meet. Friction affects sliding along the surface, while restitution affects how the body bounces after impact. [Isaac Sim physics components](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/physics/simulation_fundamentals.html#simulation-components)
+A **mesh** describes what the renderer draws. A **collider** is the geometry the physics engine uses to calculate distances and contacts. A simple box collider reduces computation. Check that its position and dimensions match the object closely enough for your task. The engine tracks each **rigid body** by its position, orientation and velocity. At each step, the engine advances motion under gravity and resolves contacts when shapes meet. Friction affects sliding along the surface, while restitution affects how the body bounces after impact. [Isaac Sim physics components](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/physics/simulation_fundamentals.html#simulation-components)
 
 ### Where does a collider offset show up?
 
@@ -39,4 +39,4 @@ To compare the two solvers numerically, run the [PhysX](../../../labs/physics/ru
 
 ## Check the result
 
-The SimReady probes ended 14 cm apart. The aligned, raised and disabled colliders left the test object's bottom at about 0.80, 0.92 and 0 m. As friction increased, travel fell from 57.0 to 25.5 to 11.4 cm. Increasing restitution raised the first rebound. Compare your `capture.json` and per-take physics samples with the [recorded measurements](../../../labs/physics/recorded.json).
+The final heights of the SimReady probes differed by 14 cm. With the collider aligned, the bottom of the test object stopped at about 0.80 m. Raising the collider moved that point to about 0.92 m. Disabling it let the object drop to 0 m. As friction increased, travel fell from 57.0 to 25.5 to 11.4 cm. Increasing restitution raised the first rebound. Compare your `capture.json` and per-take physics samples with the [recorded measurements](../../../labs/physics/recorded.json).

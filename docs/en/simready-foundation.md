@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/simready-foundation.md)
 
-SimReady Foundation turns simulation use cases into versioned OpenUSD content contracts. Its catalogs and rules give asset authors and tool developers a shared way to describe and validate the same requirements.
+SimReady Foundation defines versioned requirements for OpenUSD assets by simulation task. Its catalogs and rules give asset authors and tool developers a shared way to describe and validate the same requirements.
 
 ## Architecture
 
@@ -12,7 +12,7 @@ SimReady Foundation turns simulation use cases into versioned OpenUSD content co
 | Feature JSON and profile TOML | Features group related requirements. Profiles combine versioned features and optional features for a workload such as Robotics-Prop or Robot-Body. The catalog files are machine-readable contracts. |
 | Tier, validator and benchmark | The Core tier contains a base set of contracts and static validation rules. The validator checks authored USD. Optional benchmark tests can assess runtime behavior where a suitable runtime is available. |
 
-Guide diagram based on the official references below.
+This diagram summarizes the official references listed below.
 
 ```mermaid
 flowchart LR

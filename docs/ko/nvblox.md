@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/nvblox.md)
 
-Nvblox는 GPU 매핑 라이브러리입니다. 핵심 C++ 라이브러리는 형상과 자세를 처리하며 Isaac ROS 패키지가 토픽, TF, 내비게이션 연동을 추가합니다.
+Nvblox는 GPU로 지도를 만드는 라이브러리입니다. C++ 라이브러리가 형상과 자세를 처리하고 Isaac ROS 패키지가 토픽, TF, 내비게이션을 연결합니다.
 
 ![Nvblox 매핑 구성도](https://media.githubusercontent.com/media/nvidia-isaac/nvblox/public/docs/images/system_diagram.png)
 
@@ -26,7 +26,7 @@ Nvblox는 GPU 매핑 라이브러리입니다. 핵심 C++ 라이브러리는 형
 
 ## 공개 범위와 라이선스
 
-코드 공개; 저장소의 혼합 라이선스 범위 미확인. 사용 전 해당 버전과 모델·데이터·바이너리·의존성의 조건을 각각 확인합니다.
+코드는 공개됐지만 저장소에 명시된 여러 라이선스가 각각 어디까지 적용되는지는 확인하지 못했습니다. 사용할 버전을 확인한 뒤 모델, 데이터, 바이너리, 의존성의 이용 조건을 각각 살펴보세요.
 
 ## 공식 자료
 

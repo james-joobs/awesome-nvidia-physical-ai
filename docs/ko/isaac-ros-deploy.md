@@ -2,7 +2,7 @@
 
 [← 목록으로](../../README.ko.md) · [English](../en/isaac-ros-deploy.md)
 
-Isaac ROS Deploy는 학습된 정책을 ROS 2 노드나 ros2_control 루프 안에서 실행합니다. LEAPP 번들을 읽어 정책 인터페이스를 시뮬레이터 또는 실제 로봇의 관측·명령 채널에 연결합니다.
+Isaac ROS Deploy는 학습을 마친 정책을 ROS 2 노드로 실행하거나 ros2_control 루프 안에서 실행합니다. LEAPP 번들을 읽어 정책 인터페이스를 시뮬레이터 또는 실제 로봇의 관측·명령 채널에 연결합니다.
 
 ## 아키텍처와 데이터 흐름
 

@@ -7,13 +7,13 @@
   <sub><a href="https://openusd.org/release/index.html">Official OpenUSD documentation logo</a></sub>
 </p>
 
-OpenUSD defines a scene description and composition system. A stage presents the composed scene as prims while opinions about each prim can remain in independent files or in-memory layers.
+OpenUSD lets you describe a scene in layers and compose them into a single stage. A stage presents the composed scene as prims while opinions about each prim can remain in independent files or in-memory layers.
 
 ## How do multiple files become one USD scene?
 
 ### Reference an asset and author separate scene edits
 
-A **layer** stores authored properties. A **stage** composes layers and references into the scene the simulator sees. For example, keep reusable geometry in `workbench.usdc` and author that asset’s placement and the camera in `workbench_scene.usd`.
+A **layer** stores the properties you set. A **stage** composes layers and references into the scene the simulator sees. For example, keep reusable geometry in `workbench.usdc` and author that asset’s placement and the camera in `workbench_scene.usd`.
 
 ```text
 workbench.usdc       ─┐
@@ -32,7 +32,7 @@ placement and camera ─┴→ composed stage → Isaac Sim
 | Composition arcs | Sublayers combine opinions into a layer stack. References bring content into a namespace and payloads provide loadable content. Variant sets expose named alternatives such as equipment configurations. |
 | Stage, prim and schema | The composed stage resolves opinions to yield prims and properties. Applied schemas add domain-specific attributes such as physics properties, which a compatible runtime interprets. |
 
-Guide diagram based on the official references below.
+This diagram summarizes the official references listed below.
 
 ```mermaid
 flowchart LR

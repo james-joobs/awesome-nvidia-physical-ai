@@ -2,7 +2,7 @@
 
 [All labs](../../../labs/README.md) · [한국어](../../ko/labs/nurec-rgb-reality.md)
 
-Reconstruct a road from camera RGB, explore it in 3D, and connect appearance enhancement, road-user detection and predicted driving paths.
+Rotate the reconstructed road in 3D and compare it with the RGB photos from the same moment. Check which road users the detector found, then use the example code to refine the view with Harmonizer and predict a driving path with Alpamayo.
 
 [Previous 3DGS and perception](#explore) · [Compare Reality View](#joint-geometry) · [Run the lab](#run-the-lab)
 
@@ -41,7 +41,7 @@ Instruction:      “Continue straight on the road and yield to pedestrians.”
 Predicted poses:  float[1,1,1,64,3] + float[1,1,1,64,3,3]
 ```
 
-Recognition and policy use observed RGB, while Harmonizer generates appearance. The path is an open-loop prediction, not a vehicle-control command. The Volvo mesh marks the ego position.
+The detector and driving policy use the original RGB images. Harmonizer only changes the rendered view. The predicted path shows where the policy expects the vehicle to go in open loop. It sends no commands to the vehicle. The Volvo mesh marks the ego position.
 
 ### 3. Guide Gaussian geometry with depth and normals
 
@@ -70,7 +70,7 @@ The normal's Z component is near 1 because the road faces upward. Distances rema
 
 ![Current rendering and four previous enhanced outputs enter Harmonizer](../../../assets/lessons/nurec-temporal/pipeline.en.svg)
 
-Harmonizer receives the current NuRec render and four previous enhanced outputs. Those earlier images help retain appearance during small camera movements. A large camera or timeline jump clears history.
+Harmonizer combines the current NuRec render with the four frames it most recently enhanced. Those frames help keep the scene visually consistent as you move the camera a little. A large jump in viewpoint or time clears that history.
 
 ```text
 Input:             [1,3,5,576,1024] — current render + four previous outputs
@@ -176,7 +176,7 @@ python3 labs/nurec-rgb-reality/pipeline.py --root "$NUREC_RGB_ROOT" export
 python3 labs/nurec-rgb-reality/pipeline.py --root "$NUREC_RGB_ROOT" serve
 ```
 
-`rgb` recovers cameras; `rig` enforces the fixed layout; `prepare` writes NCore; `train` runs NuRec and exports its Gaussians. `render` produces native front, quarter and orbit views; `enhance` processes the orbit frames with Harmonizer. `policy` and `perceive` run their own models on source RGB, and `export` packages the viewer.
+Start with `rgb` to estimate the cameras and `rig` to enforce their fixed layout. Then run `prepare` to write the NCore sequence and `train` to run NuRec and export its Gaussians. The `render` step produces native front, quarter and orbit views. Run `enhance` to process the orbit frames with Harmonizer. `policy` and `perceive` run their own models on source RGB, and `export` packages the viewer.
 
 ### 4. Compare depth and normal guidance
 

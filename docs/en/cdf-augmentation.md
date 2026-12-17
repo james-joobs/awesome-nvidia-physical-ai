@@ -2,7 +2,7 @@
 
 [Catalog](../../README.md) · [한국어](../ko/cdf-augmentation.md)
 
-CDF Augmentation is a YAML-driven client for transforming image, video and text. Generation and optional captioning run through HTTP endpoints named in the configuration. Model weights reside on the inference server.
+With CDF Augmentation, you specify how to transform images, video and text in a YAML file on the client. Generation and optional captioning run through HTTP endpoints named in the configuration. Model weights reside on the inference server.
 
 ## Read the official pipeline
 

@@ -2,7 +2,7 @@
 
 [← Back to catalog](../../README.md) · [한국어](../ko/wbc-agile.md)
 
-WBC-AGILE is an Isaac Lab training and deployment stack for humanoid control. Its published examples range from velocity and body-height tracking to recovering from the ground and coordinating upper-body motion during locomotion.
+WBC-AGILE uses Isaac Lab to train and deploy policies for humanoid control. Its published examples range from velocity and body-height tracking to recovering from the ground and coordinating upper-body motion during locomotion.
 
 ## Architecture and data flow
 

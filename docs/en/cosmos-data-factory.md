@@ -2,7 +2,7 @@
 
 [Catalog](../../README.md) · [한국어](../ko/cosmos-data-factory.md)
 
-Cosmos Data Factory (CDF) packages reference pipelines and composable skills. The selected blueprint determines which tools retrieve, simulate, augment, label and evaluate the data.
+Cosmos Data Factory (CDF) includes reference pipelines and skills you can combine. The selected blueprint determines which tools retrieve, simulate, augment, label and evaluate the data.
 
 ## What does a workflow add to a video generation model?
 

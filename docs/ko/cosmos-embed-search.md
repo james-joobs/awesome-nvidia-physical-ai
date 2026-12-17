@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/cosmos-embed-search.md)
 
-Cosmos Dataset Search(CDS)는 대규모 영상·텍스트 모음을 색인하고 후보 클립을 찾아줍니다. Cosmos Embed NIM은 지원되는 텍스트와 영상 입력을 같은 벡터 공간에 표현합니다.
+Cosmos Dataset Search(CDS)는 영상과 텍스트를 색인해 방대한 자료에서 필요한 클립을 찾아줍니다. Cosmos Embed NIM은 지원되는 텍스트와 영상 입력을 같은 벡터 공간에 표현합니다.
 
 ## 공식 서비스 구성도 읽기
 

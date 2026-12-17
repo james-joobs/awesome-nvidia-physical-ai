@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/siglip-2.md)
 
-SigLIP 2 encodes images and text for cross-modal retrieval and related vision tasks. A pair of encoders maps each modality into a representation that can be compared.
+SigLIP 2 encodes text and images so you can search across both and use the embeddings for related vision tasks. A pair of encoders maps each modality into a representation that can be compared.
 
 ## How it works
 
@@ -17,7 +17,7 @@ flowchart LR
     S --> R["Retrieval ranking"]
 ```
 
-*Guide diagram based on the official references below.*
+*This diagram summarizes the official references listed below.*
 
 ## A practical workflow
 

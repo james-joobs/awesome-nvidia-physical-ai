@@ -2,7 +2,7 @@
 
 [Catalog](../../README.md) · [한국어](../ko/cosmos-predict2.md)
 
-Cosmos Predict2 generates visual world states from conditioning signals. Its archived repository documents separate Text2Image and Video2World checkpoints and examples post-trained for robot videos and action conditioning.
+Cosmos Predict2 generates images or videos from the conditions you supply. Its archived repository documents separate Text2Image and Video2World checkpoints and examples post-trained for robot videos and action conditioning.
 
 ## Official architecture and input contract
 

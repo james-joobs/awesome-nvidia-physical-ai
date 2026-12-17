@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/isaac-ros-dnn-stereo-depth.md)
 
-The stereo-depth packages estimate depth from calibrated camera pairs. Their documentation compares different models for throughput and accuracy tradeoffs.
+The stereo depth packages estimate depth by comparing images from a pair of calibrated cameras. Their documentation compares different models for throughput and accuracy tradeoffs.
 
 ![ESS ROS node graph](https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-5.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_dnn_stereo_depth/isaac_ros_ess_nodegraph.png)
 
@@ -26,7 +26,7 @@ Validate baseline and units, alignment, expected model input resolution, and han
 
 ## License and availability
 
-Apache-2.0 code; models separate.
+The code uses Apache-2.0. Check the separate terms for models.
 
 ## Official references
 

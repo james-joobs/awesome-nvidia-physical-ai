@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/isaac-ros-pose-estimation.md)
 
-자세 추정 패키지는 강체의 위치와 방향을 계산합니다. 어떤 입력을 요구하는지는 선택한 모델에 따라 다릅니다.
+자세 추정 패키지는 강체의 위치와 방향을 계산합니다. 필요한 입력은 모델마다 다릅니다.
 
 ![자세 추정 노드 그래프](https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-5.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_pose_estimation/isaac_ros_pose_estimation_nodegraph.png)
 
@@ -22,7 +22,7 @@ FoundationPose 경로에서는 보정된 RGB-D, 목표 마스크, 물체 형상�
 
 ## 공개 범위와 라이선스
 
-코드 Apache-2.0; 모델 별도.
+코드에는 Apache-2.0이 적용됩니다. 모델의 이용 조건은 별도로 확인하세요.
 
 ## 공식 자료
 

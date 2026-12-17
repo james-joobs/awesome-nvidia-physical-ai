@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/simready-central.md)
 
-SimReady Central’s GitHub repository is the submission and review index. Contributors keep asset packages in owner-hosted Hugging Face datasets. The GitHub submission lists the exact versions that should be reviewed.
+Contributors submit assets for review through the SimReady Central GitHub repository. Contributors keep asset packages in owner-hosted Hugging Face datasets. The GitHub submission lists the exact versions that should be reviewed.
 
 ## Architecture
 
@@ -12,7 +12,7 @@ SimReady Central’s GitHub repository is the submission and review index. Contr
 | Pinned submission manifest | A file under `submissions/<namespace>/<dataset>` lists immutable package-definition URLs with Hugging Face commit hashes. Each update supplies the full intended list. |
 | PR validation and indexing | Automated checks and reviewer approval gate merge. Accepted data becomes eligible for discovery according to the service and license conditions. The package stays with its owner. |
 
-Guide diagram based on the official references below.
+This diagram summarizes the official references listed below.
 
 ```mermaid
 flowchart LR

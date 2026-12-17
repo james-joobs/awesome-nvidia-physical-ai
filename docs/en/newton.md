@@ -10,13 +10,13 @@
   <sub><a href="https://github.com/newton-physics/newton/blob/0ced8f8420d4ee1eab9ecfaee59e1354ef670348/docs/conf.py#L301-L304">Official Newton documentation logo</a></sub>
 </p>
 
-Newton is a Warp-based physics engine for robotics. It owns the numerical world state and advances it through a selected solver. In a robot learning stack, the environment still defines observations, actions, rewards, and episode resets.
+Newton is a robotics physics engine built on Warp. At each time step, the solver you choose updates the simulated world. In a robot learning stack, the environment still defines observations, actions, rewards, and episode resets.
 
 ## What does a Newton step write out?
 
 ### Contact detection and solving
 
-The physics model contains bodies, colliders, joints, and initial state. This lab detects contacts at the current pose and passes the state, contacts, and time step to the XPBD solver. The solver computes the next state, which becomes the input to the next step. [Newton repository](https://github.com/newton-physics/newton) · [Lab step loop](../../labs/physics/run_newton.py)
+The physics model contains bodies, colliders, joints, and initial state. This lab detects contacts at the current pose and passes the state, contacts, and time step to the XPBD solver. The solver computes a new state. The next step starts from that state. [Newton repository](https://github.com/newton-physics/newton) · [Lab step loop](../../labs/physics/run_newton.py)
 
 ### Read a step and a position
 
@@ -37,7 +37,7 @@ Isaac Lab 3.0 and Isaac Sim 6.2 target Newton 1.6.1. Use the dependency versions
 | `Contacts` / `SolverBase.step` | Contact buffers carry collision data when the chosen solver consumes Newton-generated contacts. SolverMuJoCo, Featherstone, and XPBD have different supported features and contact modes. |
 | Warp | Device arrays and kernels back the computation. A policy can consume selected state data through the surrounding simulation or training framework. |
 
-Guide diagram based on the official references below.
+This diagram summarizes the official references listed below.
 
 ```mermaid
 flowchart LR

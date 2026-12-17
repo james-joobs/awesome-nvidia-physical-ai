@@ -2,7 +2,7 @@
 
 **English** · [한국어](../../ko/workflows/workbench-cad-to-isaac-sim.md) · [Catalog](../../../README.md#start-with-what-you-want-to-build)
 
-Start with a STEP file. Convert it into a shape Isaac Sim can open, then give the tabletop a collision shape so a cube can land on it. If you want to start with included code and data, use the [workbench capstone](../labs/workbench-capstone.md). This guide shows the AIF and HOOPS route for a STEP file of your own.
+Use AIF and HOOPS to convert your STEP file into geometry Isaac Sim can load. Add a collider to the tabletop so the cube can land on it. If you want to start with included code and data, use the [workbench capstone](../labs/workbench-capstone.md).
 
 ## What turns CAD geometry into a reusable simulation asset?
 
@@ -79,4 +79,4 @@ This applies SimReady principles to a small scene. Check the relevant SimReady p
 
 - [OpenUSD](../openusd.md) composes the scene. [OpenUSD Exchange SDK](https://github.com/NVIDIA-Omniverse/usd-exchange) is useful for authoring or adapting an exchange pipeline. [SimFoundry](https://github.com/NVlabs/SimFoundry) is a separate starting point when your input is a tabletop video.
 - AIF sample code is MIT. The converter, Kit/Isaac Sim distribution, and any CAD, robot, or asset files have separate terms. [AIF license](https://github.com/NVIDIA-Omniverse/aif-pipeline-samples/blob/41038967ef0a2459b128a225161f8d59beb3b424/LICENSE) · [Isaac Sim license scope](../isaac-sim.md)
-- **Verification status** · Official examples and command references checked. The combined workbench recipe has yet to be run on a supported RTX workstation.
+- **Verification status** · We checked the commands against the official examples. We have yet to run the full workbench workflow on a supported RTX workstation.

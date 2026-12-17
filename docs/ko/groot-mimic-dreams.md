@@ -2,7 +2,7 @@
 
 [← 목록으로](../../README.ko.md) · [English](../en/groot-mimic-dreams.md)
 
-GR00T-Mimic과 GR00T-Dreams는 서로 다른 입력으로 로봇 학습 데이터를 확장합니다. 공개 Mimic 블루프린트는 기록된 시연을 시뮬레이션에서 증강합니다. Dreams의 DreamGen 구현은 Cosmos 월드 모델로 로봇 영상을 만들고 그에 대응하는 행동 라벨을 추정합니다.
+GR00T-Mimic과 GR00T-Dreams는 둘 다 로봇 학습 데이터를 늘리지만 출발점이 다릅니다. 공개 Mimic 블루프린트는 기록된 시연을 시뮬레이션에서 증강합니다. Dreams의 DreamGen 구현은 Cosmos 월드 모델로 로봇 영상을 만들고 그에 대응하는 행동 라벨을 추정합니다.
 
 ## 아키텍처와 데이터 흐름
 

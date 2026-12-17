@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/grounding-dino.md)
 
-Grounding DINO는 이미지와 함께 넣은 문구에 해당하는 2D 박스를 반환합니다. 프롬프트가 탐지할 물체를 지정합니다.
+Grounding DINO에 이미지와 함께 찾을 물체를 문구로 입력하면 해당 물체의 위치를 2D 박스로 돌려줍니다.
 
 ![Grounding DINO 모델 구성도](https://raw.githubusercontent.com/IDEA-Research/GroundingDINO/main/.asset/model_explan1.PNG)
 

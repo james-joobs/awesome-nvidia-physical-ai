@@ -4,7 +4,7 @@
 
 ## What does a scene generator create?
 
-This example uses **Infinigen**, outside Isaac Sim, to create a house with rooms, furniture, materials and lighting. A seed chooses parameters and placement rules; Blender stores actual geometry. This is **procedural scene generation**, not a neural model inventing a world from a prompt. It complements the [generative 3D worlds comparison](../spatial-worlds.md) and the [measured 3DGS reconstruction](spatial-reconstruction.md).
+Watch the camera pass the sofa and enter the next room. **Infinigen** built this house outside Isaac Sim using a seed and placement rules. Blender stores the geometry of the rooms and furniture along with the materials and lighting. Compare this approach, called **procedural scene generation**, with the [generative 3D worlds comparison](../spatial-worlds.md) and the [measured 3DGS reconstruction](spatial-reconstruction.md).
 
 ![Input and output flow](../../../assets/lessons/spatial-worlds/generation.en.svg)
 
@@ -72,7 +72,7 @@ Each frame is ray-traced from the saved camera path. Our helper changes the RGB 
 
 ## Inspect the saved result
 
-No GPU is needed to watch the recording or check the bundled hashes and camera-path summary:
+You can watch the recording and check the file hashes and camera path summary without a GPU.
 
 ```bash
 python3 labs/scene-generation/check.py

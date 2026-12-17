@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/pytorch.md)
 
-PyTorch supplies tensor computation, automatic differentiation and neural-network building blocks used by many model projects in this catalog.
+Many of the models in this catalog use PyTorch for tensor operations, automatic differentiation and neural network layers.
 
 ![PyTorch autograd computation graph](https://docs.pytorch.org/tutorials/_images/comp-graph.png)
 

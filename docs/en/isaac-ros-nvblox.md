@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/isaac-ros-nvblox.md)
 
-Isaac ROS Nvblox adapts the GPU voxel mapping library to ROS 2 and provides a costmap layer for Nav2.
+Isaac ROS Nvblox connects the GPU voxel mapping library to ROS 2 and gives Nav2 a costmap layer.
 
 ![Depth and pose into mapping and Nav2](https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-5.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_nvblox/isaac_ros_nvblox_nodegraph.png)
 
@@ -26,7 +26,7 @@ Check depth scale, matching camera intrinsics, TF delays, voxel resolution and t
 
 ## License and availability
 
-Apache-2.0; dependencies separate.
+The code uses Apache-2.0. Check the separate terms for dependencies.
 
 ## Official references
 

@@ -6,7 +6,7 @@
   <img src="../../assets/microduck/wordmark.svg" alt="Microduck" width="240">
 </p>
 
-Microduck은 Hugging Face의 로봇 팀인 Pollen Robotics가 만든 소형 이족보행 로봇입니다. NVIDIA의 Isaac Lab 3.0 튜토리얼은 GPU에서 여러 환경을 병렬로 돌려 보행 정책을 학습하고, ONNX로 내보내 평가한 뒤 실물 로봇에 탑재하는 과정을 보여줍니다. [Pollen Robotics 프레스 키트와 워드마크](https://pollen-robotics.com/microduck/press-kit/) · [Hugging Face의 NVIDIA 튜토리얼](https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real)
+Microduck은 Hugging Face의 로봇 팀 Pollen Robotics가 만든 소형 이족보행 로봇입니다. NVIDIA의 Isaac Lab 3.0 튜토리얼은 GPU에서 여러 환경을 병렬로 돌려 보행 정책을 학습하고, ONNX로 내보내 평가한 뒤 실물 로봇에 탑재하는 과정을 보여줍니다. [Pollen Robotics 프레스 키트와 워드마크](https://pollen-robotics.com/microduck/press-kit/) · [Hugging Face의 NVIDIA 튜토리얼](https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real)
 
 [브라우저에서 조종하기](https://huggingface.co/spaces/pollen-robotics/microduck-simulator) · [Arena에서 정책 평가하기](https://huggingface.co/spaces/pollen-robotics/microduck-arena) · [공개 ONNX 정책 보기](https://huggingface.co/pollen-robotics/microduck-policies)
 
@@ -21,7 +21,7 @@ Microduck은 Hugging Face의 로봇 팀인 Pollen Robotics가 만든 소형 이�
 | 단계 | 도구의 역할 |
 |---|---|
 | 학습 환경 구성 | Isaac Lab의 Microduck 예제는 로봇 모델, 관측값, 관절 목표, 보상과 초기화 방식을 정의합니다. 평지 예제로 시작할 수 있고, 험지 예제에는 고르지 않은 지면, 경사로와 계단이 추가됩니다. [예제 소스](https://github.com/isaac-sim/IsaacLab/tree/main/source/isaaclab_tasks/isaaclab_tasks/contrib/microduck) |
-| 시뮬레이션에서 학습 | Isaac Lab은 Newton의 MJWarp 솔버로 여러 환경을 병렬 실행합니다. 백래시 프리셋은 BAM으로 기어 유격 등 서보의 동작을 재현합니다. 마찰, 질량, 명령 지연 등을 바꿔 실물에서 마주칠 수 있는 조건을 학습 중에 경험하게 합니다. [NVIDIA 튜토리얼](https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real) |
+| 시뮬레이션에서 학습 | Isaac Lab은 Newton의 MJWarp 솔버로 여러 환경을 병렬 실행합니다. 백래시 프리셋은 BAM으로 기어 유격 등 서보의 동작을 재현합니다. 학습 중에 마찰, 질량, 명령 지연을 바꾸면 실제 로봇에서 마주칠 수 있는 조건을 미리 연습할 수 있습니다. [NVIDIA 튜토리얼](https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real) |
 | 재생 및 내보내기 | RSL-RL로 학습한 체크포인트를 Newton 시각화 도구에서 재생하면 Isaac Lab이 `policy.onnx`를 내보냅니다. 예제 정책은 관측값 61개를 받아 관절 위치 목표 14개를 반환합니다. 런타임을 옮길 때 관측값 순서와 정규화, 행동값 스케일을 맞춥니다. [NVIDIA 내보내기 안내](https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real#4-evaluate-the-microduck-walking-policy-and-export-it-to-onnx) |
 | 평가와 배포 | 호환되는 ONNX 정책을 Microduck Arena에 제출하면 공통 코스에서 서버가 점수를 계산합니다. 실물에서는 Rust 런타임이 ONNX 정책을 불러와 서보를 구동합니다. [Arena 제출 안내](https://github.com/pollen-robotics/microduck-arena/blob/main/docs/guides/train-a-policy.md) · [로봇 정책 명령 안내](https://github.com/pollen-robotics/microduck/blob/main/docs/robot/cheatsheet.md) |
 

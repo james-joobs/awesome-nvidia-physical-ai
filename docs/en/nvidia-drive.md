@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/nvidia-drive.md)
 
-DRIVE spans automotive compute and software. DRIVE AGX is the target compute platform, DriveOS supplies its operating system and runtime stack, and DriveWorks provides automotive middleware and development modules.
+DRIVE combines automotive computing hardware and software. DRIVE AGX is the target compute platform, DriveOS supplies its operating system and runtime stack, and DriveWorks provides automotive middleware and development modules.
 
 ## How it works
 
@@ -27,7 +27,7 @@ Confirm the exact DRIVE platform and SDK version, access conditions and supporte
 
 ## License and availability
 
-Product/platform; check component terms. Verify the exact version and the terms of any models, datasets, binaries and dependencies before use.
+For the version of NVIDIA DRIVE you use, check the terms of each component, including models, datasets, binaries and dependencies.
 
 ## Official references
 

@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/isaac-automator.md)
 
-Isaac Automator는 지원 퍼블릭 클라우드에 Isaac Sim, Isaac Lab 또는 Isaac Lab-Arena용 GPU 워크스테이션을 만듭니다. 인프라 생성과 소프트웨어 설정을 묶고 개발과 시뮬레이션에 사용할 원격 데스크톱을 제공합니다.
+Isaac Automator는 지원하는 퍼블릭 클라우드에 Isaac Sim, Isaac Lab 또는 Isaac Lab-Arena용 GPU 워크스테이션을 만듭니다. 인프라 생성과 소프트웨어 설정을 묶고 개발과 시뮬레이션에 사용할 원격 데스크톱을 제공합니다.
 
 ## 아키텍처
 
@@ -12,7 +12,7 @@ Isaac Automator는 지원 퍼블릭 클라우드에 Isaac Sim, Isaac Lab 또는 
 | Terraform과 Ansible | 인프라와 소프트웨어 설정은 별도 단계입니다. Terraform으로 클라우드 리소스를 관리하고 Ansible로 워크스테이션을 구성합니다. 복구도 단계별로 실행할 수 있습니다. |
 | `state/`와 워크스테이션 | 로컬 배포 상태와 연결 안내로 CLI가 VM을 찾습니다. noVNC 또는 NoMachine이 데스크톱을 제공하며 업로드·다운로드 명령으로 프로젝트 데이터를 이동합니다. |
 
-아래 공식 자료를 바탕으로 이 가이드에서 재구성한 그림입니다.
+아래 공식 자료를 참고해 그린 개념도입니다.
 
 ```mermaid
 flowchart LR

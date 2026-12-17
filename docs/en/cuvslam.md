@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/cuvslam.md)
 
-cuVSLAM is the CUDA-accelerated odometry and mapping library used by the separate Isaac ROS Visual SLAM package. It also exposes native and Python interfaces.
+Isaac ROS Visual SLAM uses cuVSLAM for CUDA-accelerated odometry and mapping. You can also call cuVSLAM directly through its native or Python interface.
 
 ![cuVSLAM Python workflow](https://media.githubusercontent.com/media/nvidia-isaac/cuVSLAM/main/examples/assets/pycuvslam_overview.jpg)
 
@@ -22,7 +22,7 @@ Validate time synchronization, exposure, calibration and supported sensor modes.
 
 ## License and availability
 
-NVIDIA Community License restricts use to NVIDIA platforms; distinct from its ROS wrapper. Verify the exact version and the terms of any models, datasets, binaries and dependencies before use.
+The NVIDIA Community License restricts use to NVIDIA platforms. The ROS wrapper has separate terms. Verify the exact version and the terms of any models, datasets, binaries and dependencies before use.
 
 ## Official references
 

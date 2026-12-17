@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/nemo-megatron-bridge.md)
 
-Megatron Core training recipes and bidirectional Hugging Face checkpoint conversion.
+Megatron Bridge includes training recipes for Megatron Core and converts checkpoints to and from the Hugging Face format.
 
 ![Megatron Bridge project overview](https://raw.githubusercontent.com/NVIDIA-NeMo/Megatron-Bridge/main/Repo-Mbridge.png)
 
@@ -22,7 +22,7 @@ Check that a bridge exists for the exact model, and verify tokenizer, vision pro
 
 ## License and availability
 
-Apache-2.0 repository code. Model weights, external services and dependencies can have separate terms.
+The repository uses Apache-2.0 for its code. Model weights, external services and dependencies may have different terms.
 
 ## Official sources
 

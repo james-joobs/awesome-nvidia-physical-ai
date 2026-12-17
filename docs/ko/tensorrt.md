@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/tensorrt.md)
 
-TensorRT는 지원 신경망을 NVIDIA 장치에 맞는 추론 엔진으로 만들고 실행합니다. 공개 저장소에는 플러그인과 샘플, 관련 코드가 포함됩니다.
+TensorRT는 지원하는 신경망을 NVIDIA 장치에 최적화한 추론 엔진으로 만들어 실행합니다. 공개 저장소에는 플러그인과 샘플, 관련 코드가 포함됩니다.
 
 ![TensorRT 객체 수명](https://docs.nvidia.com/deeplearning/tensorrt/latest/_images/trt-object-lifetimes.svg)
 
@@ -30,7 +30,7 @@ TensorRT는 지원 신경망을 NVIDIA 장치에 맞는 추론 엔진으로 만�
 
 ## 공개 범위와 라이선스
 
-Repository: Apache-2.0; this does not cover the entire TensorRT binary SDK. 모델, 데이터, 의존성 및 배포 서비스에는 별도 조건이 적용될 수 있으므로 사용 전 각 출처를 확인합니다.
+저장소에는 Apache-2.0이 적용됩니다. 이 라이선스가 TensorRT 바이너리 SDK 전체에 적용되지는 않습니다. 모델, 데이터, 의존성, 배포 서비스의 이용 조건은 다를 수 있으니 사용 전에 각 출처를 확인하세요.
 
 ## 공식 자료
 

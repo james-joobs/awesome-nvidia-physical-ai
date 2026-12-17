@@ -14,12 +14,12 @@ const setupCommands = [
   <summary>{ko ? '처음이면 실습 파일부터 받기' : 'First time? Get the lab files'}</summary>
   <div class="prose">
     <p>{ko
-      ? '저장된 결과만 검사한다면 지금 쓰는 컴퓨터에서 터미널을 여세요. 시뮬레이터나 모델을 직접 돌릴 때는 NVIDIA GPU가 있는 머신의 터미널에서 시작합니다. 아래 명령을 복사해 붙여 넣거나 한 줄씩 입력한 뒤 Enter를 누르세요.'
-      : 'Open a terminal on the NVIDIA GPU machine for GPU labs, or on your own computer for CPU-only steps. Press Enter after each line. You can copy a multi-line command block as a whole.'}</p>
+      ? '저장된 결과를 확인할 때는 지금 쓰는 컴퓨터에서 터미널을 여세요. 시뮬레이터나 모델을 실행하려면 NVIDIA GPU가 있는 컴퓨터에서 터미널을 엽니다. 아래 명령을 한꺼번에 복사해 붙여 넣거나 한 줄씩 입력하고 Enter를 누르세요.'
+      : 'To check saved results, open a terminal on your computer. To run the simulator or model, use a machine with an NVIDIA GPU. Paste the whole block or press Enter after each line.'}</p>
     <Fragment set:html={renderCodeBlock(setupCommands, 'sh', locale)} />
     <p>{ko
-      ? '마지막 줄의 pwd는 지금 열린 폴더를 보여줍니다. 기본 위치에 받았다면 출력 끝에 awesome-nvidia-physical-ai가 보입니다. 이미 받은 폴더가 있다면 그 위치에서 시작하세요. 새 터미널에서도 같은 폴더에 들어가야 labs/로 시작하는 명령이 파일을 찾을 수 있습니다.'
-      : 'This example clones into your home folder. If you already cloned the repo, skip git clone and enter your project folder. In each new terminal, check that pwd ends in awesome-nvidia-physical-ai so commands can find the labs/ files.'}</p>
+      ? '이미 저장소를 내려받았다면 git clone을 건너뛰고 해당 폴더로 이동하세요. 마지막 명령인 pwd로 현재 위치를 확인합니다. 기본 설정대로라면 경로 끝에 awesome-nvidia-physical-ai가 보입니다. 새 터미널을 열 때도 이 폴더로 이동해야 labs/로 시작하는 명령이 작동합니다.'
+      : 'These commands put the repository in your home folder. If you already have a copy, skip git clone and open the project folder. Each time you open a terminal, run pwd. The path should end in awesome-nvidia-physical-ai so the commands can find the files under labs/.'}</p>
   </div>
 </details>
 

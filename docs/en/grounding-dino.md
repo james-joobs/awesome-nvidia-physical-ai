@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/grounding-dino.md)
 
-Grounding DINO returns 2D boxes for text phrases supplied with an image. The prompt determines which objects the detector should seek.
+Give Grounding DINO an image and a text prompt describing what to find. It returns 2D bounding boxes for the matching objects.
 
 ![Grounding DINO model diagram](https://raw.githubusercontent.com/IDEA-Research/GroundingDINO/main/.asset/model_explan1.PNG)
 

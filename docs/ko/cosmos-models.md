@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/cosmos-models.md)
 
-Predict, Transfer, Reason은 Cosmos 계열에서 수행하는 서로 다른 세 가지 작업입니다. 필요한 입출력을 먼저 정한 뒤 해당 작업을 지원하는 이전 모델 또는 Cosmos 3 체크포인트를 고릅니다.
+Cosmos에서는 작업을 Predict, Transfer, Reason으로 구분합니다. 필요한 입출력을 먼저 정한 뒤 해당 작업을 지원하는 이전 모델 또는 Cosmos 3 체크포인트를 고릅니다.
 
 | 작업 | 조건 입력 | 결과 | 재사용 전 확인 |
 |---|---|---|---|
@@ -31,4 +31,4 @@ flowchart LR
     C --> Q
 ```
 
-위 개념도는 작업별로 필요한 입력의 차이를 보여줍니다. [Cosmos 3](cosmos.md)는 Reasoner와 Generator를 통해 여러 작업을 지원합니다. 이전 예제의 [Predict2](cosmos-predict2.md)와 [Reason2](cosmos-reason2.md)는 각각의 입력 형식을 사용합니다. 선택한 가중치와 런타임에서 지원 매체와 이용 조건을 확인합니다. [공식 모델 레퍼런스](https://docs.nvidia.com/cosmos/latest/cosmos3/model_reference.html)
+같은 영상을 쓰더라도 작업에 따라 어떤 입력이 필요한지 그림의 세 갈래를 따라가 보세요. [Cosmos 3](cosmos.md)의 Reasoner와 Generator는 여러 작업을 지원합니다. 이전 예제에 나오는 [Predict2](cosmos-predict2.md)와 [Reason2](cosmos-reason2.md)는 입력 형식이 서로 다릅니다. 사용할 가중치와 실행 환경에 맞춰 지원하는 데이터 형식과 이용 조건을 확인하세요. [공식 모델 레퍼런스](https://docs.nvidia.com/cosmos/latest/cosmos3/model_reference.html)

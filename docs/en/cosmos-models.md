@@ -2,7 +2,7 @@
 
 [← All projects](../../README.md) · [한국어](../ko/cosmos-models.md)
 
-Predict, Transfer and Reason name three jobs in the Cosmos portfolio. Choose the task by its input and output before selecting a legacy or Cosmos 3 checkpoint.
+Predict, Transfer and Reason describe three tasks you can run with Cosmos. Choose the task by its input and output before selecting a legacy or Cosmos 3 checkpoint.
 
 | Job | Conditioning | Result | Check before reuse |
 |---|---|---|---|
@@ -31,4 +31,4 @@ flowchart LR
     C --> Q
 ```
 
-This guide diagram separates the input contracts. [Cosmos 3](cosmos.md) covers multiple jobs through Reasoner and Generator. Legacy examples have separate [Predict2](cosmos-predict2.md) and [Reason2](cosmos-reason2.md) interfaces. Check the chosen weights and runtime for supported modalities and terms. [Official model reference](https://docs.nvidia.com/cosmos/latest/cosmos3/model_reference.html)
+Follow the three branches to see which parts of the same recording each task needs. [Cosmos 3](cosmos.md) covers multiple jobs through Reasoner and Generator. Legacy examples have separate [Predict2](cosmos-predict2.md) and [Reason2](cosmos-reason2.md) interfaces. Check the chosen weights and runtime for supported modalities and terms. [Official model reference](https://docs.nvidia.com/cosmos/latest/cosmos3/model_reference.html)

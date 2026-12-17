@@ -10,13 +10,13 @@
   <sub><a href="https://github.com/newton-physics/newton/blob/0ced8f8420d4ee1eab9ecfaee59e1354ef670348/docs/conf.py#L301-L304">Newton 공식 문서 로고</a></sub>
 </p>
 
-Newton은 Warp 기반 로봇 시뮬레이션용 물리 엔진입니다. 선택한 솔버가 시간 스텝마다 충돌과 관절 움직임 등을 계산합니다. 로봇 학습에 필요한 관측값, 행동, 보상, 초기화 조건은 Isaac Lab 같은 학습 환경에서 정의합니다.
+Newton은 로봇 시뮬레이션에 쓰는 Warp 기반 물리 엔진입니다. 선택한 솔버가 시간 스텝마다 충돌과 관절 움직임 등을 계산합니다. 로봇 학습에 필요한 관측값, 행동, 보상, 초기화 조건은 Isaac Lab 같은 학습 환경에서 정의합니다.
 
 ## Newton이 계산한 다음 자세는 어떤 데이터일까요?
 
 ### 충돌 검출과 솔버의 역할
 
-물리 모델에는 강체, 충돌체, 관절, 초기 상태가 들어 있습니다. 이 실습은 먼저 현재 자세에서 접촉을 찾고, XPBD 솔버에 상태·접촉·시간 간격을 줍니다. 솔버가 다음 상태를 계산하면 그 상태를 다음 스텝의 입력으로 바꿔 넣습니다. 운동이 끝날 때까지 이 루프를 반복합니다. [Newton 공식 저장소](https://github.com/newton-physics/newton) · [실습의 스텝 코드](../../labs/physics/run_newton.py)
+물리 모델에는 강체, 충돌체, 관절, 초기 상태가 들어 있습니다. 먼저 현재 자세에서 어떤 물체끼리 닿는지 찾습니다. 현재 상태와 접촉 정보, 시간 간격을 XPBD 솔버에 전달하면 솔버가 다음 상태를 계산합니다. 이 결과가 다음 스텝의 입력입니다. 운동이 끝날 때까지 이 루프를 반복합니다. [Newton 공식 저장소](https://github.com/newton-physics/newton) · [실습의 스텝 코드](../../labs/physics/run_newton.py)
 
 ### 스텝과 좌표 읽기
 
@@ -37,7 +37,7 @@ Isaac Lab 3.0과 Isaac Sim 6.2의 대상 버전은 Newton 1.6.1입니다. 시뮬
 | `Contacts` / `SolverBase.step` | Newton이 생성한 접촉 데이터를 쓰는 솔버는 접촉 버퍼로 충돌 데이터를 받습니다. SolverMuJoCo, Featherstone, XPBD의 지원 기능과 접촉 계산 방식은 각각 다릅니다. |
 | Warp 실행 계층 | 장치 배열과 커널이 계산을 수행합니다. 정책은 상위 시뮬레이션·학습 프레임워크가 전달하는 상태 일부를 관측으로 사용합니다. |
 
-아래 공식 자료를 바탕으로 이 가이드에서 재구성한 그림입니다.
+아래 공식 자료를 참고해 그린 개념도입니다.
 
 ```mermaid
 flowchart LR

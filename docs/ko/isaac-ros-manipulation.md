@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/isaac-ros-manipulation.md)
 
-Isaac ROS 조작 워크플로는 로봇 팔에 필요한 인식, 장면 재구성, 동작 계획을 연결합니다.
+Isaac ROS의 조작 워크플로에서는 로봇 팔이 움직일 경로를 계획할 때 인식 결과와 재구성한 장면을 함께 씁니다.
 
 ![Isaac 조작 참조 아키텍처](https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-4.6/resources/isaac_ros_docs/reference_workflows/isaac_for_manipulation/manipulator_RA_main.png)
 
@@ -26,7 +26,7 @@ Isaac Sim에서 Franka 팔과 보정된 카메라를 실행합니다. RViz에서
 
 ## 공개 범위와 라이선스
 
-코드 Apache-2.0; 모델·의존성 별도.
+코드에는 Apache-2.0이 적용됩니다. 모델·의존성의 이용 조건은 별도로 확인하세요.
 
 ## 공식 자료
 

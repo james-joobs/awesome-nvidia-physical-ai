@@ -21,7 +21,7 @@ export const industryStages = {
 export const industryCopy = {
   en: {
     title: 'Industry case studies',
-    description: 'See how companies use NVIDIA Physical AI to test driving policies, inspect factory parts and train robots for real work.',
+    description: 'See how companies test driving policies, inspect parts on the factory floor and train robots with NVIDIA Physical AI tools.',
     featured: 'Featured cases',
     allCases: 'Browse all cases',
     query: 'Search by company, tool or task',
@@ -42,7 +42,7 @@ export const industryCopy = {
   },
   ko: {
     title: '산업 적용 사례',
-    description: '기업이 NVIDIA 피지컬 AI로 자율주행을 시험하고, 부품을 검사하고, 현장에 투입할 로봇을 훈련하는 과정을 살펴보세요.',
+    description: '기업이 NVIDIA 도구로 주행 정책을 시험하고 공장에서 부품을 검사하는 과정을 살펴보세요. 현장에 투입할 로봇을 어떻게 훈련하는지도 볼 수 있습니다.',
     featured: '대표 사례',
     allCases: '전체 사례 살펴보기',
     query: '기업·기술·작업 검색',

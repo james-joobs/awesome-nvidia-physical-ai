@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/isaac-ros-nvblox.md)
 
-Isaac ROS Nvblox는 GPU 복셀 매핑 라이브러리를 ROS 2에서 사용하고 Nav2에 비용 지도 계층을 제공하도록 연결합니다.
+Isaac ROS Nvblox는 GPU 복셀 매핑 라이브러리를 ROS 2에 연결하고 Nav2에 비용 지도 계층을 제공합니다.
 
 ![깊이·자세에서 지도 및 Nav2로](https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-5.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_nvblox/isaac_ros_nvblox_nodegraph.png)
 
@@ -26,7 +26,7 @@ Isaac ROS Nvblox는 GPU 복셀 매핑 라이브러리를 ROS 2에서 사용하�
 
 ## 공개 범위와 라이선스
 
-Apache-2.0; 의존성 별도.
+코드에는 Apache-2.0이 적용됩니다. 의존성의 이용 조건은 별도로 확인하세요.
 
 ## 공식 자료
 

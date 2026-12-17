@@ -4,7 +4,7 @@ const {locale}=Astro.props;const ko=locale==='ko';
 ---
 <section id="joint-geometry" class="joint-viewer" data-joint-viewer data-locale={locale} data-joint-root={showcaseMedia('reality-joint-geometry')} aria-labelledby={`joint-title-${locale}`}>
   <h2 id={`joint-title-${locale}`}>{ko?'실사 도로를 3D로 둘러보기':'Explore a real road in 3D'}</h2>
-  <p>{ko?'한 시각을 고정하고 비교 모드만 바꿔 보세요. RGB 노면과 3DGS에서 차선이 어디까지 보이는지, 깊이 복원과 생성 시점에서 가려졌던 표면이 어떻게 나타나는지 확인할 수 있습니다.':'Change the viewpoint and time in a road reconstructed from camera RGB. Compare foreground separation, depth reconstruction and diffusion-generated views.'}</p>
+  <p>{ko?'같은 순간에 멈춘 뒤 모드를 바꿔 보세요. RGB 노면 재투영과 3DGS에서는 차선이 어디까지 보이나요? 깊이로 복원한 화면과 모델이 생성한 시점에서 가려진 부분도 비교해 보세요.':'Pause on a frame and switch modes. Compare the lane markings in the RGB reprojection and 3DGS. Look for surfaces that were hidden from the camera in the depth reconstruction and the diffusion model’s view.'}</p>
   <div class="joint-layout">
     <div class="joint-observations">
       <figure><figcaption data-joint-rgb-caption>{ko?'관측 RGB':'Observed RGB'}</figcaption><img data-joint-rgb src={showcaseMedia('reality-joint-geometry/calibrated/49.jpg')} width="756" height="420" alt={ko?'선택한 시간의 카메라 RGB':'Camera RGB at the selected time'} loading="lazy" /></figure>

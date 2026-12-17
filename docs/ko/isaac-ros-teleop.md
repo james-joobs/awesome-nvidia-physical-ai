@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/isaac-ros-teleop.md)
 
-Isaac ROS Teleop은 조작자의 XR 입력을 지원되는 로봇 원격 조작 실행 구성에 연결합니다.
+Isaac ROS Teleop을 쓰면 조작자가 XR 장치로 지원 대상 로봇을 원격 조작할 수 있습니다.
 
 ![Unitree G1 원격 조작 시연](https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-5.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_physical_ai/isaac_ros_unitree_g1_teleop_bringup/unitree-g1-teleop-hero.gif)
 
@@ -22,7 +22,7 @@ Unitree G1 예에서는 XR 입력을 애플리케이션으로 스트리밍하고
 
 ## 공개 범위와 라이선스
 
-Apache-2.0; 장치 소프트웨어 별도.
+코드에는 Apache-2.0이 적용됩니다. 장치 소프트웨어의 이용 조건은 별도로 확인하세요.
 
 ## 공식 자료
 

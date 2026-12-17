@@ -6,9 +6,9 @@
 
 <img src="assets/social-preview.jpg" alt="Awesome NVIDIA Physical AI · Simulation, robotics, and world models" width="460">
 
-**Free, hands-on NVIDIA Physical AI learning for developers.**
+**Free NVIDIA Physical AI labs for developers**
 
-Explore robotics, physics engines, world models and autonomous driving through real experiments. Inspect the inputs and outputs, then run the included code and USD scenes.
+Watch a robot pick up a cube or explore a reconstructed street in 3D. Each lab shows what goes in and what comes out. Use the code and USD scenes to run experiments in robotics, physics simulation, world models and autonomous driving.
 
 [Robotics](https://james-joobs.github.io/awesome-nvidia-physical-ai/topics/robotics/) · [Physics engines](https://james-joobs.github.io/awesome-nvidia-physical-ai/topics/simulation/) · [3D worlds & world models](https://james-joobs.github.io/awesome-nvidia-physical-ai/topics/world-models/) · [Autonomous driving](https://james-joobs.github.io/awesome-nvidia-physical-ai/topics/autonomous-driving/)
 
@@ -28,38 +28,38 @@ Explore robotics, physics engines, world models and autonomous driving through r
 
 ## How companies use Physical AI
 
-Browse **62 industry cases** with official sources and documented deployment stages. Start with [Bosch’s L4-ready vehicle computer](docs/en/industry-cases.md#bosch-hyperion), [Porsche’s driving data flywheel](docs/en/industry-cases.md#porsche-av-data-flywheel), [Siemens’ synthetic PCB inspection data](docs/en/industry-cases.md#siemens-pcb-inspection), or [LG’s GR00T factory trial](docs/en/industry-cases.md#lg-cloid-tennessee).
+See how far each of **62 industry projects** has progressed, from trials to deployment. Follow the official sources for [Bosch’s plans for a vehicle computer that supports Level 4 driving](docs/en/industry-cases.md#bosch-hyperion), [Porsche’s driving data flywheel](docs/en/industry-cases.md#porsche-av-data-flywheel), [Siemens’ synthetic PCB inspection data](docs/en/industry-cases.md#siemens-pcb-inspection), or [LG’s GR00T factory trial](docs/en/industry-cases.md#lg-cloid-tennessee).
 
 [Browse on GitHub](docs/en/industry-cases.md) · [Search by company, technology or stage on Pages](https://james-joobs.github.io/awesome-nvidia-physical-ai/industry-cases/#browse)
 
 ## From tool concepts to labs
 
-The [theory guides](https://james-joobs.github.io/awesome-nvidia-physical-ai/learn/principles/) include diagrams and data examples. Pick a field for its full reading order, then try the linked exercise.
+The [step-by-step guides](https://james-joobs.github.io/awesome-nvidia-physical-ai/learn/principles/) explain how each tool works with diagrams and sample data. Choose a field to see what to read first and which lab to try next.
 
-- **[Setup](https://james-joobs.github.io/awesome-nvidia-physical-ai/learn/principles/#setup)** — NVIDIA Linux → Isaac Sim GUI and CLI. Then [open and play a USD scene](https://james-joobs.github.io/awesome-nvidia-physical-ai/workflows/isaac-sim-first-cube/#open-the-scene).
-- **[Physics and simulation](https://james-joobs.github.io/awesome-nvidia-physical-ai/learn/principles/#simulation)** — Isaac Sim and a cube drop → PhysX and SimReady → Newton and Warp. Then [compare colliders, friction, and bounce](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/physics/#run).
-- **[3D assets and synthetic data](https://james-joobs.github.io/awesome-nvidia-physical-ai/learn/principles/#synthetic-data)** — OpenUSD and CAD → Replicator → RGB-D reconstruction. Then [check a saved camera dataset without a GPU](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/workbench-capstone/#check-recording).
-- **[Robotics and control](https://james-joobs.github.io/awesome-nvidia-physical-ai/learn/principles/#robotics)** — Isaac Lab and Arena → GR00T → motion planning, demonstrations, and learning. Then [score a GR00T trial in your browser](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/gr00t-placement/#first-exercise).
-- **[Autonomous driving](https://james-joobs.github.io/awesome-nvidia-physical-ai/learn/principles/#autonomous-driving)** — [CARLA ego cameras](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/carla-ego/) → Alpamayo outputs → AlpaSim → AlpaGym and Cosmos RL. Start with four recorded road environments.
-- **[3D worlds and rendering](https://james-joobs.github.io/awesome-nvidia-physical-ai/learn/principles/#world-models)** — [Generate a 3D world from text or an image](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/worldgen-scenes/) → [drive a robot inside it](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/worldgen-isaac/) → [navigate from sensor scans](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/worldgen-navigation/) → [react to moving obstacles](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/worldgen-dynamic-navigation/) → [Explore an fVDB 3DGS plaza](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/spatial-reconstruction/) → [generate a furnished house](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/scene-generation/). Compare [Marble, Lyra and reconstruction workflows](https://james-joobs.github.io/awesome-nvidia-physical-ai/tools/spatial-worlds/); Cosmos video generation is a separate output.
+- **[Setup](https://james-joobs.github.io/awesome-nvidia-physical-ai/learn/principles/#setup)** · Set up Linux for your NVIDIA GPU, learn the Isaac Sim GUI and CLI, then [open and play a USD scene](https://james-joobs.github.io/awesome-nvidia-physical-ai/workflows/isaac-sim-first-cube/#open-the-scene).
+- **[Physics and simulation](https://james-joobs.github.io/awesome-nvidia-physical-ai/learn/principles/#simulation)** · Drop a cube in Isaac Sim. Learn what PhysX and SimReady contribute to the scene. Read about Newton and Warp, then [compare colliders, friction, and bounce](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/physics/#run).
+- **[3D assets and synthetic data](https://james-joobs.github.io/awesome-nvidia-physical-ai/learn/principles/#synthetic-data)** · Follow a CAD scene through OpenUSD, Replicator and RGB-D reconstruction. You can [check a saved camera dataset without a GPU](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/workbench-capstone/#check-recording).
+- **[Robotics and control](https://james-joobs.github.io/awesome-nvidia-physical-ai/learn/principles/#robotics)** · Start with Isaac Lab and Arena. See how GR00T uses demonstrations, study motion planning and policy training, then [score a GR00T trial in your browser](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/gr00t-placement/#first-exercise).
+- **[Autonomous driving](https://james-joobs.github.io/awesome-nvidia-physical-ai/learn/principles/#autonomous-driving)** · Start with [CARLA’s driver’s-eye view](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/carla-ego/) in four recorded driving scenarios. Inspect the Alpamayo outputs before moving on to AlpaSim, AlpaGym and Cosmos RL.
+- **[3D worlds and rendering](https://james-joobs.github.io/awesome-nvidia-physical-ai/learn/principles/#world-models)** · [Generate a 3D world from text or an image](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/worldgen-scenes/) → [drive a robot inside it](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/worldgen-isaac/) → [navigate from sensor scans](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/worldgen-navigation/) → [react to moving obstacles](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/worldgen-dynamic-navigation/) → [explore an fVDB 3DGS plaza](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/spatial-reconstruction/) → [generate a furnished house](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/scene-generation/). Compare [Marble, Lyra and 3D reconstruction tools](https://james-joobs.github.io/awesome-nvidia-physical-ai/tools/spatial-worlds/). The Cosmos example shows how to generate video.
 
 ## Human motion and 4D Gaussian reconstruction
 
-Follow RGB frames, GEM-X/SOMA motion, generated views and depth/normal guidance. Compare a small **synthetic SOMA control** in equal-size RGB and 3D panels, or open your own locally trained model.
+**Pause the dance and rotate the 3D model.** Compare the pose with the original video to see which details the camera captured and which the model had to infer. The lab shows how GEM-X estimates body and hand motion, how SOMA maps that motion onto a 3D body, and how generated views, depth and surface normals help refine the reconstruction.
 
 [Open the interactive lab](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/human-4d-gaussian/#explore) · [Implementation and curriculum](docs/en/labs/human-4d-gaussian.md) · [Lab code](labs/human-4d-gaussian/)
 
 ## RGB-only NuRec, Harmonizer and Alpamayo
 
-Real camera RGB → COLMAP → NuRec reconstruction and Harmonizer comparison, with actual source-image detections and Alpamayo predicted paths. Reproduce the stages on one RTX 5090.
+Use COLMAP to estimate camera poses from RGB photos, reconstruct the street with NuRec and compare the views before and after Harmonizer. See which objects the detector picked out in the photos and where Alpamayo predicts the vehicle will go. You can run the pipeline on one RTX 5090.
 
 [Explore the NuRec-trained scene](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/nurec-rgb-reality/#explore) · [Watch the demo](site/public/showcase/nurec-overview.en.mp4) · [Run the pipeline](docs/en/labs/nurec-rgb-reality.md) · [Standalone 3DGUT comparison](docs/en/labs/rgb-reality-view.md)
 
-RGB only; static reconstruction. Scale and camera-layout assumptions are disclosed.
+The viewer renders a static scene reconstructed from RGB alone. The guide explains the assumptions about scale and camera placement.
 
 ## Quick start
 
-Replay the GR00T result check with Python. It reads the bundled Arena report and prints when each trial lifted the cube and whether it ended up in the bowl. No GPU or Isaac Sim installation is needed to read the logs.
+Did GR00T get the cube into the bowl? Run this Python script on the included Arena log to see when the robot lifted the cube and where it ended up in each trial. You can check the log without a GPU or Isaac Sim.
 
 ```sh
 git clone https://github.com/james-joobs/awesome-nvidia-physical-ai.git
@@ -67,7 +67,7 @@ cd awesome-nvidia-physical-ai
 python3 labs/gr00t-placement/check_result.py labs/gr00t-placement/recorded-24s.jsonl
 ```
 
-All three episodes should print `placed no`. Run the same checker on [the second recording](labs/gr00t-placement/recorded-70s.jsonl) to compare. [Lab guide](docs/en/labs/gr00t-placement.md)
+The robot lifts the cube in two of the three trials, but all three print `placed no`. Run the same checker on [the second recording](labs/gr00t-placement/recorded-70s.jsonl). Both trials succeed, with placements at 34.73 and 38.27 seconds. [Lab guide](docs/en/labs/gr00t-placement.md)
 
 ## Start with what you want to build
 
@@ -81,11 +81,11 @@ All three episodes should print `placed no`. Run the same checker on [the second
 | **Evaluate a driving policy** | [AlpaSim closed-loop walkthrough](docs/en/workflows/alpasim-closed-loop.md) | Review driving video, collision metrics, and off-road events. |
 | **Test a robot policy** | [Choose and evaluate a robot foundation model](docs/en/robot-foundation-models.md) | Match a checkpoint to a robot or benchmark and record a baseline run. |
 
-**From simulation to a real robot.** Follow the [Microduck guide](docs/en/microduck.md) to see how Isaac Lab and Newton are used to train a walking policy. [Try the browser simulator](https://huggingface.co/spaces/pollen-robotics/microduck-simulator).
+**From simulation to a real robot.** Follow the [Microduck guide](docs/en/microduck.md) to train a walking policy with Isaac Lab and Newton. [Try the browser simulator](https://huggingface.co/spaces/pollen-robotics/microduck-simulator).
 
 ## Ecosystem at a glance
 
-A workbench from CAD can become a reusable simulation scene and a source of labeled camera data. The map traces that path alongside driving evaluation from recorded logs and robot learning from demonstrations.
+Follow the workbench from a CAD file to a simulation you can reuse to generate labeled camera data. The other two paths show how to evaluate a driving policy with recorded logs and train a robot from demonstrations.
 
 ![Three NVIDIA Physical AI workflows. Build a simulation scene from CAD, evaluate a policy using reconstructed driving data, or train a robot policy from demonstrations.](assets/ecosystem/physical-ai-ecosystem.en.svg)
 
@@ -109,7 +109,7 @@ A workbench from CAD can become a reusable simulation scene and a source of labe
 | **Autonomous driving** | [NuRec](docs/en/nurec.md) · [Alpamayo](docs/en/alpamayo.md) · [AlpaSim](docs/en/alpasim.md) | [Driving tools](CATALOG.md#autonomous-driving) |
 | **World models and NeMo** | [Cosmos](docs/en/cosmos.md) · [NeMo Curator](docs/en/nemo-curator.md) · [NeMo Switchyard](docs/en/nemo-switchyard.md) | [NeMo and Physical AI tooling](CATALOG.md#nemo-and-physical-ai-tooling) |
 
-The catalog links to official sources and records license terms and availability. Open-source rows also show recent commits for the linked repositories.
+Check what you can download and which license applies, then follow the link to the official source. For open-source projects, the catalog also lists the latest commit date.
 
 [📚 Full Markdown catalog](CATALOG.md) · [🔎 Search and filter on Pages](https://james-joobs.github.io/awesome-nvidia-physical-ai/catalog/) · [📰 Upstream releases](CATALOG.md#recent-upstream-releases)
 

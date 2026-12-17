@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/nemo-guardrails.md)
 
-NeMo Guardrails는 에이전트의 모델 입력, 검색 결과, 도구 호출, 응답이 설정한 규칙을 따르는지 검사합니다.
+NeMo Guardrails는 에이전트의 모델 입력, 검색 결과, 도구 호출, 응답이 미리 정한 규칙에 맞는지 검사합니다.
 
 ![Guardrails 요청 흐름](https://raw.githubusercontent.com/NVIDIA-NeMo/Guardrails/develop/docs/_static/images/programmable_guardrails_flow.png)
 
@@ -22,7 +22,7 @@ VSS 에이전트의 정비 티켓에 원본 클립 ID와 허용된 목적지가 
 
 ## 공개 범위와 라이선스
 
-저장소 코드는 Apache-2.0입니다. 모델 가중치, 외부 서비스와 의존성에는 별도 조건이 적용될 수 있습니다.
+저장소 코드에는 Apache-2.0이 적용됩니다. 모델 가중치와 외부 서비스, 의존성은 이용 조건이 다를 수 있습니다.
 
 ## 공식 자료
 

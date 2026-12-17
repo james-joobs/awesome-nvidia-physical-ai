@@ -4,15 +4,15 @@
 
 ## 센서가 있어도 지도가 오래되면 길을 못 찾습니다
 
-영상에서 차단벽이 물러나는 순간을 보세요. 이전 제어기의 지도에는 그 자리를 막고 있던 점이 계속 남습니다. 화면에서 통로가 열려 있어도 A*는 그 점을 장애물로 읽어 지나갈 길을 찾지 못할 수 있습니다.
+영상에서 차단벽이 물러나는 순간을 보세요. 이전 제어기는 차단벽이 떠난 뒤에도 그 위치에 찍힌 점을 지도에서 지우지 않습니다. 화면에서 통로가 열려 있어도 A*는 그 점을 장애물로 읽어 지나갈 길을 찾지 못할 수 있습니다.
 
-이번에는 Isaac Sim 6.2의 실제 Physics Raycast Sensor와 바퀴로 움직이는 로봇을 유지하면서, 새 관측으로 지도를 갱신합니다. 필요하면 멈춰 기다리고, 통로가 달라지면 경로를 다시 계산합니다. 로봇 제어기에 장애물의 좌표나 이동 일정은 전달하지 않습니다.
+이전 실습과 같은 바퀴형 이동 로봇과 Isaac Sim 6.2의 가상 센서인 Physics Raycast Sensor를 씁니다. 이번에는 센서가 주변을 스캔할 때마다 제어기가 지도를 갱신합니다. 로봇은 필요하면 멈춰 기다리고, 통로가 달라지면 경로를 다시 계산합니다. 장애물의 위치나 이동 시각은 미리 알려 주지 않습니다.
 
 ![새 스캔에서 지도 갱신·정지 판단·바퀴 제어까지](../../../assets/lessons/worldgen-dynamic-navigation/flow.ko.svg)
 
 ### 1. 지금 보이는 표면과 예전에 본 지점을 구분합니다
 
-입력은 여전히 수평 광선 **180개의 거리**입니다. 최대 2.5m까지 측정한 결과를 초당 10번 읽습니다. 지도에는 지점의 위치와 마지막으로 본 시각을 함께 저장합니다.
+센서는 수평으로 쏜 광선 **180개**가 물체에 닿을 때까지의 거리를 최대 2.5m까지 측정합니다. 제어기는 초당 10번 측정값을 읽고, 지도에 각 지점의 위치와 마지막으로 관측한 시각을 기록합니다.
 
 ```text
 ranges:        float[180]       이번 프레임의 거리, 단위 m
@@ -142,7 +142,7 @@ python3 labs/worldgen-dynamic-navigation/record_gui.py \
 
 ![움직이는 상자를 피해 바꾼 경로](../../../assets/lessons/worldgen-dynamic-navigation/cart.ko.svg)
 
-상자가 첫 우회로에 들어오면 다른 길을 선택합니다. 센서 중단 예제에서는 측정이 돌아올 때까지 정지합니다. [관측 예시](../../../labs/worldgen-dynamic-navigation/evidence/clearing-example.json) · [시작 USD 장면](https://james-joobs.github.io/awesome-nvidia-physical-ai/showcase/worldgen-dynamic-navigation-scenes.zip).
+상자가 첫 우회로에 들어오면 다른 길을 선택합니다. 센서 데이터가 끊기면 새 측정값이 들어올 때까지 로봇이 멈춥니다. [관측 예시](../../../labs/worldgen-dynamic-navigation/evidence/clearing-example.json) · [시작 USD 장면](https://james-joobs.github.io/awesome-nvidia-physical-ai/showcase/worldgen-dynamic-navigation-scenes.zip).
 
 ```bash
 python3 labs/worldgen-dynamic-navigation/test_navigation.py

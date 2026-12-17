@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/jetson-jetpack.md)
 
-Jetson은 엣지 컴퓨팅 모듈이고 JetPack은 지원 모듈에서 실행되는 시스템 이미지와 SDK 구성 요소를 제공합니다.
+Jetson은 엣지 컴퓨팅 모듈입니다. JetPack은 지원하는 Jetson 모듈에 설치할 시스템 이미지와 SDK 구성 요소를 제공합니다.
 
 ![JetPack 로봇 소프트웨어 스택](https://developer.download.nvidia.com/images/jetson/robotics-diagram-update-jetpack7.2-cptx26.png)
 
@@ -22,7 +22,7 @@ Jetson은 엣지 컴퓨팅 모듈이고 JetPack은 지원 모듈에서 실행되
 
 ## 공개 범위와 라이선스
 
-제품·배포판; 개별 구성 요소의 조건 상이. 사용 전 해당 버전과 모델·데이터·바이너리·의존성의 조건을 각각 확인합니다.
+제품과 배포판을 구성하는 각 요소의 이용 조건은 서로 다릅니다. 사용할 버전을 확인한 뒤 모델, 데이터, 바이너리, 의존성의 이용 조건을 각각 살펴보세요.
 
 ## 공식 자료
 

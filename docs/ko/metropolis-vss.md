@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/metropolis-vss.md)
 
-Metropolis는 NVIDIA의 영상 AI 생태계입니다. Video Search and Summarization Blueprint(VSS)는 영상 분석, 타임스탬프 기반 추론, 에이전트 검색을 위한 참조 구성을 제공합니다.
+Metropolis는 영상 AI를 다루는 NVIDIA의 도구와 플랫폼을 아우릅니다. Video Search and Summarization Blueprint(VSS)는 영상 분석, 타임스탬프 기반 추론, 에이전트 검색을 위한 참조 구성을 제공합니다.
 
 ![VSS 전체 아키텍처](https://docs.nvidia.com/vss/_fern-files/_img/e3a2810a613f30c365cd8ad42ca684fad69f222838e3d9e49ec4226044fba0de.webp)
 
@@ -42,7 +42,7 @@ VSS는 실시간 특징 추출, 후속 분석, 에이전트·오프라인 처리
 
 ## 공개 범위와 라이선스
 
-플랫폼·서비스; 개별 SDK·모델의 조건 별도. 사용 전 해당 버전과 모델·데이터·바이너리·의존성의 조건을 각각 확인합니다.
+플랫폼과 서비스에서 쓰는 SDK와 모델마다 별도 조건이 적용됩니다. 사용할 버전을 확인한 뒤 모델, 데이터, 바이너리, 의존성의 이용 조건을 각각 살펴보세요.
 
 ## 공식 자료
 

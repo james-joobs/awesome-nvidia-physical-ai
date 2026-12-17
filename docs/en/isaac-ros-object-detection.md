@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/isaac-ros-object-detection.md)
 
-The object detection packages publish model-specific 2D detections from ROS camera streams. They supply perception results to downstream tracking or manipulation.
+The object detection packages find objects in ROS camera streams and publish 2D detections in the model’s output format. They supply perception results to downstream tracking or manipulation.
 
 ![Object detection node graph](https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-5.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_object_detection/isaac_ros_object_detection_nodegraph.png)
 
@@ -26,7 +26,7 @@ Confirm trained label IDs, confidence and suppression settings, box coordinate c
 
 ## License and availability
 
-Apache-2.0; models separate.
+The code uses Apache-2.0. Check the separate terms for models.
 
 ## Official references
 

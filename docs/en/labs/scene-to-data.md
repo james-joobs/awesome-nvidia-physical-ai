@@ -4,7 +4,7 @@
 
 ### Move a pixel into the 3D scene
 
-Find the ID labeled `part` in the JSON lookup, select those pixels, and keep their finite positive depths. Each pixel identifies a direction from the camera. The USD focal length and sensor width determine that direction, and the depth locates the visible surface along it. The script assumes a centered camera and square pixels.
+Look up the ID for `part` in the JSON file. Select the pixels with that ID and keep only those whose depth is finite and positive. Each pixel identifies a direction from the camera. The USD focal length and sensor width determine that direction, and the depth locates the visible surface along it. The script assumes a centered camera and square pixels.
 
 ```text
 Select part in the mask → read column u, row v, and depth
@@ -46,4 +46,4 @@ Open `check/frame-00.png` in that folder to see the photo, depth, and mask side 
 
 ## Check the result
 
-The STEP round trip checks a 1,200 × 600 × 40 mm tabletop. In our run the cube center stopped at 0.8615 m. The four recorded point clouds recovered relative X displacement with a maximum error of about 5.3 mm. It compares the visible surface to the first frame, so the measurement describes movement of the surface rather than absolute cube-center position. [Recorded measurements](../../../labs/scene-to-data/recorded.json)
+Reopening the STEP file lets you check that the tabletop still measures 1,200 × 600 × 40 mm. In our run the cube center stopped at 0.8615 m. The four recorded point clouds recovered relative X displacement with a maximum error of about 5.3 mm. It compares the visible surface to the first frame, so the measurement describes movement of the surface rather than absolute cube-center position. [Recorded measurements](../../../labs/scene-to-data/recorded.json)

@@ -2,7 +2,7 @@
 
 [Catalog](../../README.md) · [한국어](../ko/cdf-simulation.md)
 
-CDF Simulation renders labeled PCB inspection scenes with Isaac Sim and Replicator. A prepared USD scene and board metadata define component placement, and the job configuration selects lighting, camera, scanner coverage and defect variants.
+CDF Simulation uses Isaac Sim and Replicator to render and label scenes for PCB inspection. A prepared USD scene and board metadata define component placement, and the job configuration selects lighting, camera, scanner coverage and defect variants.
 
 ## Inspect the rendered result
 

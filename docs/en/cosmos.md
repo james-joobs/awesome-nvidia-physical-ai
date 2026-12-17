@@ -7,7 +7,7 @@
   <sub><a href="https://github.com/NVIDIA/cosmos/blob/71317702510f7c456ba3d702b84fb103546caea2/assets/brand/cosmos-logo.png">Official NVIDIA Cosmos logo</a></sub>
 </p>
 
-Cosmos is NVIDIA’s world-model platform for physical AI. Cosmos 3 is the model family that combines multimodal reasoning and generation. The platform also provides separate training, curation and evaluation tools.
+Cosmos is NVIDIA’s world-model platform for physical AI. Cosmos 3 models support both multimodal reasoning and generation. The platform also provides separate training, curation and evaluation tools.
 
 NVIDIA published four [interactive simulation checkpoints](https://huggingface.co/blog/nvidia/cosmos-interactive-world-simulation) under OpenMDW-1.1 in November 2026. Sim-Bimanual predicts video given robot or camera actions, Sim-Transfer renders video from simulator controls, and Sim-Auto and Transfer-Auto serve driving workflows. For models that output robot actions, see the [Cosmos Policy entries](robot-foundation-models.md#cosmos-policy).
 
@@ -15,7 +15,7 @@ NVIDIA published four [interactive simulation checkpoints](https://huggingface.c
 
 ![Cosmos 3 two-tower model architecture](https://raw.githubusercontent.com/NVIDIA/cosmos/main/docs/assets/cosmos3-model-architecture.png)
 
-The Reasoner and Generator are jointly trained transformer towers with a shared representation. Reasoner grounds language in visual context. Generator uses grounded context and generation conditions to produce outputs supported by the checkpoint. The NIM image exposes separate Reasoner and Generator runtimes, so a unified model architecture does not imply a shared request contract. [NVIDIA technical report](https://research.nvidia.com/labs/cosmos-lab/cosmos3/technical-report.pdf) · [NIM architecture](https://docs.nvidia.com/nim/cosmos/latest/overview.html)
+The Reasoner and Generator are two transformer towers that learn a shared representation during training. The Reasoner interprets the request in the context of the video. The Generator uses that context and the supplied conditions to produce an output that the checkpoint supports. The NIM image runs the two towers separately, so check the input format for each runtime. [NVIDIA technical report](https://research.nvidia.com/labs/cosmos-lab/cosmos3/technical-report.pdf) · [NIM architecture](https://docs.nvidia.com/nim/cosmos/latest/overview.html)
 
 In the attention mask on the right, the purple region is causal. The Reasoner reads its earlier vision and language tokens while predicting text. The orange region shows the Generator's diffusion tokens attending to both token groups. Image and video enter that branch through a visual VAE, with separate encoders for audio and action. This explains how the Generator can use context from the Reasoner while the Reasoner can run by itself. [Cosmos 3 technical report, model architecture](https://research.nvidia.com/labs/cosmos-lab/cosmos3/technical-report.pdf)
 

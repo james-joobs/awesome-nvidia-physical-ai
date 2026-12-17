@@ -47,15 +47,15 @@ const topic = topicForPage(`labs/${id}`);
 const topicLabels = topicsCopy[locale];
 const ko = locale === 'ko';
 const preparation = {
-  'nurec-rgb-reality': ko ? '브라우저에서 RGB 도로를 둘러보고 비교 모드를 바꿔 보세요.' : 'Explore the RGB road and switch comparison modes in your browser.',
-  'rgb-reality-view': ko ? '브라우저에서 먼저 둘러보세요. 직접 복원하려면 Linux와 RTX 5090 한 장이 필요합니다.'
-    : 'Explore in the browser first. The tested reconstruction preset uses Linux and one RTX 5090.',
-  'human-4d-gaussian': ko ? '춤 동작을 여러 방향에서 보고 시간과 시점을 바꿔 보세요.' : 'Explore the dance from different viewpoints and times.',
-  'gr00t-placement': ko ? '브라우저에서 시작합니다. 정책을 직접 실행하려면 RTX Linux 환경이 필요합니다.'
-    : 'Start in the browser. Running the policy requires RTX on Linux.',
+  'nurec-rgb-reality': ko ? 'RGB 사진으로 복원한 도로를 브라우저에서 둘러보고 비교 모드를 바꿔 보세요.' : 'Explore a street reconstructed from RGB photos. Switch modes to compare the views.',
+  'rgb-reality-view': ko ? '브라우저에서 복원한 장면을 둘러보세요. 직접 복원하는 예제는 Linux에서 RTX 5090 한 장으로 실행했습니다.'
+    : 'Open the scene in your browser. We tested the reconstruction on Linux with one RTX 5090.',
+  'human-4d-gaussian': ko ? '원하는 동작에서 일시 정지를 누르고 모델을 옆이나 뒤로 돌려 보세요.' : 'Pause the dance and rotate the model to see the same pose from the side or behind.',
+  'gr00t-placement': ko ? '브라우저에서 먼저 실습해 보세요. 정책을 직접 실행하려면 RTX GPU가 있는 Linux 컴퓨터가 필요합니다.'
+    : 'Start in your browser. To run the policy yourself, use Linux and an RTX GPU.',
   'replicator-outputs': ko ? '심화 실습 · RTX GPU, Isaac Sim 6.1, Isaac Lab 필요.'
     : 'Advanced lab · RTX GPU, Isaac Sim 6.1, and Isaac Lab.',
-  'scene-to-data': ko ? '동봉한 데이터로 점군을 만들 때는 Python 3.12만 있으면 됩니다.'
+  'scene-to-data': ko ? '예제 데이터로 점군을 만들려면 Python 3.12만 있으면 됩니다.'
     : 'Reconstruct the bundled point cloud with Python 3.12.',
 }[id];
 const steps = [
@@ -67,7 +67,7 @@ const steps = [
     { id: 'joint-geometry', label: ko ? 'PandaSet 노면 비교' : 'PandaSet road comparison' },
     { id: 'explore', label: ko ? '기존 고화질 3DGS' : 'Previous high-quality 3DGS' },
   ] : []),
-  ...(isPlacement ? [{ id: 'decision-data', label: ko ? '판정 데이터 읽기' : 'Read the decision data' }] : []),
+  ...(isPlacement ? [{ id: 'decision-data', label: ko ? '판정 데이터 읽기' : 'Check the trial logs' }] : []),
   ...headings,
   { id: 'code', label: labels.code },
 ];

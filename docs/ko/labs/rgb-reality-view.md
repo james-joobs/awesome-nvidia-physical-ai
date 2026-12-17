@@ -2,7 +2,7 @@
 
 [실습 목록](../../../labs/README.ko.md) · [English](../../en/labs/rgb-reality-view.md)
 
-NVIDIA 3DGUT으로 카메라 RGB를 3D 도로로 복원합니다. Volvo 주변을 돌려보고 객체 인식 결과를 확인한 뒤 RTX 5090 한 장으로 같은 과정을 실행해 보세요.
+카메라로 촬영한 RGB 사진에서 NVIDIA 3DGUT으로 도로를 3D로 복원합니다. Volvo 주위로 시점을 돌리며 객체 인식 결과를 확인해 보세요. RTX 5090 한 장으로 같은 과정을 실행할 수 있습니다.
 
 ## 동작 원리
 
@@ -172,6 +172,6 @@ python3 labs/rgb-reality-view/pipeline.py \
 python3 labs/rgb-reality-view/check.py --decode-video
 ```
 
-드래그하면 카메라가 바뀌고 경로를 재생하면 시간이 이동하는지 확인하세요. 복원과 학습은 NVIDIA GPU에서, 화면 렌더링은 보고 있는 브라우저에서 실행합니다.
+화면을 드래그해 카메라 시점이 바뀌는지 확인하세요. 경로를 재생하면 시간 표시가 움직여야 합니다. 복원과 학습은 NVIDIA GPU에서 실행하고 각 시점의 화면은 브라우저에서 렌더링합니다.
 
 다음에는 [RGB 전용 NuRec·Harmonizer·Alpamayo 실습](nurec-rgb-reality.md)으로 이어가세요.

@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/jetson-jetpack.md)
 
-Jetson provides edge compute modules. JetPack supplies the system image and SDK components that run on supported modules.
+Jetson is a family of edge computing modules. JetPack supplies the system image and SDK components that run on supported modules.
 
 ![JetPack robotics software stack](https://developer.download.nvidia.com/images/jetson/robotics-diagram-update-jetpack7.2-cptx26.png)
 
@@ -22,7 +22,7 @@ Check the module and carrier support matrix, architecture of container images, c
 
 ## License and availability
 
-Product and distribution; component terms vary. Verify the exact version and the terms of any models, datasets, binaries and dependencies before use.
+Each component in the product or distribution has its own terms. Verify the exact version and the terms of any models, datasets, binaries and dependencies before use.
 
 ## Official references
 

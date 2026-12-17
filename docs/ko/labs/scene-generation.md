@@ -4,7 +4,7 @@
 
 ## 장면 생성기는 무엇을 만들까요?
 
-영상에서 카메라가 소파를 지나 옆방으로 이동하는 지점을 보세요. **Infinigen**은 시드와 방 배치 규칙으로 집을 만들고, Blender에서 다시 열 수 있도록 벽과 가구의 형상, 재질, 조명을 저장합니다. 이렇게 정해 둔 규칙으로 공간을 만드는 방식을 **절차적 장면 생성**이라고 부릅니다. [생성형 3D 세계 도구](../spatial-worlds.md), [촬영한 공간의 3DGS 복원](spatial-reconstruction.md)과 함께 비교해 볼 수 있습니다.
+영상에서 카메라가 소파를 지나 옆방으로 이동하는 지점을 보세요. **Infinigen**은 시드와 방 배치 규칙에 따라 집을 만듭니다. 벽과 가구의 형상, 재질, 조명까지 저장하므로 Blender에서 같은 집을 다시 열 수 있습니다. 이렇게 정해 둔 규칙으로 공간을 만드는 방식을 **절차적 장면 생성**이라고 부릅니다. [생성형 3D 세계 도구](../spatial-worlds.md), [촬영한 공간의 3DGS 복원](spatial-reconstruction.md)과 함께 비교해 볼 수 있습니다.
 
 ![입력과 출력의 흐름](../../../assets/lessons/spatial-worlds/generation.ko.svg)
 
@@ -78,4 +78,4 @@ GPU 없이 영상을 보거나 동봉한 해시와 카메라 경로 요약을 �
 python3 labs/scene-generation/check.py
 ```
 
-방 연결, 가구 배치와 카메라 경로를 살펴보세요. 로봇 실습에 가져갈 때는 [공식 내보내기 문서](https://github.com/princeton-vl/infinigen/blob/53033dd55c7191cbc436be6ffbb63c026935a509/docs/source/ExportingToSimulators.md)에 따라 크기와 충돌체를 확인합니다. [실행 상세](../../../labs/scene-generation/recorded.json) · [미디어 출처](../../../site/public/showcase/SPATIAL-CREDITS.md) · [3DGS 광장](spatial-reconstruction.md).
+카메라가 이동하는 경로를 따라가며 방과 방이 어떻게 연결되고 가구가 어디에 놓였는지 살펴보세요. 로봇 실습에 가져갈 때는 [공식 내보내기 문서](https://github.com/princeton-vl/infinigen/blob/53033dd55c7191cbc436be6ffbb63c026935a509/docs/source/ExportingToSimulators.md)에 따라 크기와 충돌체를 확인합니다. [실행 상세](../../../labs/scene-generation/recorded.json) · [미디어 출처](../../../site/public/showcase/SPATIAL-CREDITS.md) · [3DGS 광장](spatial-reconstruction.md).

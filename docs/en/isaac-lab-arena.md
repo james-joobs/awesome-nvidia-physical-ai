@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/isaac-lab-arena.md)
 
-Isaac Lab-Arena assembles robot-policy evaluation environments from reusable pieces. A benchmark can hold a task constant and vary the scene, embodiment or policy, so failures can be attributed to the changed condition.
+With Isaac Lab-Arena, you can combine reusable components to build a test environment for a robot policy. A benchmark can hold a task constant and vary the scene, embodiment or policy, so failures can be attributed to the changed condition.
 
 NVIDIA announced **0.4 as a developer preview** at CoRL 2026. The preview builds on Arena's composable, parallel evaluation workflows. [NVIDIA announcement](https://blogs.nvidia.com/blog/robotics-simulation-advancements-corl/)
 
@@ -25,7 +25,7 @@ The [lab configuration](../../labs/gr00t-placement/droid-70s.yaml) selects the `
 | Task | Defines the outcome to accomplish, such as moving an object to a target area. Keep the success condition stable when comparing policies. |
 | `ArenaEnvBuilder` / policy evaluation | Compiles the three inputs into an Isaac Lab `ManagerBasedRLEnv` and registers it. Policy adapters and the evaluation runner feed actions and record results on that environment. |
 
-Guide diagram based on the official references below.
+This diagram summarizes the official references listed below.
 
 ```mermaid
 flowchart LR

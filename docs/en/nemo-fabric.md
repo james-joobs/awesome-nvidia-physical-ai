@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/nemo-fabric.md)
 
-Adapter-based execution of supported agent harnesses.
+NeMo Fabric uses adapters to run tasks in supported agent harnesses.
 
 ## Architecture and data flow
 
@@ -13,7 +13,7 @@ flowchart LR
     N0["Harness configuration"] --> N1["Adapter validation"] --> N2["Agent execution"] --> N3["Normalized result and artifacts"]
 ```
 
-Guide illustration based on the official sources below.
+This illustration summarizes the official sources listed below.
 
 ## Physical AI example
 
@@ -25,7 +25,7 @@ Check the adapter matrix for required capabilities such as tool configuration an
 
 ## License and availability
 
-Apache-2.0 repository code. Model weights, external services and dependencies can have separate terms.
+The repository uses Apache-2.0 for its code. Model weights, external services and dependencies may have different terms.
 
 ## Official sources
 

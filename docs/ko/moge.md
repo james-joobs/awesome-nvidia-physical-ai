@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/moge.md)
 
-MoGe는 RGB 이미지 한 장으로 픽셀마다 3D 형상을 추정합니다. 모델 버전에 따라 출력이 다르므로 사용할 체크포인트의 공식 예제부터 확인하세요.
+MoGe는 RGB 이미지 한 장을 보고 각 픽셀에 해당하는 3D 형상을 추정합니다. 모델 버전에 따라 출력이 다르므로 사용할 체크포인트의 공식 예제부터 확인하세요.
 
 ![MoGe 기법 개요](https://raw.githubusercontent.com/microsoft/MoGe/main/assets/overview_simplified.png)
 

@@ -7,7 +7,7 @@
   <sub><a href="https://github.com/isaac-sim/IsaacSim/blob/7c206f75bdadd9e05fc457f19863ca4c3f0cb693/source/deprecated/isaacsim.replicator.domain_randomization/python/nodes/icons/isaac-sim.svg">Isaac Sim 공식 아이콘</a></sub>
 </p>
 
-Isaac Sim에서는 OpenUSD로 장면을 만들고 로봇과 물체의 움직임을 시뮬레이션할 수 있습니다. 가상 카메라와 센서를 붙인 뒤 같은 장면을 ROS 2 연동 테스트, Replicator 합성 데이터 생성, Isaac Lab 정책 학습에 쓸 수 있습니다.
+Isaac Sim에서는 OpenUSD로 장면을 구성하고 로봇과 물체가 어떻게 움직이는지 시뮬레이션할 수 있습니다. 가상 카메라와 센서를 붙인 뒤 같은 장면을 ROS 2 연동 테스트, Replicator 합성 데이터 생성, Isaac Lab 정책 학습에 쓸 수 있습니다.
 
 처음이라면 [큐브 낙하 실습](workflows/isaac-sim-first-cube.md)에서 강체와 충돌체를 적용해 보세요.
 
@@ -15,11 +15,11 @@ Isaac Sim에서는 OpenUSD로 장면을 만들고 로봇과 물체의 움직임�
 
 ### 장면에서 화면까지
 
-USD 스테이지에는 로봇과 물체, 충돌체, 카메라가 각각 프림으로 들어 있습니다. 재생하면 PhysX가 충돌과 관절 운동을 계산하고, 그 상태를 RTX가 카메라 시점에서 렌더링합니다. Replicator 어노테이터는 같은 화면에서 색, 깊이, 분할 라벨을 읽을 수 있습니다.
+USD 스테이지에는 로봇과 물체, 충돌체, 카메라가 각각 프림으로 들어 있습니다. 재생 버튼을 누르면 PhysX가 충돌과 관절 운동을 계산합니다. RTX는 이때의 장면을 카메라 시점에서 렌더링합니다. Replicator 어노테이터는 같은 화면에서 색, 깊이, 분할 라벨을 읽을 수 있습니다.
 
 ### 저장된 상태와 카메라 데이터 읽기
 
-작업대 예제의 [USD 파일](../../labs/scene-to-data/workbench_scene.usda)에는 상판 `/World/Workbench/Tabletop`과 촬영용 `/World/InspectionCamera`가 있습니다. [저장된 기록](../../labs/scene-to-data/recorded.json)에서 큐브 중심 높이는 약 1.154m에서 0.862m로 바뀌었습니다. 물리 좌표는 3D 장면 기준 미터이고, 촬영한 RGB의 배열은 `[720, 1280, 3]`인 이미지 좌표입니다. 물체가 실제로 떨어졌는지 확인할 때는 영상과 높이 기록을 대조합니다. [Isaac Sim 공식 문서](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/index.html) · [작업대 실습](labs/workbench-capstone.md)
+작업대 예제의 [USD 파일](../../labs/scene-to-data/workbench_scene.usda)에는 상판 `/World/Workbench/Tabletop`과 촬영용 `/World/InspectionCamera`가 있습니다. [저장된 기록](../../labs/scene-to-data/recorded.json)에서 큐브 중심 높이는 약 1.154m에서 0.862m로 바뀌었습니다. 3D 장면에서 물체의 위치는 미터 단위로 기록합니다. 카메라로 찍은 RGB 이미지는 `[720, 1280, 3]` 크기의 배열이며 픽셀 위치는 이미지 좌표로 읽습니다. 물체가 실제로 떨어졌는지 확인할 때는 영상과 높이 기록을 대조합니다. [Isaac Sim 공식 문서](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/index.html) · [작업대 실습](labs/workbench-capstone.md)
 
 ## 릴리스 구분
 
@@ -36,7 +36,7 @@ USD 스테이지에는 로봇과 물체, 충돌체, 카메라가 각각 프림�
 | 센서와 렌더러 | 카메라와 RTX 센서 파이프라인은 합성 장면과 자세를 사용합니다. 카메라 영상, LiDAR 출력, 물리 기반 접촉 측정은 서로 다른 센서 경로입니다. |
 | 외부 사용처 | ROS 2로 명령과 관측을 교환할 수 있습니다. Replicator는 렌더 프로덕트와 주석 생성기 및 기록기를 결합합니다. Isaac Lab은 학습 환경에서 시뮬레이터 상태를 읽고 행동을 적용합니다. |
 
-아래 공식 자료를 바탕으로 이 가이드에서 재구성한 그림입니다.
+아래 공식 자료를 참고해 그린 개념도입니다.
 
 ```mermaid
 flowchart LR

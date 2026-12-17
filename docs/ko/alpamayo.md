@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/alpamayo.md)
 
-Alpamayo는 자율주행용 추론·행동 모델 계열입니다. R1 연구 아키텍처를 구체적인 예로 볼 수 있습니다. 다른 버전에 적용할 때는 모델 카드에서 구성과 입력 규약을 확인합니다.
+Alpamayo는 자율주행용 추론·행동 모델 계열입니다. 여기서는 R1의 구조를 살펴봅니다. 다른 버전을 쓴다면 모델 카드에서 구성과 입력 형식을 확인하세요.
 
 ![Alpamayo-R1 모델 아키텍처](https://arxiv.org/html/2511.00088v2/main_arch_1.png)
 
@@ -16,7 +16,7 @@ Alpamayo는 자율주행용 추론·행동 모델 계열입니다. R1 연구 아
 
 ### 실제 검증 목록에서 기준 시점 읽기
 
-아래는 NVIDIA가 제공하는 **Alpamayo 2 Super** 검증 목록 첫 항목에서 두 필드를 발췌한 것입니다.
+NVIDIA의 **Alpamayo 2 Super** 검증 목록에서 첫 항목의 두 필드를 살펴보세요.
 
 ```json
 {
@@ -25,7 +25,7 @@ Alpamayo는 자율주행용 추론·행동 모델 계열입니다. R1 연구 아
 }
 ```
 
-`clip_id`는 PhysicalAI-AV의 영상 구간, `t0_us`는 그 구간 시작 후 **2초**를 뜻합니다. 로더는 이 시점에 맞춰 영상과 자차 위치·회전을 읽습니다. 공식 궤적 예제는 6대 카메라에서 각 4프레임을 사용합니다. 10Hz에서 요청하는 카메라 시점은 1.7, 1.8, 1.9, 2.0초입니다. 디코딩된 실제 타임스탬프는 따로 보관합니다. [고정 리비전의 검증 목록](https://github.com/NVlabs/alpamayo2/blob/59776920bbd981f2c989213bba5ee8594e71ed1d/examples/public_golden_validation_samples.json) · [데이터 로더](https://github.com/NVlabs/alpamayo2/blob/59776920bbd981f2c989213bba5ee8594e71ed1d/src/alpamayo2_super/load_physical_aiavdataset.py)
+`clip_id`는 PhysicalAI-AV의 영상 구간, `t0_us`는 그 구간 시작 후 **2초**를 뜻합니다. 로더는 이 시점에 맞춰 영상과 자차 위치·회전을 읽습니다. 공식 궤적 예제는 6대 카메라에서 각 4프레임을 사용합니다. 10Hz로 영상을 읽을 때 요청하는 프레임의 시각은 1.7, 1.8, 1.9, 2.0초입니다. 디코딩된 실제 타임스탬프는 따로 보관합니다. [고정 리비전의 검증 목록](https://github.com/NVlabs/alpamayo2/blob/59776920bbd981f2c989213bba5ee8594e71ed1d/examples/public_golden_validation_samples.json) · [데이터 로더](https://github.com/NVlabs/alpamayo2/blob/59776920bbd981f2c989213bba5ee8594e71ed1d/src/alpamayo2_super/load_physical_aiavdataset.py)
 
 ### 입력 배열과 예측 결과 구분하기
 

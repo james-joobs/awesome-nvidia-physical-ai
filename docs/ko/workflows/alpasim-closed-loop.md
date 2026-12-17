@@ -8,7 +8,7 @@ AlpaSim 공식 예제로 자율주행 정책을 한 번 실행해 봅니다. 폐
 
 ### 폐루프에서는 카메라에 보이는 다음 장면이 달라집니다
 
-렌더러는 NuRec 장면과 현재 자차 위치·방향으로 카메라 영상을 만듭니다. 정책은 관측값을 보고 앞으로 갈 **시간 순서의 궤적**을 제안합니다. AlpaSim이 자차 상태를 갱신하면 다음 영상에서 차선 위치나 다른 차량과의 거리가 달라질 수 있습니다. 그 영상이 다시 정책에 들어갑니다. [지정 AlpaSim 리비전의 설계 문서](https://github.com/NVlabs/alpasim/blob/affc2eab209fa43bdfa2f26c0f8d437922d78a68/docs/DESIGN.md)
+렌더러는 NuRec 장면에서 현재 자차의 위치와 방향에 맞춰 카메라 영상을 만듭니다. 정책은 이 관측값을 바탕으로 앞으로 이동할 위치를 **시간 순서대로 나열한 궤적**을 제안합니다. AlpaSim이 자차 상태를 갱신하면 다음 영상에서 차선 위치나 다른 차량과의 거리가 달라질 수 있습니다. 그 영상이 다시 정책에 들어갑니다. [지정 AlpaSim 리비전의 설계 문서](https://github.com/NVlabs/alpasim/blob/affc2eab209fa43bdfa2f26c0f8d437922d78a68/docs/DESIGN.md)
 
 ```text
 재구성된 장면 + 현재 자차 상태 → 카메라 관측 → 정책의 궤적
@@ -93,4 +93,4 @@ uv run alpasim_wizard deploy=local topology=1gpu driver=vavam \
 - **후학습** · [AlpaGym](../alpagym.md)은 지원되는 AlpaSim 워크플로에 강화학습을 연결합니다. [Alpamayo Recipes](https://github.com/NVlabs/alpamayo-recipes)는 모델 후학습과 배포 예제를 제공합니다.
 - **다른 렌더러** · [FlashDreams를 통한 OmniDreams](https://github.com/NVlabs/alpasim/blob/affc2eab209fa43bdfa2f26c0f8d437922d78a68/docs/VIDEO_MODEL.md)는 별도 렌더러 구성입니다. 지원 장면·카메라·체크포인트·GPU 조건을 확인합니다.
 - **라이선스** · AlpaSim 코드는 Apache-2.0입니다. VaVAM 자산, 접근 제한이 있는 NuRec 데이터·아티팩트, 컨테이너 구성 요소에는 별도 조건이 적용됩니다. [AlpaSim 라이선스](https://github.com/NVlabs/alpasim/blob/affc2eab209fa43bdfa2f26c0f8d437922d78a68/LICENSE) · [NuRec 데이터셋 카드](https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles-NuRec)
-- **검증 상태** · 지정 리비전의 공식 튜토리얼, 장면 항목, 출력 경로를 대조했습니다. 준비된 NuRec 장면을 사용한 GPU 폐루프 실행은 2026년 11월 15일 AlpaSim `96a33bc`에서 완료했습니다. 이 문서가 안내하는 고정 리비전 `affc2ea`와는 구분합니다. 실행 완료만으로 정책의 주행 성능을 판단할 수는 없습니다. 데이터셋에서 파생된 영상과 지표는 해당 데이터의 접근·공개 조건에 따라 로컬에 보관합니다. 직접 수집한 주행 로그의 장면 복원은 아직 검증하지 않았습니다.
+- **검증 상태** · 지정 리비전의 공식 튜토리얼, 장면 항목, 출력 경로를 대조했습니다. 2026년 11월 15일에는 AlpaSim `96a33bc`에서 준비된 NuRec 장면으로 GPU 폐루프 실행을 마쳤습니다. 이 가이드의 명령은 다른 리비전인 `affc2ea`를 기준으로 합니다. 실행 완료만으로 정책의 주행 성능을 판단할 수는 없습니다. 데이터셋에서 파생된 영상과 지표는 해당 데이터의 접근·공개 조건에 따라 로컬에 보관합니다. 직접 수집한 주행 로그의 장면 복원은 아직 검증하지 않았습니다.

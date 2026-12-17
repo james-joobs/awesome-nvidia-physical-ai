@@ -13,7 +13,7 @@
         "previewAlt": "Paper figure showing subtask progress, evaluation and robot learning examples",
         "summary": "See which steps of a robot task are complete, even when a later step goes wrong.",
         "flow": ["Multi-view RGB and task steps", "Score each step’s progress", "Whole-task progress"],
-        "detail": "Completed subtasks retain credit while a regression in another step can lower the overall reward. Distribution of trained Grana weights and training data is unconfirmed.",
+        "detail": "The robot keeps the points it earned for finished steps. Losing progress on another step can still lower the total reward. We could not confirm whether the team has released Grana’s trained weights or training data.",
         "related": "Read the GR00T pass and fail results"
       },
       "ko": {
@@ -21,7 +21,7 @@
         "previewAlt": "단계별 진행률과 로봇 평가·학습 예시를 보여주는 논문 그림",
         "summary": "로봇이 작업 도중 실수해도 어떤 단계까지 마쳤는지 영상에서 확인합니다.",
         "flow": ["여러 시점의 RGB와 작업 단계", "단계별 진행률 평가", "전체 작업 진행률"],
-        "detail": "한 단계에서 진행률이 떨어져도 이미 마친 단계의 점수는 유지됩니다. 학습된 Grana 가중치와 학습 데이터 공개 여부는 확인되지 않았습니다.",
+        "detail": "한 단계에서 실수해도 이미 마친 단계의 점수는 그대로입니다. 학습된 Grana 가중치와 학습 데이터를 공개했는지는 확인되지 않았습니다.",
         "related": "GR00T 성공·실패 결과 읽기"
       },
       "artifacts": [
@@ -41,7 +41,7 @@
         "previewAlt": "Paper figure showing labeled wire insertion, handovers, and assembly failures",
         "summary": "Split a demonstration video into steps, then label what happens in each interval.",
         "flow": ["Robot demonstration", "Segment and describe each step", "Timestamped labels and scores"],
-        "detail": "TempSeg identifies the intervals, Captioner describes them, and Rewarder labels progress and outcomes.",
+        "detail": "TempSeg finds where each action begins and ends. Captioner describes the action, and Rewarder labels progress and outcomes.",
         "related": "Robotics experiments and recordings"
       },
       "ko": {
@@ -49,7 +49,7 @@
         "previewAlt": "전선 삽입, 양손 사이 물체 전달, 조립 실패에 라벨을 붙인 논문 그림",
         "summary": "로봇 시연 영상을 단계별로 나누고 각 구간에서 어떤 동작을 했는지 라벨을 붙입니다.",
         "flow": ["로봇 시연 영상", "동작 구간 분할과 설명", "시간 정보가 담긴 라벨과 점수"],
-        "detail": "TempSeg가 구간을 나누고 Captioner가 구간을 설명합니다. Rewarder는 진행률과 결과에 라벨을 붙입니다.",
+        "detail": "TempSeg가 동작별로 구간을 나누면 Captioner가 각 동작을 글로 설명합니다. Rewarder는 진행률과 결과에 라벨을 붙입니다.",
         "related": "로봇 실습과 실행 영상"
       },
       "artifacts": [

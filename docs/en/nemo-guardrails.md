@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/nemo-guardrails.md)
 
-Programmable checks for model requests, retrieval, actions and responses.
+NeMo Guardrails lets you write checks for model requests, retrieved content, actions and responses.
 
 ![Guardrails request flow](https://raw.githubusercontent.com/NVIDIA-NeMo/Guardrails/develop/docs/_static/images/programmable_guardrails_flow.png)
 
@@ -22,7 +22,7 @@ Validate allowed and blocked actions with recorded examples. Guardrails are appl
 
 ## License and availability
 
-Apache-2.0 repository code. Model weights, external services and dependencies can have separate terms.
+The repository uses Apache-2.0 for its code. Model weights, external services and dependencies may have different terms.
 
 ## Official sources
 

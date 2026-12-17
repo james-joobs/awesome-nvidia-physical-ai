@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/simready-central-library.md)
 
-SimReady Central Library is a discovery interface for contributed simulation assets. It helps users find an asset by task or metadata and then retrieve the versioned package from the owner’s dataset.
+You can browse contributed simulation assets in the SimReady Central Library. It helps users find an asset by task or metadata and then retrieve the versioned package from the owner’s dataset.
 
 ## Architecture
 
@@ -12,7 +12,7 @@ SimReady Central Library is a discovery interface for contributed simulation ass
 | Search and preview | The browser and USD Search use indexed USD and asset metadata to discover matching packages. A preview helps inspect visual fit before fetching and composing the asset. |
 | Scene assembly and runtime | The consumer selects exact revisions and composes them with references or payloads into an OpenUSD scene. The target simulator interprets the authored physics or sensor metadata. |
 
-Guide diagram based on the official references below.
+This diagram summarizes the official references listed below.
 
 ```mermaid
 flowchart LR

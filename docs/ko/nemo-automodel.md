@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/nemo-automodel.md)
 
-NeMo Automodel은 언어 모델과 멀티모달 모델을 여러 GPU에서 학습할 수 있게 해 주는 PyTorch 기반 도구입니다. 사용할 모델의 아키텍처가 지원되는지 먼저 확인하세요.
+NeMo AutoModel은 여러 GPU에서 언어 모델과 멀티모달 모델을 학습하는 PyTorch 기반 도구입니다. 사용할 모델의 아키텍처가 지원되는지 먼저 확인하세요.
 
 ![AutoModel 구성 개요](https://raw.githubusercontent.com/NVIDIA-NeMo/Automodel/main/docs/automodel_diagram.png)
 
@@ -22,7 +22,7 @@ NeMo Automodel은 언어 모델과 멀티모달 모델을 여러 GPU에서 학�
 
 ## 공개 범위와 라이선스
 
-저장소 코드는 Apache-2.0입니다. 모델 가중치, 외부 서비스와 의존성에는 별도 조건이 적용될 수 있습니다.
+저장소 코드에는 Apache-2.0이 적용됩니다. 모델 가중치와 외부 서비스, 의존성은 이용 조건이 다를 수 있습니다.
 
 ## 공식 자료
 

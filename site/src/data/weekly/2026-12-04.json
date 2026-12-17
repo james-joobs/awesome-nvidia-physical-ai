@@ -11,7 +11,7 @@
       "en": {
         "caption": "Generated objects and simulated actions · Zhang et al.",
         "previewAlt": "Paper figure showing generated objects and how a bag hangs and a towel folds",
-        "summary": "Fold a towel or pull a cable in Isaac Sim. USDCraft assigns a physics model to each part of an object it generates.",
+        "summary": "USDCraft assigns a physics model to each part of a generated object. Try folding a towel or pulling a cable in Isaac Sim.",
         "flow": ["Object photo", "Part geometry and physics", "USD and action tests"],
         "detail": "In the project viewer, orbit a generated asset and switch to Simulation to replay its action test. A towel is modeled as a thin shell and a cable as a rod.",
         "related": "SimReady collision lab"
@@ -21,7 +21,7 @@
         "previewAlt": "가방 걸기와 수건 접기를 포함한 생성 물체의 동작 테스트 논문 그림",
         "summary": "Isaac Sim에서 수건을 접고 케이블을 당겨 봅니다. USDCraft가 물체를 만들고 부품마다 물리 모델을 지정합니다.",
         "flow": ["물체 사진", "부품 형상과 물리 모델", "USD와 동작 테스트"],
-        "detail": "공식 뷰어에서 물체를 돌려본 다음 Simulation으로 전환하면 동작 테스트를 재생할 수 있습니다. 수건은 얇은 막으로, 케이블은 막대로 모델링합니다.",
+        "detail": "공식 뷰어에서 물체를 돌려 보고 Simulation을 선택해 움직임을 재생하세요. 수건은 얇은 막으로, 케이블은 막대로 모델링했습니다.",
         "related": "SimReady 충돌체 실습"
       },
       "artifacts": [
@@ -48,9 +48,9 @@
       "ko": {
         "caption": "OmniDreams가 생성한 AlpaSim 카메라 화면 · Basant 외",
         "previewAlt": "OmniDreams 폐루프 주행에서 생성한 도심 도로 카메라 화면",
-        "summary": "자차의 움직임이 바뀌면 월드 모델이 다음 카메라 영상을 생성합니다.",
+        "summary": "차가 움직이면 월드 모델이 다음 순간에 카메라가 찍을 영상을 생성합니다.",
         "flow": ["이전 프레임과 주행 동작", "영상 월드 모델", "다음 카메라 영상"],
-        "detail": "AlpaSim은 생성된 영상을 주행 정책에 다시 보내 다음 동작을 결정하게 합니다. 공개 가중치는 전방 카메라용입니다.",
+        "detail": "AlpaSim이 이 영상을 주행 정책에 다시 입력하면 정책이 다음 동작을 결정합니다. 공개된 가중치는 전방 카메라용입니다.",
         "related": "AlpaSim 폐루프 주행 실습"
       },
       "artifacts": [
@@ -69,7 +69,7 @@
       "en": {
         "caption": "Related lab recording · Isaac Sim",
         "previewAlt": "Related Isaac Sim lab showing a mobile robot navigating a room",
-        "summary": "Turn a short RGB history and a goal into eight waypoints in the robot’s coordinate frame.",
+        "summary": "Given recent RGB frames and a goal, the model predicts eight waypoints relative to the robot.",
         "flow": ["RGB history and goal", "2.6B VLA", "Eight robot-frame waypoints"],
         "detail": "The repository includes examples for closed-loop testing in Habitat and fine-tuning on Unitree G1 data.",
         "related": "Obstacle avoidance in Isaac Sim"
@@ -79,7 +79,7 @@
         "previewAlt": "실내에서 이동 로봇이 주행하는 관련 Isaac Sim 실습 화면",
         "summary": "최근 RGB 영상과 목표를 주면 로봇 좌표계 기준으로 경유점 8개를 예측합니다.",
         "flow": ["최근 RGB 프레임과 목표", "26억 파라미터 VLA", "로봇 기준 경유점 8개"],
-        "detail": "공식 저장소에서 Habitat 폐루프 평가와 Unitree G1 데이터로 미세조정하는 예제를 볼 수 있습니다.",
+        "detail": "공식 저장소에는 Habitat에서 폐루프로 평가하는 예제와 Unitree G1 데이터로 모델을 미세 조정하는 예제가 있습니다.",
         "related": "Isaac Sim 장애물 회피 실습"
       },
       "artifacts": [
@@ -106,7 +106,7 @@
       "ko": {
         "caption": "FORM-HOI의 동기화된 RGB 시점 · NVIDIA",
         "previewAlt": "사람이 상자를 옮기는 순간을 FORM-HOI 카메라 4대에서 본 화면",
-        "summary": "사람이 물체를 들어 옮기는 동작을 동기화된 RGB·깊이 카메라 4대의 시점에서 볼 수 있습니다.",
+        "summary": "RGB와 깊이를 함께 찍는 카메라 4대를 동기화해 사람이 물체를 들어 옮기는 동작을 여러 각도에서 담았습니다.",
         "flow": ["보정된 RGB-D 카메라 4대", "사람과 물체의 자세 추적", "동작과 실측 크기 메시"],
         "detail": "프레임마다 SOMA·MHR 형식의 사람 자세와 물체의 위치·회전이 함께 들어 있습니다.",
         "related": "사람 동작과 4D Gaussian 실습"
@@ -128,7 +128,7 @@
         "previewAlt": "Cropped paper figure comparing human demonstrations with physics-verified robot episodes",
         "summary": "Replay a human hand–object interaction with a simulated robot arm and hand.",
         "flow": ["Human hand and object motion", "Retarget and simulate contact", "Robot demonstrations"],
-        "detail": "The pipeline retargets the motion and replays contact in Isaac Lab to generate robot demonstrations.",
+        "detail": "The pipeline maps human motion to the robot’s joints. Isaac Lab then simulates contact with the object to produce robot demonstrations.",
         "related": "GR00T manipulation lab"
       },
       "ko": {
@@ -136,7 +136,7 @@
         "previewAlt": "사람 시연과 물리 검증을 거친 로봇 동작을 비교한 논문 그림",
         "summary": "사람이 손으로 물체를 다루는 동작을 시뮬레이션 속 로봇 팔과 손으로 재현합니다.",
         "flow": ["사람 손과 물체의 움직임", "로봇 동작으로 변환해 접촉 재현", "로봇 시연 데이터"],
-        "detail": "사람의 움직임을 로봇 관절에 맞게 변환한 뒤 Isaac Lab에서 물체와의 접촉을 재현해 시연 데이터를 만듭니다.",
+        "detail": "사람의 동작을 로봇 관절에 맞게 바꾸고 Isaac Lab에서 로봇 손이 물체에 닿는 과정을 재현해 시연 데이터를 만듭니다.",
         "related": "GR00T 물체 집기 실습"
       },
       "artifacts": [

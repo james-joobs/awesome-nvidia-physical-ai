@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/isaac-ros-manipulation.md)
 
-Isaac ROS manipulation workflows connect perception, scene reconstruction and motion planning for robot arms.
+Isaac ROS combines perception, scene reconstruction and motion planning to guide robot arms.
 
 ![Isaac manipulation reference architecture](https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-4.6/resources/isaac_ros_docs/reference_workflows/isaac_for_manipulation/manipulator_RA_main.png)
 
@@ -14,7 +14,7 @@ Isaac ROS manipulation workflows connect perception, scene reconstruction and mo
 
 ## How it works
 
-The documented reference architecture has two perception branches. One produces an obstacle representation from RGB-D through Nvblox. The other produces a target pose from a detector or segmenter and a pose estimator. MoveIt or a cuMotion integration uses robot state, collision geometry and the target to generate a trajectory for the controller.
+The reference architecture splits perception into two branches. One uses Nvblox to map obstacles from RGB-D data. The other produces a target pose from a detector or segmenter and a pose estimator. MoveIt or a cuMotion integration uses robot state, collision geometry and the target to generate a trajectory for the controller.
 
 ## A practical workflow
 
@@ -26,7 +26,7 @@ Verify camera-to-base calibration, time alignment and planning scene updates. Ch
 
 ## License and availability
 
-Apache-2.0 code; models and dependencies separate.
+The code uses Apache-2.0. Check the separate terms for models and dependencies.
 
 ## Official references
 

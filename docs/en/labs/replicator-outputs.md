@@ -1,6 +1,6 @@
 # Advanced Replicator lab · RGB, depth, and masks in 12 frames
 
-**Optional advanced lab.** Use Isaac Sim 6.1 and Isaac Lab with this example’s own USD and checker to generate 960 × 540 data. If you are new to camera capture, start with the [Isaac Sim 6.2 workbench capstone](workbench-capstone.md).
+**Optional advanced lab.** Open the supplied USD scene in Isaac Sim 6.1 and Isaac Lab, generate 960 × 540 frames and run the included checker. If you are new to camera capture, start with the [Isaac Sim 6.2 workbench capstone](workbench-capstone.md).
 
 ## How it works
 
@@ -55,4 +55,4 @@ With FFmpeg installed, run `python labs/replicator-outputs/preview_dataset.py ./
 
 ## Check the result
 
-Look for 12 distinct 960 × 540 triplets. The checker reads the arrays, compares the RGB hashes and semantic pixel counts to the manifest, and checks that cube pixels have finite, positive depth. Occluded frames 03, 07 and 11 contain fewer visible cube pixels. [Recorded manifest](../../../labs/replicator-outputs/recorded.json)
+Look for 12 sets of 960 × 540 images. Each set should contain an RGB image, a depth map and a semantic mask. The checker reads the arrays, compares the RGB hashes and semantic pixel counts to the manifest, and checks that cube pixels have finite, positive depth. Occluded frames 03, 07 and 11 contain fewer visible cube pixels. [Recorded manifest](../../../labs/replicator-outputs/recorded.json)

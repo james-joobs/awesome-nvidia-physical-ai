@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/nemo-rl.md)
 
-NeMo RL은 지원하는 LLM과 VLM을 여러 GPU에서 지도 파인튜닝(SFT)하거나 강화학습할 수 있는 도구입니다.
+NeMo RL로 지원 대상 LLM과 VLM에 지도 파인튜닝(SFT)이나 강화학습을 적용할 수 있습니다. 학습 작업은 여러 GPU에 나눠 실행합니다.
 
 ![NeMo RL 아키텍처](https://raw.githubusercontent.com/NVIDIA-NeMo/RL/main/docs/assets/RL_diagram.png)
 
@@ -22,7 +22,7 @@ NeMo RL은 지원하는 LLM과 VLM을 여러 GPU에서 지도 파인튜닝(SFT)�
 
 ## 공개 범위와 라이선스
 
-저장소 코드는 Apache-2.0입니다. 모델 가중치, 외부 서비스와 의존성에는 별도 조건이 적용될 수 있습니다.
+저장소 코드에는 Apache-2.0이 적용됩니다. 모델 가중치와 외부 서비스, 의존성은 이용 조건이 다를 수 있습니다.
 
 ## 공식 자료
 

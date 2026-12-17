@@ -7,7 +7,7 @@
   <sub><a href="https://github.com/NVlabs/alpasim/blob/affc2eab209fa43bdfa2f26c0f8d437922d78a68/docs/VIDEO_MODEL.md#how-it-works">Representative camera frame from the official AlpaSim video renderer guide</a></sub>
 </p>
 
-AlpaSim evaluates autonomous driving policies in a closed loop. As the policy moves the ego vehicle, the next sensor observations are rendered from the new state.
+AlpaSim evaluates driving policies in a closed loop. Each time the policy moves the ego vehicle, AlpaSim renders the next sensor observations from its new position.
 
 ![AlpaSim service architecture](https://raw.githubusercontent.com/NVlabs/alpasim/main/docs/assets/images/alpasim-architecture.png)
 
@@ -19,7 +19,7 @@ AlpaSim evaluates autonomous driving policies in a closed loop. As the policy mo
 
 ## Release and model compatibility
 
-The latest tagged release, **v2026.5**, adds a built-in video-model renderer, updates the public scene catalog, and renames the renderer service key from `sensorsim` to `renderer`. Its tutorial covers Alpamayo 1 and 1.5. The newer `main` changelog documents `driver=alpamayo2` for **Alpamayo 2 Super**. Check the driver preset at the exact tag or commit before choosing weights. [v2026.5 release](https://github.com/NVlabs/alpasim/releases/tag/v2026.5) · [Tagged tutorial](https://github.com/NVlabs/alpasim/blob/v2026.5/docs/TUTORIAL.md) · [Main changelog](https://github.com/NVlabs/alpasim/blob/main/CHANGELOG.md) · [Alpamayo model guide](alpamayo.md)
+The latest tagged release, **v2026.5**, adds a built-in video-model renderer, updates the public scene catalog, and renames the renderer service key from `sensorsim` to `renderer`. Its tutorial covers Alpamayo 1 and 1.5. The changelog on `main` lists `driver=alpamayo2` for **Alpamayo 2 Super**. Check the driver preset at the exact tag or commit before choosing weights. [v2026.5 release](https://github.com/NVlabs/alpasim/releases/tag/v2026.5) · [Tagged tutorial](https://github.com/NVlabs/alpasim/blob/v2026.5/docs/TUTORIAL.md) · [Main changelog](https://github.com/NVlabs/alpasim/blob/main/CHANGELOG.md) · [Alpamayo model guide](alpamayo.md)
 
 ## How it works
 

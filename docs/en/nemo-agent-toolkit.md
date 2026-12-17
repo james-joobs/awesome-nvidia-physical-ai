@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/nemo-agent-toolkit.md)
 
-Agent workflow integration and profiling, with a published robotics example.
+NeMo Agent Toolkit connects agents to models and tools and profiles each step. NVIDIA also publishes a robotics example.
 
 > **Deprecated, EOL planned for end of 2026**
 
@@ -24,7 +24,7 @@ NVIDIA deprecated the toolkit in October 2026 and targets end of 2026 for end of
 
 ## License and availability
 
-Apache-2.0 repository code. Model weights, external services and dependencies can have separate terms.
+The repository uses Apache-2.0 for its code. Model weights, external services and dependencies may have different terms.
 
 ## Official sources
 

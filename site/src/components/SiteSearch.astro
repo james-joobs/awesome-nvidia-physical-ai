@@ -8,7 +8,7 @@ const { locale } = Astro.props;
 const ko = locale === 'ko';
 const labels = ko ? {
   title: '통합 검색',
-  intro: '실습, 도구, 동작 원리, 연구, 산업 적용 사례를 한곳에서 찾으세요.',
+  intro: '도구나 기업 이름을 입력해 보세요. 관련 실습과 동작 원리, 연구, 산업 사례를 함께 찾을 수 있습니다.',
   query: '검색어', search: '검색', scope: '자료 유형', all: '전체',
   examples: '추천 검색어', placeholder: 'Reality View, Bosch, Isaac Sim',
   catalog: '라이선스·공개 상태로 도구 찾기', more: '더 보기',
@@ -16,7 +16,7 @@ const labels = ko ? {
   kinds: { lab: '실습', guide: '동작 원리', tool: '도구 카탈로그', weekly: '주간 업데이트', research: '연구', industry: '산업 적용 사례' },
 } : {
   title: 'Search the site',
-  intro: 'Find labs, tools, how-it-works guides, research, and industry case studies.',
+  intro: 'Search by tool or company to find labs, technical guides, research and industry case studies.',
   query: 'Search terms', search: 'Search', scope: 'Content type', all: 'All types',
   examples: 'Try a search', placeholder: 'Reality View, Bosch, Isaac Sim',
   catalog: 'Filter tools by license or access', more: 'Show more',

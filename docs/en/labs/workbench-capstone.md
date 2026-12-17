@@ -1,6 +1,6 @@
 # Build and verify a workbench camera dataset
 
-Turn a STEP workbench into an OpenUSD scene, drop a test cube onto it in Isaac Sim, and capture four RGB, depth, and semantic-mask frames with Replicator. Finish by checking the scene dimensions, the cube's resting height, and how far it moved between captures.
+Convert a STEP model of a workbench into an OpenUSD scene. Drop a cube onto the bench in Isaac Sim and capture four frames with Replicator. Each frame includes an RGB image, a depth map and a semantic mask. Finish by checking the scene dimensions, the cube's resting height, and how far it moved between captures.
 
 ## How does a workbench model become a camera dataset?
 
@@ -99,6 +99,6 @@ Keep `workbench.step`, `workbench_scene.usda`, the `replicator/` folder, and `ch
 
 **Compare with the filmed run.** The four frames had a **5.27 mm** maximum relative X-displacement error. The saved-frame path does not run physics again, so its report says `checked_physics_log: false`.
 
-For a second run, change the light intensities while keeping the camera and cube positions. Compare the images and rerun the checks.
+Keep the camera and cube in place and change only the brightness of the lights. Run the capture again, compare the two sets of images and repeat the checks.
 
 **Optional advanced lab.** The [12-frame Replicator capture](replicator-outputs.md) uses Isaac Sim 6.1 and Isaac Lab, with its own USD scene and checker, to explore camera changes, lighting, and occlusion.

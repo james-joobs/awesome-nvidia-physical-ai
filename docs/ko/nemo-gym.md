@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/nemo-gym.md)
 
-NeMo Gym은 에이전트가 도구를 호출하며 과제를 수행할 환경과 결과를 채점할 검증기를 제공합니다. 에이전트 실행 기록(롤아웃)을 학습에 쓸 수 있습니다.
+NeMo Gym은 에이전트가 도구를 호출하며 과제를 수행할 환경과 그 결과를 채점하는 검증기를 제공합니다. 에이전트 실행 기록(롤아웃)을 학습에 쓸 수 있습니다.
 
 ![NeMo Gym 환경 개요](https://raw.githubusercontent.com/NVIDIA-NeMo/Gym/main/fern/assets/images/product_overview.png)
 
@@ -22,7 +22,7 @@ NeMo Gym은 에이전트가 도구를 호출하며 과제를 수행할 환경과
 
 ## 공개 범위와 라이선스
 
-저장소 코드는 Apache-2.0입니다. 모델 가중치, 외부 서비스와 의존성에는 별도 조건이 적용될 수 있습니다.
+저장소 코드에는 Apache-2.0이 적용됩니다. 모델 가중치와 외부 서비스, 의존성은 이용 조건이 다를 수 있습니다.
 
 ## 공식 자료
 

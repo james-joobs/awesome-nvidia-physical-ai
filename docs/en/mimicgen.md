@@ -2,7 +2,7 @@
 
 [← Back to catalog](../../README.md) · [한국어](../ko/mimicgen.md)
 
-MimicGen reuses parts of existing robot demonstrations to create new imitation-learning episodes. It relies on observed object poses and task boundaries so recorded robot motions can be adapted when an object starts in a different place.
+MimicGen creates new imitation learning episodes by reusing parts of recorded robot demonstrations. It relies on observed object poses and task boundaries so recorded robot motions can be adapted when an object starts in a different place.
 
 ## Architecture and data flow
 

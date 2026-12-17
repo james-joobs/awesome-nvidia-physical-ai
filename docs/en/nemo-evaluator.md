@@ -2,18 +2,18 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/nemo-evaluator.md)
 
-Reproducible model and agent benchmarks against configured endpoints.
+NeMo Evaluator runs repeatable benchmarks against the model or agent endpoints you configure.
 
 ## Architecture and data flow
 
-The launcher resolves model endpoints, benchmarks, scoring and output settings. Harnesses run requests and store per-run results for comparison and reporting. Built-in text and agent benchmarks provide templates. A Physical AI team should explicitly select or integrate a task harness for its data.
+The launcher resolves model endpoints, benchmarks, scoring and output settings. Harnesses run requests and store per-run results for comparison and reporting. Built-in text and agent benchmarks provide templates. For physical AI tasks, choose or integrate a harness that can read your data and score the task.
 
 ```mermaid
 flowchart LR
     N0["Config and fixtures"] --> N1["Benchmark harness"] --> N2["Model endpoint"] --> N3["Scorer and report"]
 ```
 
-Guide illustration based on the official sources below.
+This illustration summarizes the official sources listed below.
 
 ## Physical AI example
 
@@ -25,7 +25,7 @@ Check benchmark coverage and grader reliability. An improvement on a text benchm
 
 ## License and availability
 
-Apache-2.0 repository code. Model weights, external services and dependencies can have separate terms.
+The repository uses Apache-2.0 for its code. Model weights, external services and dependencies may have different terms.
 
 ## Official sources
 

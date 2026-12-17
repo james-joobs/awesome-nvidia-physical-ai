@@ -2,7 +2,7 @@
 
 [All labs](../../../labs/README.md) · [한국어](../../ko/labs/reality-view.md)
 
-Move a camera above a road we built, reconstruct that view with NuRec, compare Harmonizer’s output, and draw Alpamayo 2 Edge’s predicted route. Start with the saved results on a CPU; the GPU steps regenerate them. This is a static-scene rendering experiment plus one driving-model prediction.
+Raise the camera above a road we built and use NuRec to render the new view. Compare the image before and after Harmonizer, then draw the route Alpamayo 2 Edge predicts for this static scene. You can inspect the saved render and single prediction on a CPU or regenerate them on a GPU.
 
 ## How it works
 
@@ -36,7 +36,7 @@ The published `harmonizer_nontemporal.pt` checkpoint takes `float[1,3,1,576,1024
 
 This example uses **non-temporal inference**, which processes each image independently. [Harmonizer model card](https://huggingface.co/nvidia/Harmonizer) · [Official integration](https://docs.nvidia.com/nurec/nurec/harmonizer.html)
 
-**Built on NVIDIA Cosmos.** Pixel changes can smooth an artifact or alter a lane edge. We compare against the original USD rather than treating every change as an improvement.
+**Built on NVIDIA Cosmos.** Harmonizer can smooth out an artifact or move a lane edge. Compare both renders with the original USD to see which changes made the view more accurate.
 
 ### 4. Where does the green route come from?
 

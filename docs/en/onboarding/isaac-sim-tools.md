@@ -1,6 +1,6 @@
 # First steps in Isaac Sim, from the GUI to the terminal
 
-Start by opening a USD scene and inspecting it. Then launch the same workflow from a script so you can reproduce the scene, outputs, and checks. The workbench examples on this page use Isaac Sim 6.2.
+Open the USD scene in Isaac Sim 6.2 and find the workbench and cube in the Stage panel. Once you know where each object sits, run the script to recreate the scene, save the output and repeat the checks.
 
 ## Choose an installation for the job
 
@@ -77,7 +77,7 @@ In the [workbench project](../labs/workbench-capstone.md), CadQuery makes the ST
 .venv-workbench/bin/python labs/scene-to-data/check_workbench.py runs/workbench-live
 ```
 
-Use `--headless` on the capture command when you only need output files. Use a terminal on the GPU host for capture, then read the generated `check/report.json` on any machine. With repeating jobs, keep each run in its own directory and capture the simulator log with `2>&1 | tee capture.log` in Bash. Use `set -o pipefail` so the pipeline reports a simulator failure too.
+Add `--headless` to the capture command if you only need the output files. Run the capture on the GPU host. You can open `check/report.json` on any machine. Keep each run in its own directory. In Bash, append `2>&1 | tee capture.log` to save the simulator log. Enable `set -o pipefail` so a simulator failure also causes the pipeline to fail.
 
 ![Ubuntu terminal creating the Python environment, installing check dependencies and verifying archived frames without a GPU](../../../assets/lessons/workbench/setup-terminal.webp)
 

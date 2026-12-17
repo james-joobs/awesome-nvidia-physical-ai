@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/foundationstereo.md)
 
-FoundationStereo는 에피폴라 정렬(rectification)을 거친 좌우 영상에서 픽셀별 시차를 예측합니다. 카메라 보정값으로 시차를 미터 단위의 깊이로 변환할 수 있습니다.
+FoundationStereo는 에피폴라 정렬(rectification)을 마친 좌우 영상을 비교해 픽셀마다 시차를 예측합니다. 카메라 보정값으로 시차를 미터 단위의 깊이로 변환할 수 있습니다.
 
 ![FoundationStereo 네트워크 개요](https://nvlabs.github.io/FoundationStereo/static/images/overview.jpg)
 
@@ -34,7 +34,7 @@ FoundationStereo는 에피폴라 정렬(rectification)을 거친 좌우 영상�
 
 ## 공개 범위와 라이선스
 
-연구 코드 비상업적 제한; 별도 상업용 모델 제공 여부와 조건은 해당 배포물 확인. 사용 전 해당 버전과 모델·데이터·바이너리·의존성의 조건을 각각 확인합니다.
+연구 코드는 비상업적 용도로만 사용할 수 있습니다. 상업용 모델을 따로 제공하는지와 이용 조건은 해당 배포물에서 확인하세요. 사용할 버전을 확인한 뒤 모델, 데이터, 바이너리, 의존성의 이용 조건을 각각 살펴보세요.
 
 ## 공식 자료
 

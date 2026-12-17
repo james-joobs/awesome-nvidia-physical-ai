@@ -7,13 +7,13 @@
   <sub><a href="https://nvidia-isaac.github.io/video_to_data/">Official Video-to-Data project-site icon (favicon)</a></sub>
 </p>
 
-Video to Data (V2D) turns a human demonstration video into inspectable 3D artifacts and a robot-learning workflow. Each stage writes intermediate results, so a clip can be reselected, reconstructed or retargeted without rerunning unrelated stages.
+Video to Data (V2D) converts a video of a human demonstration into 3D data you can inspect and use for robot learning. Each stage writes intermediate results, so a clip can be reselected, reconstructed or retargeted without rerunning unrelated stages.
 
 ## How does a human video become robot training data?
 
 ### Select the clip, recover motion, and adapt it to a robot
 
-Start by finding a clip that shows the target task. Reconstruction estimates where the person and objects were in 3D. Retargeting converts the motion into a form the robot can execute. The official reconstruction-based workflow can use the recovered motion as a tracking reference to train a policy in simulation.
+Start by finding a clip that shows the target task. Reconstruction estimates where the person and objects were in 3D. Retargeting maps the person’s motion to actions the robot can execute. The official reconstruction-based workflow can use the recovered motion as a tracking reference to train a policy in simulation.
 
 ### Follow an event through the intermediate artifacts
 

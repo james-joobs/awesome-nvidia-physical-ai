@@ -2,7 +2,7 @@
 
 [← Back to catalog](../../README.md) · [한국어](../ko/gr00t-visualsim2real.md)
 
-GR00T-VisualSim2Real contains code for the VIRAL and DoorMan research systems. Both train a humanoid in simulation and target physical deployment using onboard observations. VIRAL focuses on the teacher-to-visual-policy pipeline; DoorMan studies whole-body interaction with a door.
+The GR00T-VisualSim2Real repository contains the implementations of VIRAL and DoorMan. Both train a humanoid in simulation and target physical deployment using onboard observations. VIRAL trains a visual policy from a teacher policy. DoorMan studies how a humanoid uses its whole body to operate a door.
 
 ## Architecture and data flow
 

@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/smpl.md)
 
-SMPL is a learned parametric human body mesh. A sequence of fitted body parameters represents motion and can be an intermediate for retargeting.
+SMPL is a learned model that uses parameters to describe a human body mesh. A sequence of fitted body parameters represents motion and can be an intermediate for retargeting.
 
 ## How it works
 

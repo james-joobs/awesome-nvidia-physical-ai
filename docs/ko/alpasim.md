@@ -7,11 +7,11 @@
   <sub><a href="https://github.com/NVlabs/alpasim/blob/affc2eab209fa43bdfa2f26c0f8d437922d78a68/docs/VIDEO_MODEL.md#how-it-works">AlpaSim 공식 비디오 렌더러 문서의 대표 카메라 프레임</a></sub>
 </p>
 
-AlpaSim은 자율주행 정책을 폐루프로 평가합니다. 정책이 자차를 움직이면 다음 센서 관측은 변경된 상태에서 렌더링됩니다.
+AlpaSim은 자율주행 정책을 폐루프로 평가합니다. 정책에 따라 자차가 움직이면 AlpaSim이 새 위치에서 센서에 들어올 장면을 렌더링합니다. 정책이 자차를 움직이면 다음 센서 관측은 변경된 상태에서 렌더링됩니다.
 
 ![AlpaSim 서비스 아키텍처](https://raw.githubusercontent.com/NVlabs/alpasim/main/docs/assets/images/alpasim-architecture.png)
 
-*런타임이 구성 요소를 호출하고 별도 평가 모듈이 읽을 로그를 작성합니다. 관측이 다시 드라이버로 돌아가는 위치에서 폐루프가 형성됩니다.* [공식 그림 출처](https://github.com/NVlabs/alpasim/blob/main/docs/DESIGN.md)
+*런타임이 구성 요소를 호출하고 별도 평가 모듈이 읽을 로그를 작성합니다. 드라이버가 다음 관측값을 받아 다시 주행을 결정하면 폐루프가 완성됩니다.* [공식 그림 출처](https://github.com/NVlabs/alpasim/blob/main/docs/DESIGN.md)
 
 ![AlpaSim 주행 시연](https://raw.githubusercontent.com/NVlabs/alpasim/main/docs/assets/images/thumbnail.gif)
 

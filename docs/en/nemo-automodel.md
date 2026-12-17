@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/nemo-automodel.md)
 
-PyTorch-native distributed training of supported language and multimodal models.
+NeMo AutoModel uses PyTorch to train supported language and multimodal models across multiple GPUs.
 
 ![AutoModel architecture overview](https://raw.githubusercontent.com/NVIDIA-NeMo/Automodel/main/docs/automodel_diagram.png)
 
@@ -22,7 +22,7 @@ Check each recipe’s supported modality and processing contract. A VLM recipe a
 
 ## License and availability
 
-Apache-2.0 repository code. Model weights, external services and dependencies can have separate terms.
+The repository uses Apache-2.0 for its code. Model weights, external services and dependencies may have different terms.
 
 ## Official sources
 

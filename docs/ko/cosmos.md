@@ -7,7 +7,7 @@
   <sub><a href="https://github.com/NVIDIA/cosmos/blob/71317702510f7c456ba3d702b84fb103546caea2/assets/brand/cosmos-logo.png">NVIDIA Cosmos 공식 로고</a></sub>
 </p>
 
-Cosmos는 영상과 센서 데이터를 생성하거나 해석하는 데 쓰는 NVIDIA의 피지컬 AI 플랫폼입니다. Cosmos 3 모델은 멀티모달 추론과 생성을 지원합니다. 데이터를 골라내고 모델을 학습시키거나 생성 결과를 평가하는 도구도 있습니다.
+Cosmos는 영상과 센서 데이터를 생성하거나 해석하는 NVIDIA의 피지컬 AI 플랫폼입니다. Cosmos 3 모델은 멀티모달 추론과 생성을 지원합니다. 데이터를 골라내고 모델을 학습시키거나 생성 결과를 평가하는 도구도 있습니다.
 
 NVIDIA는 2026년 11월 [대화형 시뮬레이션 체크포인트](https://huggingface.co/blog/nvidia/cosmos-interactive-world-simulation) 네 종을 OpenMDW-1.1로 공개했습니다. Sim-Bimanual은 로봇이나 카메라 행동에서 영상을 예측하고, Sim-Transfer는 시뮬레이터 제어값으로 영상을 생성합니다. Sim-Auto와 Transfer-Auto는 주행 워크플로에 사용합니다. 로봇 행동을 출력하는 모델은 [Cosmos Policy 목록](robot-foundation-models.md#cosmos-policy)에서 확인할 수 있습니다.
 
@@ -15,7 +15,7 @@ NVIDIA는 2026년 11월 [대화형 시뮬레이션 체크포인트](https://hugg
 
 ![Cosmos 3의 Reasoner와 Generator 아키텍처](https://raw.githubusercontent.com/NVIDIA/cosmos/main/docs/assets/cosmos3-model-architecture.png)
 
-Reasoner와 Generator는 표현을 공유하며 함께 학습하는 두 Transformer 타워입니다. Reasoner는 언어 요청을 영상 속 맥락과 연결합니다. Generator는 해석된 맥락과 생성 조건을 이용해 체크포인트가 지원하는 결과를 만듭니다. NIM 이미지에는 Reasoner와 Generator 런타임이 따로 있어, 내부 모델 구성을 이해한 뒤에도 호출별 입력 규격을 구분해야 합니다. [NVIDIA 기술 보고서](https://research.nvidia.com/labs/cosmos-lab/cosmos3/technical-report.pdf) · [NIM 아키텍처](https://docs.nvidia.com/nim/cosmos/latest/overview.html)
+Reasoner와 Generator는 두 Transformer 타워로, 함께 학습해 같은 표현을 공유합니다. Reasoner는 요청을 영상 속 맥락에 맞춰 해석합니다. Generator는 이 맥락과 생성 조건을 바탕으로 체크포인트가 지원하는 결과를 만듭니다. NIM 이미지에서는 두 타워의 런타임이 따로 실행되므로 요청을 보낼 때 각 런타임의 입력 형식을 확인해야 합니다. [NVIDIA 기술 보고서](https://research.nvidia.com/labs/cosmos-lab/cosmos3/technical-report.pdf) · [NIM 아키텍처](https://docs.nvidia.com/nim/cosmos/latest/overview.html)
 
 오른쪽 어텐션 마스크에서 보라색은 인과적 범위를 뜻합니다. Reasoner는 앞선 시각·언어 토큰을 보고 다음 텍스트를 예측합니다. 주황색은 Generator의 확산 토큰이 두 토큰 그룹을 모두 참조하는 범위입니다. 영상은 해당 분기의 시각 VAE를 거치고, 오디오와 행동에는 별도 인코더가 있습니다. 이렇게 Generator는 Reasoner가 해석한 맥락을 쓰고, Reasoner는 자체적으로도 동작합니다. [Cosmos 3 기술 보고서의 모델 아키텍처](https://research.nvidia.com/labs/cosmos-lab/cosmos3/technical-report.pdf)
 

@@ -11,7 +11,7 @@
 | 원격 GPU에서 데이터를 반복 생성하기 | 지원 환경에서 헤드리스로 실행하거나 [Isaac Sim 컨테이너](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/installation/install_container.html) 사용. 원격 화면이 필요하면 NVIDIA WebRTC 설정을 따릅니다. |
 | 이미 생성한 데이터 검사하기 | Python과 OpenUSD만 쓰는 [작업대 CPU 실습](../labs/workbench-capstone.md) |
 
-설치 전에 [Linux GPU와 드라이버](nvidia-linux.md)를 확인합니다. Linux x86-64라면 [공식 다운로드](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/installation/download.html)에서 6.2 Workstation ZIP을 받아 `~/Downloads`에 두고, 데스크톱의 터미널에서 실행합니다.
+설치 전에 [Linux GPU와 드라이버](nvidia-linux.md)를 확인합니다. Linux x86-64를 쓴다면 [공식 다운로드](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/installation/download.html)에서 6.2 Workstation ZIP을 받아 `~/Downloads`에 저장하세요. 데스크톱에서 터미널을 열고 다음 명령을 실행합니다.
 
 ```sh
 mkdir -p "$HOME/isaacsim-6.2.0"
@@ -77,7 +77,7 @@ print("Tabletop collider:", tabletop.HasAPI(UsdPhysics.CollisionAPI))
 .venv-workbench/bin/python labs/scene-to-data/check_workbench.py runs/workbench-live
 ```
 
-화면 없이 파일만 필요하면 캡처 명령에 `--headless`를 붙입니다. 생성은 GPU 머신에서 하고, `check/report.json`은 어느 머신에서든 열 수 있습니다. 반복 실행은 폴더를 나누고, Bash에서 `2>&1 | tee capture.log`를 붙여 로그를 남깁니다. `set -o pipefail`을 켜면 시뮬레이터가 실패해도 파이프라인이 실패를 알립니다.
+결과 파일만 필요하다면 캡처 명령에 `--headless`를 붙이세요. 캡처는 GPU 머신에서 실행하지만 결과 보고서인 `check/report.json`은 어느 컴퓨터에서든 열 수 있습니다. 반복 실행은 폴더를 나누고, Bash에서 `2>&1 | tee capture.log`를 붙여 로그를 남깁니다. `set -o pipefail`을 켜면 시뮬레이터가 실패해도 파이프라인이 실패를 알립니다.
 
 ![Ubuntu 터미널에서 Python 가상환경과 검사 패키지를 설치하고 GPU 없이 저장된 프레임을 검사한 화면](../../../assets/lessons/workbench/setup-terminal.webp)
 

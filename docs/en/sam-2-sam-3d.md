@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/sam-2-sam-3d.md)
 
-SAM 2 segments objects in images and video. SAM 3D Objects estimates 3D object geometry and appearance from image evidence. Their interfaces serve different stages of a reconstruction workflow.
+SAM 2 segments objects in still images and video. SAM 3D Objects estimates 3D object geometry and appearance from image evidence. Their interfaces serve different stages of a reconstruction workflow.
 
 ![SAM 2 model and memory](https://raw.githubusercontent.com/facebookresearch/sam2/main/assets/model_diagram.png)
 

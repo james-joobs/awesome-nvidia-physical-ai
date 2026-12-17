@@ -2,7 +2,7 @@
 
 [Catalog](../../README.md) · [한국어](../ko/human-1m-explorer.md)
 
-Human-1M Explorer is NVIDIA's browser for inspecting egocentric human work demonstrations. The Space illustrates selected examples and their annotations. The dataset card describes the released 100K-hour slice and its data contract.
+NVIDIA’s Human-1M Explorer lets you browse first-person recordings of people at work. The Space illustrates selected examples and their annotations. The dataset card describes the published 100K-hour subset and its file formats.
 
 ## Read the anatomy of an episode
 

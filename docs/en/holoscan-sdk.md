@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/holoscan-sdk.md)
 
-Holoscan SDK builds streaming sensor applications that combine acquisition, accelerated processing and visualization with controlled latency.
+With Holoscan SDK, you can build streaming applications that capture sensor data, accelerate processing and display results while controlling latency.
 
 ![Holoscan 4.0 application and fragments](https://docscontent.nvidia.com/dims4/default/911ae77/2147483647/strip/true/crop/1834x714+0+0/resize/1440x561!/quality/90/?url=https%3A%2F%2Fk3-prod-nvidia-docs.s3.us-west-2.amazonaws.com%2Fbrightspot%2Fsphinx%2F0000019d-4b57-dcf2-ab9d-6b5fc9eb0000%2Fholoscan%2Farchive%2F4.0.0%2F_images%2Fcore_concepts_application.png)
 
@@ -31,7 +31,7 @@ Check device memory ownership, sample timing, queue policy and behavior under in
 
 ## License and availability
 
-Apache-2.0; external components have separate terms. Models, data, dependencies and hosted services may have separate terms; check each source before use.
+Apache-2.0 covers the Holoscan SDK code. Check the separate terms for any models, data, dependencies and hosted services you use.
 
 ## Official references
 

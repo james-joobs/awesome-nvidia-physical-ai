@@ -7,7 +7,7 @@
   <sub><a href="https://github.com/NVIDIA/Isaac-GR00T/blob/7aa0bca50f1097f8b17f5c274c98264b72a1419f/media/header_compress.png">Isaac GR00T 공식 저장소 워드마크</a></sub>
 </p>
 
-Isaac GR00T 저장소에는 N1.7 같은 체크포인트를 로봇에 맞게 파인튜닝하고 평가·배포하는 코드가 있습니다. 로봇 기종별로 카메라·상태·행동 데이터 형식과 전처리 방법을 확인할 수 있습니다.
+Isaac GR00T 저장소의 코드로 N1.7 같은 체크포인트를 로봇에 맞게 파인튜닝하고 평가한 뒤 배포할 수 있습니다. 로봇 기종별로 카메라·상태·행동 데이터 형식과 전처리 방법을 확인할 수 있습니다.
 
 N1.7은 2026년 7월 7일 정식 공개(GA)됐습니다. NVIDIA는 2026년 11월 CoRL에서 GR00T 2와 GR00T 2 Turbo를 발표했고, 연구 페이지에서 GR00T 2 코드 공개를 2026년 12월로 예고했습니다. [N1.7 정식 공개](https://github.com/NVIDIA/Isaac-GR00T/commit/1a1837f20538b7d7e21f977a11a5aee14f99803c) · [GR00T 2 연구](https://research.nvidia.com/labs/gear/gr00t-2/)
 
@@ -15,17 +15,17 @@ N1.7은 2026년 7월 7일 정식 공개(GA)됐습니다. NVIDIA는 2026년 11월
 
 | 구성 요소 | 입력·처리·출력 |
 |---|---|
-| **데이터셋과 모달리티 매핑** | N1.7 코드는 LeRobot v2를 변형한 형식을 읽습니다. 영상 파일에 이미지가, Parquet에 수치 상태와 행동이 들어갑니다. 추가 파일인 `meta/modality.json`이 벡터와 영상 키를 정책의 이름 있는 입출력에 대응시킵니다. |
+| **데이터셋과 모달리티 매핑** | N1.7 코드는 LeRobot v2를 변형한 형식을 읽습니다. 영상 파일에 이미지가, Parquet에 수치 상태와 행동이 들어갑니다. `meta/modality.json`에는 벡터와 영상 키를 정책의 어떤 입력이나 출력에 연결할지 지정합니다. |
 | **로봇 기종과 파인튜닝** | 로봇 기종 태그에 따라 입력·출력 항목과 정규화 방식이 달라집니다. 새 로봇을 추가할 때는 카메라와 상태 필드, 엔드 이펙터의 상대 움직임을 표현하는 방식이 학습 데이터와 모달리티 설정에서 일치해야 합니다. |
-| **정책 인터페이스** | 정책은 관측값 묶음을 받아 여러 제어 시점의 행동 묶음을 반환합니다. 정책은 같은 프로세스나 정책 서버에서 실행할 수 있으며, 클라이언트가 센서와 실행, 다음 관측을 연결합니다. |
+| **정책 인터페이스** | 정책은 관측값을 받아 여러 제어 시점에 걸쳐 실행할 행동을 한꺼번에 반환합니다. 정책을 같은 프로세스나 별도 서버에서 실행하면 클라이언트가 센서 값을 보내고 행동을 실행한 뒤 다음 관측값을 읽습니다. |
 
-![공식 N1.7 구성도를 보면 저장소의 데이터·정책 인터페이스가 모델에 제공할 텐서와 제어를 위해 변환해야 할 출력이 구분됩니다.](https://raw.githubusercontent.com/NVIDIA/Isaac-GR00T/main/media/model-architecture.png)
+![N1.7 모델의 입력 텐서와 출력 구조](https://raw.githubusercontent.com/NVIDIA/Isaac-GR00T/main/media/model-architecture.png)
 
-공식 N1.7 구성도를 보면 저장소의 데이터·정책 인터페이스가 모델에 제공할 텐서와 제어를 위해 변환해야 할 출력이 구분됩니다. [공식 그림 출처](https://github.com/NVIDIA/Isaac-GR00T)
+공식 N1.7 구성도에서 데이터·정책 인터페이스가 모델에 어떤 텐서를 보내고 어떤 출력을 제어 명령으로 바꿔야 하는지 확인하세요. [공식 그림 출처](https://github.com/NVIDIA/Isaac-GR00T)
 
 ![공식 Unitree G1 예시는 하드웨어에서 정책을 실행하는 모습을 보여줍니다. 저장소는 G1과 G1 SONIC 구성의 전신 제어 인터페이스를 구분합니다.](https://media.githubusercontent.com/media/NVIDIA/Isaac-GR00T/main/media/unitree_g1.gif)
 
-공식 Unitree G1 예시는 하드웨어에서 정책을 실행하는 모습을 보여줍니다. 저장소는 G1과 G1 SONIC 구성의 전신 제어 인터페이스를 구분합니다. [공식 그림 출처](https://github.com/NVIDIA/Isaac-GR00T)
+공식 시연에서는 실제 Unitree G1에서 정책을 실행합니다. G1과 G1 SONIC은 전신 제어 인터페이스가 다르므로 저장소에서 해당 구성을 확인하세요. [공식 그림 출처](https://github.com/NVIDIA/Isaac-GR00T)
 
 ## 적용 예시
 

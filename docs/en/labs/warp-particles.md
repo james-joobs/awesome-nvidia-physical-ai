@@ -4,7 +4,7 @@
 
 ### Why search only the nearby particles?
 
-Each particle has a position `[x, y, z]` and a velocity. Warp’s DEM example bins the particles into a spatial grid, then searches nearby bins for each particle’s potential contacts. It computes contact forces from the relative positions and motion. GPU kernels compute the forces across particles, then integrate velocity and position over a time step. [Official Warp DEM source](https://github.com/NVIDIA/warp/blob/main/warp/examples/core/example_dem.py)
+Each particle has a position `[x, y, z]` and a velocity. Warp’s DEM example divides space into grid cells and assigns each particle to a cell. To find possible contacts, it only needs to search nearby cells. GPU kernels use the particles’ relative positions and motion to calculate contact forces in parallel, then update velocity and position for the next time step. [Official Warp DEM source](https://github.com/NVIDIA/warp/blob/main/warp/examples/core/example_dem.py)
 
 ### Compare the simulation array with the viewer
 
@@ -39,4 +39,4 @@ python -m json.tool ./runs/warp/result.json
 
 ## Check the result
 
-The recorded run advanced 65,536 particles across 200 frames, about 3.33 seconds of simulated time. The viewer drew 16,384 particles. The mean displacement was 17.05 m in our setup. The output `result.json` reports the particle count, frame count, measured displacement and timing on your GPU. [Recorded result](../../../labs/warp-particles/recorded.json)
+We simulated 65,536 particles for 200 frames, about 3.33 seconds of simulated time. The viewer displayed 16,384 of them. The mean displacement was 17.05 m in our setup. The output `result.json` reports the particle count, frame count, measured displacement and timing on your GPU. [Recorded result](../../../labs/warp-particles/recorded.json)

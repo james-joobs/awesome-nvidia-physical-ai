@@ -2,7 +2,7 @@
 
 [← All projects](../../README.md) · [한국어](../ko/cdf-orchestration.md)
 
-CDF Orchestration runs the reference blueprints as Airflow DAGs on Kubernetes. The build packages DAGs and plugins into the Airflow controller image. Individual jobs can deploy inference services or run batch processing.
+CDF Orchestration uses Airflow DAGs to run the reference blueprints on Kubernetes. The build packages DAGs and plugins into the Airflow controller image. Individual jobs can deploy inference services or run batch processing.
 
 ## Official control and execution flow
 

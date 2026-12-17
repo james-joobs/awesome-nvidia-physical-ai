@@ -7,7 +7,7 @@
   <sub><a href="https://developer.nvidia.com/blog/announcing-nemo-fast-development-of-speech-and-language-models/">NVIDIA NeMo 공식 공개 이미지</a></sub>
 </p>
 
-NeMo Platform은 모델을 작업에 맞게 학습시키고 평가한 뒤 추론 서비스로 운영하는 데 필요한 도구를 제공합니다. 응답과 도구 호출에 적용할 가드레일도 설정할 수 있습니다.
+NeMo Platform의 도구로 모델을 작업에 맞게 학습시키고 평가한 뒤 추론 서비스로 운영할 수 있습니다. 응답과 도구 호출에 적용할 가드레일도 설정할 수 있습니다.
 
 ![NeMo 마이크로서비스 토폴로지](https://docs.nvidia.com/nemo/microservices/25.4.0/_images/architecture-topology.png)
 

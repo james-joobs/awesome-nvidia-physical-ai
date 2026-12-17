@@ -1,6 +1,6 @@
 # Set up an NVIDIA Linux machine for Physical AI
 
-Use this guide to check an Ubuntu 24.04 RTX workstation or server before installing Isaac Sim. If you are using a Mac as your main computer, run the GPU commands on the Linux machine over SSH. The [workbench recording](../labs/workbench-capstone.md) can be checked on a CPU.
+Before installing Isaac Sim, check that your Ubuntu 24.04 workstation or server recognizes the RTX GPU. On a Mac, connect to the Linux machine over SSH first. You can check the [workbench recording](../labs/workbench-capstone.md) on a CPU.
 
 ## Identify the machine and driver
 
@@ -87,7 +87,7 @@ scp gpu-lab:awesome-nvidia-physical-ai/runs/workbench-live/check/report.json .
 
 ## Check a GPU container
 
-With Docker and the host driver working, add the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html). For rootful Docker on a machine you administer, configuring the runtime writes to the Docker configuration. Restarting Docker can interrupt workloads. The official guide has a separate rootless setup.
+With Docker and the host driver working, add the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html). Use the following commands if you administer the machine and run rootful Docker. They change Docker’s configuration. Restarting Docker can interrupt running jobs. For rootless Docker, follow the separate instructions in the official guide.
 
 ```sh
 sudo nvidia-ctk runtime configure --runtime=docker

@@ -2,7 +2,7 @@
 
 [Catalog](../../README.md) · [한국어](../ko/cosmos-curator.md)
 
-Cosmos Curator turns source footage into selected, annotated clips for dataset construction. A curation recipe defines the stages, and Cosmos-Xenna executes them over Ray workers.
+Cosmos Curator selects clips from raw footage and annotates them for a dataset. A curation recipe defines the stages, and Cosmos-Xenna executes them over Ray workers.
 
 ## How does a long recording become useful training clips?
 

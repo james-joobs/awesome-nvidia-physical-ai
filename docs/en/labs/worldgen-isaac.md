@@ -4,13 +4,13 @@
 
 ## What must change before a generated room becomes a simulation?
 
-The laboratory in the previous lesson is a generated RGB-distance surface. This lesson imports that surface into **Isaac Sim 6.2**, establishes an explicit scale, checks collisions and drives an articulated mobile robot through a small test area. The room supplies appearance; authored collision geometry supplies predictable contacts.
+In the previous lesson, you built the laboratory surface from RGB and estimated distances. Import that surface into **Isaac Sim 6.2** and set its scale. Check for collisions before driving an articulated mobile robot through the test area. The mesh gives the room its appearance. Separate colliders determine where the robot makes contact.
 
 ![Generated surface, scale calibration, collision checks and live control](../../../assets/lessons/worldgen-isaac/flow.en.svg)
 
 ### 1. Establish coordinates and an assumed scale
 
-WorldGen's maximum distance of 20 is a normalization, not 20 measured meters. `prepare.py` selects a visible near-camera floor patch, repeatedly fits a plane and rejects points more than 0.025 source units away. The fitted upward normal is approximately `[0.00942, -0.99985, -0.01474]` in WorldGen coordinates. A rotation aligns it with Isaac Sim's +Z axis, and a translation places the plane at Z=0.
+WorldGen normalizes distance to a maximum of 20. That limit does not correspond to a measured distance of 20 meters. `prepare.py` selects a visible near-camera floor patch, repeatedly fits a plane and rejects points more than 0.025 source units away. The fitted upward normal is approximately `[0.00942, -0.99985, -0.01474]` in WorldGen coordinates. A rotation aligns it with Isaac Sim's +Z axis, and a translation places the plane at Z=0.
 
 We then **assume the source camera is 1.5 m above the floor**. Its fitted distance from the plane is 0.789658 source units, giving **1.899556 meters per source unit**. Every room vertex receives that same transform. The stage uses `metersPerUnit=1` and Z up. A 1 m bar and the 0.55 m robot chassis provide references in this chosen simulation scale. They do not establish the real size of the invented room.
 
@@ -28,7 +28,7 @@ The prepared arrays are `points: float32[80000,3]`, `indices: int32[158802,3]` a
 
 ### 2. Separate appearance from contact geometry
 
-The imported render mesh has **80,000 vertices and 158,802 triangles**, sampled from the generated distance map at stride 4. A UV texture preserves the panorama's appearance. It is a genuine 3D mesh, rather than a flat background image. A small gap remains at the panorama seam. Gaussian splats are not the physical representation used in this lesson.
+The imported render mesh has **80,000 vertices and 158,802 triangles**, sampled from the generated distance map at stride 4. A UV texture maps the panorama onto the 3D mesh. You may see a small gap where the panorama wraps around. The physics engine uses separate colliders, so Gaussian splats play no role in contact calculations.
 
 We compare three actual physics setups:
 
@@ -60,7 +60,7 @@ At `v=0.32 m/s` and `ω=0`, both wheels target about **2.91 rad/s**, or **166.7 
 
 ![Measured chassis trajectories](../../../assets/lessons/worldgen-isaac/paths.en.svg)
 
-The dashed line is the blocked run; the green path is the contact/recovery run. These are measured chassis centers. A stop at X=-0.50 m places the chassis front, 0.275 m ahead, at the crate face X=-0.225 m.
+Both paths trace the measured center of the chassis. The dashed line shows where the robot stopped in the blocked run. The green line shows how it recovered after contact. A stop at X=-0.50 m places the chassis front, 0.275 m ahead, at the crate face X=-0.225 m.
 
 ## Run the import, checks and robot example
 
@@ -147,7 +147,7 @@ The panorama supplies the room texture. Control logs store `[position_xyz, quate
 python3 labs/worldgen-isaac/check.py
 ```
 
-This verifies the bundled scale metadata, cube-drop results, raycasts, physical obstacle contacts, successful waypoint endpoint, source hashes and published video hashes. The recordings below link back to code and full evidence. To inspect a new run:
+The check reads the saved scale settings, cube-drop results, raycasts and obstacle contacts. It also verifies where the robot finished the waypoint route and compares hashes for the source files and published videos. Each recording links to the code and complete run logs. Use the next command to check your own run.
 
 ```bash
 python3 labs/worldgen-isaac/check.py --run runs/worldgen-isaac/detour

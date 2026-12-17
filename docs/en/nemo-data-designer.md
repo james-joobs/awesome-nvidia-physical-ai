@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/nemo-data-designer.md)
 
-Schema-driven generation of synthetic datasets from models and seed data.
+NeMo Data Designer generates synthetic datasets from a schema, models and seed examples.
 
 ![Data Designer architecture](https://arxiv.org/html/2609.17699v1/figures/ndd_architecture_diagram.png)
 
@@ -22,7 +22,7 @@ Validate provenance and distribution as well as schema. Generated questions and 
 
 ## License and availability
 
-Apache-2.0 repository code. Model weights, external services and dependencies can have separate terms.
+The repository uses Apache-2.0 for its code. Model weights, external services and dependencies may have different terms.
 
 ## Official sources
 

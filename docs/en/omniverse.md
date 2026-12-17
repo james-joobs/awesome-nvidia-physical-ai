@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/omniverse.md)
 
-Omniverse provides tools for building OpenUSD applications. Omniverse Kit runs an application assembled from extensions, which can provide UI, scene tools, rendering and other capabilities through declared dependencies.
+You can build OpenUSD applications with Omniverse. Omniverse Kit runs an application assembled from extensions, which can provide UI, scene tools, rendering and other capabilities through declared dependencies.
 
 ## Architecture
 
@@ -12,7 +12,7 @@ Omniverse provides tools for building OpenUSD applications. Omniverse Kit runs a
 | App configuration and extensions | A Kit application selects extensions and settings through configuration. Extensions declare other dependencies. Kit resolves and starts the dependency graph. |
 | USD scene and consuming features | Application extensions can author or inspect a USD stage and pass the composed scene to visualization or domain-specific features. The stage and extension configuration are distinct inputs. |
 
-Guide diagram based on the official references below.
+This diagram summarizes the official references listed below.
 
 ```mermaid
 flowchart LR

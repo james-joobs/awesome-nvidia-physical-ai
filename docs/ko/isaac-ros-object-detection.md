@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/isaac-ros-object-detection.md)
 
-객체 탐지 패키지는 ROS 카메라 영상에서 모델별 2D 탐지 결과를 발행합니다. 후속 추적과 로봇 조작에서 이 결과를 인식 입력으로 사용합니다.
+객체 탐지 패키지는 ROS 카메라 영상에서 물체를 찾아 모델별 형식에 맞춰 2D 탐지 결과를 발행합니다. 추적 노드와 로봇 조작 노드는 이 결과를 입력으로 받습니다.
 
 ![객체 탐지 노드 그래프](https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-5.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_object_detection/isaac_ros_object_detection_nodegraph.png)
 
@@ -26,7 +26,7 @@
 
 ## 공개 범위와 라이선스
 
-Apache-2.0; 모델 별도.
+코드에는 Apache-2.0이 적용됩니다. 모델의 이용 조건은 별도로 확인하세요.
 
 ## 공식 자료
 

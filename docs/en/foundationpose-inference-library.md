@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/foundationpose-inference-library.md)
 
-This library packages FoundationPose registration and tracking for deployment through a C ABI and Python bindings.
+You can deploy FoundationPose registration and tracking through this library’s C ABI or Python bindings.
 
 ## How it works
 
@@ -36,7 +36,7 @@ Check input layout and units, calibration and transform direction. Record peak V
 
 ## License and availability
 
-Apache-2.0 code; model weights separate.
+The code uses Apache-2.0. Check the separate terms for model weights.
 
 ## Official references
 

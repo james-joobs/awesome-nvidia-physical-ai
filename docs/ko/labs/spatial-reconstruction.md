@@ -4,7 +4,7 @@
 
 ## 카메라 사진이 어떻게 탐색할 수 있는 공간이 될까요?
 
-CARLA 분수 광장을 **fVDB Gaussian Splatting**으로 복원했습니다. 3D 화면에서 회전·이동·확대를 해 보거나 저장된 시연 영상을 살펴보세요.
+CARLA 분수 광장을 **fVDB Gaussian Splatting**으로 복원했습니다. 3D 화면에서 분수 주위를 돌거나 가까이 다가가 보세요. 저장된 시연 영상으로도 광장을 둘러볼 수 있습니다.
 
 ![입력과 출력의 흐름](../../../assets/lessons/spatial-worlds/reconstruction.ko.svg)
 
@@ -89,6 +89,6 @@ python labs/spatial-reconstruction/reconstruct_single.py \
 python3 labs/spatial-reconstruction/check.py
 ```
 
-저장한 카메라·모델·영상의 유효성을 검사합니다. 원본과 복원 화면에서 물결·먼 건물·촬영 범위 바깥을 비교하세요. [실행 상세](../../../labs/spatial-reconstruction/recorded.json).
+저장한 카메라·모델·영상의 유효성을 검사합니다. 원본과 복원 화면을 나란히 놓고 물결이나 멀리 있는 건물이 어떻게 보이는지 살펴보세요. 카메라를 촬영 범위 밖으로 옮기면 어떤 차이가 보이나요? [실행 상세](../../../labs/spatial-reconstruction/recorded.json).
 
 저장소에는 코드·카메라 정보·지표·압축 영상·브라우저용 모델을 넣었습니다. [미디어 출처와 이용 조건](../../../site/public/showcase/SPATIAL-CREDITS.md) · [실내 장면 생성하기](scene-generation.md) · [fVDB 동작 원리](../fvdb-reality-capture.md).

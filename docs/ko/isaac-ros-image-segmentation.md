@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/isaac-ros-image-segmentation.md)
 
-영상 분할 패키지는 카메라 영상을 픽셀 단위 마스크로 변환합니다. 의미 분할은 픽셀의 클래스에, 인스턴스 분할 방식은 개별 물체 영역의 구분에 활용됩니다.
+영상 분할 패키지는 카메라 영상을 픽셀 단위 마스크로 변환합니다. 의미 분할은 픽셀마다 클래스를 표시하고 인스턴스 분할은 같은 클래스에 속하는 물체도 개별 영역으로 구분합니다.
 
 ![영상 분할 노드 그래프](https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-5.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_image_segmentation/isaac_ros_image_segmentation_nodegraph.png)
 
@@ -26,7 +26,7 @@
 
 ## 공개 범위와 라이선스
 
-Apache-2.0; 모델 별도.
+코드에는 Apache-2.0이 적용됩니다. 모델의 이용 조건은 별도로 확인하세요.
 
 ## 공식 자료
 

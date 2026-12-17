@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/cuda-tensorrt-onnx.md)
 
-CUDA, TensorRT and ONNX are distinct layers in deployment. CUDA supplies accelerated computation, TensorRT builds and executes inference engines, and ONNX describes a portable model graph.
+ONNX describes a model as a portable graph. TensorRT builds and runs the inference engine, and CUDA accelerates the computation.
 
 ![ONNX example model graph](https://onnx.ai/onnx/_images/linreg1.png)
 
@@ -10,7 +10,7 @@ CUDA, TensorRT and ONNX are distinct layers in deployment. CUDA supplies acceler
 
 ## How it works
 
-An ONNX graph encodes tensors, operators, initializers and operator set versions. A compatible TensorRT parser turns it into a network for the builder. The builder chooses target implementations and emits an engine. Execution uses device buffers and CUDA streams. Applications still supply model preprocessing and interpret output tensors.
+An ONNX graph encodes tensors, operators, initializers and operator set versions. A compatible TensorRT parser turns it into a network for the builder. The builder selects implementations for the target device and builds an engine that runs with device buffers and CUDA streams. Applications still supply model preprocessing and interpret output tensors.
 
 ## A practical workflow
 

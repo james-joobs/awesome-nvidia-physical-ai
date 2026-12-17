@@ -7,7 +7,7 @@
   <sub><a href="https://nvidia.github.io/IsaacCapture/main/overview/isaac_teleop.html">Representative teleoperation photo from the official Isaac Capture documentation</a></sub>
 </p>
 
-Isaac Capture offers two collection routes for robot learning. Isaac Teleop captures what a robot actually observes and executes while an operator drives it. The ego pipeline records what a person sees and reconstructs the person’s motion for downstream processing. The routes share device and data utilities but produce different training inputs.
+Isaac Capture collects training data for robots in two ways. Isaac Teleop captures what a robot actually observes and executes while an operator drives it. The ego pipeline records what a person sees and reconstructs the person’s motion for downstream processing. The routes share device and data utilities but produce different training inputs.
 
 ## How does a person’s hand become a robot demonstration?
 

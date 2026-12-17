@@ -2,7 +2,7 @@
 
 [← Back to catalog](../../README.md) · [한국어](../ko/skillgen.md)
 
-SkillGen generates demonstrations by combining reusable local skills with planned motion between them. The research is published as SkillMimicGen. The Isaac Lab tutorial integrates the generation workflow with Isaac Lab Mimic and cuRobo for tasks such as cube stacking.
+SkillGen generates demonstrations by planning how the robot should move between reusable local skills. The research is published as SkillMimicGen. The Isaac Lab tutorial integrates the generation workflow with Isaac Lab Mimic and cuRobo for tasks such as cube stacking.
 
 ## Architecture and data flow
 

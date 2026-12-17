@@ -10,11 +10,11 @@ export const onboardingGuides = [
     sections: ['machine-and-driver', 'install-layers', 'ssh', 'container', 'troubleshooting'],
     en: {
       title: 'Set up an NVIDIA Linux machine',
-      description: 'Check the driver and CUDA layers, then connect over SSH or test a GPU container.',
+      description: 'Check your NVIDIA driver and CUDA setup, then connect over SSH or test a GPU container.',
     },
     ko: {
       title: 'NVIDIA Linux 머신 준비하기',
-      description: 'Linux 터미널에서 nvidia-smi를 실행해 GPU 이름과 드라이버를 확인하세요. SSH나 컨테이너를 쓸 때 어디서 같은 명령을 실행하는지도 알아봅니다.',
+      description: 'Linux 터미널에서 nvidia-smi로 GPU 이름과 드라이버 버전을 확인하세요. SSH로 접속하거나 컨테이너를 쓸 때는 어느 터미널에서 실행해야 하는지도 알아봅니다.',
     },
   },
   {
@@ -40,7 +40,7 @@ export const workbenchProject = {
   },
   ko: {
     title: 'CAD 작업대부터 카메라 데이터셋까지',
-    description: '큐브가 작업대에 떨어지는 모습을 찍어 RGB·깊이·분할로 나눠 봅니다. 저장된 데이터는 CPU로 먼저 검사하고 새 데이터는 Isaac Sim과 Replicator로 만듭니다.',
+    description: '큐브가 작업대에 떨어지는 장면을 RGB 이미지, 깊이, 분할 마스크로 나눠 보세요. 저장된 데이터는 CPU로 검사하고 새 데이터는 Isaac Sim과 Replicator로 만듭니다.',
   },
 };
 
@@ -50,12 +50,12 @@ export const frankfurtGuide = {
   flow: {
     en: [
       ['Read synchronized cameras', 'RGB × 6 + K per camera', 'Group the camera views by recording time. K relates a pixel to a ray.'],
-      ['Reconstruct and track', 'LoMa + COLMAP → poses · RT-DETR → boxes', 'Recover the static scene from shared features and link real objects within each RGB stream.'],
+      ['Reconstruct and track', 'LoMa + COLMAP → poses · RT-DETR → boxes', 'Match features across photos to reconstruct the static scene. Track each object across frames from the same camera.'],
       ['Display both on one timeline', 'scene.spz + ground.webp + tracks.json', 'Orbit the 3D road, or switch to the matching RGB observations and track IDs.'],
     ],
     ko: [
-      ['같은 시간의 카메라 영상 읽기', 'RGB 6장 + 카메라별 내부 파라미터 K', '촬영 시간별로 영상을 묶습니다. K를 이용해 픽셀이 향하는 방향을 구합니다.'],
-      ['장면 복원과 객체 추적', 'LoMa·COLMAP → 카메라 자세 · RT-DETR → 박스', '공통 특징점으로 정적 장면을 복원하고, 카메라 영상별로 같은 객체를 연결합니다.'],
+      ['같은 시간의 카메라 영상 읽기', 'RGB 6장 + 카메라별 내부 파라미터 K', '같은 시각에 촬영한 사진을 묶고 카메라 내부 파라미터 K로 각 픽셀에 해당하는 광선의 방향을 구합니다.'],
+      ['장면 복원과 객체 추적', 'LoMa·COLMAP → 카메라 자세 · RT-DETR → 박스', '여러 사진에서 같은 특징점을 찾아 정적 장면을 복원합니다. 각 카메라 영상에서 프레임을 따라 같은 물체를 추적합니다.'],
       ['한 타임라인에서 보기', 'scene.spz + ground.webp + tracks.json', '3D 도로를 돌려 보거나, 같은 시간에 촬영한 실사 영상과 추적 ID를 확인합니다.'],
     ],
   },
@@ -63,11 +63,11 @@ export const frankfurtGuide = {
     title: 'Build the Frankfurt RGB Reality View',
     description: 'Explore the same intersection in 3D and through six vehicle cameras. Follow the tram with Python, then rebuild the scene on one RTX GPU.',
     alt: 'Volvo on the reconstructed Frankfurt road beside the synchronized RGB tracking view',
-    preparation: 'Browser first. Python 3 can inspect the published data. Use Linux and an NVIDIA GPU to rebuild the scene.',
+    preparation: 'Explore the scene in your browser. Use Python 3 to inspect the data and a Linux machine with an NVIDIA GPU to rebuild the scene.',
   },
   ko: {
     title: '프랑크푸르트 RGB Reality View 만들기',
-    description: '3D 교차로를 돌려 본 뒤, 같은 시각의 전방 RGB에서 초록색 트램을 찾아보세요. Python으로 트램의 추적 ID와 위치를 확인하고 RTX GPU 한 장으로 장면을 복원할 수 있습니다.',
+    description: '3D 교차로를 돌려 보다가 같은 시각에 찍힌 전방 사진에서 초록색 트램을 찾으세요. Python으로 트램의 추적 ID와 위치를 확인한 뒤 RTX GPU 한 장으로 장면을 복원해 보세요.',
     alt: '복원한 프랑크푸르트 도로 위 Volvo와 같은 시간의 실사 추적 화면',
     preparation: '3D 조작은 브라우저에서 시작하세요. 저장된 데이터를 확인할 때는 Python 3, 새로 복원할 때는 Linux와 NVIDIA GPU가 필요합니다.',
   },
@@ -95,24 +95,24 @@ export const courses = [
         route: `${workbenchRoute}#implementation`,
         mode: 'browser',
         en: ['Explore the workbench camera data', 'In your browser, switch between RGB, depth, and segmentation to see what each channel records.'],
-        ko: ['작업대 카메라 데이터 살펴보기', '브라우저에서 RGB·깊이·분할 화면을 바꿔 보며 각 데이터가 무엇을 담는지 확인합니다.'],
+        ko: ['작업대 카메라 데이터 살펴보기', '브라우저에서 RGB, 깊이, 분할 마스크를 번갈아 보며 같은 픽셀에 어떤 값이 들어 있는지 비교합니다.'],
       },
       {
         route: workbenchRecordingRoute,
         mode: 'cpu',
         en: ['Check saved camera data without a GPU', 'Open the bundled RGB, depth, and masks and calculate how far the cube moved.'],
-        ko: ['GPU 없이 작업대 데이터 검사하기', '동봉한 사진·깊이·마스크를 읽고 큐브가 얼마나 이동했는지 계산합니다.'],
+        ko: ['GPU 없이 작업대 데이터 검사하기', '예제에 포함된 사진과 깊이 데이터, 마스크로 큐브가 얼마나 움직였는지 계산합니다.'],
       },
       {
         route: `${workbenchRoute}#build-cad`,
         mode: 'gpu',
         en: ['Generate your own data in Isaac Sim 6.2', 'Build the workbench from STEP, capture four new frames, and run the same checker on your files.'],
-        ko: ['Isaac Sim 6.2에서 새 데이터 만들기', 'STEP으로 작업대를 만들고 네 프레임을 촬영한 뒤, 같은 검사 코드로 내 결과를 확인합니다.'],
+        ko: ['Isaac Sim 6.2에서 새 데이터 만들기', 'STEP 파일로 작업대를 만들고 네 프레임을 촬영합니다. 앞에서 사용한 검사 코드로 직접 만든 데이터를 확인하세요.'],
       },
     ],
     advanced: {
       route: 'labs/replicator-outputs',
-      en: ['Capture 12 frames with a separate Replicator scene', 'Uses Isaac Sim 6.1 and Isaac Lab, with its own USD and checker. Compare masks as the camera, light, and occlusion change.'],
+      en: ['Capture 12 frames with a separate Replicator scene', 'This lab uses Isaac Sim 6.1 and Isaac Lab with a separate USD file and checker. See how the masks change with the camera angle, lighting and occlusion.'],
       ko: ['별도 장면으로 Replicator 12프레임 촬영하기', 'Isaac Sim 6.1과 Isaac Lab에서 별도 USD와 검사 코드를 사용합니다. 카메라·조명·가림에 따라 마스크가 어떻게 달라지는지 봅니다.'],
     },
   },
@@ -123,13 +123,13 @@ export const courses = [
     en: {
       title: 'Robot policies and motion',
       description: 'Score a GR00T run, check an obstacle-aware path, and train a walking policy.',
-      setup: 'A browser to start. The GPU labs list their own Isaac Sim or Isaac Lab setup.',
+      setup: 'Start in your browser. Each GPU lab explains which Isaac Sim or Isaac Lab setup you need.',
       result: 'Episode outcomes, planned paths, and a training checkpoint.',
     },
     ko: {
       title: '로봇 정책과 동작',
-      description: 'GR00T의 집기 결과를 판정하고, 장애물을 우회하는 경로와 보행 정책을 만들어 봅니다.',
-      setup: '브라우저로 시작. GPU 실습별로 Isaac Sim 또는 Isaac Lab 환경이 필요합니다.',
+      description: 'GR00T가 큐브를 그릇에 넣었는지 판정합니다. 이어서 장애물을 피하는 경로를 계획하고 보행 정책을 학습합니다.',
+      setup: '첫 실습은 브라우저에서 진행합니다. GPU를 쓰는 단계에서는 실습에 따라 Isaac Sim이나 Isaac Lab을 준비하세요.',
       result: '회차별 판정 로그, 장애물 우회 경로, 보행 정책 체크포인트',
     },
     lessons: [
@@ -149,7 +149,7 @@ export const courses = [
         route: 'labs/gr00t-placement#decision-data',
         mode: 'cpu',
         en: ['Read Arena’s decision data', 'Use saved JSONL and Python to identify the lift and placement events.'],
-        ko: ['Arena 판정 데이터 읽기', '저장된 JSONL과 Python으로 들어 올린 시점과 그릇에 놓인 시점을 찾습니다.'],
+        ko: ['Arena 판정 데이터 읽기', 'Python으로 저장된 JSONL을 읽고 큐브를 들어 올린 시점과 그릇에 놓은 시점을 찾습니다.'],
       },
       {
         route: 'labs/gr00t-placement#run',
@@ -161,13 +161,13 @@ export const courses = [
         route: 'labs/robot-motion',
         mode: 'gpu',
         en: ['Replan around an obstacle', 'Use cuRobo to compare two paths to the same target with and without a barrier.'],
-        ko: ['장애물이 생겼을 때 경로 다시 계산하기', '같은 목표에 장애물을 추가하기 전후의 cuRobo 경로를 비교합니다.'],
+        ko: ['장애물이 생겼을 때 경로 다시 계산하기', '같은 목표 지점으로 가는 길에 장애물을 놓으면 cuRobo가 경로를 어떻게 바꾸는지 비교합니다.'],
       },
       {
         route: 'labs/microduck',
         mode: 'gpu',
         en: ['Train Microduck to walk', 'Train with Isaac Lab and Newton, then inspect the learning curve and replay the checkpoint.'],
-        ko: ['Microduck 보행 정책 학습하기', 'Isaac Lab과 Newton으로 학습하고, 보상 추이를 확인한 뒤 체크포인트를 재생합니다.'],
+        ko: ['Microduck 보행 정책 학습하기', 'Isaac Lab과 Newton으로 보행 정책을 학습합니다. 보상이 어떻게 변하는지 확인한 뒤 저장한 체크포인트로 로봇을 걸어 보세요.'],
       },
     ],
   },
@@ -177,7 +177,7 @@ export const courses = [
     theme: 'lime',
     en: {
       title: 'Physics engines for beginners',
-      description: 'See how contact geometry changes motion, then compare flexible objects in Newton.',
+      description: 'Drop a cube with the floor collider on and off. Then compare how cloth and cables bend in Newton.',
       setup: 'Watch the recordings in a browser. Use the Isaac Sim and Newton environments specified in each lab to run them.',
       result: 'A cube drop with and without a floor collider, plus a comparison of cloth and cable motion in Newton.',
     },
@@ -185,18 +185,18 @@ export const courses = [
       title: '물리 엔진 입문',
       description: '충돌체가 물체의 움직임을 어떻게 바꾸는지 확인하고, Newton에서 천과 케이블의 움직임을 비교합니다.',
       setup: '영상은 브라우저에서 볼 수 있습니다. 직접 실행할 때는 각 실습에 안내된 Isaac Sim·Newton 환경을 준비하세요.',
-      result: '바닥 충돌체를 켜고 끈 큐브 낙하 결과와 Newton의 천과 케이블 움직임 비교.',
+      result: '바닥 충돌체에 따른 큐브 낙하 비교와 Newton의 천·케이블 시뮬레이션',
     },
     lessons: [
       {
         route: 'labs/physics#example-run', mode: 'browser',
         en: ['See how colliders change motion', 'Watch how the same-looking objects move when their collision shapes differ.'],
-        ko: ['충돌체에 따라 달라지는 움직임 보기', '화면에서 모양이 같아 보여도 충돌체가 다르면 움직임이 어떻게 달라지는지 확인합니다.'],
+        ko: ['충돌체에 따라 달라지는 움직임 보기', '겉모양이 같은 물체에 서로 다른 충돌체를 적용하면 움직임이 어떻게 달라질까요?'],
       },
       {
         route: 'workflows/isaac-sim-first-cube#open-the-scene', mode: 'gpu',
         en: ['Drop a cube twice in Isaac Sim', 'Open the practice scene and compare what happens with the floor collider enabled and disabled.'],
-        ko: ['Isaac Sim에서 큐브 두 번 떨어뜨리기', '예제 씬을 열고 바닥 충돌체를 켰을 때와 껐을 때를 비교합니다.'],
+        ko: ['Isaac Sim에서 큐브 두 번 떨어뜨리기', '예제 장면을 열고 바닥 충돌체를 켰을 때와 껐을 때를 비교합니다.'],
       },
       {
         route: 'labs/newton-materials#run', mode: 'gpu',
@@ -212,13 +212,13 @@ export const courses = [
     en: {
       title: '3D worlds and world models for beginners',
       description: 'Explore a generated room and a reconstructed scene, then put a robot inside a simulation.',
-      setup: 'Explore the saved scenes in a browser. WorldGen generation and Isaac Sim use separate GPU environments.',
+      setup: 'Open the saved scenes in your browser. To generate a scene with WorldGen and run it in Isaac Sim, set up a separate GPU environment for each tool.',
       result: 'A comparison of scene inputs and outputs, followed by a collision-checked robot route.',
     },
     ko: {
       title: '3D 장면과 월드 모델 입문',
       description: '생성한 공간과 사진으로 복원한 공간을 둘러보고, 로봇이 움직일 수 있는 시뮬레이션 장면을 만듭니다.',
-      setup: '저장된 장면은 브라우저에서 볼 수 있습니다. WorldGen 생성과 Isaac Sim 실행은 각각 GPU 환경을 준비하세요.',
+      setup: '저장된 장면은 브라우저에서 볼 수 있습니다. 직접 실행하려면 WorldGen과 Isaac Sim에 쓸 GPU 환경을 각각 준비하세요.',
       result: '3D 생성과 복원의 입출력 비교, 충돌을 확인한 로봇 주행 경로.',
     },
     lessons: [
@@ -245,7 +245,7 @@ export const courses = [
       {
         route: 'labs/world-driving#implementation', mode: 'guide',
         en: ['See what a video world model outputs', 'Compare Cosmos video and Alpamayo trajectories with the 3D scene outputs from earlier steps.'],
-        ko: ['영상 월드 모델의 출력 읽기', 'Cosmos의 생성 영상과 Alpamayo의 주행 경로를 앞에서 본 3D 장면의 출력과 비교합니다.'],
+        ko: ['영상 월드 모델의 출력 읽기', 'Cosmos가 만든 영상, Alpamayo가 예측한 주행 경로, 앞에서 본 3D 장면은 각각 어떤 데이터를 담고 있을까요?'],
       },
     ],
   },
@@ -254,29 +254,29 @@ export const courses = [
     icon: 'car',
     theme: 'blue',
     en: {
-      title: 'Ego cameras to driving evaluation',
-      description: 'Start with real CARLA camera recordings, inspect Alpamayo outputs, then follow AlpaSim policy evaluation.',
-      setup: 'View saved videos without a GPU. CARLA requires Linux, NVIDIA GPU and Docker; AlpaSim needs separate NuRec scene access.',
-      result: 'Camera frames and trajectories first; policy rollout metrics in the AlpaSim extension.',
-      scope: 'CARLA recordings, a self-authored NuRec/Harmonizer lab and Alpamayo inference are provided. The AlpaSim steps remain an official-example guide.',
+      title: 'From the driver’s view to driving policy evaluation',
+      description: 'Watch recordings from CARLA’s simulated cameras, inspect the trajectories Alpamayo predicts, then evaluate a driving policy in AlpaSim.',
+      setup: 'You can watch the recordings without a GPU. To run CARLA, you need Linux, an NVIDIA GPU and Docker. AlpaSim also requires access to a NuRec scene.',
+      result: 'Inspect the camera frames and predicted paths, then compare driving metrics in AlpaSim.',
+      scope: 'Use the CARLA recordings, a NuRec and Harmonizer lab on a road we built, and saved Alpamayo predictions. The AlpaSim guide follows the official example.',
     },
     ko: {
-      title: '운전자 카메라부터 주행 평가까지',
-      description: '실제 CARLA 카메라 촬영부터 시작해 Alpamayo의 출력을 읽고 AlpaSim 정책 평가로 확장합니다.',
-      setup: '저장된 영상은 GPU 없이 확인. CARLA는 Linux·NVIDIA GPU·Docker, AlpaSim은 별도 NuRec 장면 접근 권한 필요.',
-      result: '카메라 프레임·경로를 확인한 뒤 AlpaSim의 주행 평가 지표로 확장',
-      scope: 'CARLA 촬영, 자체 도로의 NuRec·Harmonizer 실습과 Alpamayo 추론 결과를 제공합니다. AlpaSim 단계는 공식 예제를 대조한 가이드입니다.',
+      title: '운전석 시점 영상부터 주행 평가까지',
+      description: 'CARLA의 가상 카메라 영상을 보고 Alpamayo가 예측한 경로를 읽어 보세요. 이어서 AlpaSim에서 주행 정책을 평가합니다.',
+      setup: '영상은 GPU 없이 볼 수 있습니다. CARLA를 실행하려면 Linux, NVIDIA GPU, Docker가 필요합니다. AlpaSim에서 쓸 NuRec 장면은 별도로 접근 권한을 받아야 합니다.',
+      result: '카메라 영상과 예측 경로를 확인한 뒤 AlpaSim에서 주행 지표 비교',
+      scope: 'CARLA 녹화 영상과 직접 만든 도로에서 진행한 NuRec·Harmonizer 실습, Alpamayo 추론 결과를 볼 수 있습니다. AlpaSim은 공식 예제를 따라 실행하는 방법을 설명합니다.',
     },
     lessons: [
       {
         route: 'labs/carla-ego#implementation', mode: 'gpu',
         en: ['See through the ego camera', 'Watch four recorded CARLA environments, then follow setup and record your own sensors.'],
-        ko: ['운전자 시점에서 보기', '네 CARLA 환경의 촬영을 보고 설치 순서를 따라 내 센서 영상을 만듭니다.'],
+        ko: ['운전자 시점에서 보기', 'CARLA에서 녹화한 도로 네 곳을 둘러본 뒤 설치부터 센서 영상 녹화까지 따라 해 봅니다.'],
       },
       {
         route: 'labs/world-driving#implementation', mode: 'gpu',
-        en: ['Read a learned model’s output', 'Inspect six-camera inputs and Alpamayo’s future poses; distinguish inference from a driving rollout.'],
-        ko: ['학습 모델의 출력 읽기', '여섯 카메라 입력과 Alpamayo의 미래 자세를 보고 추론과 실제 주행을 구분합니다.'],
+        en: ['Read Alpamayo’s predictions', 'Compare the six camera views with the positions and headings Alpamayo predicts. A simulated drive tests what happens when a policy controls the car.'],
+        ko: ['Alpamayo의 예측 읽기', '카메라 6대의 영상과 Alpamayo가 예측한 차량의 위치와 방향을 대조해 보세요. 정책에 따라 차가 어떻게 움직이는지는 주행 시뮬레이션에서 확인합니다.'],
       },
       {
         route: frankfurtGuide.page, mode: 'browser',
@@ -285,13 +285,13 @@ export const courses = [
       },
       {
         route: 'labs/nurec-rgb-reality#explore', mode: 'gpu',
-        en: ['Reconstruct a road from RGB alone', 'Explore NuRec reconstruction, Harmonizer and actual Alpamayo predictions; then follow the RGB-only one-GPU pipeline.'],
-        ko: ['RGB 사진만으로 도로 복원하기', 'NuRec 복원·Harmonizer 보정·Alpamayo 실제 예측을 둘러보고 GPU 한 장에서 RGB 전용 파이프라인을 따라 합니다.'],
+        en: ['Reconstruct a road from RGB alone', 'Inspect the NuRec scene, compare the Harmonizer correction and follow the path Alpamayo predicts. Then rebuild the scene from RGB on one GPU.'],
+        ko: ['RGB 사진만으로 도로 복원하기', 'NuRec으로 복원한 도로에서 Harmonizer 보정 전후를 비교하고 Alpamayo가 예측한 경로를 살펴봅니다. 이어서 GPU 한 장으로 RGB 사진만 써서 도로를 복원합니다.'],
       },
       {
         route: 'labs/reality-view#implementation', mode: 'gpu',
         en: ['Build a neural road view', 'Fit our own scene in NuRec, compare Harmonizer against held-out USD renders, and project an Alpamayo trajectory.'],
-        ko: ['도로 장면의 새 시점 만들기', '직접 만든 도로를 NuRec으로 학습하고, Harmonizer를 원래 USD와 비교한 뒤 Alpamayo 경로를 표시합니다.'],
+        ko: ['도로 장면의 새 시점 만들기', '직접 만든 도로를 NuRec으로 복원합니다. Harmonizer 보정 결과를 원본 USD 렌더링과 비교하고 Alpamayo의 예측 경로를 표시합니다.'],
       },
       {
         route: 'workflows/alpasim-closed-loop#requirements',

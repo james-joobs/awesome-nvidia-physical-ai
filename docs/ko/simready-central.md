@@ -2,7 +2,7 @@
 
 [← 프로젝트 홈](../../README.ko.md) · [English](../en/simready-central.md)
 
-SimReady Central의 GitHub 저장소는 에셋 제출을 받고 검토한 기록을 관리합니다. 기여자는 자신의 Hugging Face 데이터셋에 에셋 패키지를 올리고, GitHub에 검토받을 버전을 명시합니다.
+SimReady Central의 GitHub 저장소에서 에셋 제출과 검토 이력을 관리합니다. 기여자는 자신의 Hugging Face 데이터셋에 에셋 패키지를 올리고, GitHub에 검토받을 버전을 명시합니다.
 
 ## 아키텍처
 
@@ -12,7 +12,7 @@ SimReady Central의 GitHub 저장소는 에셋 제출을 받고 검토한 기록
 | 고정 버전 제출 목록 | `submissions/<namespace>/<dataset>`의 파일에 Hugging Face 커밋 해시가 포함된 불변 패키지 정의 URL을 적습니다. 갱신할 때는 최종 목록 전체를 제출합니다. |
 | PR 검증과 색인 | 자동 검사와 검토를 거쳐 병합합니다. 승인된 데이터는 서비스와 라이선스 조건에 따라 검색에 포함될 수 있습니다. 패키지는 소유자가 보관합니다. |
 
-아래 공식 자료를 바탕으로 이 가이드에서 재구성한 그림입니다.
+아래 공식 자료를 참고해 그린 개념도입니다.
 
 ```mermaid
 flowchart LR

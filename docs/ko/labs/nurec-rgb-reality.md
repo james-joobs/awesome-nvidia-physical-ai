@@ -2,7 +2,7 @@
 
 [실습 목록](../../../labs/README.ko.md) · [English](../../en/labs/nurec-rgb-reality.md)
 
-브라우저에서 도로를 돌려 보고 같은 시각의 RGB 사진을 열어 보세요. 복원으로 그린 노면과 사진에서 실제로 검출한 차량을 나란히 확인할 수 있습니다. 코드는 여기에 Harmonizer 화면 보정과 Alpamayo 경로 예측을 각각 연결합니다.
+브라우저에서 도로를 돌려 보고 같은 시각의 RGB 사진을 열어 보세요. 복원한 노면과 원본 사진에서 검출한 차량을 나란히 비교할 수 있습니다. 예제 코드에서는 Harmonizer로 화면을 보정하고 Alpamayo로 주행 경로를 예측합니다.
 
 [기존 3DGS·객체 인식](#explore) · [Reality View 비교](#joint-geometry) · [실습 따라 하기](#따라-하기)
 
@@ -47,7 +47,7 @@ Alpamayo에는 RGB, 최근 이동 이력과 주행 지시를 넣습니다. 초�
 
 ![DA3가 RGB 깊이를 예측하고 스케일을 맞춘 깊이와 법선을 NuRec 학습에 전달하는 흐름](../../../assets/lessons/nurec-rgb-guidance/pipeline.ko.svg)
 
-서로 다른 3D 배치도 비슷한 사진을 만들 수 있습니다. **깊이 prior**는 사진 속 표면이 카메라에서 얼마나 떨어져 있는지 모델이 추정한 값입니다. Gaussian을 어디에 놓을지 정할 때 보조 기준으로 씁니다. DA3-BASE가 학습 RGB에서 깊이를 얻고, RGB 특징점으로 삼각측량한 점에 맞춰 스케일과 오프셋을 조정합니다. 신뢰도가 낮은 영역과 차량·사람의 검출 박스는 기하 loss에서 제외합니다.
+사진이 비슷해 보여도 3D 공간에서 물체가 놓인 위치는 다를 수 있습니다. **깊이 prior**는 사진 속 표면이 카메라에서 얼마나 떨어져 있는지 모델이 추정한 값입니다. Gaussian을 어디에 놓을지 정할 때 보조 기준으로 씁니다. DA3-BASE로 학습용 RGB 사진의 깊이를 추정합니다. 그런 다음 RGB 특징점을 삼각측량해 구한 점에 맞춰 깊이의 스케일과 오프셋을 조정합니다. 신뢰도가 낮은 영역과 차량·사람의 검출 박스는 기하 loss에서 제외합니다.
 
 ![학습 사진, 예측 깊이와 표면 법선](../../../assets/lessons/nurec-rgb-guidance/priors.webp)
 
@@ -105,7 +105,7 @@ Harmonizer에 현재 NuRec 렌더링과 이전 보정 출력 네 장을 넣습�
 
 실제 전방 픽셀 `(378,350)`의 RGB는 `[70,73,80]`, 상대 Z-depth는 `3.82502`입니다. `X=(u-cx)Z/fx`, `Y=(v-cy)Z/fy`로 카메라 좌표를 얻고 회전·위치를 적용하면 장면 좌표 `[-4.29220,0.03739,0.22340]`가 됩니다. 뷰어에서 RGB 픽셀을 눌러 이 대응을 확인하세요.
 
-DA3·Aether 복원 모드는 프레임별 RGB-D 메시입니다. 생성 RGB는 관측 결과와 나눠 보여줍니다.
+DA3·Aether 복원 모드에서는 프레임마다 RGB-D 메시를 만듭니다. 모델이 생성한 RGB와 카메라가 실제로 촬영한 RGB를 구분해서 보여줍니다.
 
 [3D 조작 영상](../../../labs/nurec-rgb-reality/evidence/unified/interaction.ko.mp4) · [관측 RGB와 생성 RGB 비교](../../../labs/nurec-rgb-reality/evidence/unified/generation.ko.mp4) · [전체 설치 절차와 모델 조건](../../../labs/nurec-rgb-reality/unified/README.ko.md).
 
@@ -246,7 +246,7 @@ python3 labs/nurec-rgb-reality/temporal/check_adaptive.py
 
 ## 결과 확인
 
-같은 시점에서 복원 모델을 바꾼 뒤 시간을 재생하고 원본 카메라를 선택해 보세요. 도로 형상, 객체 경계와 외관이 어떻게 달라지는지 확인합니다.
+카메라 시점을 고정한 채 복원 모델을 바꿔 보세요. 주행을 재생한 뒤 원본 카메라로 전환해 도로 모양과 물체의 경계, 표면이 어떻게 달라지는지 확인하세요.
 
 ![같은 카메라에서 본 기존 모델과 깊이 기반 모델](../../../assets/lessons/nurec-rgb-guidance/production-compare.webp)
 

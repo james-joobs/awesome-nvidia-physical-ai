@@ -2,13 +2,13 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/replicator.md)
 
-Replicator generates labeled synthetic datasets from simulated scenes. The application defines what changes between captures, which cameras render the scene, which labels to compute and how to write the records.
+Replicator renders simulated scenes and labels the results to create synthetic datasets. The application defines what changes between captures, which cameras render the scene, which labels to compute and how to write the records.
 
 ## How does a camera view become RGB and label files?
 
 ### Render products, annotators, and writers
 
-The advanced lab pairs `/World/SensorCamera` with a 960 × 540 resolution to create a render product. RGB, camera-plane depth, and semantic annotators read different information from that same frame. You can delegate persistence to a writer or, as in this lab, save the results with Python as PNG, NumPy, and JSON files.
+The advanced lab pairs `/World/SensorCamera` with a 960 × 540 resolution to create a render product. RGB, camera-plane depth, and semantic annotators read different information from that same frame. Use a writer to save the results, or follow this lab and write PNG, NumPy and JSON files directly from Python.
 
 ### Match scene state to each output
 
@@ -23,7 +23,7 @@ In folder `03/`, `rgb.png` stores color, `depth_m.npy` stores per-pixel depth in
 | Render product and annotator | A render product connects a camera to the capture pipeline. Annotators obtain data such as RGB, boxes or segmentation from render products and scene metadata. |
 | Writer | The writer attaches to render products and serializes selected streams in the chosen format. Multiple cameras can produce synchronized views for each capture step. |
 
-Guide diagram based on the official references below.
+This diagram summarizes the official references listed below.
 
 ```mermaid
 flowchart LR

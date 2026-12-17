@@ -9,7 +9,7 @@
 
 ## N1.7 architecture and data flow
 
-N1.7’s vision-language backbone embeds the scene and instruction, and its action head predicts a continuous sequence conditioned on robot state and embodiment.
+N1.7’s vision-language backbone encodes the scene and instruction. The action head uses the robot’s state and embodiment to predict a sequence of continuous actions.
 
 | Component | Inputs, processing and outputs |
 |---|---|

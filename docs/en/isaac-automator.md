@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/isaac-automator.md)
 
-Isaac Automator provisions a GPU workstation for Isaac Sim, Isaac Lab or Isaac Lab-Arena in a supported public cloud. It combines infrastructure creation and software setup, then exposes a remote desktop for development and simulation.
+Isaac Automator sets up a GPU workstation for Isaac Sim, Isaac Lab or Isaac Lab-Arena on a supported public cloud. It combines infrastructure creation and software setup, then exposes a remote desktop for development and simulation.
 
 ## Architecture
 
@@ -12,7 +12,7 @@ Isaac Automator provisions a GPU workstation for Isaac Sim, Isaac Lab or Isaac L
 | Terraform and Ansible | Infrastructure and software configuration have separate stages. Terraform manages cloud resources and Ansible configures the workstation. Repair can target either stage. |
 | `state/` and workstation | Local deployment state and connection instructions allow the CLI to find the VM. noVNC or NoMachine provides a desktop. Upload and download commands move project data between host and workstation. |
 
-Guide diagram based on the official references below.
+This diagram summarizes the official references listed below.
 
 ```mermaid
 flowchart LR

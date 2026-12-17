@@ -7,7 +7,7 @@
   <sub><a href="https://docs.omniverse.nvidia.com/simready/latest/index.html">Representative warehouse scene from NVIDIA’s SimReady overview</a></sub>
 </p>
 
-SimReady describes what an OpenUSD asset must provide for a specific simulation use. A robot arm may need correct articulation and joint limits, a manipulation prop needs usable collision and mass data, and a perception asset may need semantic labels.
+SimReady specifies which properties an OpenUSD asset needs for a given simulation task. A robot arm may need correct articulation and joint limits, a manipulation prop needs usable collision and mass data, and a perception asset may need semantic labels.
 
 ## When is a good-looking asset ready to simulate?
 
@@ -19,7 +19,7 @@ SimReady describes what an OpenUSD asset must provide for a specific simulation 
 | Collision shape | Physics engine | Determine where a falling object contacts the table. |
 | Class label | Semantic annotator | Mark the corresponding camera pixels as workbench or another authored class. |
 
-SimReady specifies how simulation properties are authored and validated for a use case. A short contact test reveals whether the physics geometry lines up with the rendered asset.
+SimReady specifies which simulation properties to set for each task and how to check them. A short contact test reveals whether the physics geometry lines up with the rendered asset.
 
 ### Measure the difference in a recorded run
 
@@ -33,7 +33,7 @@ The [recorded comparison](../../labs/physics/recorded.json) shows final probe-ce
 | Profile and features | A named profile defines the required feature set for an intended runtime use. Pin the profile version when deciding what the asset must contain. |
 | Validation and runtime | A validator checks authored USD properties against the selected profile. A simulation test checks whether the asset behaves as expected in its actual scene and runtime. |
 
-Guide diagram based on the official references below.
+This diagram summarizes the official references listed below.
 
 ```mermaid
 flowchart LR

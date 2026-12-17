@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/isaac-ros-image-segmentation.md)
 
-The image segmentation packages turn camera images into pixel-level masks. A semantic mask labels classes by pixel, while instance-oriented pipelines can separate objects for downstream tasks.
+The segmentation packages turn camera images into masks that label individual pixels. A semantic mask labels classes by pixel, while instance-oriented pipelines can separate objects for downstream tasks.
 
 ![Image segmentation node graph](https://media.githubusercontent.com/media/NVIDIA-ISAAC-ROS/.github/release-5.0/resources/isaac_ros_docs/repositories_and_packages/isaac_ros_image_segmentation/isaac_ros_image_segmentation_nodegraph.png)
 
@@ -26,7 +26,7 @@ Check class IDs, interpolation when resizing masks, alignment with the depth fra
 
 ## License and availability
 
-Apache-2.0; models separate.
+The code uses Apache-2.0. Check the separate terms for models.
 
 ## Official references
 

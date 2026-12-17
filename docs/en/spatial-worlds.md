@@ -4,7 +4,7 @@
 
 ## What kind of world do you need?
 
-A camera-controlled video and an explorable 3D scene are different outputs. Start by deciding whether you need new pixels, a persistent radiance field, editable geometry, or a world with collision and dynamics.
+A video with a controllable camera gives you a different result from a 3D scene you can explore. Start by deciding whether you need new pixels, a persistent radiance field, editable geometry, or a world with collision and dynamics.
 
 | Input and method | Output | What the next application can do |
 |---|---|---|

@@ -4,11 +4,11 @@
 
 ### Turn a camera frame into three checks
 
-The script draws the hand, card, and obstruction into a color array that acts as the camera input. OpenCV checks three cropped regions of interest for those features. Within each crop it produces a mask of pixels inside a given BGR (blue, green, red) range. If more than 160 pixels in the card crop match the selected green range, the script sets `badge_seen` to true. [Camera input and control code](../../../labs/everyday-robots/run_story_demos.py) · [OpenCV color range masks](https://github.com/opencv/opencv/blob/4.x/doc/tutorials/imgproc/threshold_inRange/threshold_inRange.markdown)
+The script draws a hand, a card and an obstruction in a color array to simulate a camera frame. OpenCV crops the frame around each of those three regions of interest. For each crop it creates a mask that keeps only pixels within a specified BGR (blue, green, red) range. If more than 160 pixels in the card crop match the selected green range, the script sets `badge_seen` to true. [Camera input and control code](../../../labs/everyday-robots/run_story_demos.py) · [OpenCV color range masks](https://github.com/opencv/opencv/blob/4.x/doc/tutorials/imgproc/threshold_inRange/threshold_inRange.markdown)
 
 ### Connect the decision to motion
 
-Detecting a hand activates the control rule. A visible green card or an obstruction at the slot keeps the target closure at 0. With neither condition, the target becomes 1, and the drawer moves toward it a little on each frame.
+Detecting a hand activates the control rule. A visible green card or an obstruction at the slot keeps the target closure at 0. When the card is out of sight and the slot is clear, the target changes to 1. The drawer closes a little with each frame.
 
 | Trace field | How to interpret it |
 | --- | --- |
@@ -43,4 +43,4 @@ Open the [alarm](../../../labs/everyday-robots/runaway-alarm.usda), [cleanup](..
 
 ## Check the result
 
-The reversing alarm crossed the edge; the edge-aware mode stayed on top. Only the no-card case closed the drawer by about 30.5 cm. The selective cleanup put the snack in the bin and left the mouse and cup on the desk. The 55 cm and 75 cm aisles fail the 80 cm clearance rule, while the 95 cm aisle passes. [Recorded results](../../../labs/everyday-robots/recorded.json)
+The alarm backed off the desk when it reversed in a straight line. When it turned at the edge, it stayed on the desk. The drawer closed about 30.5 cm only when the card was absent. In the cleanup test, the robot put the snack in the bin and left the mouse and cup on the desk. The 55 cm and 75 cm aisles fail the 80 cm clearance rule, while the 95 cm aisle passes. [Recorded results](../../../labs/everyday-robots/recorded.json)

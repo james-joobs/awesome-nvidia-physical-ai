@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/isaac-lab-eureka.md)
 
-Isaac Lab Eureka implements the Eureka research approach for Isaac Lab tasks. An LLM proposes executable reward functions, a reinforcement learning runner trains policies with those candidates, and a separate task metric ranks the resulting policies.
+Isaac Lab Eureka applies the Eureka method to Isaac Lab tasks. An LLM proposes executable reward functions, a reinforcement learning runner trains policies with those candidates, and a separate task metric ranks the resulting policies.
 
 ## Architecture
 
@@ -12,7 +12,7 @@ Isaac Lab Eureka implements the Eureka research approach for Isaac Lab tasks. An
 | Reward proposal and feedback | The LLM produces reward code from task context. A train attempt yields feedback and metrics or an execution failure, which the iteration loop records. |
 | Training and replay | RSL RL or RL-Games trains each valid candidate. Eureka stores iteration summaries separately from RL checkpoints, which `scripts/play.py` loads for replay. |
 
-Guide diagram based on the official references below.
+This diagram summarizes the official references listed below.
 
 ```mermaid
 flowchart LR

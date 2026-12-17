@@ -4,11 +4,11 @@
 
 ### What does the policy observe before it moves a foot?
 
-The Isaac Lab task supplies a velocity command and observations about the robot’s pose and motion. The policy maps those numeric observations to joint actions. Newton simulates the contact between feet and ground and the robot’s resulting motion. That new state becomes the next observation. [Isaac Lab Microduck setup](https://isaac-sim.github.io/IsaacLab/main/source/how-to/train_microduck.html)
+In Isaac Lab, the task sets a target velocity and measures the robot’s pose and motion. The policy uses these observations to calculate how each joint should move. Newton simulates the contact between feet and ground and the robot’s resulting motion. That new state becomes the next observation. [Isaac Lab Microduck setup](https://isaac-sim.github.io/IsaacLab/main/source/how-to/train_microduck.html)
 
 ### How one policy learns across 512 environments
 
-The lab runs one shared policy across 512 environments and collects observations, actions, and rewards. A **reward** measures how the simulated movement meets task objectives such as following the requested speed. RSL-RL uses the collected experience to update the policy. The task resets an episode when it terminates or reaches its time limit. [NVIDIA’s Microduck training workflow](https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real)
+The lab runs one shared policy across 512 environments and collects observations, actions, and rewards. A **reward** scores each movement against the task objectives, such as how closely the robot follows the requested speed. RSL-RL uses the collected experience to update the policy. The task resets an episode when it terminates or reaches its time limit. [NVIDIA’s Microduck training workflow](https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real)
 
 ```json
 { "iteration": 499, "mean_reward": 32.69, "mean_episode_length": 421.18 }
@@ -50,4 +50,4 @@ Check whether the reward rises during training and whether the robot follows the
 python3 labs/microduck/read_training.py labs/microduck/training-metrics.txt ./runs/microduck-metrics
 ```
 
-In the filmed run, mean reward rose from 0.65 to 23.46, and mean episode length from 35.50 to 320.94 steps. [Recorded training measurements](../../../labs/microduck/recorded.json)
+In the recorded run, the mean reward rose from 0.65 to 23.46. Episodes lasted longer too, averaging 35.50 steps at first and 320.94 by the end. [Recorded training measurements](../../../labs/microduck/recorded.json)

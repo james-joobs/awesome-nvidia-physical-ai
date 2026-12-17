@@ -22,13 +22,13 @@ export function siteSearchEntries(locale) {
     frankfurt,
     {
       kind: 'lab', title: ko ? 'Volvo 자유 시점 · 360° + 3DGS' : 'Orbit the Volvo · 360° + 3DGS',
-      description: ko ? '차 밖과 위에서 같은 도로를 살펴보고 파노라마를 켜고 꺼 보세요.' : 'Switch between exterior and overhead views and compare the panorama layer.',
+      description: ko ? '차 밖에서 본 모습과 위에서 내려다본 모습을 비교하세요. 파노라마를 끄면 어떤 부분이 달라지나요?' : 'Switch between exterior and overhead views and compare the panorama layer.',
       search: 'KITScenes 360 RGB Reality View 볼보 조감도 파노라마 Gaussian splatting',
       url: lessonUrl(locale, 'labs/nurec-rgb-reality#frankfurt-3d'),
     },
     {
       kind: 'lab', title: ko ? '360° 도로 주행 · 카메라 6대' : '360° drive · Six cameras',
-      description: ko ? '한 장면에서 시간축 보정 전후와 고해상도 기준 화면을 비교합니다.' : 'Turn around and compare temporal refinement with the full-resolution panorama.',
+      description: ko ? '같은 순간의 고해상도 원본과 시간축 보정 전후의 화면을 비교합니다.' : 'Turn around and compare temporal refinement with the full-resolution panorama.',
       search: 'KITScenes 360 Reality View RGB MeanFlow panorama 파노라마 시간축 보정',
       url: lessonUrl(locale, 'labs/nurec-rgb-reality#ring'),
     },

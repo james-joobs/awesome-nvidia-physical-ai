@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/foundationpose.md)
 
-FoundationPose estimates and tracks the 6D pose of an object that was unseen during training. A CAD mesh or reference views provide the instance-specific geometry.
+FoundationPose estimates and tracks the 6D pose of an object even if it never saw that object during training. A CAD mesh or reference views provide the instance-specific geometry.
 
 ![FoundationPose method diagram](https://nvlabs.github.io/FoundationPose/static/images/pipeline.jpg)
 
@@ -26,7 +26,7 @@ Use measured poses or a fixture for reference. Check mask quality, depth units, 
 
 ## License and availability
 
-Research repository code restricts commercial use; separately distributed models have separate terms. Verify the exact version and the terms of any models, datasets, binaries and dependencies before use.
+The research repository restricts commercial use of the code. Models distributed separately have their own terms. Verify the exact version and the terms of any models, datasets, binaries and dependencies before use.
 
 ## Official references
 

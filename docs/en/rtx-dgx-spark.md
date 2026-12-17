@@ -2,7 +2,7 @@
 
 [← Catalog](../../README.md) · [한국어](../ko/rtx-dgx-spark.md)
 
-RTX spans GPU products used for rendering and accelerated compute. DGX Spark is a standalone system with a GB10 Grace Blackwell processor and unified memory. They occupy different hardware roles in Physical AI development.
+The RTX family includes GPUs for rendering and accelerated computing. DGX Spark is a standalone system with a GB10 Grace Blackwell processor and unified memory. Which one to use depends on the physical AI workload.
 
 ![DGX Spark GB10 package](https://www.nvidia.com/content/nvidiaGDC/us/en_US/products/workstations/dgx-spark/_jcr_content/root/responsivegrid/nv_container_5347712/nv_image.coreimg.png/1792558737455/nvidia-gb10-grace-blackwell-superchip-2x.png)
 

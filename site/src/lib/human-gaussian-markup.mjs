@@ -17,7 +17,7 @@ export const humanGaussianCopy = {
   },
   ko: {
     title:'인체 동작을 3D로 둘러보기',
-    intro:'동작을 재생하고, 한 자세에서 멈춘 뒤 여러 방향으로 돌려 보세요.',
+    intro:'동작을 재생하다가 원하는 자세에서 멈추고 여러 각도에서 살펴보세요.',
     load:'3D 시작',loading:'3D 불러오는 중…',retry:'다시 시도',loadHint:'회전 · 확대 · 동작 재생',loadError:'3D 예제를 불러오지 못했습니다. 다시 시도해 주세요.',
     observed:'원본 RGB',observedBadge:'실제 관측',reconstructed:'인체 4D Gaussian 재구성',inferredBadge:'추정 외형 포함',
     emptySource:'대응하는 원본 RGB 영상이 여기에 표시됩니다.',empty3d:'3D를 시작하면 동작을 여러 방향에서 볼 수 있습니다.',
@@ -34,8 +34,8 @@ export const humanGaussianCopy = {
 export function humanGaussianMarkup(locale='en',{manifestUrl='',reference=true,controlSample=false,youtubeSource=false,sourcePosterUrl='',modelPosterUrl=''}={}) {
   const ko=locale==='ko',c=humanGaussianCopy[ko?'ko':'en'];
   const sourceTitle=controlSample?(ko?'SOMA 합성 RGB · 제어 샘플':'SOMA synthetic RGB · control'):youtubeSource?(ko?'원본 YouTube':'Original YouTube'):c.observed,sourceBadge=controlSample?(ko?'합성 렌더':'SYNTHETIC RENDER'):youtubeSource?'YOUTUBE':c.observedBadge,modelTitle=controlSample?(ko?'SOMA 리깅 Gaussian 제어 샘플':'SOMA rigged Gaussian control'):c.reconstructed,modelBadge=controlSample?(ko?'알려진 리깅':'KNOWN RIG'):c.inferredBadge;
-  const intro=youtubeSource?(ko?'왼쪽에서 원본을 보고, 오른쪽에서 31.9초 춤 동작을 3D로 돌려 보세요.':'Watch the original on the left and explore the 31.9-second 3D reconstruction on the right.'):c.intro;
-  const help=youtubeSource?(ko?'드래그: 회전 · 휠/두 손가락: 확대 · 타임라인: 3D 재생 위치. 원본 재생은 YouTube에서 조절합니다.':'Drag to orbit · Scroll/pinch to zoom · Scrub to change 3D time. YouTube playback is controlled separately.'):c.help;
+  const intro=youtubeSource?(ko?'왼쪽에서 원본 영상을 보면서 오른쪽의 31.9초짜리 3D 동작을 돌려 보세요.':'Watch the original on the left and explore the 31.9-second 3D reconstruction on the right.'):c.intro;
+  const help=youtubeSource?(ko?'드래그: 회전 · 휠/두 손가락: 확대 · 타임라인: 3D 재생 위치. 원본 재생은 YouTube에서 조절합니다.':'Drag to orbit and scroll or pinch to zoom. The timeline controls the 3D model. Use the YouTube player for the original video.'):c.help;
   const notice=controlSample?(ko?'SOMA의 공식 예제 동작을 Gaussian으로 표시한 합성 샘플입니다.':'A synthetic Gaussian sample driven by SOMA’s official example motion.'):c.notice;
   return `${reference&&!youtubeSource?`<section class="hg-reference" aria-label="${c.reference}"><div><span class="hg-kicker">${c.reference}</span><h3>${c.referenceTitle}</h3><p>${c.referenceText}</p><p><a href="https://www.youtube.com/shorts/rWS8uli1-m0" target="_blank" rel="noopener noreferrer">${c.referenceChannel}</a></p></div><iframe src="https://www.youtube-nocookie.com/embed/rWS8uli1-m0?playsinline=1&amp;rel=0" title="${c.referenceChannel}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></section>`:''}
   <header class="hg-heading"><h2>${c.title}</h2><p>${intro}</p></header>
