@@ -117,7 +117,11 @@ jobs:
 
   publish:
     needs: collect
-    if: github.ref == 'refs/heads/main'
+    # Daily scans skip the Friday plan. Check the collector explicitly so a
+    # skipped ancestor cannot suppress a successful main-branch report.
+    if: >-
+      ( !cancelled() ) && needs.collect.result == 'success' &&
+      github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
