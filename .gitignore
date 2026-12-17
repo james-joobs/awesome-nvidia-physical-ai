@@ -18,3 +18,11 @@ id_ed25519
 *.pfx
 *.log
 *.log.*
+
+# Local agent notes and network access material
+.DS_Store
+.claude/settings.local.json
+CLAUDE.local.md
+known_hosts
+*.ovpn
+wg*.conf
