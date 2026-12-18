@@ -28,6 +28,23 @@ test('API base must be an https origin; ?mock=1 wins; unset means off', () => {
   assert.equal(resolveMode({ base: 'https://ask.example.org' }).mode, 'live');
 });
 
+test('plain-http API base is accepted only for loopback, and only on a loopback page', () => {
+  assert.equal(cleanBase('http://127.0.0.1:8792/'), '');
+  assert.equal(cleanBase('http://127.0.0.1:8792/', { local: true }), 'http://127.0.0.1:8792');
+  assert.equal(cleanBase('http://localhost:8000/api', { local: true }), 'http://localhost:8000/api');
+  assert.equal(cleanBase('http://localhost', { local: true }), '');
+  assert.equal(cleanBase('http://ask.example.org:8792', { local: true }), '');
+  assert.equal(cleanBase('http://127.0.0.1.evil.org:80', { local: true }), '');
+  assert.equal(cleanBase('http://localhost:80@evil.org', { local: true }), '');
+  assert.equal(cleanBase('http://[::1]:8792', { local: true }), '');
+  assert.equal(cleanBase('http://192.168.0.5:8792', { local: true }), '');
+  assert.deepEqual(resolveMode({ base: 'http://127.0.0.1:8792', host: '127.0.0.1' }), { mode: 'live', base: 'http://127.0.0.1:8792' });
+  assert.deepEqual(resolveMode({ base: 'http://localhost:8792', host: 'localhost' }), { mode: 'live', base: 'http://localhost:8792' });
+  assert.deepEqual(resolveMode({ base: 'http://127.0.0.1:8792', host: 'james-joobs.github.io' }), { mode: 'off', base: '' });
+  assert.deepEqual(resolveMode({ base: 'http://127.0.0.1:8792' }), { mode: 'off', base: '' });
+  assert.equal(resolveMode({ base: 'https://ask.example.org', host: 'localhost' }).mode, 'live');
+});
+
 test('site sources are rewritten to this build and the reader language', () => {
   const src = normalizeSource({ n: 1, source_type: 'lab', title: 'Physics', url: 'https://example.github.io/awesome-nvidia-physical-ai/labs/physics/#verify', provenance: 'checked' }, ctx);
   assert.equal(src.href, '/awesome-nvidia-physical-ai/ko/labs/physics/#verify');

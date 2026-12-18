@@ -7,7 +7,7 @@ import { resolveMode } from './config.mjs';
  * @param {{ tutor?: Map<string, object>, experts?: Map<string, object> }} extras  data the mock tutor/guides answer from
  */
 export async function createBackend(base, extras = {}) {
-  const { mode, base: clean } = resolveMode({ base, search: location.search });
+  const { mode, base: clean } = resolveMode({ base, search: location.search, host: location.hostname });
   if (mode === 'live') return { mode, backend: createApi(clean) };
   if (mode === 'mock') {
     // Loaded only in sample mode, so normal visitors never download the fixtures.
