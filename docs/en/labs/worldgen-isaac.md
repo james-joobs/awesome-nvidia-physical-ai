@@ -22,7 +22,7 @@ source points [x, y, z]
   → Isaac Sim points in the chosen meter scale
 ```
 
-The robot exercise uses a **5 × 4 m** test floor near the original viewpoint. Inspect that area first, then adjust the scale or extend its collision geometry.
+After the transform, the floor points fit the plane with an RMS error of **16.0 mm**. That measures how flat the fitted points are, not how accurate the shapes are. The whole converted space spans about 44 m along X, and distant areas stay distorted. The robot exercise uses a **5 × 4 m** test floor near the original viewpoint. Inspect that area first, then adjust the scale or extend its collision geometry.
 
 The prepared arrays are `points: float32[80000,3]`, `indices: int32[158802,3]` and `uv: float32[80000,2]`. Points are positions in the chosen meter scale; each index row selects the three corners of one triangle; UV coordinates locate its colors in the panorama.
 

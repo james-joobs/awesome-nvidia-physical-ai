@@ -104,7 +104,7 @@ runs/worldgen-runtime/.venv/bin/python labs/worldgen-scenes/generate.py \
   --prompt "A spacious realistic robotics laboratory with collaborative robot arms on workbenches, yellow safety markings on a polished concrete floor, metal storage racks, large windows, natural daylight, no people, a coherent modern industrial interior"
 ```
 
-처음에는 고정 버전의 모델을 내려받습니다. 다음 실행부터는 캐시를 재사용합니다. `panorama.png`가 먼저 생긴 뒤 `distance.npy`, `scene.ply`, `scene-mesh.ply`, `scene-mesh.glb`, `result.json`이 저장됩니다. 이미지가 나왔다고 3D 변환까지 성공한 것은 아닙니다. 마지막 결과 파일도 확인하세요. 이 머신에서 로봇 실험실 생성에 걸린 시간은 **캐시 다운로드 이후 모델 로딩을 포함해 약 44초**였습니다. 한 번의 실행 기록이며 하드웨어 성능 비교 수치는 아닙니다.
+처음에는 고정 버전의 모델을 내려받습니다. 다음 실행부터는 캐시를 재사용합니다. `panorama.png`가 먼저 생긴 뒤 `distance.npy`, `scene.ply`, `scene-mesh.ply`, `scene-mesh.glb`, `result.json`이 저장됩니다. 이미지가 나왔다고 3D 변환까지 성공한 것은 아닙니다. 마지막 결과 파일도 확인하세요. 모델을 캐시에 받아 둔 뒤 로봇 실험실을 생성하는 데 모델 로딩을 포함해 **약 43초**가 걸렸습니다. 로딩 6초, 파노라마 24초, 3D 변환 14초입니다. 한 번 실행한 기록이므로 하드웨어 성능 비교에 쓰지는 마세요.
 
 ### 3. 이미지 주변을 확장합니다
 
