@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-18",
+  "entries": [
+    {
+      "id": "d80e7d7abb2241c3",
+      "kind": "model",
+      "title": "nvidia/Cosmos3-Super-Image2Video",
+      "source": "https://huggingface.co/nvidia/Cosmos3-Super-Image2Video",
+      "en": {
+        "summary": "The model converts an image into a video.",
+        "flow": [
+          "image",
+          "video"
+        ],
+        "detail": "Downloadable."
+      },
+      "ko": {
+        "summary": "이미지를 영상으로 변환합니다.",
+        "flow": [
+          "이미지",
+          "영상"
+        ],
+        "detail": "다운로드 가능."
+      },
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/nvidia/Cosmos3-Super-Image2Video/blob/aff3063f6864d1f426aa8b650d2448d1c2e2cf54/README.md#model-overview-cosmos3-super-image2video",
+          "en": "Official source · Model Overview: Cosmos3-Super-Image2Video",
+          "ko": "공식 자료 · Model Overview: Cosmos3-Super-Image2Video"
+        },
+        {
+          "url": "https://huggingface.co/nvidia/Cosmos3-Super-Image2Video/blob/aff3063f6864d1f426aa8b650d2448d1c2e2cf54/README.md",
+          "en": "OpenMDW-1.1",
+          "ko": "OpenMDW-1.1"
+        }
+      ]
+    },
+    {
+      "id": "9bd765f625439a6e",
+      "kind": "model",
+      "title": "nvidia/Cosmos3-Super-Text2Image",
+      "source": "https://huggingface.co/nvidia/Cosmos3-Super-Text2Image",
+      "en": {
+        "summary": "The model converts text into an image.",
+        "flow": [
+          "text",
+          "image"
+        ],
+        "detail": "Downloadable."
+      },
+      "ko": {
+        "summary": "텍스트를 입력으로 받아 이미지를 생성합니다.",
+        "flow": [
+          "텍스트",
+          "이미지"
+        ],
+        "detail": "다운로드 가능."
+      },
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/nvidia/Cosmos3-Super-Text2Image/blob/67f2635037e7846ff167f16f972cc7198d31fa67/README.md#model-overview-cosmos3-super-text2image",
+          "en": "Official source · Model Overview: Cosmos3-Super-Text2Image",
+          "ko": "공식 자료 · Model Overview: Cosmos3-Super-Text2Image"
+        },
+        {
+          "url": "https://huggingface.co/nvidia/Cosmos3-Super-Text2Image/blob/67f2635037e7846ff167f16f972cc7198d31fa67/README.md",
+          "en": "OpenMDW-1.1",
+          "ko": "OpenMDW-1.1"
+        }
+      ]
+    },
+    {
+      "id": "82ae870f47eb0847",
+      "kind": "release",
+      "title": "NVIDIA-NeMo/nemo-helix 0.10.0",
+      "source": "https://github.com/NVIDIA-NeMo/nemo-helix/releases/tag/0.10.0",
+      "en": {
+        "summary": "Rename timestamped release builds to RCs.",
+        "detail": "Upstream release · 2026-11-16"
+      },
+      "ko": {
+        "summary": "타임스탬프가 붙은 릴리스 빌드를 RC로 변경합니다.",
+        "detail": "공식 릴리스 · 2026-11-16"
+      },
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/NVIDIA-NeMo/nemo-helix/0.10.0/LICENSE",
+          "en": "Apache-2.0",
+          "ko": "Apache-2.0"
+        }
+      ]
+    }
+  ]
+}
