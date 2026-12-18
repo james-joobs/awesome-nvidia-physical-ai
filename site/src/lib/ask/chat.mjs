@@ -1,7 +1,7 @@
 // Browser-side chat: composer, streamed answers, citations, sources, follow-ups,
 // share links and the local conversation list. Shared by Ask, AI guides and Tutor.
 
-import { ApiError } from './api.mjs';
+import { ApiError, stripTutorTag } from './api.mjs';
 import { createConvos, newConvoId } from './convos.mjs';
 import { fill } from './copy.mjs';
 import { renderMarkdown } from './markdown.mjs';
@@ -100,7 +100,12 @@ function errorMessage(err, labels) {
  * @param {HTMLElement} root  element with [data-thread], [data-live] and form[data-composer]
  * @param {{ backend: object, mode: 'ask'|'expert'|'tutor', target?: string|null, locale: 'en'|'ko',
  *   base: string, siteUrl: string, labels: object, mock?: boolean,
- *   request?: () => object, onSaved?: (convo: object) => void }} opts
+ *   request?: () => object, onSaved?: (convo: object) => void,
+ *   scope?: () => string, greeting?: () => string, onTutor?: (event: object) => void }} opts
+ *   scope: tutor only; the learner's place, so `history` sends only answers of the same
+ *     prerequisite, step or quiz question (that is how the server climbs the hint ladder).
+ *   greeting: a first assistant message shown in an empty conversation (the tutor's opening).
+ *   onTutor: called with the `tutor` control event after a tutor answer has finished.
  */
 export function mountChat(root, opts) {
   const { backend, mode, locale, labels } = opts;
@@ -113,7 +118,13 @@ export function mountChat(root, opts) {
   let turnSeq = 0;
 
   const announce = (text) => { live.textContent = ''; setTimeout(() => { live.textContent = text; }, 30); };
-  const history = () => convo.turns.map((t) => t.a).filter(Boolean).slice(-2);
+  const scopeNow = () => (opts.scope ? opts.scope() : null);
+  const history = () => {
+    const scope = scopeNow();
+    return convo.turns.filter((t) => t.a && (scope === null || t.scope === scope)).map((t) => t.a).slice(-2);
+  };
+  const clean = (text) => (mode === 'tutor' ? stripTutorTag(text) : text);
+  let greetingNode = null;
   const ctx = { locale, base: opts.base, siteUrl: opts.siteUrl };
 
   const composer = wireComposer(root.querySelector('form[data-composer]'), {
@@ -191,10 +202,11 @@ export function mountChat(root, opts) {
     return { turnId, li, answer, body, status };
   }
 
-  function finishTurn(shell, { text, sources, followups, quality, answerId }) {
+  function finishTurn(shell, { text, sources, followups, quality, answerId, fallback = false }) {
     const known = new Set(sources.map((s) => s.n));
     if (text) shell.body.replaceChildren(renderMarkdown(document, text, makeCiter(shell.turnId, known)));
     shell.status.remove();
+    if (fallback && labels.fallback?.[mode]) shell.answer.append(el('p', { class: 'ask-note ask-note-quiet', text: labels.fallback[mode] }));
     if (quality && labels.quality[quality]) shell.answer.append(el('p', { class: 'ask-note', text: labels.quality[quality] }));
     const srcNode = renderSources(shell.turnId, sources);
     if (srcNode) shell.answer.append(srcNode);
@@ -251,7 +263,7 @@ export function mountChat(root, opts) {
   async function ask(q, extra = {}) {
     if (controller) return;
     const shell = turnShell(q);
-    const turn = { q, a: null };
+    const turn = { q, a: null, scope: scopeNow() };
     convo.turns.push(turn);
     if (!convo.title) convo.title = q.slice(0, 120);
     controller = new AbortController();
@@ -266,13 +278,17 @@ export function mountChat(root, opts) {
     let followups = [];
     let quality = '';
     let answerId = null;
+    let fallback = false;
+    let tutorEvent = null;
     let frame = 0;
     const paint = () => {
       frame = 0;
-      shell.body.replaceChildren(renderMarkdown(document, text, makeCiter(shell.turnId, new Set(sources.map((s) => s.n)))));
+      shell.body.replaceChildren(renderMarkdown(document, clean(text), makeCiter(shell.turnId, new Set(sources.map((s) => s.n)))));
     };
     const handlers = {
       onStatus: (stage) => { if (labels[stage]) shell.status.textContent = labels[stage]; },
+      onMeta: (meta) => { fallback = meta?.fallback === true; },
+      onTutor: (event) => { tutorEvent = event; },
       onSources: (list) => { sources = normalizeSources(list, ctx); },
       onDelta: (t) => {
         text += t;
@@ -290,14 +306,16 @@ export function mountChat(root, opts) {
       else await backend.ask(request, handlers, controller.signal);
       if (frame) cancelAnimationFrame(frame);
       turn.a = answerId;
-      finishTurn(shell, { text, sources, followups, quality, answerId });
+      text = clean(text);
+      finishTurn(shell, { text, sources, followups, quality, answerId, fallback });
       announce(labels.answerReady);
+      if (mode === 'tutor' && opts.onTutor) opts.onTutor(tutorEvent || { action: 'wait', valid: false, correct: null });
       const saved = convos.save(convo);
       if (saved && opts.onSaved) opts.onSaved(saved);
     } catch (err) {
       if (frame) cancelAnimationFrame(frame);
       const aborted = err && err.name === 'AbortError';
-      finishTurn(shell, { text, sources, followups: [], quality: '', answerId: null });
+      finishTurn(shell, { text: clean(text), sources, followups: [], quality: '', answerId: null, fallback });
       const note = el('div', { class: 'ask-error', role: aborted ? 'status' : 'alert' }, el('p', { text: aborted ? labels.stopped : errorMessage(err, labels) }));
       if (!aborted) {
         const retry = el('button', { type: 'button', class: 'ask-chip', text: labels.retry });
@@ -320,7 +338,7 @@ export function mountChat(root, opts) {
   function renderRecord(record) {
     const shell = turnShell(String(record.q || ''));
     finishTurn(shell, {
-      text: String(record.answer || ''),
+      text: clean(String(record.answer || '')),
       sources: normalizeSources(record.sources, ctx),
       followups: Array.isArray(record.followups) ? record.followups.filter((x) => typeof x === 'string').slice(0, 3) : [],
       quality: record.quality || '',
@@ -328,10 +346,23 @@ export function mountChat(root, opts) {
     });
   }
 
+  /** Shows (or replaces) the assistant's opening message at the top of the thread. */
+  function greet(text) {
+    const value = String(text || '').trim();
+    if (!value) { greetingNode?.remove(); greetingNode = null; return; }
+    const node = el('li', { class: 'ask-turn ask-greeting' },
+      el('div', { class: 'ask-answer' }, el('p', { class: 'ask-greeting-by', text: labels.tutorSays || labels.answer }), el('p', { text: value })));
+    if (greetingNode?.isConnected) greetingNode.replaceWith(node);
+    else thread.prepend(node);
+    greetingNode = node;
+  }
+
   function reset() {
     controller?.abort();
     thread.replaceChildren();
+    greetingNode = null;
     convo = { id: newConvoId(), mode, target, title: '', turns: [] };
+    if (opts.greeting) greet(opts.greeting());
   }
 
   /** Reopens a shared thread (?thread=) or answer (?a=), or a conversation saved in this browser. */
@@ -366,5 +397,6 @@ export function mountChat(root, opts) {
     reset();
   }
 
-  return { ask, reset, open, retarget, composer, convos, get busy() { return Boolean(controller); } };
+  if (opts.greeting) greet(opts.greeting());
+  return { ask, reset, open, retarget, greet, composer, convos, get busy() { return Boolean(controller); } };
 }

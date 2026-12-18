@@ -246,3 +246,14 @@ a.ask-src-title:hover { color: var(--accent); }
 .ask-done { padding: 10px 14px; border-inline-start: 3px solid var(--brand-green); background: var(--accent-tint); }
 .ask-done[hidden] { display: none; }
 .ask-recent .ask-toolbar { margin-bottom: 20px; }
+
+/* Tutor conversation: opening message, where the learner is, fallback note */
+.ask-greeting .ask-answer { gap: 4px; padding: 12px 14px; border: 1px solid var(--edge); border-radius: 8px; background: var(--surface); }
+.ask-greeting-by { color: var(--muted); font-size: .75rem; font-weight: 650; letter-spacing: .02em; }
+.ask-greeting .ask-answer p:last-child { max-width: 76ch; overflow-wrap: anywhere; }
+.ask-note-quiet { border-inline-start-color: var(--edge); color: var(--muted); }
+.ask-place { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; margin: 0 0 14px; font-size: .875rem; line-height: 1.5; }
+.ask-place:empty { display: none; }
+.ask-place-label { color: var(--muted); font-size: .75rem; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; }
+.ask-quiz fieldset[data-current] { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.ask-feedback:empty { display: none; }

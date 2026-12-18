@@ -5,7 +5,8 @@ import { createBackend } from './client.mjs';
 /**
  * @param {HTMLElement} page   element carrying data-ask-config JSON {apiBase, base, siteUrl, locale}
  * @param {{ labels: object, mode: 'ask'|'expert'|'tutor', target?: string|null, extras?: object,
- *   request?: () => object, onSaved?: (c: object) => void }} opts
+ *   request?: () => object, onSaved?: (c: object) => void,
+ *   scope?: () => string, greeting?: () => string, onTutor?: (event: object) => void }} opts  (see mountChat)
  */
 export async function bootChat(page, opts) {
   const config = JSON.parse(page.dataset.askConfig);
@@ -18,13 +19,14 @@ export async function bootChat(page, opts) {
   const url = new URL(location.href);
   url.searchParams.set('mock', '1');
   mockLink.href = url.pathname + url.search + url.hash;
-  if (!backend) return { mode, chat: null, config };
+  if (!backend) return { mode, chat: null, config, backend: null };
   root.querySelector('form[data-composer]').hidden = false;
   const chat = mountChat(root, {
     backend, mode: opts.mode, target: opts.target ?? null, locale: config.locale, labels: opts.labels,
     base: config.base, siteUrl: config.siteUrl, mock: mode === 'mock', request: opts.request, onSaved: opts.onSaved,
+    scope: opts.scope, greeting: opts.greeting, onTutor: opts.onTutor,
   });
-  return { mode, chat, config };
+  return { mode, chat, config, backend };
 }
 
 /** Keeps ?mock=1 on internal links inside `scope` while in sample mode. */

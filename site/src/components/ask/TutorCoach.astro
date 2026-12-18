@@ -93,7 +93,7 @@ const tutorData = { id: flow.id, steps: flow.steps.map((s) => s.id), courses: la
         ))}
 
         {flow.quiz.length > 0 && (
-          <section class="ask-quiz" aria-labelledby="tutor-quiz-title">
+          <section class="ask-quiz" aria-labelledby="tutor-quiz-title" data-quiz-section>
             <h2 id="tutor-quiz-title" class="ask-panel-title">{t.quiz}</h2>
             {flow.quiz.map((q, i) => q.choices ? (
               <fieldset data-quiz={i} data-answer={q.answer[locale]}>
@@ -108,9 +108,10 @@ const tutorData = { id: flow.id, steps: flow.steps.map((s) => s.id), courses: la
                 <legend>{q.q[locale]}</legend>
                 <details class="ask-details">
                   <summary>{t.revealAnswer}</summary>
-                  <p><strong>{q.answer[locale]}</strong></p>
+                  <p><strong data-model-answer>{q.answer[locale]}</strong></p>
                   <p>{q.explanation[locale]}</p>
                 </details>
+                <p class="ask-feedback" role="status" data-feedback></p>
               </fieldset>
             ))}
           </section>
@@ -119,6 +120,7 @@ const tutorData = { id: flow.id, steps: flow.steps.map((s) => s.id), courses: la
         <section class="ask-tutor-chat" aria-labelledby="tutor-chat-title" data-tutor-chat>
           <h2 id="tutor-chat-title" class="ask-panel-title">{t.tutorChat}</h2>
           <p>{t.tutorChatHint}</p>
+          <p class="ask-place" data-place aria-live="polite"></p>
           <AskChat locale={locale} id="tutor-input" placeholder={t.tutorPlaceholder} />
         </section>
       </div>
@@ -129,19 +131,45 @@ const tutorData = { id: flow.id, steps: flow.steps.map((s) => s.id), courses: la
 <script>
   import { bootChat, keepMockLinks } from '../../lib/ask/boot.mjs';
   import { fill } from '../../lib/ask/copy.mjs';
-  import { completeLabLessons, readTutor, saveTutor } from '../../lib/ask/tutor-progress.mjs';
+  import {
+    applyTutorAction, completeLabLessons, placeScope, readTutor, saveTutor, startPlace, tutorOpening,
+  } from '../../lib/ask/tutor-progress.mjs';
+
+  type Place = { phase: 'prereq' | 'step' | 'quiz' | 'done'; index: number; step: string };
 
   const page = document.querySelector<HTMLElement>('[data-ask-page]')!;
   const labels = JSON.parse(page.dataset.labels!);
   const data = JSON.parse(page.dataset.tutor!);
+  const locale: 'en' | 'ko' = document.documentElement.lang === 'ko' ? 'ko' : 'en';
   const ids: string[] = data.steps;
+  const plan = { prereqs: data.flow.prerequisites.length, steps: ids, quiz: data.flow.quiz.length };
   const store = (() => { try { localStorage.setItem('physical-ai:probe', '1'); localStorage.removeItem('physical-ai:probe'); return localStorage; } catch { return null; } })();
-  const state = store ? readTutor(store, data.id, ids) : { done: [] as string[], current: ids[0], quiz: {} as Record<string, string> };
+  const state: { done: string[]; current: string; quiz: Record<string, string>; place: Place } = store
+    ? readTutor(store, data.id, ids, plan)
+    : { done: [], current: ids[0], quiz: {}, place: startPlace(plan) };
   const allDone = page.querySelector<HTMLElement>('[data-all-done]')!;
+  const placeBox = page.querySelector<HTMLElement>('[data-place]')!;
+  let opening = tutorOpening(data.flow, locale);
 
   const save = () => {
     if (!store) return;
     try { saveTutor(store, data.id, state); } catch { /* storage full */ }
+  };
+  const stepTitle = (id: string) => data.flow.steps.find((s: any) => s.id === id)?.title[locale] ?? id;
+  const placeText = (p: Place) => {
+    if (p.phase === 'prereq') return fill(labels.placePrereq, { n: p.index + 1, total: plan.prereqs });
+    if (p.phase === 'step') return fill(labels.placeStep, { n: ids.indexOf(p.step) + 1, total: ids.length, title: stepTitle(p.step) });
+    if (p.phase === 'quiz') return fill(labels.placeQuiz, { n: p.index + 1, total: plan.quiz });
+    return labels.placeDone;
+  };
+  const paintPlace = (note = '') => {
+    const label = Object.assign(document.createElement('span'), { className: 'ask-place-label', textContent: labels.tutorNow });
+    const text = document.createElement('span');
+    text.textContent = note || placeText(state.place);
+    placeBox.replaceChildren(label, text);
+    for (const set of page.querySelectorAll<HTMLElement>('[data-quiz]')) {
+      set.toggleAttribute('data-current', state.place.phase === 'quiz' && set.dataset.quiz === String(state.place.index));
+    }
   };
   const paint = (focus = false) => {
     for (const section of page.querySelectorAll<HTMLElement>('[data-step]')) section.hidden = section.dataset.step !== state.current;
@@ -154,7 +182,66 @@ const tutorData = { id: flow.id, steps: flow.steps.map((s) => s.id), courses: la
     allDone.hidden = state.done.length < ids.length;
     if (focus) page.querySelector<HTMLElement>(`[data-step="${state.current}"]`)?.focus();
   };
-  const go = (id: string) => { state.current = id; save(); paint(true); };
+  /** Shows a step; moving there by hand also moves the tutor conversation to that step. */
+  const go = (id: string, focus = true) => {
+    state.current = id;
+    state.place = { phase: 'step', index: 0, step: id };
+    save();
+    paint(focus);
+    paintPlace();
+  };
+  const markDone = (id: string) => {
+    if (!state.done.includes(id)) state.done.push(id);
+    if (store && state.done.length === ids.length) {
+      try { completeLabLessons(store, data.courses); } catch { /* storage blocked */ }
+    }
+  };
+  /** Reveals the next hint of a step; returns its number, or 0 when none were left. */
+  const revealHint = (stepId: string) => {
+    const box = page.querySelector<HTMLElement>(`[data-step="${stepId}"] [data-hints]`);
+    if (!box) return 0;
+    const hints: string[] = JSON.parse(box.dataset.hints!);
+    const list = box.querySelector('[data-hint-list]')!;
+    const button = box.querySelector<HTMLButtonElement>('[data-hint]')!;
+    const shown = list.childElementCount;
+    if (shown >= hints.length) return 0;
+    list.append(Object.assign(document.createElement('li'), { textContent: hints[shown] }));
+    const left = list.childElementCount < hints.length;
+    button.textContent = left ? fill(labels.hintButton, { n: list.childElementCount + 1, total: hints.length }) : labels.noMoreHints;
+    button.disabled = !left;
+    return shown + 1;
+  };
+  const showQuizResult = (index: number, correct: boolean | null) => {
+    const set = page.querySelector<HTMLElement>(`[data-quiz="${index}"]`);
+    state.quiz[String(index)] = correct ? 'correct' : 'tried';
+    const feedback = set?.querySelector<HTMLElement>('[data-feedback]');
+    if (!feedback || correct === null) return;
+    feedback.dataset.ok = String(correct);
+    feedback.replaceChildren(Object.assign(document.createElement('strong'), { textContent: correct ? labels.correct : labels.incorrect }));
+  };
+
+  /** Moves the learner on from the tutor's control event (docs/API.md, Tutor). */
+  const onTutor = (event: { action: string; correct?: boolean | null }) => {
+    const before = state.place;
+    const result = applyTutorAction(before, event, plan);
+    let note = '';
+    if (result.hint) {
+      const n = revealHint(before.step);
+      if (n) note = fill(labels.tutorHintShown, { n });
+    }
+    if (result.completedStep) markDone(result.completedStep);
+    if (result.quiz) {
+      showQuizResult(result.quiz.index, result.quiz.correct);
+      note = fill(labels.tutorQuizResult[result.quiz.correct ? 'correct' : 'tried'], { n: result.quiz.index + 1 });
+    }
+    state.place = result.place;
+    if (result.place.phase === 'step') state.current = result.place.step;
+    const moved = placeScope(result.place) !== placeScope(before);
+    if (moved) note = [note, result.place.phase === 'done' ? labels.tutorFinished : fill(labels.tutorMovedOn, { place: placeText(result.place) })].filter(Boolean).join(' ');
+    save();
+    paint();
+    paintPlace(note);
+  };
 
   page.addEventListener('click', (event) => {
     const el = event.target as HTMLElement;
@@ -164,66 +251,66 @@ const tutorData = { id: flow.id, steps: flow.steps.map((s) => s.id), courses: la
     const complete = el.closest<HTMLButtonElement>('[data-complete]');
     if (complete) {
       const id = complete.dataset.complete!;
-      if (!state.done.includes(id)) state.done.push(id);
-      if (store && state.done.length === ids.length) {
-        try { completeLabLessons(store, data.courses); } catch { /* storage blocked */ }
-      }
+      markDone(id);
       const next = ids[ids.indexOf(id) + 1];
       if (next) return go(next);
+      state.place = plan.quiz ? { phase: 'quiz', index: 0, step: id } : { phase: 'done', index: 0, step: id };
       save();
       paint();
+      paintPlace();
       allDone.focus();
       return;
     }
     const hint = el.closest<HTMLButtonElement>('[data-hint]');
-    if (hint) {
-      const box = hint.closest<HTMLElement>('[data-hints]')!;
-      const hints: string[] = JSON.parse(box.dataset.hints!);
-      const list = box.querySelector('[data-hint-list]')!;
-      const shown = list.childElementCount;
-      if (shown < hints.length) {
-        const li = document.createElement('li');
-        li.textContent = hints[shown];
-        list.append(li);
-      }
-      const left = list.childElementCount < hints.length;
-      hint.textContent = left ? fill(labels.hintButton, { n: list.childElementCount + 1, total: hints.length }) : labels.noMoreHints;
-      hint.disabled = !left;
-      return;
-    }
+    if (hint) { revealHint(hint.closest<HTMLElement>('[data-step]')!.dataset.step!); return; }
     const check = el.closest<HTMLButtonElement>('[data-check-quiz]');
     if (check) {
       const set = check.closest<HTMLElement>('[data-quiz]')!;
       const picked = set.querySelector<HTMLInputElement>('input:checked');
-      const feedback = set.querySelector<HTMLElement>('[data-feedback]')!;
       if (!picked) { set.querySelector<HTMLInputElement>('input')!.focus(); return; }
       const ok = picked.value === set.dataset.answer;
-      feedback.dataset.ok = String(ok);
-      feedback.replaceChildren(Object.assign(document.createElement('strong'), { textContent: ok ? labels.correct : labels.incorrect }));
+      showQuizResult(Number(set.dataset.quiz), ok);
       set.querySelector<HTMLElement>('[data-explain]')!.hidden = !ok;
-      state.quiz[set.dataset.quiz!] = ok ? 'correct' : 'tried';
       save();
     }
   });
   for (const btn of page.querySelectorAll<HTMLButtonElement>('[data-hint]')) btn.hidden = false;
   paint();
+  paintPlace();
 
+  const atStart = () => placeScope(state.place) === placeScope(startPlace(plan)) && !state.done.length;
   (async () => {
-    const { mode, chat } = await bootChat(page, {
+    const { mode, chat, backend } = await bootChat(page, {
       labels, mode: 'tutor', target: data.id,
-      extras: { tutor: new Map([[data.id, {
-        title: data.flow.title,
-        steps: data.flow.steps.map((s: any) => ({ id: s.id, title: s.title, goal: s.goal, check_question: s.check, hint_ladder: s.hints })),
-      }]]) },
-      request: () => ({ step: state.current }),
+      extras: { tutor: new Map([[data.id, data.flow]]) },
+      request: () => ({ phase: state.place.phase, step: state.place.step, index: state.place.index }),
+      scope: () => placeScope(state.place),
+      greeting: () => (atStart() ? opening : fill(labels.tutorResume, { place: placeText(state.place) })),
+      onTutor,
     });
     keepMockLinks(page, mode);
     if (!chat) return;
+    // The server's opening wins when it can be read; the local one has the same wording.
+    if (mode === 'live' && backend?.tutorLabs) {
+      backend.tutorLabs().then((list: any) => {
+        const text = list?.labs?.find?.((lab: any) => lab?.id === data.id)?.opening?.[locale];
+        if (typeof text === 'string' && text.trim()) {
+          opening = text.trim();
+          if (atStart()) chat.greet(opening);
+        }
+      }).catch(() => { /* keep the local opening */ });
+    }
     for (const btn of page.querySelectorAll<HTMLButtonElement>('[data-ask-check]')) {
       btn.hidden = false;
       btn.addEventListener('click', () => {
         const answer = btn.closest('.ask-check')!.querySelector<HTMLTextAreaElement>('[data-answer]')!;
         if (!answer.value.trim()) { answer.focus(); return; }
+        const stepId = btn.closest<HTMLElement>('[data-step]')!.dataset.step!;
+        if (state.place.phase !== 'step' || state.place.step !== stepId) {
+          state.place = { phase: 'step', index: 0, step: stepId };
+          save();
+          paintPlace();
+        }
         const q = `${labels.checkQuestion}: ${btn.dataset.askCheck}\n${labels.yourAnswer}: ${answer.value.trim()}`;
         page.querySelector('[data-tutor-chat]')!.scrollIntoView({ block: 'start' });
         chat.ask(q.slice(0, 500));
