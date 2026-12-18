@@ -1,0 +1,138 @@
+// Turns a citation from the Ask API into something the page can link to.
+//
+// Source shape (see the Ask API contract; extra fields are ignored):
+//   { n, source_type, title, section?, anchor?, url, snippet, date?, provenance?,
+//     video_id?, start?, end?, speaker? }
+// A `url` on the public site is rewritten to this build's base path and the
+// reader's language, so links stay inside the site (and work in local previews).
+// Mock fixtures may send a site-relative `path` instead of `url`. Videos carry a
+// YouTube `video_id` and `start` seconds. Anything that is not a plain https URL
+// or a clean relative path is dropped, so a bad source cannot inject a link.
+
+export const SOURCE_TYPES = ['guide', 'lab', 'workflow', 'onboarding', 'catalog', 'weekly', 'research', 'industry', 'video'];
+export const PROVENANCE = ['checked', 'official', 'unreviewed'];
+
+export const typeLabels = {
+  en: { guide: 'Guide', lab: 'Lab', workflow: 'Walkthrough', onboarding: 'Setup', catalog: 'Catalog', weekly: 'Weekly', research: 'Research', industry: 'Industry case', video: 'Video' },
+  ko: { guide: '가이드', lab: '실습', workflow: '따라 하기', onboarding: '환경 설정', catalog: '카탈로그', weekly: '주간 소식', research: '연구', industry: '산업 사례', video: '영상' },
+};
+
+const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+const PATH = /^[a-z0-9][a-z0-9._/-]{0,160}$/i;
+const ANCHOR = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,80}$/;
+const str = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
+
+export function safeHttpsUrl(raw) {
+  const value = str(raw, 600);
+  if (!value) return '';
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
+/** "labs/physics", "/ko/labs/physics/" → "labs/physics"; anything odd → "". */
+export function cleanPath(raw) {
+  let value = str(raw, 200).replace(/^\/+|\/+$/g, '');
+  if (value.startsWith('ko/')) value = value.slice(3);
+  if (!value || value.includes('..') || value.includes('//') || !PATH.test(value)) return '';
+  return value;
+}
+
+export function formatTime(seconds) {
+  const s = Math.max(0, Math.floor(Number(seconds) || 0));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const ss = String(s % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`;
+}
+
+/** YouTube id and start second from a watch / youtu.be URL, else null. */
+export function youtubeFromUrl(raw) {
+  const href = safeHttpsUrl(raw);
+  if (!href) return null;
+  const url = new URL(href);
+  let id = '';
+  if (/^(www\.|m\.)?youtube\.com$/.test(url.hostname)) id = url.searchParams.get('v') || '';
+  else if (url.hostname === 'youtu.be') id = url.pathname.slice(1);
+  if (!VIDEO_ID.test(id)) return null;
+  return { id, start: Number.parseInt(url.searchParams.get('t') || '0', 10) || 0 };
+}
+
+/** Splits a public-site URL into [path, anchor] when it points inside siteUrl. */
+export function sitePath(raw, siteUrl) {
+  const href = safeHttpsUrl(raw);
+  const root = safeHttpsUrl(siteUrl);
+  if (!href || !root || !href.startsWith(root.endsWith('/') ? root : `${root}/`)) return null;
+  const url = new URL(href);
+  const rest = url.pathname.slice(new URL(root).pathname.replace(/\/?$/, '/').length);
+  const path = cleanPath(rest);
+  return path ? [path, url.hash.slice(1)] : null;
+}
+
+/**
+ * @param {object} raw     Source object from the API or mock
+ * @param {{ locale: 'en'|'ko', base: string, siteUrl?: string }} ctx
+ *   base = this build's BASE_URL ("/awesome-nvidia-physical-ai/"); siteUrl = the public site root
+ * @returns {null | { n:number, type:string, label:string, title:string, section:string, snippet:string,
+ *   href:string, external:boolean, provenance:string, date:string,
+ *   video: null | { id:string, start:number, time:string, embed:string } }}
+ */
+export function normalizeSource(raw, { locale = 'en', base = '/', siteUrl = '' } = {}) {
+  if (!raw || typeof raw !== 'object') return null;
+  const n = Number(raw.n);
+  if (!Number.isInteger(n) || n < 1 || n > 99) return null;
+  const type = SOURCE_TYPES.includes(raw.source_type) ? raw.source_type : 'guide';
+  const labels = typeLabels[locale === 'ko' ? 'ko' : 'en'];
+  const title = str(raw.title, 200);
+  const snippet = str(raw.snippet, 400);
+  const section = str(raw.section, 160);
+  const provenance = PROVENANCE.includes(raw.provenance) ? raw.provenance : '';
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(raw.date) ? raw.date : '';
+  const common = { n, type, label: labels[type], title: title || labels[type], section, snippet, provenance, date };
+
+  if (type === 'video') {
+    const fromUrl = youtubeFromUrl(raw.url);
+    const id = VIDEO_ID.test(str(raw.video_id, 11)) ? str(raw.video_id, 11) : fromUrl?.id;
+    if (!id) return null;
+    const start = Math.max(0, Math.floor(Number(raw.start ?? fromUrl?.start) || 0));
+    return {
+      ...common,
+      href: `https://www.youtube.com/watch?v=${id}&t=${start}s`, external: true,
+      video: {
+        id, start, time: formatTime(start),
+        embed: `https://www.youtube-nocookie.com/embed/${id}?start=${start}&autoplay=1&rel=0`,
+      },
+    };
+  }
+
+  const onSite = sitePath(raw.url, siteUrl);
+  const path = onSite ? onSite[0] : cleanPath(raw.path);
+  const anchor = (onSite?.[1] || str(raw.anchor, 81)).replace(/^#/, '');
+  let href = '';
+  let external = false;
+  if (path) {
+    const root = base.endsWith('/') ? base : `${base}/`;
+    href = `${root}${locale === 'ko' ? 'ko/' : ''}${path}/` + (ANCHOR.test(anchor) ? `#${anchor}` : '');
+  } else {
+    href = safeHttpsUrl(raw.url);
+    external = Boolean(href);
+  }
+  if (!href) return null;
+  return { ...common, href, external, video: null };
+}
+
+/** Normalizes a list, keeps the first source for each n. */
+export function normalizeSources(list, ctx) {
+  const seen = new Set();
+  const out = [];
+  for (const raw of Array.isArray(list) ? list : []) {
+    const src = normalizeSource(raw, ctx);
+    if (!src || seen.has(src.n)) continue;
+    seen.add(src.n);
+    out.push(src);
+  }
+  return out;
+}

@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "start",
+      "icon": "terminal",
+      "title": {
+        "en": "New here",
+        "ko": "처음 시작"
+      },
+      "cards": [
+        {
+          "id": "first-week",
+          "title": {
+            "en": "Plan a first week without a GPU",
+            "ko": "GPU 없이 첫 주 계획 세우기"
+          },
+          "desc": {
+            "en": "Which labs run in a browser or on plain Python, and what to try first.",
+            "ko": "브라우저나 Python만으로 돌아가는 실습과 먼저 해 볼 순서를 알려 줍니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "I don't have an NVIDIA GPU yet. Which labs can I run this week, and in what order?",
+            "ko": "아직 NVIDIA GPU가 없어요. 이번 주에 해 볼 수 있는 실습과 순서를 알려 주세요."
+          },
+          "domain": null
+        },
+        {
+          "id": "isaac-setup",
+          "title": {
+            "en": "Set up Isaac Sim on Linux",
+            "ko": "Linux에 Isaac Sim 설치하기"
+          },
+          "desc": {
+            "en": "Driver, tools and the first scene to open.",
+            "ko": "드라이버와 도구를 갖추고 첫 장면을 열어 봅니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "What do I need to install before opening my first Isaac Sim scene on Linux?",
+            "ko": "Linux에서 Isaac Sim 장면을 처음 열기 전에 무엇을 설치해야 하나요?"
+          },
+          "domain": "simulation"
+        }
+      ]
+    },
+    {
+      "id": "robotics",
+      "icon": "robot",
+      "title": {
+        "en": "Robotics",
+        "ko": "로봇"
+      },
+      "cards": [
+        {
+          "id": "gr00t-score",
+          "title": {
+            "en": "Score a GR00T pick-and-place run",
+            "ko": "GR00T 집기 실행 판정하기"
+          },
+          "desc": {
+            "en": "Read lift and placement steps from a saved episode.",
+            "ko": "저장한 에피소드에서 들기와 놓기 단계를 찾아 읽습니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "How do I tell from the saved JSONL whether GR00T lifted the cube and placed it in the bowl?",
+            "ko": "저장된 JSONL만 보고 GR00T가 큐브를 들어서 그릇에 놓았는지 어떻게 판단하나요?"
+          },
+          "domain": "robotics"
+        },
+        {
+          "id": "gr00t-actions",
+          "title": {
+            "en": "From camera image to arm action",
+            "ko": "카메라 영상이 팔 동작이 되기까지"
+          },
+          "desc": {
+            "en": "What goes into GR00T and what comes out.",
+            "ko": "GR00T에 무엇이 들어가고 무엇이 나오는지 따라갑니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "What does GR00T take as input in the placement lab, and what shape is the action it predicts?",
+            "ko": "집기 실습에서 GR00T는 무엇을 입력받고, 예측하는 동작은 어떤 모양인가요?"
+          },
+          "domain": "robotics"
+        },
+        {
+          "id": "expert-robot",
+          "title": {
+            "en": "Ask the robot learning guide",
+            "ko": "로봇 학습 가이드에게 묻기"
+          },
+          "desc": {
+            "en": "An AI guide that answers from the robotics labs and guides.",
+            "ko": "로봇 실습과 가이드를 근거로 답하는 AI 가이드입니다."
+          },
+          "mode": "expert",
+          "target": "robot-learning",
+          "q": {
+            "en": "How do I tell from the JSONL whether GR00T placed the cube?",
+            "ko": "JSONL만 보고 GR00T가 큐브를 놓았는지 어떻게 아나요?"
+          },
+          "domain": "robotics"
+        }
+      ]
+    },
+    {
+      "id": "driving",
+      "icon": "car",
+      "title": {
+        "en": "Driving",
+        "ko": "자율주행"
+      },
+      "cards": [
+        {
+          "id": "rgb-road",
+          "title": {
+            "en": "Rebuild a road from RGB photos",
+            "ko": "RGB 사진으로 도로 복원하기"
+          },
+          "desc": {
+            "en": "Camera poses, NuRec reconstruction and correction on one GPU.",
+            "ko": "카메라 위치 계산부터 NuRec 복원과 보정까지 GPU 한 장으로 따라갑니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "Walk me through reconstructing a street from RGB photos with NuRec. What runs at each stage?",
+            "ko": "NuRec으로 RGB 사진에서 도로를 복원하는 과정을 단계별로 설명해 주세요."
+          },
+          "domain": "driving"
+        },
+        {
+          "id": "closed-loop",
+          "title": {
+            "en": "Open-loop vs closed-loop evaluation",
+            "ko": "개루프와 폐루프 평가의 차이"
+          },
+          "desc": {
+            "en": "Why a driving model needs a simulator that reacts.",
+            "ko": "주행 모델을 평가할 때 반응하는 시뮬레이터가 왜 필요한지 봅니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "What is the difference between open-loop and closed-loop evaluation for a driving model?",
+            "ko": "주행 모델을 개루프로 평가할 때와 폐루프로 평가할 때 무엇이 다른가요?"
+          },
+          "domain": "driving"
+        }
+      ]
+    },
+    {
+      "id": "simulation",
+      "icon": "cube",
+      "title": {
+        "en": "Simulation & data",
+        "ko": "시뮬레이션·데이터"
+      },
+      "cards": [
+        {
+          "id": "collider",
+          "title": {
+            "en": "Why does my object float?",
+            "ko": "물체가 공중에 떠 있는 이유"
+          },
+          "desc": {
+            "en": "Visible mesh versus collider, friction and bounce.",
+            "ko": "눈에 보이는 메시와 충돌체, 마찰과 반발력을 비교합니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "An object stops in midair above the table in Isaac Sim. What should I check?",
+            "ko": "Isaac Sim에서 물체가 테이블 위 공중에 멈춰요. 무엇을 확인해야 하나요?"
+          },
+          "domain": "simulation"
+        },
+        {
+          "id": "rgbd-points",
+          "title": {
+            "en": "Turn depth and masks into points",
+            "ko": "깊이와 마스크로 점군 만들기"
+          },
+          "desc": {
+            "en": "Backproject one labeled pixel into the 3D scene.",
+            "ko": "라벨이 붙은 픽셀 하나를 3D 장면 좌표로 옮겨 봅니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "How does the scene-to-data lab turn an RGB-D frame and a segmentation mask into a point cloud?",
+            "ko": "scene-to-data 실습은 RGB-D 프레임과 분할 마스크로 어떻게 점군을 만드나요?"
+          },
+          "domain": "simulation"
+        },
+        {
+          "id": "tutor-physics",
+          "title": {
+            "en": "Practice with the physics tutor",
+            "ko": "물리 실습 튜터와 연습하기"
+          },
+          "desc": {
+            "en": "Step through the collider lab with check questions and hints.",
+            "ko": "확인 질문과 힌트를 받으며 충돌체 실습을 단계별로 진행합니다."
+          },
+          "mode": "tutor",
+          "target": "physics",
+          "q": {
+            "en": "I want to start the physics lab. Where should I begin?",
+            "ko": "물리 실습을 시작하고 싶어요. 어디서부터 하면 되나요?"
+          },
+          "domain": "simulation"
+        }
+      ]
+    },
+    {
+      "id": "world-models",
+      "icon": "layers",
+      "title": {
+        "en": "3D worlds",
+        "ko": "3D 세계"
+      },
+      "cards": [
+        {
+          "id": "splat-vs-gen",
+          "title": {
+            "en": "Reconstructed or generated?",
+            "ko": "복원한 공간과 생성한 공간"
+          },
+          "desc": {
+            "en": "Compare 3D Gaussian reconstruction with generated worlds.",
+            "ko": "3DGS 복원 결과와 모델이 만든 공간을 비교합니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "How is a scene reconstructed with 3D Gaussians different from a world generated by WorldGen?",
+            "ko": "3D 가우시안으로 복원한 장면과 WorldGen이 생성한 공간은 무엇이 다른가요?"
+          },
+          "domain": "world-models"
+        }
+      ]
+    },
+    {
+      "id": "whats-new",
+      "icon": "file",
+      "title": {
+        "en": "This week",
+        "ko": "이번 주 새 소식"
+      },
+      "cards": [
+        {
+          "id": "weekly-dexdagger",
+          "title": {
+            "en": "Dex-DAgger in one minute",
+            "ko": "1분 만에 보는 Dex-DAgger"
+          },
+          "desc": {
+            "en": "Correcting a robot hand while its policy runs.",
+            "ko": "정책이 도는 동안 사람이 로봇 손 동작을 바로잡는 연구입니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "Summarize Dex-DAgger from this week's update. What changed after the corrections?",
+            "ko": "이번 주 소식의 Dex-DAgger를 요약해 주세요. 보정 뒤 무엇이 달라졌나요?"
+          },
+          "domain": "robotics",
+          "source_type": [
+            "weekly"
+          ]
+        },
+        {
+          "id": "weekly-digest",
+          "title": {
+            "en": "What's new this week",
+            "ko": "이번 주에 새로 나온 것"
+          },
+          "desc": {
+            "en": "The latest weekly update, grouped by domain.",
+            "ko": "가장 최근 주간 소식을 분야별로 묶어 봅니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "What are the most important updates in the latest weekly edition?",
+            "ko": "가장 최근 주간 소식에서 꼭 봐야 할 내용은 무엇인가요?"
+          },
+          "domain": null,
+          "source_type": [
+            "weekly"
+          ]
+        }
+      ]
+    }
+  ]
+}

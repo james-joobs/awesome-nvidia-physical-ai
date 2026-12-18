@@ -1,0 +1,389 @@
+{
+  "id": "world-driving",
+  "version": 1,
+  "lab": "world-driving",
+  "title": {
+    "en": "Try Cosmos video generation and an Alpamayo driving-model interface",
+    "ko": "Cosmos 영상 생성과 Alpamayo 주행 모델 직접 실행하기"
+  },
+  "domain": "world-models",
+  "level": "advanced",
+  "guide": "lab:world-driving",
+  "related_refs": [
+    "guide:cosmos",
+    "guide:alpamayo",
+    "guide:alpasim",
+    "workflow:alpasim-closed-loop",
+    "onboarding:nvidia-linux"
+  ],
+  "objectives": {
+    "en": [
+      "Explain why a Cosmos3-Edge video generated from one image is a condition-driven prediction rather than a simulated physical state.",
+      "Compare two clips that share an image and seed 19 and differ only in the requested direction.",
+      "Read the camera-action input as a float32 [60, 9] sequence of normalized translation and 6D rotation channels.",
+      "Interpret Alpamayo2-Edge inputs and its [1, 1, 1, 64, 3] trajectory output in the ego frame.",
+      "Check saved video and trajectory outputs on a CPU without installing the models."
+    ],
+    "ko": [
+      "Cosmos3-Edge가 이미지 한 장으로 만든 영상이 물리 상태를 시뮬레이션한 결과가 아니라 조건에 따른 예측임을 설명한다.",
+      "이미지와 시드 19를 고정하고 방향만 바꾼 두 영상을 비교한다.",
+      "카메라 동작 입력을 정규화된 이동 채널과 6차원 회전 표현으로 이루어진 float32 [60, 9] 배열로 읽는다.",
+      "Alpamayo2-Edge의 입력과 [1, 1, 1, 64, 3] 형태의 경로 출력을 차량 기준 좌표로 해석한다.",
+      "모델을 설치하지 않고 CPU에서 저장된 영상과 경로 출력을 검사한다."
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "linux-gpu",
+      "check": {
+        "en": "Do you have a Linux GPU machine with at least 60 GiB of free disk space for weights and environments?",
+        "ko": "가중치와 가상환경을 둘 여유 공간이 최소 60 GiB인 Linux GPU 머신이 있나요?"
+      },
+      "why": {
+        "en": "Steps 1, 2 and 4 download about 13.5 GiB of public weights and build two separate environments. The recorded machine had an RTX 5090 with 32 GiB.",
+        "ko": "1·2·4단계에서 약 13.5 GiB의 공개 가중치를 받고 가상환경 두 개를 만듭니다. 촬영에 쓴 머신은 RTX 5090 32 GiB였습니다."
+      },
+      "if_missing": {
+        "en": "Read the GPU and driver onboarding page first. Without a GPU you can still run the CPU check in the last step on the bundled results.",
+        "ko": "GPU·드라이버 준비 문서를 먼저 보세요. GPU가 없어도 마지막 단계의 CPU 검사는 동봉한 결과로 실행할 수 있습니다."
+      },
+      "ref": "onboarding:nvidia-linux"
+    },
+    {
+      "id": "isaac-lab-python",
+      "check": {
+        "en": "For step 3: do you have a Python executable with Isaac Lab and Isaac Sim installed, and a terminal inside your graphical desktop session?",
+        "ko": "3단계를 하려면 Isaac Lab과 Isaac Sim이 설치된 Python 실행 파일이 있고, 그래픽 데스크톱 세션 안의 터미널을 쓸 수 있나요?"
+      },
+      "why": {
+        "en": "The driving-model inputs are rendered with Isaac Sim 6.1.0.0 / Isaac Lab 17.0.2 and AppLauncher --viz kit, which opens a GUI.",
+        "ko": "주행 모델 입력은 Isaac Sim 6.1.0.0 / Isaac Lab 17.0.2와 AppLauncher --viz kit로 촬영하며 GUI 창이 열립니다."
+      },
+      "if_missing": {
+        "en": "Skip step 3 and inspect the bundled Alpamayo evidence with the CPU checker instead. This environment is separate from the site's Isaac Sim 6.2 labs.",
+        "ko": "3단계는 건너뛰고 동봉한 Alpamayo 결과를 CPU 검사기로 살펴보세요. 이 환경은 사이트의 Isaac Sim 6.2 실습과 별개입니다."
+      },
+      "ref": "onboarding:isaac-sim-tools"
+    },
+    {
+      "id": "cpu-checker",
+      "check": {
+        "en": "Are Python and FFmpeg/FFprobe available, even on a machine without a GPU?",
+        "ko": "GPU가 없는 머신이라도 Python과 FFmpeg·FFprobe를 쓸 수 있나요?"
+      },
+      "why": {
+        "en": "The checker fully decodes the video and reads the saved trajectory tensors, and needs nothing else.",
+        "ko": "검사기는 영상을 끝까지 디코딩하고 저장된 경로 배열을 읽습니다. 그 밖에 필요한 것은 없습니다."
+      },
+      "if_missing": {
+        "en": "Install FFmpeg, which provides ffprobe, then run the checker on the bundled evidence folders.",
+        "ko": "ffprobe가 들어 있는 FFmpeg를 설치한 뒤 동봉한 결과 폴더로 검사기를 실행하세요."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": {
+        "en": "Prepare a dedicated model folder",
+        "ko": "전용 모델 폴더 준비하기"
+      },
+      "goal": {
+        "en": "Set WORLD_DRIVING_ROOT to an empty folder outside the repository and let setup create separate Cosmos and Alpamayo environments.",
+        "ko": "WORLD_DRIVING_ROOT를 저장소 바깥의 빈 폴더로 지정하고, setup이 Cosmos와 Alpamayo 환경을 따로 만들게 한다."
+      },
+      "anchor": "1-prepare-a-dedicated-model-folder-on-a-linux-gpu-machine",
+      "commands": [
+        "export WORLD_DRIVING_ROOT=\"$HOME/physical-ai-experiments/world-driving\"",
+        "bash labs/world-driving/setup.sh"
+      ],
+      "check_question": {
+        "en": "Why does setup build two separate environments instead of one, and why should the folder sit outside the repository?",
+        "ko": "setup은 왜 환경을 하나로 합치지 않고 두 개로 나눌까요? 폴더를 저장소 바깥에 두는 이유는 무엇일까요?"
+      },
+      "expected_answer": {
+        "en": "Cosmos uses the locked CUDA 13.0 inference dependencies and Alpamayo uses its own Python 3.12 lockfile, so they cannot share one environment. The weights (about 13.5 GiB) and environments (about 16 GiB) are large, so they belong in a dedicated folder outside the repository.",
+        "ko": "Cosmos는 CUDA 13.0 추론용 잠금 파일을, Alpamayo는 Python 3.12용 잠금 파일을 따로 쓰므로 한 환경에 함께 둘 수 없습니다. 가중치(약 13.5 GiB)와 가상환경(약 16 GiB)이 크기 때문에 저장소 바깥의 전용 폴더에 둡니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Running setup.sh without exporting WORLD_DRIVING_ROOT first in the same terminal.",
+          "Reserving only the 13.5 GiB of weights and running out of space for environments, caches and the separately downloaded VAE.",
+          "Using the weights without reading the exact checkpoint terms."
+        ],
+        "ko": [
+          "같은 터미널에서 WORLD_DRIVING_ROOT를 먼저 export하지 않고 setup.sh를 실행한다.",
+          "가중치 13.5 GiB만 생각하고 공간을 잡아 가상환경·캐시·별도로 받는 VAE 자리가 모자란다.",
+          "체크포인트 사용 조건을 확인하지 않고 가중치를 쓴다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Look at which Python and CUDA versions each model's lockfile expects.",
+          "ko": "각 모델의 잠금 파일이 어떤 Python과 CUDA 버전을 기대하는지 보세요."
+        },
+        {
+          "en": "The guide names a CUDA 13.0 lockfile for Cosmos and a Python 3.12 lockfile for Alpamayo.",
+          "ko": "가이드는 Cosmos에 CUDA 13.0 잠금 파일을, Alpamayo에 Python 3.12 잠금 파일을 씁니다."
+        },
+        {
+          "en": "Two incompatible lockfiles need two environments. Weights of about 13.5 GiB plus about 16 GiB of environments is why the guide asks for at least 60 GiB outside the repository.",
+          "ko": "서로 맞지 않는 잠금 파일 두 개에는 환경도 두 개가 필요합니다. 가중치 약 13.5 GiB와 가상환경 약 16 GiB 때문에 가이드는 저장소 바깥에 최소 60 GiB를 잡으라고 합니다."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": {
+        "en": "Generate two videos from one image",
+        "ko": "같은 이미지로 두 영상 만들기"
+      },
+      "goal": {
+        "en": "Produce the right and left clips from the same image and seed, then optionally run the explicit camera-action example.",
+        "ko": "같은 이미지와 시드로 right·left 영상을 만들고, 원하면 카메라 동작을 숫자로 지정한 예제도 실행한다."
+      },
+      "anchor": "2-generate-two-videos-from-one-image",
+      "commands": [
+        "bash labs/world-driving/run_cosmos.sh right",
+        "bash labs/world-driving/run_cosmos.sh left",
+        "bash labs/world-driving/run_camera_action.sh"
+      ],
+      "check_question": {
+        "en": "Both runs use seed 19 and the same image. If the left clip does not move the cube left, what does that tell you, and should you still keep it?",
+        "ko": "두 실행 모두 시드 19와 같은 이미지를 씁니다. left 영상에서 큐브가 왼쪽으로 움직이지 않았다면 무엇을 알 수 있고, 그 영상도 남겨야 할까요?"
+      },
+      "expected_answer": {
+        "en": "It shows the model did not follow that instruction. A decoded video only confirms inference finished; whether the motion happened is a visual judgment. Keep both clips and record the miss, since only the direction changed between them.",
+        "ko": "모델이 그 지시를 따르지 않았다는 뜻입니다. 영상이 디코딩된다는 사실은 추론이 끝났다는 것만 보여 주고, 요청한 움직임이 나왔는지는 눈으로 판단해야 합니다. 두 실행에서 바뀐 것은 방향뿐이므로 두 영상을 모두 남기고 놓친 지시를 기록합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Treating success in sample_outputs.json as proof that the requested motion happened.",
+          "Normalizing the 60×9 camera-action values again or reading them as raw displacements in meters.",
+          "Assuming the scripts' disabled guardrail models are acceptable for a deployed application."
+        ],
+        "ko": [
+          "sample_outputs.json의 success를 요청한 움직임이 나왔다는 증거로 여긴다.",
+          "60×9 카메라 동작 값을 다시 정규화하거나 미터 단위 이동량으로 읽는다.",
+          "스크립트가 끈 가드레일 모델을 배포용 서비스에서도 꺼도 된다고 생각한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Ask what a finished video file actually proves.",
+          "ko": "영상 파일이 완성됐다는 사실이 무엇을 증명하는지 생각해 보세요."
+        },
+        {
+          "en": "The guide separates two checks: inference finished, and the requested motion visibly happened.",
+          "ko": "가이드는 추론이 끝났는지와 요청한 움직임이 실제로 보이는지를 따로 확인합니다."
+        },
+        {
+          "en": "Compare the first and last frames of each 49-frame, 24 FPS clip. Keep both and note any missed instruction even if the output says success.",
+          "ko": "49프레임, 24 FPS 영상마다 첫 프레임과 마지막 프레임을 비교하세요. 출력이 success라도 두 영상을 모두 남기고 놓친 지시를 적어 둡니다."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": {
+        "en": "Render driving-model inputs in Isaac Sim",
+        "ko": "Isaac Sim에서 주행 모델 입력 촬영하기"
+      },
+      "goal": {
+        "en": "Render 22 camera images of the synthetic intersection plus input.json and synthetic-intersection.usda.",
+        "ko": "합성 교차로의 카메라 이미지 22장과 input.json, synthetic-intersection.usda를 만든다."
+      },
+      "anchor": "3-render-your-own-driving-model-inputs-in-isaac-sim",
+      "commands": [
+        "export ISAAC_LAB_PYTHON=\"/path/to/IsaacLab/.venv/bin/python\"",
+        "flock /tmp/physical-ai-four-domains.gpu.lock \\\n  \"$ISAAC_LAB_PYTHON\" labs/world-driving/make_driving_scene.py \\\n  --viz kit --output \"$WORLD_DRIVING_ROOT/inputs/synthetic-intersection\""
+      ],
+      "check_question": {
+        "en": "Six cameras produce 22 frames. Why do the two front cameras contribute more frames than the others?",
+        "ko": "카메라 6대에서 22프레임이 나옵니다. 전방 카메라 두 대가 다른 카메라보다 프레임을 더 많이 내는 이유는 무엇일까요?"
+      },
+      "expected_answer": {
+        "en": "The front cameras cover a longer history: −2, −1, −0.5, −0.1 and 0 seconds, five frames each. The other four cover −1, −0.1 and 0 seconds, three frames each. 5+5+3×4 = 22.",
+        "ko": "전방 카메라는 −2, −1, −0.5, −0.1, 0초로 더 긴 과거를 담아 각각 5프레임입니다. 나머지 네 대는 −1, −0.1, 0초로 각각 3프레임입니다. 5+5+3×4 = 22입니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Pointing ISAAC_LAB_PYTHON at a Python without Isaac Lab and Isaac Sim, or at the Isaac Sim 6.2 workbench environment.",
+          "Launching from a remote shell, so DISPLAY and XAUTHORITY do not refer to the graphical session.",
+          "Ignoring the simulator's license prompt on first use."
+        ],
+        "ko": [
+          "ISAAC_LAB_PYTHON에 Isaac Lab·Isaac Sim이 없는 Python이나 Isaac Sim 6.2 작업대 환경을 넣는다.",
+          "원격 셸에서 실행해 DISPLAY와 XAUTHORITY가 그래픽 세션을 가리키지 않는다.",
+          "처음 실행할 때 나오는 시뮬레이터 라이선스 안내를 지나친다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Look at the camera IDs and timestamps row in the data table.",
+          "ko": "데이터 표의 카메라 ID·촬영 시각 행을 보세요."
+        },
+        {
+          "en": "IDs 0/1/2/3/5/6 have 3/5/3/3/3/5 frames. Which IDs have five?",
+          "ko": "ID 0/1/2/3/5/6에 각각 3/5/3/3/3/5프레임이 대응합니다. 5프레임인 ID는 무엇일까요?"
+        },
+        {
+          "en": "The two front cameras sample −2, −1, −0.5, −0.1 and 0 s; the rest sample −1, −0.1 and 0 s. That gives 22 frames in total.",
+          "ko": "전방 카메라 두 대는 −2, −1, −0.5, −0.1, 0초를, 나머지는 −1, −0.1, 0초를 담습니다. 합치면 22프레임입니다."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": {
+        "en": "Run the released driving-model weights",
+        "ko": "공개된 주행 모델 가중치로 추론하기"
+      },
+      "goal": {
+        "en": "Load the pinned BF16 Alpamayo2-Edge checkpoint on your rendered inputs and save reasoning in output.json and trajectories in output.safetensors.",
+        "ko": "촬영한 입력으로 고정된 BF16 Alpamayo2-Edge 체크포인트를 불러와 설명은 output.json에, 경로는 output.safetensors에 저장한다."
+      },
+      "anchor": "4-run-the-released-driving-model-weights",
+      "commands": [
+        "python3 labs/cli.py --json run alpamayo-synthetic \\\n  --python \"$WORLD_DRIVING_ROOT/alpamayo2-edge/.venv/bin/python\" \\\n  --input \"$WORLD_DRIVING_ROOT/inputs/synthetic-intersection\" \\\n  --model \"$WORLD_DRIVING_ROOT/checkpoints/Alpamayo2-Edge\" \\\n  --seed 19 --output \"$WORLD_DRIVING_ROOT/outputs/alpamayo-cli\""
+      ],
+      "check_question": {
+        "en": "The predicted positions have shape [1, 1, 1, 64, 3]. What does a row like [5.0, 0.4, 0.0] mean, and does a plausible curved path show the model drives safely?",
+        "ko": "예측 위치의 형태는 [1, 1, 1, 64, 3]입니다. [5.0, 0.4, 0.0] 같은 행은 무엇을 뜻할까요? 그럴듯하게 휘어진 경로가 나오면 안전하게 주행한다고 볼 수 있을까요?"
+      },
+      "expected_answer": {
+        "en": "It is one of 64 future XYZ poses from 0.1 to 6.4 s, here 5 m forward and 0.4 m left of the reference ego pose. It does not show safe driving: the synthetic road is an interface test outside the model's real driving-data evaluation, and nothing runs in closed loop.",
+        "ko": "0.1~6.4초의 미래 XYZ 위치 64개 가운데 하나로, 기준 시점의 차량에서 앞으로 5 m, 왼쪽으로 0.4 m 떨어진 곳입니다. 안전한 주행을 보여 주지는 않습니다. 합성 도로는 모델이 평가받은 실제 주행 데이터 밖의 연결 시험이고, 폐루프로 달리지도 않습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Passing the Cosmos environment's Python instead of the alpamayo2-edge environment's Python to --python.",
+          "Expecting a long explanation; the recorded adaptive reasoning output was <NOMINAL>.",
+          "Treating this run as a closed-loop driving evaluation instead of moving to AlpaSim."
+        ],
+        "ko": [
+          "--python에 alpamayo2-edge 환경이 아니라 Cosmos 환경의 Python을 넣는다.",
+          "긴 설명을 기대한다. 촬영한 실행의 적응형 추론 출력은 <NOMINAL>이었다.",
+          "이 실행을 폐루프 주행 평가로 여기고 AlpaSim으로 넘어가지 않는다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Read the five dimensions of the output shape from left to right.",
+          "ko": "출력 형태의 다섯 차원을 왼쪽부터 읽어 보세요."
+        },
+        {
+          "en": "Batch, trajectory set, candidate, 64 poses, XYZ. The coordinates are in the ego frame of the reference pose.",
+          "ko": "배치, 경로 묶음, 후보, 위치 64개, XYZ 순서입니다. 좌표는 기준 시점 차량의 좌표계입니다."
+        },
+        {
+          "en": "X is forward and Y is left, so [5.0, 0.4, 0.0] is 5 m ahead and 0.4 m left. The guide calls the road a synthetic interface test, so it checks weight loading and valid outputs only.",
+          "ko": "X는 앞, Y는 왼쪽이므로 [5.0, 0.4, 0.0]은 앞으로 5 m, 왼쪽으로 0.4 m입니다. 가이드는 이 도로를 합성 입력으로 하는 연결 시험이라 부르며, 가중치 로드와 출력 형태만 확인합니다."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": {
+        "en": "Inspect saved products on a CPU",
+        "ko": "CPU에서 저장된 결과 검사하기"
+      },
+      "goal": {
+        "en": "Run check.py on the bundled Cosmos and Alpamayo evidence, then on your own output folders after a GPU run.",
+        "ko": "동봉한 Cosmos·Alpamayo 결과로 check.py를 실행하고, GPU 실행 뒤에는 내 출력 폴더로 다시 검사한다."
+      },
+      "anchor": "inspect-saved-products-on-a-cpu",
+      "commands": [
+        "python3 labs/world-driving/check.py \\\n  --cosmos labs/world-driving/evidence/cosmos-camera-actions \\\n  --alpamayo labs/world-driving/evidence/alpamayo-synthetic"
+      ],
+      "check_question": {
+        "en": "What can the checker confirm about the camera-action video and the trajectory, and what can it not confirm?",
+        "ko": "검사기가 카메라 동작 영상과 경로에서 확인할 수 있는 것과 확인할 수 없는 것은 무엇일까요?"
+      },
+      "expected_answer": {
+        "en": "It decodes the full video and checks the requested frame count and FPS (61 frames at 30 FPS for the camera-action run), and it rejects nonfinite coordinates or wrong tensor shapes. It cannot judge whether the motion matched the request or whether the trajectory is safe; that needs visual review and closed-loop testing.",
+        "ko": "영상을 끝까지 디코딩해 요청한 프레임 수와 FPS(카메라 동작 실행은 30 FPS, 61프레임)를 확인하고, 유효하지 않은 좌표나 잘못된 배열 형태를 걸러 냅니다. 움직임이 요청과 맞았는지, 경로가 안전한지는 판단하지 못합니다. 그건 눈으로 보는 검토와 폐루프 시험의 몫입니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Forgetting to replace the bundled evidence paths with your own output folders after a GPU run.",
+          "Reading a passing check as proof that the requested motion happened."
+        ],
+        "ko": [
+          "GPU 실행 뒤에도 동봉 결과 경로를 내 출력 폴더로 바꾸지 않는다.",
+          "검사를 통과하면 요청한 움직임이 나왔다고 여긴다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Separate format checks from content judgments.",
+          "ko": "형식 검사와 내용 판단을 나눠 생각해 보세요."
+        },
+        {
+          "en": "The checker counts frames, reads FPS and inspects tensor shapes and values.",
+          "ko": "검사기는 프레임 수를 세고 FPS를 읽고 배열의 형태와 값을 살핍니다."
+        },
+        {
+          "en": "The camera-action run should decode to 61 RGB frames at 30 FPS, and positions must be finite with shape [1, 1, 1, 64, 3]. Motion direction and driving safety stay outside the checker.",
+          "ko": "카메라 동작 실행은 30 FPS, RGB 61프레임으로 디코딩돼야 하고, 위치는 [1, 1, 1, 64, 3] 형태의 유한한 값이어야 합니다. 움직임 방향과 주행 안전성은 검사기 범위 밖입니다."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "The Cosmos3-Edge request asks for 49 frames at 24 FPS. About how long is the clip?",
+        "ko": "Cosmos3-Edge 요청은 24 FPS, 49프레임입니다. 영상 길이는 약 몇 초인가요?"
+      },
+      "answer": {
+        "en": "About 2.04 seconds.",
+        "ko": "약 2.04초입니다."
+      },
+      "explanation": {
+        "en": "49 ÷ 24 ≈ 2.04 s, as stated in How it works under the image-as-condition section.",
+        "ko": "49 ÷ 24 ≈ 2.04초입니다. 동작 원리의 첫 절에 나옵니다."
+      },
+      "choices": {
+        "en": [
+          "About 1.02 seconds.",
+          "About 2.04 seconds.",
+          "About 4.08 seconds."
+        ],
+        "ko": [
+          "약 1.02초입니다.",
+          "약 2.04초입니다.",
+          "약 4.08초입니다."
+        ]
+      }
+    },
+    {
+      "q": {
+        "en": "Why must the [60, 9] camera-action values not be normalized again?",
+        "ko": "[60, 9] 카메라 동작 값을 다시 정규화하면 안 되는 이유는 무엇인가요?"
+      },
+      "answer": {
+        "en": "They are already the model's native normalized translation channels and 6D rotation representation, not raw displacements in meters.",
+        "ko": "이미 모델용으로 정규화된 이동 채널과 6차원 회전 표현이며, 미터 단위 이동량이 아니기 때문입니다."
+      },
+      "explanation": {
+        "en": "The camera-actions section of How it works says each row holds three normalized translation channels and a 6D rotation, and that Framework pads the nine channels to the model's action width.",
+        "ko": "동작 원리의 카메라 동작 절은 한 행이 정규화된 이동 채널 3개와 6차원 회전 표현으로 이루어지고, Framework가 9개 채널에 패딩을 붙여 모델의 동작 입력 너비에 맞춘다고 설명합니다."
+      }
+    },
+    {
+      "q": {
+        "en": "Alpamayo2-Edge produced a reasonable-looking path on the synthetic intersection. What does that establish?",
+        "ko": "Alpamayo2-Edge가 합성 교차로에서 그럴듯한 경로를 냈습니다. 이것으로 무엇을 확인한 것인가요?"
+      },
+      "answer": {
+        "en": "That the weights loaded and the outputs have valid shapes and finite values. It is not a closed-loop or safety evaluation.",
+        "ko": "가중치가 로드되고 출력의 형태와 값이 올바르다는 것까지입니다. 폐루프 평가나 안전성 평가는 아닙니다."
+      },
+      "explanation": {
+        "en": "How it works calls the rendered road a synthetic interface test outside the model's real driving-data evaluation, and Compare the right things warns that a plausible explanation and a curved path do not establish safe driving. Closed-loop testing belongs to the AlpaSim workflow.",
+        "ko": "동작 원리는 직접 만든 도로를 실제 주행 데이터 평가 밖의 합성 연결 시험이라 부르고, 무엇을 비교해야 할까 절은 그럴듯한 설명과 경로만으로 안전한 주행을 입증할 수 없다고 말합니다. 폐루프 시험은 AlpaSim 실습에서 합니다."
+      }
+    }
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "version": 1,
+  "disclaimer": {
+    "en": "AI guide, not a real person. Answers come from this site's guides, labs, catalog and weekly updates, with links to each source. Check the source before you rely on an answer.",
+    "ko": "실제 인물이 아닌 AI 가이드입니다. 이 사이트의 가이드·실습·카탈로그·주간 소식을 근거로 답하고 출처를 함께 보여 줍니다. 답을 활용하기 전에 출처를 확인하세요."
+  },
+  "experts": [
+    {
+      "id": "start-guide",
+      "name": {
+        "en": "Setup guide",
+        "ko": "환경 설정 가이드"
+      },
+      "domain": "start",
+      "emoji": "🧭",
+      "icon": "terminal",
+      "tagline": {
+        "en": "Drivers, Isaac Sim and the first scene.",
+        "ko": "드라이버와 Isaac Sim 설치, 첫 장면 열기까지."
+      },
+      "about": {
+        "en": "Helps you choose a starting point for your hardware and get the first scene running. It knows the onboarding guides and which labs run in a browser or plain Python.",
+        "ko": "가진 장비에 맞는 출발점을 고르고 첫 장면을 실행할 때까지 돕습니다. 온보딩 가이드와 브라우저·Python만으로 되는 실습을 잘 압니다."
+      },
+      "focus_tags": [
+        "NVIDIA driver on Linux",
+        "Isaac Sim tools",
+        "Labs without a GPU"
+      ],
+      "focus": [
+        {
+          "en": "NVIDIA driver on Linux",
+          "ko": "Linux NVIDIA 드라이버"
+        },
+        {
+          "en": "Isaac Sim tools",
+          "ko": "Isaac Sim 도구"
+        },
+        {
+          "en": "Labs without a GPU",
+          "ko": "GPU 없이 하는 실습"
+        }
+      ],
+      "recommend_labs": [],
+      "pages": [
+        {
+          "path": "onboarding/nvidia-linux",
+          "en": "NVIDIA on Linux",
+          "ko": "Linux에서 NVIDIA 준비"
+        },
+        {
+          "path": "onboarding/isaac-sim-tools",
+          "en": "Isaac Sim tools",
+          "ko": "Isaac Sim 도구"
+        }
+      ],
+      "starter_questions": {
+        "en": [
+          "I don't have an NVIDIA GPU yet. Which labs can I run this week?",
+          "What do I need before opening my first Isaac Sim scene?"
+        ],
+        "ko": [
+          "아직 NVIDIA GPU가 없어요. 이번 주에 해 볼 수 있는 실습은요?",
+          "Isaac Sim 장면을 처음 열기 전에 무엇이 필요한가요?"
+        ]
+      }
+    },
+    {
+      "id": "robot-learning",
+      "name": {
+        "en": "Robot learning guide",
+        "ko": "로봇 학습 가이드"
+      },
+      "domain": "robotics",
+      "emoji": "🤖",
+      "icon": "robot",
+      "tagline": {
+        "en": "GR00T policies, trial logs and robot motion.",
+        "ko": "GR00T 정책, 시도 기록 판정, 로봇 동작 계획."
+      },
+      "about": {
+        "en": "Explains how a vision-language-action policy turns camera views into arm commands and how to judge a run from its saved logs.",
+        "ko": "비전·언어·행동 정책이 카메라 영상을 팔 명령으로 바꾸는 과정과, 저장된 기록으로 실행 결과를 판정하는 방법을 설명합니다."
+      },
+      "focus_tags": [
+        "GR00T pick and place",
+        "Reading Arena episode logs",
+        "Motion planning"
+      ],
+      "focus": [
+        {
+          "en": "GR00T pick and place",
+          "ko": "GR00T 집기·놓기"
+        },
+        {
+          "en": "Reading Arena episode logs",
+          "ko": "Arena 에피소드 기록 읽기"
+        },
+        {
+          "en": "Motion planning",
+          "ko": "동작 계획"
+        }
+      ],
+      "recommend_labs": [
+        "gr00t-placement",
+        "robot-motion"
+      ],
+      "pages": [
+        {
+          "path": "labs/gr00t-placement",
+          "en": "GR00T placement lab",
+          "ko": "GR00T 집기 실습"
+        },
+        {
+          "path": "labs/robot-motion",
+          "en": "Robot motion lab",
+          "ko": "로봇 동작 실습"
+        }
+      ],
+      "starter_questions": {
+        "en": [
+          "How do I tell from the JSONL whether GR00T placed the cube?",
+          "What shape is the action GR00T predicts?"
+        ],
+        "ko": [
+          "JSONL만 보고 GR00T가 큐브를 놓았는지 어떻게 아나요?",
+          "GR00T가 예측하는 동작은 어떤 모양인가요?"
+        ]
+      }
+    },
+    {
+      "id": "simulation",
+      "name": {
+        "en": "Physics and simulation guide",
+        "ko": "물리·시뮬레이션 가이드"
+      },
+      "domain": "simulation",
+      "emoji": "🧪",
+      "icon": "cube",
+      "tagline": {
+        "en": "Colliders, friction, PhysX and Newton.",
+        "ko": "충돌체와 마찰, PhysX와 Newton 비교."
+      },
+      "about": {
+        "en": "Helps you find why a simulated object behaves differently from what you see and how to compare solvers with the same scene.",
+        "ko": "시뮬레이션 속 물체가 눈에 보이는 것과 다르게 움직이는 이유를 찾고, 같은 장면으로 물리 엔진을 비교하는 방법을 안내합니다."
+      },
+      "focus_tags": [
+        "Mesh vs collider",
+        "Friction and restitution",
+        "GPU particles with Warp"
+      ],
+      "focus": [
+        {
+          "en": "Mesh vs collider",
+          "ko": "메시와 충돌체"
+        },
+        {
+          "en": "Friction and restitution",
+          "ko": "마찰과 반발력"
+        },
+        {
+          "en": "GPU particles with Warp",
+          "ko": "Warp GPU 입자"
+        }
+      ],
+      "recommend_labs": [
+        "physics",
+        "warp-particles"
+      ],
+      "pages": [
+        {
+          "path": "labs/physics",
+          "en": "Physics you can see",
+          "ko": "눈으로 보는 물리"
+        },
+        {
+          "path": "labs/warp-particles",
+          "en": "Warp particles",
+          "ko": "Warp 입자"
+        }
+      ],
+      "starter_questions": {
+        "en": [
+          "An object stops in midair above the table. What should I check?",
+          "How do I compare PhysX and Newton on the same scene?"
+        ],
+        "ko": [
+          "물체가 테이블 위 공중에서 멈춰요. 무엇을 확인할까요?",
+          "같은 장면으로 PhysX와 Newton을 어떻게 비교하나요?"
+        ]
+      }
+    },
+    {
+      "id": "synthetic-data",
+      "name": {
+        "en": "Synthetic data guide",
+        "ko": "합성 데이터 가이드"
+      },
+      "domain": "world-models",
+      "emoji": "🗂️",
+      "icon": "workbench",
+      "tagline": {
+        "en": "From CAD to RGB, depth and masks.",
+        "ko": "CAD 장면에서 RGB·깊이·마스크까지."
+      },
+      "about": {
+        "en": "Walks through capturing labeled sensor data from a USD scene and checking that the color, depth and mask line up.",
+        "ko": "USD 장면에서 라벨이 붙은 센서 데이터를 촬영하고 색상·깊이·마스크가 서로 맞는지 확인하는 과정을 함께 따라갑니다."
+      },
+      "focus_tags": [
+        "Replicator captures",
+        "Backprojection to points",
+        "Checking labels"
+      ],
+      "focus": [
+        {
+          "en": "Replicator captures",
+          "ko": "Replicator 촬영"
+        },
+        {
+          "en": "Backprojection to points",
+          "ko": "점군 역투영"
+        },
+        {
+          "en": "Checking labels",
+          "ko": "라벨 검증"
+        }
+      ],
+      "recommend_labs": [
+        "scene-to-data",
+        "replicator-outputs"
+      ],
+      "pages": [
+        {
+          "path": "labs/scene-to-data",
+          "en": "CAD workbench to sensor data",
+          "ko": "CAD 작업대에서 센서 데이터로"
+        },
+        {
+          "path": "labs/replicator-outputs",
+          "en": "Replicator outputs",
+          "ko": "Replicator 출력"
+        }
+      ],
+      "starter_questions": {
+        "en": [
+          "How does a depth pixel become a 3D point?",
+          "Why subtract the first frame when measuring motion?"
+        ],
+        "ko": [
+          "깊이 픽셀 하나가 어떻게 3D 점이 되나요?",
+          "움직임을 잴 때 왜 첫 프레임을 빼나요?"
+        ]
+      }
+    },
+    {
+      "id": "driving",
+      "name": {
+        "en": "Driving evaluation guide",
+        "ko": "자율주행 평가 가이드"
+      },
+      "domain": "driving",
+      "emoji": "🚗",
+      "icon": "car",
+      "tagline": {
+        "en": "NuRec, Alpamayo and closed-loop tests.",
+        "ko": "NuRec 복원, Alpamayo, 폐루프 평가."
+      },
+      "about": {
+        "en": "Explains how a recorded drive becomes a scene you can render from new viewpoints, and how to evaluate a driving model against it.",
+        "ko": "주행 기록이 새 시점으로 렌더링할 수 있는 장면이 되는 과정과, 그 장면으로 주행 모델을 평가하는 방법을 설명합니다."
+      },
+      "focus_tags": [
+        "Road reconstruction from RGB",
+        "Model predictions",
+        "Closed-loop evaluation"
+      ],
+      "focus": [
+        {
+          "en": "Road reconstruction from RGB",
+          "ko": "RGB 도로 복원"
+        },
+        {
+          "en": "Model predictions",
+          "ko": "주행 모델 예측"
+        },
+        {
+          "en": "Closed-loop evaluation",
+          "ko": "폐루프 평가"
+        }
+      ],
+      "recommend_labs": [
+        "nurec-rgb-reality"
+      ],
+      "pages": [
+        {
+          "path": "labs/nurec-rgb-reality",
+          "en": "RGB reality lab",
+          "ko": "RGB 도로 복원 실습"
+        },
+        {
+          "path": "workflows/alpasim-closed-loop",
+          "en": "AlpaSim closed loop",
+          "ko": "AlpaSim 폐루프"
+        }
+      ],
+      "starter_questions": {
+        "en": [
+          "What runs at each stage of an RGB-only road reconstruction?",
+          "Why evaluate a driving model in closed loop?"
+        ],
+        "ko": [
+          "RGB만으로 도로를 복원할 때 단계마다 무엇이 실행되나요?",
+          "주행 모델을 왜 폐루프로 평가하나요?"
+        ]
+      }
+    },
+    {
+      "id": "world-models",
+      "name": {
+        "en": "3D worlds guide",
+        "ko": "3D 세계 가이드"
+      },
+      "domain": "world-models",
+      "emoji": "🌐",
+      "icon": "layers",
+      "tagline": {
+        "en": "Gaussian splats, WorldGen and video world models.",
+        "ko": "가우시안 스플랫, WorldGen, 영상 월드 모델."
+      },
+      "about": {
+        "en": "Helps you tell reconstructed spaces from generated ones and pick a format your simulator can load.",
+        "ko": "복원한 공간과 생성한 공간을 구분하고, 시뮬레이터에서 불러올 수 있는 형식을 고르도록 돕습니다."
+      },
+      "focus_tags": [
+        "3D Gaussian scenes",
+        "Generated worlds",
+        "Video world models"
+      ],
+      "focus": [
+        {
+          "en": "3D Gaussian scenes",
+          "ko": "3D 가우시안 장면"
+        },
+        {
+          "en": "Generated worlds",
+          "ko": "생성한 공간"
+        },
+        {
+          "en": "Video world models",
+          "ko": "영상 월드 모델"
+        }
+      ],
+      "recommend_labs": [
+        "worldgen-scenes",
+        "spatial-reconstruction"
+      ],
+      "pages": [
+        {
+          "path": "labs/worldgen-scenes",
+          "en": "WorldGen scenes",
+          "ko": "WorldGen 장면"
+        },
+        {
+          "path": "labs/spatial-reconstruction",
+          "en": "Spatial reconstruction",
+          "ko": "공간 복원"
+        }
+      ],
+      "starter_questions": {
+        "en": [
+          "How is a reconstructed 3DGS scene different from a WorldGen scene?",
+          "Can I drive a robot inside a generated room?"
+        ],
+        "ko": [
+          "3DGS로 복원한 장면과 WorldGen 장면은 무엇이 다른가요?",
+          "생성한 방 안에서 로봇을 움직일 수 있나요?"
+        ]
+      }
+    }
+  ]
+}
