@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import AskChat from './AskChat.astro';
+import '../../styles/ask.css';
+import { lessonUrl } from '../../lib/learning.mjs';
+import { pageUrl } from '../../lib/catalog.mjs';
+import { askCopy } from '../../lib/ask/copy.mjs';
+import { apiBase, expertData, publicSiteUrl } from '../../lib/ask/content.mjs';
+
+const { locale } = Astro.props;
+const t = askCopy[locale];
+const { experts, disclaimer } = expertData;
+const config = { apiBase, base: import.meta.env.BASE_URL, siteUrl: publicSiteUrl(Astro.site), locale };
+const names = Object.fromEntries(experts.map((e) => [e.id, { name: e.name }]));
+---
+<Base locale={locale} page="experts" title={t.expertsTitle} description={t.expertsIntro}>
+  <div class="shell ask-page" data-ask-page data-ask-config={JSON.stringify(config)} data-labels={JSON.stringify(t)} data-experts={JSON.stringify(names)}>
+    <h1>{t.expertsTitle}</h1>
+    <p class="ask-lede">{t.expertsIntro}</p>
+    <p class="ask-disclaimer">{disclaimer[locale]}</p>
+    <ul class="ask-experts" aria-label={t.expertsTitle}>
+      {experts.map((e) => (
+        <li>
+          <a class="ask-expert" href={`${pageUrl(locale, 'experts')}?expert=${e.id}#guide-${e.id}`} data-expert={e.id} data-keep-mock>
+            <span class="ask-expert-head"><Icon name={e.icon} size={22} /><span class="ask-badge">{t.aiGuide}</span></span>
+            <strong>{e.name[locale]}</strong>
+            <span class="ask-expert-tagline">{e.tagline[locale]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    {experts.map((e) => (
+      <section class="ask-profile" id={`guide-${e.id}`} data-profile={e.id} aria-labelledby={`guide-${e.id}-title`} tabindex="-1">
+        <div class="ask-profile-grid">
+          <div>
+            <h2 id={`guide-${e.id}-title`}>{e.name[locale]} <span class="ask-badge">{t.aiGuide}</span></h2>
+            <p class="ask-profile-about">{e.about[locale]}</p>
+            <h3 class="ask-panel-title" style="margin-top: 20px; font-size: 1rem">{t.starters}</h3>
+            <ul class="ask-starters">
+              {e.starters[locale].map((q) => <li><button type="button" class="ask-chip" data-starter={q}>{q}</button></li>)}
+            </ul>
+          </div>
+          <div class="ask-facts">
+            <h3>{t.expertFocus}</h3>
+            <ul>{e.focus.map((f) => <li>{f[locale]}</li>)}</ul>
+            <h3>{t.expertPages}</h3>
+            <ul>{e.pages.map((p) => <li><a href={lessonUrl(locale, p.path)}>{p.title[locale]}</a></li>)}</ul>
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <section class="ask-tutor-chat" data-guide-chat aria-labelledby="guide-chat-title" hidden>
+      <h2 id="guide-chat-title" class="ask-panel-title" data-chat-title></h2>
+      <p>{disclaimer[locale]}</p>
+      <AskChat locale={locale} id="guide-input" placeholder={t.expertPlaceholder} />
+    </section>
+  </div>
+</Base>
+
+<style>
+  .ask-profile { display: none; }
+  .ask-profile:target, .ask-profile.is-active { display: block; }
+</style>
+
+<script>
+  import { bootChat, keepMockLinks } from '../../lib/ask/boot.mjs';
+  import { fill } from '../../lib/ask/copy.mjs';
+
+  const page = document.querySelector<HTMLElement>('[data-ask-page]')!;
+  const labels = JSON.parse(page.dataset.labels!);
+  const names: Record<string, { name: { en: string; ko: string } }> = JSON.parse(page.dataset.experts!);
+  const locale = document.documentElement.lang === 'ko' ? 'ko' : 'en';
+  const chatBox = page.querySelector<HTMLElement>('[data-guide-chat]')!;
+  const params = new URLSearchParams(location.search);
+  const known = (id: string | null) => (id && names[id] ? id : null);
+  let current = known(params.get('expert')) ?? known(location.hash.replace('#guide-', ''));
+
+  (async () => {
+    const { mode, chat } = await bootChat(page, {
+      labels, mode: 'expert', target: current,
+      extras: { experts: new Map(Object.entries(names)) },
+    });
+    keepMockLinks(page, mode);
+
+    const select = (id: string, { focus = true, push = true } = {}) => {
+      current = id;
+      for (const p of page.querySelectorAll<HTMLElement>('[data-profile]')) p.classList.toggle('is-active', p.dataset.profile === id);
+      for (const a of page.querySelectorAll<HTMLElement>('[data-expert]')) a.setAttribute('aria-current', String(a.dataset.expert === id));
+      chatBox.hidden = false;
+      page.querySelector('[data-chat-title]')!.textContent = fill(labels.chatWith, { name: names[id].name[locale] });
+      chat?.retarget(id);
+      if (push) {
+        const url = new URL(location.href);
+        url.search = '';
+        url.searchParams.set('expert', id);
+        if (mode === 'mock') url.searchParams.set('mock', '1');
+        url.hash = `guide-${id}`;
+        history.replaceState(history.state, '', url);
+      }
+      if (focus) page.querySelector<HTMLElement>(`#guide-${id}`)!.focus();
+    };
+
+    page.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      const card = target.closest<HTMLAnchorElement>('[data-expert]');
+      if (card && !(event as MouseEvent).metaKey && !(event as MouseEvent).ctrlKey) {
+        event.preventDefault();
+        select(card.dataset.expert!);
+        return;
+      }
+      const starter = target.closest<HTMLButtonElement>('[data-starter]');
+      if (starter && chat && !chat.busy) chat.ask(starter.dataset.starter!);
+    });
+
+    if (current) {
+      select(current, { focus: false, push: false });
+      if (chat) {
+        const saved = params.get('c') ? chat.convos.get(params.get('c')!) : null;
+        if (params.get('thread')) chat.open({ threadId: params.get('thread')! });
+        else if (params.get('a')) chat.open({ answerId: params.get('a')! });
+        else if (saved && saved.target === current) chat.open({ saved });
+        else if (params.get('q')) chat.composer.fill(params.get('q')!, { focus: false });
+      }
+    }
+  })();
+</script>

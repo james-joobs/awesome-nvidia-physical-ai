@@ -3,118 +3,524 @@
   "answers": [
     {
       "id": "start",
-      "keywords": ["gpu", "start", "first", "week", "without", "install", "isaac sim", "setup", "처음", "시작", "설치", "없어", "준비", "드라이버"],
+      "keywords": [
+        "gpu",
+        "start",
+        "first",
+        "week",
+        "without",
+        "install",
+        "isaac sim",
+        "setup",
+        "처음",
+        "시작",
+        "설치",
+        "없어",
+        "준비",
+        "드라이버"
+      ],
       "sources": [
-        { "source_type": "onboarding", "title": "NVIDIA on Linux", "path": "onboarding/nvidia-linux", "provenance": "official", "snippet": "Install the driver and check it before installing Isaac Sim." },
-        { "source_type": "onboarding", "title": "Isaac Sim tools", "path": "onboarding/isaac-sim-tools", "provenance": "official", "snippet": "Open a USD scene with File → Open and press Play." },
-        { "source_type": "lab", "title": "From a CAD workbench to sensor data", "path": "labs/scene-to-data", "anchor": "run", "provenance": "checked", "snippet": "This part uses saved captures, so it runs without a GPU on Python 3.12." },
-        { "source_type": "video", "title": "Sample talk: getting started with simulation", "video_id": "SAMPLEvid01", "start": 754, "snippet": "Sample video source for the demo. It does not play in sample mode." }
+        {
+          "source_type": "onboarding",
+          "title": {
+            "en": "NVIDIA on Linux",
+            "ko": "Linux에서 NVIDIA 준비"
+          },
+          "path": "onboarding/nvidia-linux",
+          "provenance": "official",
+          "snippet": {
+            "en": "Install the driver and check it before installing Isaac Sim.",
+            "ko": "Isaac Sim을 설치하기 전에 드라이버를 설치하고 확인합니다."
+          }
+        },
+        {
+          "source_type": "onboarding",
+          "title": {
+            "en": "Isaac Sim tools",
+            "ko": "Isaac Sim 도구"
+          },
+          "path": "onboarding/isaac-sim-tools",
+          "provenance": "official",
+          "snippet": {
+            "en": "Open a USD scene with File → Open and press Play.",
+            "ko": "File → Open으로 USD 장면을 열고 Play를 누릅니다."
+          }
+        },
+        {
+          "source_type": "lab",
+          "title": {
+            "en": "From a CAD workbench to sensor data",
+            "ko": "CAD 작업대에서 센서 데이터로"
+          },
+          "path": "labs/scene-to-data",
+          "anchor": "run",
+          "provenance": "checked",
+          "snippet": {
+            "en": "This part uses saved captures, so it runs without a GPU on Python 3.12.",
+            "ko": "저장된 촬영 데이터를 쓰므로 GPU 없이 Python 3.12로 실행됩니다."
+          }
+        },
+        {
+          "source_type": "video",
+          "title": {
+            "en": "Sample talk: getting started with simulation",
+            "ko": "샘플 영상: 시뮬레이션 시작하기"
+          },
+          "video_id": "SAMPLEvid01",
+          "start": 754,
+          "snippet": {
+            "en": "Sample video source for the demo. It does not play in sample mode.",
+            "ko": "데모용 샘플 영상 출처입니다. 샘플 모드에서는 재생되지 않습니다."
+          }
+        }
       ],
       "en": {
         "text": "Without a GPU, start with labs that read saved results. **scene-to-data** replays four recorded camera frames and needs only Python 3.12 [3].\n\nWhen you have an RTX machine:\n1. Install and check the NVIDIA driver on Linux [1].\n2. Learn to open a USD scene and press Play in Isaac Sim [2].\n\nThe sample talk explains the same order from the simulation side [4].",
-        "followups": ["Which labs run entirely in the browser?", "What GPU do the advanced labs need?", "How do I open a USD scene in Isaac Sim?"]
+        "followups": [
+          "Which labs run entirely in the browser?",
+          "What GPU do the advanced labs need?",
+          "How do I open a USD scene in Isaac Sim?"
+        ]
       },
       "ko": {
         "text": "GPU가 없다면 저장된 결과를 읽는 실습부터 시작하세요. **scene-to-data**는 녹화해 둔 카메라 프레임 네 장을 다시 처리하며 Python 3.12만 있으면 됩니다 [3].\n\nRTX 장비가 생기면 이 순서로 진행하세요.\n1. Linux에 NVIDIA 드라이버를 설치하고 확인합니다 [1].\n2. Isaac Sim에서 USD 장면을 열고 Play를 눌러 봅니다 [2].\n\n샘플 영상에서도 시뮬레이션 쪽에서 같은 순서를 설명합니다 [4].",
-        "followups": ["브라우저만으로 되는 실습은 무엇인가요?", "심화 실습에는 어떤 GPU가 필요한가요?", "Isaac Sim에서 USD 장면은 어떻게 여나요?"]
+        "followups": [
+          "브라우저만으로 되는 실습은 무엇인가요?",
+          "심화 실습에는 어떤 GPU가 필요한가요?",
+          "Isaac Sim에서 USD 장면은 어떻게 여나요?"
+        ]
       }
     },
     {
       "id": "gr00t",
-      "keywords": ["gr00t", "groot", "jsonl", "cube", "bowl", "pick", "place", "action", "policy", "robot", "큐브", "그릇", "집기", "로봇", "정책", "동작"],
+      "keywords": [
+        "gr00t",
+        "groot",
+        "jsonl",
+        "cube",
+        "bowl",
+        "pick",
+        "place",
+        "action",
+        "policy",
+        "robot",
+        "큐브",
+        "그릇",
+        "집기",
+        "로봇",
+        "정책",
+        "동작"
+      ],
       "sources": [
-        { "source_type": "lab", "title": "Use GR00T to pick up a cube and place it in a bowl", "section": "Read “lift” and “placement” in a saved episode", "path": "labs/gr00t-placement", "anchor": "implementation", "provenance": "checked", "snippet": "Step 442 marks the cube reaching the lift height, and step 521 marks placement on the destination." },
-        { "source_type": "lab", "title": "Use GR00T to pick up a cube and place it in a bowl", "section": "Check the result", "path": "labs/gr00t-placement", "anchor": "verify", "provenance": "checked", "snippet": "Compare the cube’s final position with the object_on_destination result." },
-        { "source_type": "weekly", "title": "Dex-DAgger", "path": "weekly/2026-12-11", "anchor": "update-dex-dagger", "date": "2026-12-11", "provenance": "official", "snippet": "Correct a robot hand through an active glove while its policy keeps running." }
+        {
+          "source_type": "lab",
+          "title": {
+            "en": "Use GR00T to pick up a cube and place it in a bowl",
+            "ko": "GR00T로 큐브를 집어 그릇에 놓기"
+          },
+          "section": {
+            "en": "Read “lift” and “placement” in a saved episode",
+            "ko": "저장된 에피소드에서 ‘들기’와 ‘놓기’ 읽기"
+          },
+          "path": "labs/gr00t-placement",
+          "anchor": "implementation",
+          "provenance": "checked",
+          "snippet": {
+            "en": "Step 442 marks the cube reaching the lift height, and step 521 marks placement on the destination.",
+            "ko": "442번째 스텝에서 큐브가 들기 높이에 닿고, 521번째 스텝에서 목적지에 놓입니다."
+          }
+        },
+        {
+          "source_type": "lab",
+          "title": {
+            "en": "Use GR00T to pick up a cube and place it in a bowl",
+            "ko": "GR00T로 큐브를 집어 그릇에 놓기"
+          },
+          "section": {
+            "en": "Check the result",
+            "ko": "테스트 결과"
+          },
+          "path": "labs/gr00t-placement",
+          "anchor": "verify",
+          "provenance": "checked",
+          "snippet": {
+            "en": "Compare the cube’s final position with the object_on_destination result.",
+            "ko": "큐브의 최종 위치를 object_on_destination 결과와 비교합니다."
+          }
+        },
+        {
+          "source_type": "weekly",
+          "title": "Dex-DAgger",
+          "path": "weekly/2026-12-11",
+          "anchor": "update-dex-dagger",
+          "date": "2026-12-11",
+          "provenance": "official",
+          "snippet": {
+            "en": "Correct a robot hand through an active glove while its policy keeps running.",
+            "ko": "로봇이 정책에 따라 움직이는 동안 사람이 장갑을 끼고 로봇 손의 동작을 바로잡습니다."
+          }
+        }
       ],
       "en": {
         "text": "Read `progress.events` in the saved JSONL. Each line is one trial [1].\n\n- **Lift**: the cube reaches lift height at step 442, about 29.5 s at the checker's 15 Hz [1].\n- **Placement**: `object_on_destination` passes at step 521 [1].\n- A short run can lift the cube and still miss the bowl, so confirm with `success` and the final position [2].\n\nThis result comes from the project's own recorded runs. For a related idea, the weekly update covers Dex-DAgger, where people correct a running policy [3].",
-        "followups": ["What shape is the action GR00T predicts?", "How do I run check_result.py?", "Why did the later attempts miss the bowl?"]
+        "followups": [
+          "What shape is the action GR00T predicts?",
+          "How do I run check_result.py?",
+          "Why did the later attempts miss the bowl?"
+        ]
       },
       "ko": {
         "text": "저장된 JSONL의 `progress.events`를 보면 됩니다. 한 줄이 시도 한 번입니다 [1].\n\n- **들기**: 큐브가 442번째 스텝에서 들기 높이에 닿습니다. 검사기의 15 Hz로 바꾸면 약 29.5초입니다 [1].\n- **놓기**: 521번째 스텝에서 `object_on_destination`이 통과합니다 [1].\n- 짧은 실행에서는 큐브를 들고도 그릇을 놓칠 수 있습니다. `success`와 최종 위치로 꼭 다시 확인하세요 [2].\n\n이 결과는 프로젝트가 직접 녹화한 실행에서 나왔습니다. 비슷한 주제로, 실행 중인 정책을 사람이 바로잡는 Dex-DAgger가 주간 소식에 있습니다 [3].",
-        "followups": ["GR00T가 예측하는 동작은 어떤 모양인가요?", "check_result.py는 어떻게 실행하나요?", "나중 시도는 왜 그릇을 놓쳤나요?"]
+        "followups": [
+          "GR00T가 예측하는 동작은 어떤 모양인가요?",
+          "check_result.py는 어떻게 실행하나요?",
+          "나중 시도는 왜 그릇을 놓쳤나요?"
+        ]
       }
     },
     {
       "id": "physics",
-      "keywords": ["collider", "midair", "float", "friction", "restitution", "physx", "newton", "physics", "bounce", "충돌체", "공중", "마찰", "반발", "물리", "떠"],
+      "keywords": [
+        "collider",
+        "midair",
+        "float",
+        "friction",
+        "restitution",
+        "physx",
+        "newton",
+        "physics",
+        "bounce",
+        "충돌체",
+        "공중",
+        "마찰",
+        "반발",
+        "물리",
+        "떠"
+      ],
       "sources": [
-        { "source_type": "lab", "title": "Physics you can see", "section": "Where does a collider offset show up?", "path": "labs/physics", "anchor": "implementation", "provenance": "checked", "snippet": "Collider raised by 12 cm: raised ≈ 0.92 m. The probe appears to stop in midair." },
-        { "source_type": "lab", "title": "Physics you can see", "section": "Check the result", "path": "labs/physics", "anchor": "verify", "provenance": "checked", "snippet": "As friction increased, travel fell from 57.0 to 25.5 to 11.4 cm." },
-        { "source_type": "guide", "title": "Isaac Sim physics components", "url": "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/physics/simulation_fundamentals.html", "provenance": "official", "snippet": "Official overview of rigid bodies, colliders and materials." }
+        {
+          "source_type": "lab",
+          "title": {
+            "en": "Physics you can see",
+            "ko": "눈으로 확인하는 물리"
+          },
+          "section": {
+            "en": "Where does a collider offset show up?",
+            "ko": "충돌체 오프셋은 어디에서 드러날까?"
+          },
+          "path": "labs/physics",
+          "anchor": "implementation",
+          "provenance": "checked",
+          "snippet": {
+            "en": "Collider raised by 12 cm: raised ≈ 0.92 m. The probe appears to stop in midair.",
+            "ko": "충돌체를 12 cm 올리면 raised ≈ 0.92 m. 탐침이 공중에서 멈춘 것처럼 보입니다."
+          }
+        },
+        {
+          "source_type": "lab",
+          "title": {
+            "en": "Physics you can see",
+            "ko": "눈으로 확인하는 물리"
+          },
+          "section": {
+            "en": "Check the result",
+            "ko": "테스트 결과"
+          },
+          "path": "labs/physics",
+          "anchor": "verify",
+          "provenance": "checked",
+          "snippet": {
+            "en": "As friction increased, travel fell from 57.0 to 25.5 to 11.4 cm.",
+            "ko": "마찰이 커지자 이동 거리가 57.0, 25.5, 11.4 cm로 줄었습니다."
+          }
+        },
+        {
+          "source_type": "guide",
+          "title": {
+            "en": "Isaac Sim physics components",
+            "ko": "Isaac Sim 물리 구성 요소"
+          },
+          "url": "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/physics/simulation_fundamentals.html",
+          "provenance": "official",
+          "snippet": {
+            "en": "Official overview of rigid bodies, colliders and materials.",
+            "ko": "강체, 충돌체, 재질을 설명하는 공식 문서입니다."
+          }
+        }
       ],
       "en": {
         "text": "Check the **collider**, not the mesh you see. Contacts are computed against the collider [3]. In the recorded run, raising the table collider by 12 cm made the probe stop at about 0.92 m instead of 0.80 m [1].\n\nThen check the material: more friction shortened travel from 57.0 to 11.4 cm, while restitution changes the bounce [2].",
-        "followups": ["How do I compare PhysX and Newton on the same scene?", "Why use a simple box collider?", "What happens if the collider is disabled?"]
+        "followups": [
+          "How do I compare PhysX and Newton on the same scene?",
+          "Why use a simple box collider?",
+          "What happens if the collider is disabled?"
+        ]
       },
       "ko": {
         "text": "눈에 보이는 메시가 아니라 **충돌체**를 확인하세요. 접촉은 충돌체를 기준으로 계산합니다 [3]. 녹화한 실행에서 테이블 충돌체를 12 cm 올리자 탐침이 0.80 m가 아닌 약 0.92 m에서 멈췄습니다 [1].\n\n그다음 재질을 보세요. 마찰을 키우면 이동 거리가 57.0 cm에서 11.4 cm로 줄고, 튀어 오르는 높이는 반발력이 바꿉니다 [2].",
-        "followups": ["같은 장면으로 PhysX와 Newton을 어떻게 비교하나요?", "단순한 상자 충돌체는 왜 쓰나요?", "충돌체를 끄면 어떻게 되나요?"]
+        "followups": [
+          "같은 장면으로 PhysX와 Newton을 어떻게 비교하나요?",
+          "단순한 상자 충돌체는 왜 쓰나요?",
+          "충돌체를 끄면 어떻게 되나요?"
+        ]
       }
     },
     {
       "id": "data",
-      "keywords": ["depth", "mask", "point", "cloud", "rgb-d", "backproject", "synthetic", "replicator", "pixel", "깊이", "마스크", "점군", "픽셀", "합성"],
+      "keywords": [
+        "depth",
+        "mask",
+        "point",
+        "cloud",
+        "rgb-d",
+        "backproject",
+        "synthetic",
+        "replicator",
+        "pixel",
+        "깊이",
+        "마스크",
+        "점군",
+        "픽셀",
+        "합성"
+      ],
       "sources": [
-        { "source_type": "lab", "title": "From a CAD workbench to sensor data", "section": "Move a pixel into the 3D scene", "path": "labs/scene-to-data", "anchor": "implementation", "provenance": "checked", "snippet": "At pixel (u=613, v=231) in the first saved frame, the depth is about 3.164 m and the semantic ID is 2." },
-        { "source_type": "lab", "title": "From a CAD workbench to sensor data", "section": "Check the result", "path": "labs/scene-to-data", "anchor": "verify", "provenance": "checked", "snippet": "The four recorded point clouds recovered relative X displacement with a maximum error of about 5.3 mm." }
+        {
+          "source_type": "lab",
+          "title": {
+            "en": "From a CAD workbench to sensor data",
+            "ko": "CAD 작업대에서 센서 데이터로"
+          },
+          "section": {
+            "en": "Move a pixel into the 3D scene",
+            "ko": "픽셀을 3D 장면으로 옮기기"
+          },
+          "path": "labs/scene-to-data",
+          "anchor": "implementation",
+          "provenance": "checked",
+          "snippet": {
+            "en": "At pixel (u=613, v=231) in the first saved frame, the depth is about 3.164 m and the semantic ID is 2.",
+            "ko": "첫 저장 프레임의 픽셀 (u=613, v=231)에서 깊이는 약 3.164 m, 의미 ID는 2입니다."
+          }
+        },
+        {
+          "source_type": "lab",
+          "title": {
+            "en": "From a CAD workbench to sensor data",
+            "ko": "CAD 작업대에서 센서 데이터로"
+          },
+          "section": {
+            "en": "Check the result",
+            "ko": "테스트 결과"
+          },
+          "path": "labs/scene-to-data",
+          "anchor": "verify",
+          "provenance": "checked",
+          "snippet": {
+            "en": "The four recorded point clouds recovered relative X displacement with a maximum error of about 5.3 mm.",
+            "ko": "녹화한 점군 네 개로 X 방향 상대 이동을 최대 약 5.3 mm 오차로 복원했습니다."
+          }
+        }
       ],
       "en": {
         "text": "The checker keeps pixels whose mask ID maps to `part` and whose depth is finite and positive. Each pixel gives a direction from the camera, and the depth places the surface along it [1].\n\nIt then subtracts frame 0's median X, so the result is relative movement of the visible surface. Across four frames the error stayed under about 5.3 mm [2].",
-        "followups": ["Why subtract the first frame?", "Can I run this without a GPU?", "How do I capture new frames?"]
+        "followups": [
+          "Why subtract the first frame?",
+          "Can I run this without a GPU?",
+          "How do I capture new frames?"
+        ]
       },
       "ko": {
         "text": "검사기는 마스크 ID가 `part`이고 깊이가 유한한 양수인 픽셀만 남깁니다. 픽셀마다 카메라에서 나가는 방향이 정해지고, 깊이 값이 그 방향 위의 표면 위치를 알려 줍니다 [1].\n\n그다음 0번 프레임의 X 중앙값을 빼므로 결과는 보이는 표면의 상대 이동입니다. 프레임 네 장에서 오차는 약 5.3 mm 이내였습니다 [2].",
-        "followups": ["왜 첫 프레임을 빼나요?", "GPU 없이 실행할 수 있나요?", "새 프레임은 어떻게 촬영하나요?"]
+        "followups": [
+          "왜 첫 프레임을 빼나요?",
+          "GPU 없이 실행할 수 있나요?",
+          "새 프레임은 어떻게 촬영하나요?"
+        ]
       }
     },
     {
       "id": "driving",
-      "keywords": ["road", "nurec", "driving", "alpamayo", "closed", "loop", "street", "colmap", "carla", "도로", "주행", "자율", "폐루프", "복원"],
+      "keywords": [
+        "road",
+        "nurec",
+        "driving",
+        "alpamayo",
+        "closed",
+        "loop",
+        "street",
+        "colmap",
+        "carla",
+        "도로",
+        "주행",
+        "자율",
+        "폐루프",
+        "복원"
+      ],
       "sources": [
-        { "source_type": "lab", "title": "Reconstruct a road from RGB photos", "path": "labs/nurec-rgb-reality", "anchor": "implementation", "provenance": "checked", "snippet": "Follow a run on one RTX 5090 from RGB photos and COLMAP camera poses to NuRec reconstruction and Harmonizer correction." },
-        { "source_type": "workflow", "title": "AlpaSim closed loop", "path": "workflows/alpasim-closed-loop", "provenance": "official", "snippet": "Run a driving policy in a scene that reacts to its actions." }
+        {
+          "source_type": "lab",
+          "title": {
+            "en": "Reconstruct a road from RGB photos",
+            "ko": "RGB 사진으로 도로 복원하기"
+          },
+          "path": "labs/nurec-rgb-reality",
+          "anchor": "implementation",
+          "provenance": "checked",
+          "snippet": {
+            "en": "Follow a run on one RTX 5090 from RGB photos and COLMAP camera poses to NuRec reconstruction and Harmonizer correction.",
+            "ko": "RTX 5090 한 장으로 RGB 사진과 COLMAP 카메라 위치에서 NuRec 복원, Harmonizer 보정까지 따라갑니다."
+          }
+        },
+        {
+          "source_type": "workflow",
+          "title": {
+            "en": "AlpaSim closed loop",
+            "ko": "AlpaSim 폐루프"
+          },
+          "path": "workflows/alpasim-closed-loop",
+          "provenance": "official",
+          "snippet": {
+            "en": "Run a driving policy in a scene that reacts to its actions.",
+            "ko": "동작에 반응하는 장면에서 주행 정책을 실행합니다."
+          }
+        }
       ],
       "en": {
         "text": "The RGB-only path runs in four stages on one RTX 5090: estimate camera poses with COLMAP, reconstruct the road with NuRec, correct the render with Harmonizer, then compare detections with the path Alpamayo predicts [1].\n\nTo test a driving model against that kind of scene, run it in closed loop, where the scene responds to each action [2].",
-        "followups": ["What is the difference between open and closed loop?", "Which GPU did the reconstruction use?", "Can I explore the reconstructed street in the browser?"]
+        "followups": [
+          "What is the difference between open and closed loop?",
+          "Which GPU did the reconstruction use?",
+          "Can I explore the reconstructed street in the browser?"
+        ]
       },
       "ko": {
         "text": "RGB만 쓰는 경로는 RTX 5090 한 장에서 네 단계로 진행합니다. COLMAP으로 카메라 위치를 구하고, NuRec으로 도로를 복원하고, Harmonizer로 렌더링을 보정한 뒤, Alpamayo가 예측한 경로와 검출 결과를 비교합니다 [1].\n\n이런 장면으로 주행 모델을 시험하려면 장면이 동작마다 반응하는 폐루프로 실행하세요 [2].",
-        "followups": ["개루프와 폐루프는 무엇이 다른가요?", "복원에는 어떤 GPU를 썼나요?", "복원한 도로를 브라우저에서 둘러볼 수 있나요?"]
+        "followups": [
+          "개루프와 폐루프는 무엇이 다른가요?",
+          "복원에는 어떤 GPU를 썼나요?",
+          "복원한 도로를 브라우저에서 둘러볼 수 있나요?"
+        ]
       }
     },
     {
       "id": "weekly",
-      "keywords": ["weekly", "week", "news", "dex", "dagger", "update", "latest", "주간", "이번 주", "소식", "최근"],
+      "keywords": [
+        "weekly",
+        "week",
+        "news",
+        "dex",
+        "dagger",
+        "update",
+        "latest",
+        "주간",
+        "이번 주",
+        "소식",
+        "최근"
+      ],
       "sources": [
-        { "source_type": "weekly", "title": "Dex-DAgger", "path": "weekly/2026-12-11", "anchor": "update-dex-dagger", "date": "2026-12-11", "provenance": "official", "snippet": "After one round of 20 corrections per task, the team reports that average success rose from 29% to 69%." },
-        { "source_type": "weekly", "title": "Physical AI Weekly", "path": "weekly", "provenance": "official", "snippet": "All weekly editions." }
+        {
+          "source_type": "weekly",
+          "title": "Dex-DAgger",
+          "path": "weekly/2026-12-11",
+          "anchor": "update-dex-dagger",
+          "date": "2026-12-11",
+          "provenance": "official",
+          "snippet": {
+            "en": "After one round of 20 corrections per task, the team reports that average success rose from 29% to 69%.",
+            "ko": "작업마다 보정 20회를 한 차례 더하자 평균 성공률이 29%에서 69%로 올랐다고 보고했습니다."
+          }
+        },
+        {
+          "source_type": "weekly",
+          "title": {
+            "en": "Physical AI Weekly",
+            "ko": "Physical AI 주간 소식"
+          },
+          "path": "weekly",
+          "provenance": "official",
+          "snippet": {
+            "en": "All weekly editions.",
+            "ko": "지난 주간 소식 전체."
+          }
+        }
       ],
       "en": {
         "text": "In the 11 December edition, **Dex-DAgger** corrects a robot hand through an active glove while the policy keeps running. After one round of 20 corrections per task, the authors report average success rising from 29% to 69% [1]. Hardware and code are listed as forthcoming [1].\n\nOlder editions are in the weekly archive [2].",
-        "followups": ["Which lab is related to Dex-DAgger?", "What else came out this month?", "How was success measured?"]
+        "followups": [
+          "Which lab is related to Dex-DAgger?",
+          "What else came out this month?",
+          "How was success measured?"
+        ]
       },
       "ko": {
         "text": "12월 11일 호의 **Dex-DAgger**는 정책이 실행되는 동안 사람이 장갑을 끼고 로봇 손의 동작을 바로잡습니다. 작업마다 보정 20회를 한 차례 더하자 평균 성공률이 29%에서 69%로 올랐다고 연구진은 보고했습니다 [1]. 하드웨어와 코드는 공개 예정입니다 [1].\n\n지난 호는 주간 소식 모음에서 볼 수 있습니다 [2].",
-        "followups": ["Dex-DAgger와 관련된 실습은 무엇인가요?", "이번 달에 또 무엇이 나왔나요?", "성공률은 어떻게 쟀나요?"]
+        "followups": [
+          "Dex-DAgger와 관련된 실습은 무엇인가요?",
+          "이번 달에 또 무엇이 나왔나요?",
+          "성공률은 어떻게 쟀나요?"
+        ]
       }
     },
     {
       "id": "worlds",
-      "keywords": ["gaussian", "3dgs", "worldgen", "generated", "splat", "world", "reconstructed", "가우시안", "생성", "세계", "공간"],
+      "keywords": [
+        "gaussian",
+        "3dgs",
+        "worldgen",
+        "generated",
+        "splat",
+        "world",
+        "reconstructed",
+        "가우시안",
+        "생성",
+        "세계",
+        "공간"
+      ],
       "sources": [
-        { "source_type": "lab", "title": "WorldGen scenes", "path": "labs/worldgen-scenes", "anchor": "explore", "provenance": "checked", "snippet": "Explore a 3D world generated with WorldGen in the browser." },
-        { "source_type": "lab", "title": "Spatial reconstruction", "path": "labs/spatial-reconstruction", "anchor": "explore", "provenance": "checked", "snippet": "A scene reconstructed from captured images." }
+        {
+          "source_type": "lab",
+          "title": {
+            "en": "WorldGen scenes",
+            "ko": "WorldGen 장면"
+          },
+          "path": "labs/worldgen-scenes",
+          "anchor": "explore",
+          "provenance": "checked",
+          "snippet": {
+            "en": "Explore a 3D world generated with WorldGen in the browser.",
+            "ko": "WorldGen으로 만든 3D 공간을 브라우저에서 둘러봅니다."
+          }
+        },
+        {
+          "source_type": "lab",
+          "title": {
+            "en": "Spatial reconstruction",
+            "ko": "공간 복원"
+          },
+          "path": "labs/spatial-reconstruction",
+          "anchor": "explore",
+          "provenance": "checked",
+          "snippet": {
+            "en": "A scene reconstructed from captured images.",
+            "ko": "촬영한 이미지로 복원한 장면입니다."
+          }
+        }
       ],
       "en": {
         "text": "A reconstructed scene starts from real photos, so it shows what the cameras saw [2]. A WorldGen scene is generated by a model and can include rooms nobody photographed [1]. Explore both in the browser and compare edges and empty regions.",
-        "followups": ["Can I load a generated room into Isaac Sim?", "What is a 3D Gaussian splat?", "Which one is better for robot navigation?"]
+        "followups": [
+          "Can I load a generated room into Isaac Sim?",
+          "What is a 3D Gaussian splat?",
+          "Which one is better for robot navigation?"
+        ]
       },
       "ko": {
         "text": "복원한 장면은 실제 사진에서 출발하므로 카메라가 본 것을 보여 줍니다 [2]. WorldGen 장면은 모델이 만든 것이라 아무도 찍지 않은 방이 들어 있을 수 있습니다 [1]. 두 장면을 브라우저에서 둘러보며 경계와 빈 곳을 비교해 보세요.",
-        "followups": ["생성한 방을 Isaac Sim에 불러올 수 있나요?", "3D 가우시안 스플랫이란 무엇인가요?", "로봇 주행에는 어느 쪽이 나은가요?"]
+        "followups": [
+          "생성한 방을 Isaac Sim에 불러올 수 있나요?",
+          "3D 가우시안 스플랫이란 무엇인가요?",
+          "로봇 주행에는 어느 쪽이 나은가요?"
+        ]
       }
     }
   ],

@@ -103,7 +103,8 @@ function errorMessage(err, labels) {
  *   request?: () => object, onSaved?: (convo: object) => void }} opts
  */
 export function mountChat(root, opts) {
-  const { backend, mode, target = null, locale, labels } = opts;
+  const { backend, mode, locale, labels } = opts;
+  let target = opts.target ?? null;
   const thread = root.querySelector('[data-thread]');
   const live = root.querySelector('[data-live]');
   const convos = createConvos();
@@ -166,11 +167,11 @@ export function mountChat(root, opts) {
       if (!known.has(n)) return null;
       const a = el('a', { class: 'ask-cite', href: `#src-${turnId}-${n}`, 'aria-label': fill(labels.source, { n }) }, String(n));
       a.addEventListener('click', (e) => {
-        const target = document.getElementById(`src-${turnId}-${n}`);
-        if (!target) return;
+        const node = document.getElementById(`src-${turnId}-${n}`);
+        if (!node) return;
         e.preventDefault();
-        target.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-        target.focus({ preventScroll: true });
+        node.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        node.focus({ preventScroll: true });
       });
       return a;
     };
@@ -344,6 +345,7 @@ export function mountChat(root, opts) {
       else if (answerId) records = [await backend.answer(answerId)];
       else if (saved) {
         convo = { ...saved };
+        target = saved.target ?? target;
         records = await Promise.all(saved.turns.map((t) => (t.a ? backend.answer(t.a).catch(() => ({ q: t.q, answer: '' })) : { q: t.q, answer: '' })));
       }
       status.remove();
@@ -358,5 +360,11 @@ export function mountChat(root, opts) {
     }
   }
 
-  return { ask, reset, open, composer, convos, get busy() { return Boolean(controller); } };
+  /** Switches to another expert or lab and starts a fresh conversation. */
+  function retarget(next) {
+    target = next;
+    reset();
+  }
+
+  return { ask, reset, open, retarget, composer, convos, get busy() { return Boolean(controller); } };
 }

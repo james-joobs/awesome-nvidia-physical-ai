@@ -1,0 +1,10 @@
+---
+import TutorCoach from '../../../components/ask/TutorCoach.astro';
+import { tutorFlows } from '../../../lib/ask/content.mjs';
+
+export function getStaticPaths() {
+  return tutorFlows.map((flow) => ({ params: { lab: flow.id }, props: { flow } }));
+}
+const { flow } = Astro.props;
+---
+<TutorCoach locale="ko" flow={flow} />

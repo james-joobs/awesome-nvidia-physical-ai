@@ -99,7 +99,8 @@ export function createMock({ answers, tutor = new Map(), experts = new Map(), st
     }
     const found = pickAnswer(answers.answers, q);
     if (!found) return { q, lang, text: answers.fallback[lang], sources: [], followups: [], noEvidence: true };
-    const sources = found.sources.map((s, i) => ({ n: i + 1, ...s }));
+    const local = (v) => (v && typeof v === 'object' ? v[lang] : v);
+    const sources = found.sources.map((s, i) => ({ n: i + 1, ...s, title: local(s.title), section: local(s.section), snippet: local(s.snippet) }));
     let text = found[lang].text;
     if (mode === 'expert') {
       const name = experts.get(target)?.name?.[lang] || '';

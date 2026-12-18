@@ -1,0 +1,238 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import AskChat from './AskChat.astro';
+import '../../styles/ask.css';
+import { pageUrl } from '../../lib/catalog.mjs';
+import { askCopy, fill } from '../../lib/ask/copy.mjs';
+import { apiBase, labCourses, publicSiteUrl } from '../../lib/ask/content.mjs';
+
+const { locale, flow } = Astro.props;
+const t = askCopy[locale];
+const total = flow.steps.length;
+const labUrl = pageUrl(locale, `labs/${flow.id}`);
+const config = { apiBase, base: import.meta.env.BASE_URL, siteUrl: publicSiteUrl(Astro.site), locale };
+const tutorData = { id: flow.id, steps: flow.steps.map((s) => s.id), courses: labCourses(flow.id), flow };
+---
+<Base locale={locale} page={`tutor/${flow.id}`} title={`${t.tutorTitle} · ${flow.title[locale]}`} description={flow.objectives[locale][0] ?? t.tutorIntro}>
+  <div class="shell ask-page" data-ask-page data-ask-config={JSON.stringify(config)} data-labels={JSON.stringify(t)} data-tutor={JSON.stringify(tutorData)}>
+    <p><a class="breadcrumb" href={pageUrl(locale, 'tutor')} data-keep-mock>{t.tutorTitle}</a></p>
+    <h1>{flow.title[locale]}</h1>
+    <div class="ask-meta">
+      <span class="ask-badge">{t.tutorTitle}</span>
+      {flow.level && <span class="ask-badge">{t.level[flow.level]}</span>}
+      {flow.minutes && <span class="ask-badge">{fill(t.minutes, { n: flow.minutes })}</span>}
+      <a class="plain-link" href={labUrl}>{locale === 'ko' ? '실습 페이지 열기' : 'Open the lab page'} <Icon name="right" size={16} /></a>
+    </div>
+    {flow.objectives[locale].length > 0 && (
+      <details class="ask-details" open style="margin-top: 16px">
+        <summary>{t.objectives}</summary>
+        <ul>{flow.objectives[locale].map((o) => <li>{o}</li>)}</ul>
+      </details>
+    )}
+    {flow.prerequisites.length > 0 && (
+      <details class="ask-details">
+        <summary>{t.before}</summary>
+        <ul>{flow.prerequisites.map((p) => <li>{p.check[locale]}{p.ifMissing[locale] && <><br /><small>{t.ifMissing}: {p.ifMissing[locale]}</small></>}</li>)}</ul>
+      </details>
+    )}
+
+    <div class="ask-coach">
+      <nav class="ask-steps" aria-labelledby="tutor-steps-title">
+        <h2 id="tutor-steps-title">{t.steps}</h2>
+        <ol>
+          {flow.steps.map((s) => (
+            <li><button type="button" data-goto={s.id}><span>{s.title[locale]}<span class="sr-only" data-done-label hidden> ({t.stepDone})</span></span></button></li>
+          ))}
+        </ol>
+        <p class="ask-hint" style="margin-top: 10px">{t.progressSaved}</p>
+      </nav>
+
+      <div>
+        <p class="ask-done" data-all-done role="status" tabindex="-1" hidden>{t.allDone}</p>
+        {flow.steps.map((s, i) => (
+          <section class="ask-step" data-step={s.id} aria-labelledby={`step-${s.id}-title`} tabindex="-1">
+            <p class="ask-step-count">{fill(t.step, { n: i + 1, total })}</p>
+            <h2 id={`step-${s.id}-title`}>{s.title[locale]}</h2>
+            {s.goal[locale] && <p><strong>{t.goal}.</strong> {s.goal[locale]}</p>}
+            {s.commands.length > 0 && <><p class="ask-step-count">{t.commands}</p><pre><code>{s.commands.join('\n')}</code></pre></>}
+            <a class="plain-link" href={`${labUrl}#${s.anchor}`}>{t.openSection} <Icon name="right" size={16} /></a>
+
+            {s.check[locale] && (
+              <div class="ask-check">
+                <h3>{t.checkQuestion}</h3>
+                <p>{s.check[locale]}</p>
+                <label for={`answer-${s.id}`}>{t.yourAnswer}</label>
+                <textarea id={`answer-${s.id}`} data-answer maxlength="400"></textarea>
+                <div class="ask-row">
+                  <button type="button" class="ask-btn" data-ask-check={s.check[locale]} hidden>{t.askTutor}</button>
+                </div>
+                {s.expected[locale] && (
+                  <details class="ask-details">
+                    <summary>{t.showModel}</summary>
+                    <p>{s.expected[locale]}</p>
+                    {s.pitfalls[locale].length > 0 && <><p><strong>{t.pitfalls}</strong></p><ul>{s.pitfalls[locale].map((p) => <li>{p}</li>)}</ul></>}
+                  </details>
+                )}
+              </div>
+            )}
+
+            {s.hints.length > 0 && (
+              <div class="ask-hints" data-hints={JSON.stringify(s.hints.map((h) => h[locale]))}>
+                <button type="button" class="ask-chip" data-hint hidden>{fill(t.hintButton, { n: 1, total: s.hints.length })}</button>
+                <noscript><ol>{s.hints.map((h) => <li>{h[locale]}</li>)}</ol></noscript>
+                <ol data-hint-list aria-live="polite"></ol>
+              </div>
+            )}
+
+            <div class="ask-nav">
+              <button type="button" class="ask-btn" data-prev hidden={i === 0}>{t.prev}</button>
+              <button type="button" class="ask-btn ask-btn-primary" data-complete={s.id}>{i === total - 1 ? t.markDone : `${t.markDone} · ${t.next}`}</button>
+            </div>
+          </section>
+        ))}
+
+        {flow.quiz.length > 0 && (
+          <section class="ask-quiz" aria-labelledby="tutor-quiz-title">
+            <h2 id="tutor-quiz-title" class="ask-panel-title">{t.quiz}</h2>
+            {flow.quiz.map((q, i) => q.choices ? (
+              <fieldset data-quiz={i} data-answer={q.answer[locale]}>
+                <legend>{q.q[locale]}</legend>
+                {q.choices[locale].map((c) => <label><input type="radio" name={`quiz-${i}`} value={c} />{c}</label>)}
+                <div class="ask-row"><button type="button" class="ask-btn" data-check-quiz>{t.checkAnswer}</button></div>
+                <p class="ask-feedback" role="status" data-feedback></p>
+                <p class="ask-feedback" data-explain hidden>{q.explanation[locale]}</p>
+              </fieldset>
+            ) : (
+              <fieldset data-quiz={i}>
+                <legend>{q.q[locale]}</legend>
+                <details class="ask-details">
+                  <summary>{t.revealAnswer}</summary>
+                  <p><strong>{q.answer[locale]}</strong></p>
+                  <p>{q.explanation[locale]}</p>
+                </details>
+              </fieldset>
+            ))}
+          </section>
+        )}
+
+        <section class="ask-tutor-chat" aria-labelledby="tutor-chat-title" data-tutor-chat>
+          <h2 id="tutor-chat-title" class="ask-panel-title">{t.tutorChat}</h2>
+          <p>{t.tutorChatHint}</p>
+          <AskChat locale={locale} id="tutor-input" placeholder={t.tutorPlaceholder} />
+        </section>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { bootChat, keepMockLinks } from '../../lib/ask/boot.mjs';
+  import { fill } from '../../lib/ask/copy.mjs';
+  import { completeLabLessons, readTutor, saveTutor } from '../../lib/ask/tutor-progress.mjs';
+
+  const page = document.querySelector<HTMLElement>('[data-ask-page]')!;
+  const labels = JSON.parse(page.dataset.labels!);
+  const data = JSON.parse(page.dataset.tutor!);
+  const ids: string[] = data.steps;
+  const store = (() => { try { localStorage.setItem('physical-ai:probe', '1'); localStorage.removeItem('physical-ai:probe'); return localStorage; } catch { return null; } })();
+  const state = store ? readTutor(store, data.id, ids) : { done: [] as string[], current: ids[0], quiz: {} as Record<string, string> };
+  const allDone = page.querySelector<HTMLElement>('[data-all-done]')!;
+
+  const save = () => {
+    if (!store) return;
+    try { saveTutor(store, data.id, state); } catch { /* storage full */ }
+  };
+  const paint = (focus = false) => {
+    for (const section of page.querySelectorAll<HTMLElement>('[data-step]')) section.hidden = section.dataset.step !== state.current;
+    for (const btn of page.querySelectorAll<HTMLButtonElement>('[data-goto]')) {
+      const id = btn.dataset.goto!;
+      if (id === state.current) btn.setAttribute('aria-current', 'step'); else btn.removeAttribute('aria-current');
+      btn.toggleAttribute('data-done', state.done.includes(id));
+      btn.querySelector<HTMLElement>('[data-done-label]')!.hidden = !state.done.includes(id);
+    }
+    allDone.hidden = state.done.length < ids.length;
+    if (focus) page.querySelector<HTMLElement>(`[data-step="${state.current}"]`)?.focus();
+  };
+  const go = (id: string) => { state.current = id; save(); paint(true); };
+
+  page.addEventListener('click', (event) => {
+    const el = event.target as HTMLElement;
+    const goto = el.closest<HTMLButtonElement>('[data-goto]');
+    if (goto) return go(goto.dataset.goto!);
+    if (el.closest('[data-prev]')) return go(ids[Math.max(0, ids.indexOf(state.current) - 1)]);
+    const complete = el.closest<HTMLButtonElement>('[data-complete]');
+    if (complete) {
+      const id = complete.dataset.complete!;
+      if (!state.done.includes(id)) state.done.push(id);
+      if (store && state.done.length === ids.length) {
+        try { completeLabLessons(store, data.courses); } catch { /* storage blocked */ }
+      }
+      const next = ids[ids.indexOf(id) + 1];
+      if (next) return go(next);
+      save();
+      paint();
+      allDone.focus();
+      return;
+    }
+    const hint = el.closest<HTMLButtonElement>('[data-hint]');
+    if (hint) {
+      const box = hint.closest<HTMLElement>('[data-hints]')!;
+      const hints: string[] = JSON.parse(box.dataset.hints!);
+      const list = box.querySelector('[data-hint-list]')!;
+      const shown = list.childElementCount;
+      if (shown < hints.length) {
+        const li = document.createElement('li');
+        li.textContent = hints[shown];
+        list.append(li);
+      }
+      const left = list.childElementCount < hints.length;
+      hint.textContent = left ? fill(labels.hintButton, { n: list.childElementCount + 1, total: hints.length }) : labels.noMoreHints;
+      hint.disabled = !left;
+      return;
+    }
+    const check = el.closest<HTMLButtonElement>('[data-check-quiz]');
+    if (check) {
+      const set = check.closest<HTMLElement>('[data-quiz]')!;
+      const picked = set.querySelector<HTMLInputElement>('input:checked');
+      const feedback = set.querySelector<HTMLElement>('[data-feedback]')!;
+      if (!picked) { set.querySelector<HTMLInputElement>('input')!.focus(); return; }
+      const ok = picked.value === set.dataset.answer;
+      feedback.dataset.ok = String(ok);
+      feedback.replaceChildren(Object.assign(document.createElement('strong'), { textContent: ok ? labels.correct : labels.incorrect }));
+      set.querySelector<HTMLElement>('[data-explain]')!.hidden = !ok;
+      state.quiz[set.dataset.quiz!] = ok ? 'correct' : 'tried';
+      save();
+    }
+  });
+  for (const btn of page.querySelectorAll<HTMLButtonElement>('[data-hint]')) btn.hidden = false;
+  paint();
+
+  (async () => {
+    const { mode, chat } = await bootChat(page, {
+      labels, mode: 'tutor', target: data.id,
+      extras: { tutor: new Map([[data.id, {
+        title: data.flow.title,
+        steps: data.flow.steps.map((s: any) => ({ id: s.id, title: s.title, goal: s.goal, check_question: s.check, hint_ladder: s.hints })),
+      }]]) },
+      request: () => ({ step: state.current }),
+    });
+    keepMockLinks(page, mode);
+    if (!chat) return;
+    for (const btn of page.querySelectorAll<HTMLButtonElement>('[data-ask-check]')) {
+      btn.hidden = false;
+      btn.addEventListener('click', () => {
+        const answer = btn.closest('.ask-check')!.querySelector<HTMLTextAreaElement>('[data-answer]')!;
+        if (!answer.value.trim()) { answer.focus(); return; }
+        const q = `${labels.checkQuestion}: ${btn.dataset.askCheck}\n${labels.yourAnswer}: ${answer.value.trim()}`;
+        page.querySelector('[data-tutor-chat]')!.scrollIntoView({ block: 'start' });
+        chat.ask(q.slice(0, 500));
+      });
+    }
+    const params = new URLSearchParams(location.search);
+    const saved = params.get('c') ? chat.convos.get(params.get('c')!) : null;
+    if (params.get('thread')) chat.open({ threadId: params.get('thread')! });
+    else if (params.get('a')) chat.open({ answerId: params.get('a')! });
+    else if (saved && saved.target === data.id) chat.open({ saved });
+  })();
+</script>
