@@ -4,89 +4,128 @@
     {
       "id": "d80e7d7abb2241c3",
       "kind": "model",
-      "title": "nvidia/Cosmos3-Super-Image2Video",
-      "source": "https://huggingface.co/nvidia/Cosmos3-Super-Image2Video",
+      "title": "Cosmos3-Super-Image2Video",
+      "source": "https://huggingface.co/nvidia/Cosmos3-Super-Image2Video/blob/aff3063f6864d1f426aa8b650d2448d1c2e2cf54/README.md#vllm-omni",
+      "sourceLabel": {
+        "en": "Open the vLLM-Omni serving recipe",
+        "ko": "모델 카드에서 vLLM-Omni 실행 방법 보기"
+      },
       "en": {
-        "summary": "The model converts an image into a video.",
+        "summary": "Give it one still image and a text prompt, and it generates a video that stays consistent with that first frame.",
         "flow": [
-          "image",
-          "video"
+          "One RGB image and a JSON-format text prompt",
+          "64B Cosmos3-Super post-trained for image-to-video",
+          "MP4 video, 189 frames by default"
         ],
-        "detail": "Downloadable."
+        "detail": "This checkpoint is the image-to-video variant of the 64B Cosmos3-Super base model. Input images can be 256p, 480p or 720p in five aspect ratios, and clips run from 5 to 400 frames. The model card recommends rewriting prompts into its JSON format first. The recommended vLLM-Omni setup uses eight H200, H100 or A100 GPUs; on H200 a 50-step video takes about 55 seconds, and on two H200s about three minutes. The card has tested only BF16 precision and only Linux.",
+        "related": "Related lab · Generate video from one image with Cosmos3-Edge"
       },
       "ko": {
-        "summary": "이미지를 영상으로 변환합니다.",
+        "summary": "정지 이미지 한 장과 텍스트 프롬프트를 넣으면 첫 장면과 어긋나지 않는 영상을 만듭니다.",
         "flow": [
-          "이미지",
-          "영상"
+          "RGB 이미지 한 장과 JSON 형식 프롬프트",
+          "이미지→영상용으로 후학습한 64B Cosmos3-Super",
+          "MP4 영상(기본 189프레임)"
         ],
-        "detail": "다운로드 가능."
+        "detail": "64B Cosmos3-Super 기반 모델을 이미지→영상 생성용으로 후학습한 체크포인트입니다. 입력 이미지는 256p·480p·720p 해상도와 화면비 다섯 가지를 지원하며 영상 길이는 5~400프레임입니다. 모델 카드는 프롬프트를 먼저 JSON 형식으로 바꿔 넣으라고 권합니다. 권장 vLLM-Omni 설정은 H200·H100·A100 GPU 8장 기준이고 H200에서는 50스텝 영상 하나에 약 55초가 걸립니다. H200 2장이면 약 3분입니다. 모델 카드가 시험한 정밀도는 BF16뿐이며 운영체제도 Linux에서만 시험했습니다.",
+        "related": "관련 실습 · Cosmos3-Edge로 이미지 한 장에서 영상 생성"
       },
       "artifacts": [
         {
           "url": "https://huggingface.co/nvidia/Cosmos3-Super-Image2Video/blob/aff3063f6864d1f426aa8b650d2448d1c2e2cf54/README.md#model-overview-cosmos3-super-image2video",
-          "en": "Official source · Model Overview: Cosmos3-Super-Image2Video",
-          "ko": "공식 자료 · Model Overview: Cosmos3-Super-Image2Video"
+          "en": "Model card · Overview",
+          "ko": "모델 카드 · 개요"
         },
         {
           "url": "https://huggingface.co/nvidia/Cosmos3-Super-Image2Video/blob/aff3063f6864d1f426aa8b650d2448d1c2e2cf54/README.md",
-          "en": "OpenMDW-1.1",
-          "ko": "OpenMDW-1.1"
+          "en": "Weights · OpenMDW-1.1, commercial use allowed",
+          "ko": "가중치 · OpenMDW-1.1, 상업적 이용 가능"
         }
-      ]
+      ],
+      "related": "labs/world-driving"
     },
     {
       "id": "9bd765f625439a6e",
       "kind": "model",
-      "title": "nvidia/Cosmos3-Super-Text2Image",
-      "source": "https://huggingface.co/nvidia/Cosmos3-Super-Text2Image",
+      "title": "Cosmos3-Super-Text2Image",
+      "source": "https://huggingface.co/nvidia/Cosmos3-Super-Text2Image/blob/67f2635037e7846ff167f16f972cc7198d31fa67/README.md#vllm-omni",
+      "sourceLabel": {
+        "en": "Open the vLLM-Omni serving recipe",
+        "ko": "모델 카드에서 vLLM-Omni 실행 방법 보기"
+      },
       "en": {
-        "summary": "The model converts text into an image.",
+        "summary": "Give it a text description, and it generates a still image.",
         "flow": [
-          "text",
-          "image"
+          "Text prompt rewritten into the card's JSON format",
+          "64B Cosmos3-Super post-trained for text-to-image",
+          "One image (1024×1024 in the card's example)"
         ],
-        "detail": "Downloadable."
+        "detail": "This checkpoint is the text-to-image variant of the 64B Cosmos3-Super base model. Prompts can run up to 4,096 tokens. The recommended vLLM-Omni setup targets an eight-GPU H100 node, and four H200 or GB200 GPUs can run a smaller parallel configuration. Layer-wise offloading uses less memory, but the card warns that it can slow image generation considerably. The Diffusers example was tested on GB200. As with Image2Video, BF16 is the only tested precision."
       },
       "ko": {
-        "summary": "텍스트를 입력으로 받아 이미지를 생성합니다.",
+        "summary": "텍스트 설명을 넣으면 정지 이미지를 생성합니다.",
         "flow": [
-          "텍스트",
-          "이미지"
+          "모델 카드의 JSON 형식으로 바꾼 텍스트 프롬프트",
+          "텍스트→이미지용으로 후학습한 64B Cosmos3-Super",
+          "이미지 한 장(카드 예제는 1024×1024)"
         ],
-        "detail": "다운로드 가능."
+        "detail": "64B Cosmos3-Super 기반 모델을 텍스트→이미지 생성용으로 후학습한 체크포인트입니다. 프롬프트는 최대 4,096토큰까지 넣을 수 있습니다. 권장 vLLM-Omni 설정은 H100 8장 노드 기준입니다. H200이나 GB200 4장이라면 병렬 설정을 줄여 실행할 수 있습니다. 레이어별 오프로드를 켜면 메모리는 덜 쓰지만 모델 카드에 따르면 이미지 생성이 크게 느려질 수 있습니다. Diffusers 예제는 GB200에서 시험했습니다. Image2Video와 마찬가지로 시험한 정밀도는 BF16뿐입니다."
       },
       "artifacts": [
         {
           "url": "https://huggingface.co/nvidia/Cosmos3-Super-Text2Image/blob/67f2635037e7846ff167f16f972cc7198d31fa67/README.md#model-overview-cosmos3-super-text2image",
-          "en": "Official source · Model Overview: Cosmos3-Super-Text2Image",
-          "ko": "공식 자료 · Model Overview: Cosmos3-Super-Text2Image"
+          "en": "Model card · Overview",
+          "ko": "모델 카드 · 개요"
         },
         {
           "url": "https://huggingface.co/nvidia/Cosmos3-Super-Text2Image/blob/67f2635037e7846ff167f16f972cc7198d31fa67/README.md",
-          "en": "OpenMDW-1.1",
-          "ko": "OpenMDW-1.1"
+          "en": "Weights · OpenMDW-1.1, commercial use allowed",
+          "ko": "가중치 · OpenMDW-1.1, 상업적 이용 가능"
         }
       ]
     },
     {
       "id": "82ae870f47eb0847",
       "kind": "release",
-      "title": "NVIDIA-NeMo/nemo-helix 0.10.0",
+      "title": "NeMo Helix 0.10.0",
       "source": "https://github.com/NVIDIA-NeMo/nemo-helix/releases/tag/0.10.0",
+      "sourceLabel": {
+        "en": "Read the 0.10.0 breaking changes",
+        "ko": "0.10.0의 호환성 변경 사항 보기"
+      },
       "en": {
-        "summary": "Rename timestamped release builds to RCs.",
-        "detail": "Upstream release · 2026-11-16"
+        "summary": "Two breaking changes: deployments with OIDC enabled must set an audience, and execute extensions are renamed to post-run actions.",
+        "flow": [
+          "Set auth.oidc.audience if OIDC is enabled",
+          "Replace extension with post_run_action in agent job requests",
+          "Upgrade to 0.10.0"
+        ],
+        "detail": "Released November 16. If OIDC is enabled, set auth.oidc.audience before upgrading; without it, the platform now stops when it loads its configuration. Agent job requests that still set the extension field are rejected, so switch them to post_run_action. This release also updates the training images for VLMs."
       },
       "ko": {
-        "summary": "타임스탬프가 붙은 릴리스 빌드를 RC로 변경합니다.",
-        "detail": "공식 릴리스 · 2026-11-16"
+        "summary": "호환성이 깨지는 변경이 두 가지 있습니다. OIDC를 켠 배포는 audience를 지정해야 하고 execute extension은 post-run action으로 이름이 바뀝니다.",
+        "flow": [
+          "OIDC를 켰다면 auth.oidc.audience 설정",
+          "에이전트 작업 요청의 extension을 post_run_action으로 변경",
+          "0.10.0으로 업그레이드"
+        ],
+        "detail": "11월 16일 릴리스입니다. OIDC를 켰다면 업그레이드 전에 auth.oidc.audience를 설정하세요. 값이 없으면 설정을 읽는 단계에서 플랫폼이 멈춥니다. extension 필드를 그대로 쓰는 에이전트 작업 요청은 거부되니 post_run_action으로 바꿔야 합니다. VLM 학습용 이미지도 이번 릴리스에서 갱신됐습니다."
       },
       "artifacts": [
         {
-          "url": "https://raw.githubusercontent.com/NVIDIA-NeMo/nemo-helix/0.10.0/LICENSE",
-          "en": "Apache-2.0",
-          "ko": "Apache-2.0"
+          "url": "https://github.com/NVIDIA-NeMo/nemo-helix/pull/3532",
+          "en": "PR #3532 · OIDC audience now required",
+          "ko": "PR #3532 · OIDC audience 필수화"
+        },
+        {
+          "url": "https://github.com/NVIDIA-NeMo/nemo-helix/pull/3467",
+          "en": "PR #3467 · Post-run actions rename",
+          "ko": "PR #3467 · post-run action 이름 변경"
+        },
+        {
+          "url": "https://github.com/NVIDIA-NeMo/nemo-helix/blob/0.10.0/LICENSE",
+          "en": "Code · Apache-2.0",
+          "ko": "코드 · Apache-2.0"
         }
       ]
     }
