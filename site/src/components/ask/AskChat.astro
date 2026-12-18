@@ -1,0 +1,28 @@
+---
+// Thread, composer, mock banner and "coming soon" panel. Wired by src/lib/ask/chat.mjs.
+import Icon from '../Icon.astro';
+import { askCopy } from '../../lib/ask/copy.mjs';
+
+const { locale, id = 'ask-input', placeholder, label } = Astro.props;
+const t = askCopy[locale];
+---
+<div class="ask-chat" data-ask-chat>
+  <p class="ask-banner" data-ask-mock hidden>{t.mockBanner}</p>
+  <div class="ask-off" data-ask-off hidden>
+    <h2>{t.offTitle}</h2>
+    <p>{t.offBody}</p>
+    <a class="plain-link" data-mock-link href="?mock=1">{t.offLink} <Icon name="right" size={16} /></a>
+  </div>
+  <noscript><p class="ask-off">{t.offBody}</p></noscript>
+  <ol class="ask-thread" data-thread aria-label={t.answer}></ol>
+  <p class="sr-only" data-live aria-live="polite"></p>
+  <form class="ask-composer" data-composer hidden>
+    <p class="ask-filter" data-filter hidden></p>
+    <label class="sr-only" for={id}>{label ?? t.inputLabel}</label>
+    <div class="ask-box">
+      <textarea id={id} rows="1" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder={placeholder ?? t.placeholder} aria-describedby={`${id}-hint`}></textarea>
+      <button class="ask-send" type="submit"><span data-icon aria-hidden="true"></span><span class="sr-only">{t.send}</span></button>
+    </div>
+    <p class="ask-hint" id={`${id}-hint`}>{t.hint}</p>
+  </form>
+</div>

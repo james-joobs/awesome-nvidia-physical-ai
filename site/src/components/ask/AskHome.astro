@@ -1,0 +1,155 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import AskChat from './AskChat.astro';
+import '../../styles/ask.css';
+import { pageUrl } from '../../lib/catalog.mjs';
+import { askCopy } from '../../lib/ask/copy.mjs';
+import { apiBase, publicSiteUrl, usecases } from '../../lib/ask/content.mjs';
+import { apiDomain } from '../../lib/ask/public-content.mjs';
+import { typeLabels } from '../../lib/ask/sources.mjs';
+
+const { locale } = Astro.props;
+const t = askCopy[locale];
+const config = { apiBase, base: import.meta.env.BASE_URL, siteUrl: publicSiteUrl(Astro.site), locale };
+const cardHref = (card) => {
+  const q = card.q[locale];
+  if (card.mode === 'tutor') return pageUrl(locale, `tutor/${card.target}`);
+  if (card.mode === 'expert') return `${pageUrl(locale, 'experts')}?expert=${card.target}&q=${encodeURIComponent(q)}`;
+  const params = new URLSearchParams({ q });
+  if (card.domain) params.set('domain', card.domain);
+  if (card.sourceType.length) params.set('source_type', card.sourceType.join(','));
+  return `${pageUrl(locale, 'ask')}?${params}`;
+};
+const modeLabel = { ask: t.openCard, expert: t.openExpert, tutor: t.openTutor };
+const domainLabels = Object.fromEntries(usecases.categories.map((c) => [apiDomain(c.id), c.title[locale]]));
+const pageLabels = { ...t, domainLabels, typeLabels: typeLabels[locale] };
+---
+<Base locale={locale} page="ask" title={t.askTitle} description={t.askIntro}>
+  <div class="shell ask-page" data-ask-page data-ask-config={JSON.stringify(config)} data-labels={JSON.stringify(pageLabels)}>
+    <h1>{t.askTitle}</h1>
+    <p class="ask-lede">{t.askIntro}</p>
+    <div class="ask-layout">
+      <div>
+        <AskChat locale={locale} />
+        <section class="ask-explore" aria-labelledby="ask-explore-title" data-explore>
+          <h2 id="ask-explore-title" style="margin-top: 28px">{t.exploreTitle}</h2>
+          <ul class="ask-chips" aria-label={t.categories} data-chips hidden>
+            <li><button type="button" class="ask-chip" aria-pressed="true" data-chip="">{t.all}</button></li>
+            {usecases.categories.map((c) => <li><button type="button" class="ask-chip" aria-pressed="false" data-chip={c.id}>{c.title[locale]}</button></li>)}
+          </ul>
+          <ul class="ask-cards">
+            {usecases.categories.flatMap((c) => c.cards.map((card) => (
+              <li data-category={c.id}>
+                <a class="ask-card" href={cardHref(card)} data-card-mode={card.mode} data-q={card.q[locale]}
+                  data-domain={card.domain || undefined} data-source-type={card.sourceType.join(',') || undefined} data-keep-mock>
+                  <Icon name={c.icon} size={20} />
+                  <strong>{card.title[locale]}</strong>
+                  <span class="ask-card-desc">{card.desc[locale]}</span>
+                  <span class="ask-card-mode">{modeLabel[card.mode]}</span>
+                </a>
+              </li>
+            )))}
+          </ul>
+        </section>
+      </div>
+      <aside class="ask-recent" aria-labelledby="ask-recent-title" data-recent>
+        <div class="ask-toolbar" data-toolbar hidden>
+          <button type="button" class="ask-btn ask-btn-primary" data-new-chat>{t.newChat}</button>
+        </div>
+        <h2 id="ask-recent-title" tabindex="-1">{t.recent}</h2>
+        <p>{t.recentNote}</p>
+        <p class="ask-recent-empty" data-recent-empty>{t.noRecent}</p>
+        <ul data-recent-list hidden></ul>
+        <button type="button" class="ask-action" data-clear-all hidden>{t.clearAll}</button>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { bootChat, keepMockLinks } from '../../lib/ask/boot.mjs';
+  import { mountRecent } from '../../lib/ask/recent.mjs';
+
+  const page = document.querySelector<HTMLElement>('[data-ask-page]')!;
+  const labels = JSON.parse(page.dataset.labels!);
+  const params = new URLSearchParams(location.search);
+  let filters: { domain?: string; source_type?: string[] } = {};
+  const filterBox = page.querySelector<HTMLElement>('[data-filter]')!;
+
+  const showFilters = () => {
+    const parts = [];
+    if (filters.domain) parts.push(labels.domainLabels[filters.domain] ?? filters.domain);
+    for (const t of filters.source_type ?? []) parts.push(labels.typeLabels[t] ?? t);
+    filterBox.hidden = !parts.length;
+    if (!parts.length) return;
+    const clear = document.createElement('button');
+    clear.type = 'button';
+    clear.className = 'ask-chip';
+    clear.textContent = parts.join(' · ') + ' ×';
+    clear.setAttribute('aria-label', (document.documentElement.lang === 'ko' ? '범위 해제: ' : 'Clear scope: ') + parts.join(', '));
+    clear.addEventListener('click', () => { filters = {}; showFilters(); });
+    filterBox.replaceChildren(clear);
+  };
+  const setFilters = (domain?: string | null, sourceType?: string | null) => {
+    filters = {};
+    if (domain) filters.domain = domain;
+    if (sourceType) filters.source_type = sourceType.split(',').filter(Boolean);
+    showFilters();
+  };
+
+  const explore = page.querySelector<HTMLElement>('[data-explore]')!;
+  const toolbar = page.querySelector<HTMLElement>('[data-toolbar]')!;
+  const thread = page.querySelector<HTMLElement>('[data-thread]')!;
+  const syncState = () => {
+    const active = thread.childElementCount > 0;
+    explore.hidden = active;
+    toolbar.hidden = !active;
+  };
+  new MutationObserver(syncState).observe(thread, { childList: true });
+
+  // Category chips filter the cards.
+  const chips = page.querySelector<HTMLElement>('[data-chips]')!;
+  chips.hidden = false;
+  chips.addEventListener('click', (event) => {
+    const chip = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-chip]');
+    if (!chip) return;
+    for (const b of chips.querySelectorAll('[data-chip]')) b.setAttribute('aria-pressed', String(b === chip));
+    for (const li of page.querySelectorAll<HTMLElement>('[data-category]')) li.hidden = Boolean(chip.dataset.chip) && li.dataset.category !== chip.dataset.chip;
+  });
+
+  (async () => {
+    const recent = mountRecent(page.querySelector('[data-recent]')!, { labels, pages: JSON.parse(page.dataset.askConfig!) });
+    const { mode, chat } = await bootChat(page, {
+      labels, mode: 'ask',
+      request: () => ({ filters }),
+      onSaved: () => recent.refresh(mode),
+    });
+    keepMockLinks(page, mode);
+    recent.refresh(mode);
+
+    if (chat) {
+      page.querySelector('[data-new-chat]')!.addEventListener('click', () => {
+        chat.reset();
+        history.replaceState(history.state, '', location.pathname + (mode === 'mock' ? '?mock=1' : ''));
+        chat.composer.textarea.focus();
+      });
+      // Same-page cards fill the composer instead of reloading.
+      explore.addEventListener('click', (event) => {
+        const card = (event.target as HTMLElement).closest<HTMLAnchorElement>('[data-card-mode="ask"]');
+        if (!card || event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        setFilters(card.dataset.domain, card.dataset.sourceType);
+        chat.composer.fill(card.dataset.q!);
+      });
+      if (params.get('thread')) chat.open({ threadId: params.get('thread')! });
+      else if (params.get('a')) chat.open({ answerId: params.get('a')! });
+      else if (params.get('c') && chat.convos.get(params.get('c')!)) chat.open({ saved: chat.convos.get(params.get('c')!) });
+      else if (params.get('q')) {
+        setFilters(params.get('domain'), params.get('source_type'));
+        chat.composer.fill(params.get('q')!);
+      }
+    }
+  syncState();
+  })();
+</script>
