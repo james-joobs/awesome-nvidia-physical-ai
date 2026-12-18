@@ -33,7 +33,7 @@ python3 labs/cli.py --json run curobo-replan \
 python3 labs/cli.py --json verify ./runs/curobo-001
 ```
 
-`doctor`는 이 시나리오에 필요한 소스 파일, Python 모듈, `nvidia-smi`, 화면·녹화 도구가 준비됐는지 확인하고, 빠진 것이 있으면 종료 코드 1로 끝납니다. 시뮬레이터를 띄우거나 모델을 받지 않으며, 모델이 GPU 메모리에 올라가는지도 확인하지 않습니다. Python 경로는 내 cuRobo 환경의 경로로 바꿔 넣으세요. 실행할 때마다 새 결과 폴더를 지정하면 해당 시도의 명령어와 측정값이 함께 보존됩니다. [실습 CLI 안내](../../../labs/cli/README.ko.md)
+`doctor`는 이 시나리오에 필요한 소스 파일, Python 모듈, `nvidia-smi`, 화면·녹화 도구가 준비됐는지 확인하고 빠진 것이 있으면 종료 코드 1로 끝납니다. 시뮬레이터를 띄우거나 모델을 받지 않으며 모델이 GPU 메모리에 올라가는지도 확인하지 않습니다. Python 경로는 내 cuRobo 환경의 경로로 바꿔 넣으세요. 실행할 때마다 새 결과 폴더를 지정하면 해당 시도의 명령어와 측정값이 함께 보존됩니다. [실습 CLI 안내](../../../labs/cli/README.ko.md)
 
 ### 3. 방금 계산한 경로를 장면으로 보기
 

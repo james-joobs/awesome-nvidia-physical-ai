@@ -102,7 +102,7 @@ runs/worldgen-runtime/.venv/bin/python labs/worldgen-scenes/generate.py \
   --prompt "A spacious realistic robotics laboratory with collaborative robot arms on workbenches, yellow safety markings on a polished concrete floor, metal storage racks, large windows, natural daylight, no people, a coherent modern industrial interior"
 ```
 
-The first run downloads the pinned models; later runs reuse the cache. `panorama.png` appears first, followed by `distance.npy`, `scene.ply`, `scene-mesh.ply`, `scene-mesh.glb` and `result.json`. A panorama alone does not mean the 3D conversion worked, so wait for the final result file. On our machine, after the models were cached, the robotics lab took **about 43 seconds** including model loading: 6 s to load, 24 s for the panorama and 14 s for geometry. That is one run, not a hardware benchmark.
+The first run downloads the pinned models; later runs reuse the cache. `panorama.png` appears first, followed by `distance.npy`, `scene.ply`, `scene-mesh.ply`, `scene-mesh.glb` and `result.json`. A panorama alone does not mean the 3D conversion worked, so wait for the final result file. On our machine, after the models were cached, the robotics lab took **about 43 seconds** including model loading: 6 s to load, 24 s for the panorama and 14 s for geometry. It is a single run, so do not use it to compare hardware.
 
 ### 3. Expand an image with known camera information
 

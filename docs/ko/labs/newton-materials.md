@@ -26,7 +26,7 @@ Newton이 GPU에서 천과 케이블의 움직임을 계산해 OpenUSD로 저장
 
 ### GPU 없이 저장된 기록 읽기
 
-GPU가 없다면 [recorded.json](../../../labs/newton-materials/recorded.json)을 열어 보세요. 세 실험마다 실행 명령, 공식 예제 테스트 통과 여부, 움직이는 배열의 형태와 최대 이동량, 장면 범위가 들어 있습니다. `labs/verify.py`는 모든 실습의 저장 기록을 검사하며 NumPy와 Pillow만 있으면 됩니다. 이 실습에서는 세 실험이 모두 공식 테스트를 통과했는지, 기록 방식이 솔버 계산을 USD로 재생하는 방식인지, GUI 촬영이 세 개인지 확인합니다.
+GPU가 없다면 [recorded.json](../../../labs/newton-materials/recorded.json)을 열어 보세요. 세 실험마다 실행 명령, 공식 예제 테스트 통과 여부, 움직이는 배열의 형태와 최대 이동량, 장면 범위가 들어 있습니다. `labs/verify.py`는 모든 실습의 저장 기록을 검사하며 NumPy와 Pillow만 있으면 됩니다. 이 실습에서는 세 실험이 모두 공식 테스트를 통과했는지, 솔버 결과를 USD로 저장해 재생했는지, GUI 촬영이 세 개인지 확인합니다.
 
 ```sh
 python3 -m venv .venv-lab-checks
