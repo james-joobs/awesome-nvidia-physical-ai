@@ -135,6 +135,21 @@ export function normalizeSource(raw, { locale = 'en', base = '/', siteUrl = '' }
   return { ...common, href, external, video: null };
 }
 
+/** The source numbers an answer cites as [n] or [n, m]. */
+export function citedNumbers(text) {
+  const out = new Set();
+  for (const m of String(text ?? '').matchAll(/\[(\d{1,2}(?:\s*[,，]\s*\d{1,2})*)\]/g)) {
+    for (const part of m[1].split(/[,，]/)) out.add(Number(part.trim()));
+  }
+  return out;
+}
+
+/** Sources the answer cites, and the ones that were only retrieved (kept in order). */
+export function splitCited(sources, text) {
+  const used = citedNumbers(text);
+  return { cited: sources.filter((s) => used.has(s.n)), rest: sources.filter((s) => !used.has(s.n)) };
+}
+
 /** Normalizes a list, keeps the first source for each n. */
 export function normalizeSources(list, ctx) {
   const seen = new Set();

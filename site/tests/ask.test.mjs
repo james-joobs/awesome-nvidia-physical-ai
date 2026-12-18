@@ -6,7 +6,7 @@ import { cleanBase, resolveMode } from '../src/lib/ask/config.mjs';
 import { cleanConvo, createConvos } from '../src/lib/ask/convos.mjs';
 import { createMock, pickAnswer } from '../src/lib/ask/mock.mjs';
 import { publicExperts, publicTutor, publicUsecases, stepAnchor } from '../src/lib/ask/public-content.mjs';
-import { normalizeSource, normalizeSources } from '../src/lib/ask/sources.mjs';
+import { citedNumbers, normalizeSource, normalizeSources, splitCited } from '../src/lib/ask/sources.mjs';
 import { completeLabLessons, readTutor, saveTutor } from '../src/lib/ask/tutor-progress.mjs';
 
 const memoryStorage = () => {
@@ -65,6 +65,15 @@ test('site source query strings survive the rewrite (catalog ?q= rows)', () => {
   assert.equal(odd.href, '/awesome-nvidia-physical-ai/ko/catalog/?q=%22%3E%3Cscript%3E');
   const long = normalizeSource({ n: 4, source_type: 'catalog', url: `${site}catalog/?q=${'x'.repeat(400)}` }, ctx);
   assert.equal(long.href, '/awesome-nvidia-physical-ai/ko/catalog/');
+});
+
+test('sources are split into cited and only-retrieved ones', () => {
+  assert.deepEqual([...citedNumbers('A [1]. B [2, 4]. C [3，5] and `x[9]` [12]')].sort((a, b) => a - b), [1, 2, 3, 4, 5, 9, 12]);
+  const list = [1, 2, 3, 4].map((n) => ({ n }));
+  const { cited, rest } = splitCited(list, 'Uses [2] and [4, 9].');
+  assert.deepEqual(cited.map((s) => s.n), [2, 4]);
+  assert.deepEqual(rest.map((s) => s.n), [1, 3]);
+  assert.deepEqual(splitCited(list, 'No citations at all.').cited, []);
 });
 
 test('unsafe or malformed sources are dropped', () => {

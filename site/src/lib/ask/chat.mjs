@@ -5,7 +5,7 @@ import { ApiError, stripTutorTag } from './api.mjs';
 import { createConvos, newConvoId } from './convos.mjs';
 import { fill } from './copy.mjs';
 import { renderMarkdown } from './markdown.mjs';
-import { normalizeSources } from './sources.mjs';
+import { normalizeSources, splitCited } from './sources.mjs';
 
 const MAX = 500;
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -133,9 +133,23 @@ export function mountChat(root, opts) {
     onStop: () => controller?.abort(),
   });
 
-  function renderSources(turnId, list) {
+  /** Cited sources stay in view; the ones only retrieved fold away under a summary. */
+  function renderSources(turnId, list, text) {
     if (!list.length) return null;
-    const items = list.map((src) => {
+    const { cited, rest } = splitCited(list, text);
+    const section = el('section', { class: 'ask-sources', 'aria-label': labels.sources },
+      el('h3', { class: 'ask-sources-title', text: labels.sources }));
+    if (cited.length) section.append(el('ol', {}, ...sourceItems(turnId, cited)));
+    if (rest.length) {
+      section.append(el('details', { class: 'ask-details ask-sources-more' },
+        el('summary', { text: fill(cited.length ? labels.moreSources : labels.retrievedSources, { n: rest.length }) }),
+        el('ol', {}, ...sourceItems(turnId, rest))));
+    }
+    return section;
+  }
+
+  function sourceItems(turnId, list) {
+    return list.map((src) => {
       const meta = el('p', { class: 'ask-src-meta' }, el('span', { class: 'ask-tag', text: src.label }));
       if (src.provenance) meta.append(el('span', { class: `ask-prov ask-prov-${src.provenance}`, text: labels.provenance[src.provenance] }));
       if (src.date) meta.append(el('time', { datetime: src.date, text: src.date }));
@@ -150,8 +164,6 @@ export function mountChat(root, opts) {
       return el('li', { class: 'ask-src', id: `src-${turnId}-${src.n}`, tabindex: '-1' },
         el('span', { class: 'ask-src-n', 'aria-hidden': 'true', text: String(src.n) }), body);
     });
-    return el('section', { class: 'ask-sources', 'aria-label': labels.sources },
-      el('h3', { class: 'ask-sources-title', text: labels.sources }), el('ol', {}, ...items));
   }
 
   function videoControl(src) {
@@ -208,7 +220,7 @@ export function mountChat(root, opts) {
     shell.status.remove();
     if (fallback && labels.fallback?.[mode]) shell.answer.append(el('p', { class: 'ask-note ask-note-quiet', text: labels.fallback[mode] }));
     if (quality && labels.quality[quality]) shell.answer.append(el('p', { class: 'ask-note', text: labels.quality[quality] }));
-    const srcNode = renderSources(shell.turnId, sources);
+    const srcNode = renderSources(shell.turnId, sources, text);
     if (srcNode) shell.answer.append(srcNode);
     if (followups?.length) {
       const list = el('ul', {}, ...followups.map((q) => {
