@@ -44,7 +44,7 @@ python labs/replicator-outputs/capture.py \
 
 ### 2. Read the first frame’s files
 
-After the run, use the same terminal for the commands below. Open `rgb.png` in an image viewer and `semantic_labels.json` in a text editor. The two `.npy` files contain numeric arrays, which the checker can read. It checks that the three channels share the same dimensions and that the cube’s depth pixels are valid.
+After the run, use the same terminal for the commands below. Open `rgb.png` in an image viewer and `semantic_labels.json` in a text editor. The two `.npy` files contain numeric arrays, which the checker can read. It checks that the three arrays share the same dimensions and that the cube’s depth pixels are finite and positive.
 
 ```sh
 ls ./runs/replicator/frames/00
@@ -53,6 +53,18 @@ python labs/replicator-outputs/check_capture.py ./runs/replicator
 
 With FFmpeg installed, run `python labs/replicator-outputs/preview_dataset.py ./runs/replicator` for a side-by-side preview. [NVIDIA Replicator tutorial](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/replicator_tutorials/tutorial_replicator_getting_started.html)
 
+### 3. Read the recorded run without a GPU
+
+Without Isaac Sim, open [recorded.json](../../../labs/replicator-outputs/recorded.json). Each of its 12 frame rows lists the RGB hash, `target_pixels`, `target_bbox_xyxy`, the cube's median depth and whether the frame is a `candidate_occluded` case. `labs/verify.py` checks the recorded evidence of every lab and needs only NumPy and Pillow. For this lab, it confirms that the record has 12 distinct RGB hashes at 960 × 540 and that frames 3, 7 and 11 are the occluded ones:
+
+```sh
+python3 -m venv .venv-lab-checks
+.venv-lab-checks/bin/python -m pip install -r labs/requirements-check.txt
+.venv-lab-checks/bin/python labs/verify.py
+```
+
+The recorded frame files are not in the repository, so `check_capture.py` needs your own capture.
+
 ## Check the result
 
-Look for 12 sets of 960 × 540 images. Each set should contain an RGB image, a depth map and a semantic mask. The checker reads the arrays, compares the RGB hashes and semantic pixel counts to the manifest, and checks that cube pixels have finite, positive depth. Occluded frames 03, 07 and 11 contain fewer visible cube pixels. [Recorded manifest](../../../labs/replicator-outputs/recorded.json)
+Look for 12 sets of 960 × 540 images. Each set should contain an RGB image, a depth map and a semantic mask. Open the RGB image and mask of frames 03, 07 and 11 side by side: the part hidden behind the blocker has no cube label, so these frames contain fewer cube pixels. The checker compares array sizes, each RGB hash and the cube pixel count with the manifest. It also checks that every cube pixel has a finite, positive depth. [Recorded manifest](../../../labs/replicator-outputs/recorded.json)
