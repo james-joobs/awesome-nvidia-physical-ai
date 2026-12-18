@@ -59,16 +59,18 @@
 
 /* Thread */
 .ask-chat { display: grid; gap: 16px; }
-.ask-thread { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
+.ask-thread { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 0; padding: 0; list-style: none; }
 .ask-thread:empty { display: none; }
 .ask-question { justify-self: end; max-width: min(80%, 62ch); padding: 10px 14px; border-radius: 8px; background: var(--accent-tint); border: 1px solid var(--edge); }
 .ask-question p { white-space: pre-wrap; overflow-wrap: anywhere; }
-.ask-turn { display: grid; gap: 14px; }
-.ask-answer { display: grid; gap: 14px; min-width: 0; color: var(--prose-text); line-height: 1.75; }
+.ask-turn { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.ask-answer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; color: var(--prose-text); line-height: 1.75; }
 .ask-answer-body > * + * { margin-top: 12px; }
 .ask-answer-body :is(ul, ol) { margin: 0; padding-inline-start: 1.4rem; }
 .ask-answer-body li + li { margin-top: 4px; }
 .ask-answer-body code { padding: 1px 4px; border-radius: 4px; background: var(--inline-code-bg); color: var(--accent); font-size: .875em; overflow-wrap: anywhere; }
+.ask-answer-body pre { max-width: 100%; margin: 0; padding: 10px 12px; overflow-x: auto; border: 1px solid var(--edge); border-radius: 6px; background: var(--code-bg); }
+.ask-answer-body pre code { padding: 0; background: none; color: var(--code-text); font-size: .8125rem; line-height: 1.55; white-space: pre; overflow-wrap: normal; }
 .ask-answer-body :is(p, li) { max-width: 76ch; overflow-wrap: anywhere; }
 .ask-status { color: var(--muted); font-size: .9rem; }
 .ask-answer[aria-busy="true"] .ask-status::before {

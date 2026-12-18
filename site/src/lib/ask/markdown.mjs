@@ -1,6 +1,7 @@
 // Small, safe markdown renderer for streamed answers.
 // Paragraphs, line breaks, -/*/1. lists, #-headings (as a bold line), **bold**,
-// `code`, and [n] / [n, m] citations. Text always goes through text nodes; no innerHTML.
+// `code`, ``` fenced code blocks (an unclosed fence runs to the end, as while streaming),
+// and [n] / [n, m] citations. Text always goes through text nodes; no innerHTML.
 
 const INLINE_SRC = /\*\*([^*\n]+?)\*\*|`([^`\n]+)`|\[(\d{1,2}(?:\s*[,，]\s*\d{1,2})*)\]/g;
 
@@ -15,8 +16,28 @@ export function renderMarkdown(doc, text, makeCite) {
   let para = null;
   let list = null;
   let item = null;
+  let code = null;
+  let fence = '';
+  let codeLines = 0;
 
   for (const raw of lines) {
+    if (code) {
+      if (new RegExp(`^\\s{0,3}${fence}\\s*$`).test(raw)) { code = null; continue; }
+      code.append(doc.createTextNode(codeLines++ ? `\n${raw}` : raw));
+      continue;
+    }
+    const open = /^\s{0,3}(`{3,}|~{3,})\s*[\w+.-]*\s*$/.exec(raw);
+    if (open) {
+      para = null; list = null; item = null;
+      fence = open[1];
+      const pre = doc.createElement('pre');
+      pre.setAttribute('tabindex', '0'); // scrolls sideways: reachable by keyboard
+      code = doc.createElement('code');
+      codeLines = 0;
+      pre.append(code);
+      frag.append(pre);
+      continue;
+    }
     const line = raw.replace(/\s+$/, '');
     if (line.trim() === '') { para = null; list = null; item = null; continue; }
     const heading = /^\s{0,3}#{1,6}\s+(.*)$/.exec(line);
