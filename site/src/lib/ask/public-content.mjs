@@ -12,7 +12,11 @@ const filled = (o) => Boolean(o.en && o.ko);
 
 /** Domain names differ between the content files and the API; this maps both to one set. */
 const DOMAIN_ALIASES = { simulation: 'physics', driving: 'autonomous-driving' };
-export const apiDomain = (d) => (typeof d === 'string' && d ? DOMAIN_ALIASES[d] || d : '');
+export const DOMAINS = ['robotics', 'physics', 'world-models', 'autonomous-driving', 'deployment', 'data-3d', 'start'];
+export const apiDomain = (d) => {
+  const name = typeof d === 'string' ? DOMAIN_ALIASES[d] || d : '';
+  return DOMAINS.includes(name) ? name : '';
+};
 
 const MODES = ['ask', 'expert', 'tutor'];
 

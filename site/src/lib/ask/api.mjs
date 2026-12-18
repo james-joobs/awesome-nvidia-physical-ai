@@ -2,7 +2,10 @@
 // POST endpoints answer with text/event-stream, read with fetch + ReadableStream
 // (EventSource cannot POST). Unknown fields and unknown SSE events are ignored.
 //
-// SSE events: status, meta, sources, delta (or token), quality, followups, done, error.
+// SSE events: status, meta, sources, delta (or token), quality, followups, tutor, done, error.
+// The contract is docs/API.md (v1) of the answer server.
+
+import { apiDomain } from './public-content.mjs';
 
 export class ApiError extends Error {
   /** @param {'rate_limited'|'busy'|'unavailable'|'bad_request'|'not_found'|'http'|'network'|'stream'} kind */
@@ -67,20 +70,69 @@ export function ownerKey(storage = globalThis.localStorage) {
   return ownerMemo;
 }
 
+const TYPE = /^[a-z]{2,20}$/;
+const PHASES = ['prereq', 'step', 'quiz', 'done'];
+const STEP = /^[a-z0-9-]{1,32}$/;
+const typeList = (v) => (Array.isArray(v) ? v : typeof v === 'string' ? v.split(',') : []).map((t) => String(t).trim()).filter((t) => TYPE.test(t));
+const LANGS = ['en', 'ko'];
+
 /**
- * Builds the JSON body shared by the ask endpoints. The answer follows the question's
- * language, so no language is sent; empty filters are left out. Expert and tutor
- * endpoints ignore filters.
+ * Builds the JSON body shared by the ask endpoints. Without a lang filter the server
+ * prefers chunks in the question's language; empty filters are left out. Expert and
+ * tutor endpoints ignore filters. Tutor asks add where the learner is:
+ * phase (prereq | step | quiz | done), step (step id) and index (prerequisite or quiz number).
  */
-export function askPayload({ q, history, filters = {}, step = null }) {
+export function askPayload({ q, history, filters = {}, phase = null, step = null, index = null }) {
   const payload = { q: String(q).slice(0, 500), owner_key: ownerKey() };
-  if (typeof filters.domain === 'string' && filters.domain) payload.domain = filters.domain;
-  const types = Array.isArray(filters.source_type) ? filters.source_type : typeof filters.source_type === 'string' ? filters.source_type.split(',') : [];
-  const clean = types.filter((t) => /^[a-z]{2,20}$/.test(t)).slice(0, 8);
+  const domain = apiDomain(filters.domain);
+  if (domain) payload.domain = domain;
+  if (LANGS.includes(filters.lang)) payload.lang = filters.lang;
+  const clean = typeList(filters.source_type).slice(0, 8);
   if (clean.length) payload.source_type = clean;
   if (Array.isArray(history) && history.length) payload.history = history.slice(-2).map((answer_id) => ({ answer_id }));
-  if (step) payload.step = String(step).slice(0, 64);
+  if (PHASES.includes(phase)) payload.phase = phase;
+  if (typeof step === 'string' && STEP.test(step) && phase !== 'prereq' && phase !== 'quiz') payload.step = step;
+  if (Number.isInteger(index) && index >= 0 && index < 50 && (phase === 'prereq' || phase === 'quiz')) payload.index = index;
   return payload;
+}
+
+const SEARCH_TYPES = ['guide', 'lab', 'workflow', 'onboarding', 'catalog', 'weekly', 'research', 'video'];
+const STATUSES = ['merged', 'proposed', 'pending'];
+const clamp = (v, lo, hi, dflt) => (Number.isInteger(v) ? Math.min(hi, Math.max(lo, v)) : dflt);
+
+/** Query string for GET /api/search (no LLM). Unknown or default values are left out. */
+export function searchQuery({ q, k, offset, source_type, lang, domain, status, speaker, sort, group } = {}) {
+  const text = String(q ?? '').trim().slice(0, 500);
+  if (!text) throw new ApiError('bad_request', 'q is required');
+  const params = new URLSearchParams({ q: text });
+  const grouped = group === 'doc';
+  if (k !== undefined) params.set('k', String(clamp(k, 1, 30, 10)));
+  if (offset) params.set('offset', String(clamp(offset, 0, grouped ? 90 : 190, 0)));
+  const types = typeList(source_type).filter((t) => SEARCH_TYPES.includes(t));
+  if (types.length) params.set('source_type', types.join(','));
+  if (LANGS.includes(lang)) params.set('lang', lang);
+  const d = apiDomain(domain);
+  if (d) params.set('domain', d);
+  const statuses = typeList(status).filter((s) => STATUSES.includes(s));
+  if (statuses.length) params.set('status', statuses.join(','));
+  const who = typeof speaker === 'string' ? speaker.trim().slice(0, 80) : '';
+  if (who) params.set('speaker', who);
+  if (sort === 'newest') params.set('sort', 'newest');
+  if (grouped) params.set('group', 'doc');
+  return params.toString();
+}
+
+const ACTIONS = ['wait', 'hint', 'advance', 'quiz', 'done'];
+
+/** The tutor control event; a missing or malformed one means "wait" (as the server does). */
+export function tutorEvent(raw) {
+  if (!raw || typeof raw !== 'object' || !ACTIONS.includes(raw.action)) return { action: 'wait', valid: false, correct: null };
+  return { action: raw.action, valid: raw.valid !== false, correct: typeof raw.correct === 'boolean' ? raw.correct : null };
+}
+
+/** The server strips the tutor control tag; this is a guard in case one slips through. */
+export function stripTutorTag(text) {
+  return String(text).replace(/\s*<tutor\s+action="[a-z]+"(?:\s+correct="(?:true|false)")?\s*\/?>\s*$/, '');
 }
 
 export function createApi(base) {
@@ -105,6 +157,8 @@ export function createApi(base) {
     ask: (req, handlers, signal) => stream('/api/ask', askPayload(req), handlers, signal),
     expertAsk: (id, req, handlers, signal) => stream(`/api/experts/${segment(id)}/ask`, askPayload(req), handlers, signal),
     tutorAsk: (labId, req, handlers, signal) => stream(`/api/tutor/${segment(labId)}/ask`, askPayload(req), handlers, signal),
+    search: (params, signal) => getJSON(`/api/search?${searchQuery(params)}`, signal),
+    tutorLabs: (signal) => getJSON('/api/tutor/labs', signal),
     answer: (id, signal) => getJSON(`/api/answers/${segment(id)}`, signal),
     thread: (id, signal) => getJSON(`/api/threads/${segment(id)}`, signal),
     async createThread(answerId, signal) {
@@ -142,6 +196,7 @@ export async function consumeAsk(stream, handlers) {
           call('onQuality', { quality: payload.quality, flags: Array.isArray(payload.flags) ? payload.flags.filter((f) => typeof f === 'string') : [] });
         }
         break;
+      case 'tutor': call('onTutor', tutorEvent(payload)); break;
       case 'followups': if (Array.isArray(payload.questions)) call('onFollowups', payload.questions.filter((q) => typeof q === 'string').slice(0, 3)); break;
       case 'done': finished = true; call('onDone', payload); break;
       case 'error': {

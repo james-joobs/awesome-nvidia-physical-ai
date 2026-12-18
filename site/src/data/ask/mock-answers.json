@@ -31,7 +31,8 @@
           "snippet": {
             "en": "Install the driver and check it before installing Isaac Sim.",
             "ko": "Isaac Sim을 설치하기 전에 드라이버를 설치하고 확인합니다."
-          }
+          },
+          "ref": "onboarding:nvidia-linux"
         },
         {
           "source_type": "onboarding",
@@ -44,7 +45,8 @@
           "snippet": {
             "en": "Open a USD scene with File → Open and press Play.",
             "ko": "File → Open으로 USD 장면을 열고 Play를 누릅니다."
-          }
+          },
+          "ref": "onboarding:isaac-sim-tools"
         },
         {
           "source_type": "lab",
@@ -58,7 +60,8 @@
           "snippet": {
             "en": "This part uses saved captures, so it runs without a GPU on Python 3.12.",
             "ko": "저장된 촬영 데이터를 쓰므로 GPU 없이 Python 3.12로 실행됩니다."
-          }
+          },
+          "ref": "lab:scene-to-data"
         },
         {
           "source_type": "video",
@@ -71,7 +74,8 @@
           "snippet": {
             "en": "Sample video source for the demo. It does not play in sample mode.",
             "ko": "데모용 샘플 영상 출처입니다. 샘플 모드에서는 재생되지 않습니다."
-          }
+          },
+          "ref": "video:SAMPLEvid01"
         }
       ],
       "en": {
@@ -128,7 +132,8 @@
           "snippet": {
             "en": "Step 442 marks the cube reaching the lift height, and step 521 marks placement on the destination.",
             "ko": "442번째 스텝에서 큐브가 들기 높이에 닿고, 521번째 스텝에서 목적지에 놓입니다."
-          }
+          },
+          "ref": "lab:gr00t-placement"
         },
         {
           "source_type": "lab",
@@ -146,7 +151,8 @@
           "snippet": {
             "en": "Compare the cube’s final position with the object_on_destination result.",
             "ko": "큐브의 최종 위치를 object_on_destination 결과와 비교합니다."
-          }
+          },
+          "ref": "lab:gr00t-placement"
         },
         {
           "source_type": "weekly",
@@ -158,11 +164,30 @@
           "snippet": {
             "en": "Correct a robot hand through an active glove while its policy keeps running.",
             "ko": "로봇이 정책에 따라 움직이는 동안 사람이 장갑을 끼고 로봇 손의 동작을 바로잡습니다."
+          },
+          "ref": "weekly:2026-12-11#dex-dagger"
+        },
+        {
+          "source_type": "catalog",
+          "ref": "catalog#gr00t-n1-7",
+          "title": {
+            "en": "Physical AI catalog",
+            "ko": "Physical AI 카탈로그"
+          },
+          "section": {
+            "en": "GR00T N1.7",
+            "ko": "GR00T N1.7"
+          },
+          "path": "catalog",
+          "provenance": "official",
+          "snippet": {
+            "en": "Downloadable 3B checkpoint under the NVIDIA Open Model License, with a model card on Hugging Face.",
+            "ko": "3B 체크포인트를 내려받을 수 있고 NVIDIA Open Model License를 따르며, 모델 카드는 Hugging Face에 있습니다."
           }
         }
       ],
       "en": {
-        "text": "Read `progress.events` in the saved JSONL. Each line is one trial [1].\n\n- **Lift**: the cube reaches lift height at step 442, about 29.5 s at the checker's 15 Hz [1].\n- **Placement**: `object_on_destination` passes at step 521 [1].\n- A short run can lift the cube and still miss the bowl, so confirm with `success` and the final position [2].\n\nThis result comes from the project's own recorded runs. For a related idea, the weekly update covers Dex-DAgger, where people correct a running policy [3].",
+        "text": "Read `progress.events` in the saved JSONL. Each line is one trial [1].\n\n- **Lift**: the cube reaches lift height at step 442, about 29.5 s at the checker's 15 Hz [1].\n- **Placement**: `object_on_destination` passes at step 521 [1].\n- A short run can lift the cube and still miss the bowl, so confirm with `success` and the final position [2].\n\nThis result comes from the project's own recorded runs. For a related idea, the weekly update covers Dex-DAgger, where people correct a running policy [3]. The catalog lists the GR00T N1.7 checkpoint and its license [4].",
         "followups": [
           "What shape is the action GR00T predicts?",
           "How do I run check_result.py?",
@@ -170,7 +195,7 @@
         ]
       },
       "ko": {
-        "text": "저장된 JSONL의 `progress.events`를 보면 됩니다. 한 줄이 시도 한 번입니다 [1].\n\n- **들기**: 큐브가 442번째 스텝에서 들기 높이에 닿습니다. 검사기의 15 Hz로 바꾸면 약 29.5초입니다 [1].\n- **놓기**: 521번째 스텝에서 `object_on_destination`이 통과합니다 [1].\n- 짧은 실행에서는 큐브를 들고도 그릇을 놓칠 수 있습니다. `success`와 최종 위치로 꼭 다시 확인하세요 [2].\n\n이 결과는 프로젝트가 직접 녹화한 실행에서 나왔습니다. 비슷한 주제로, 실행 중인 정책을 사람이 바로잡는 Dex-DAgger가 주간 소식에 있습니다 [3].",
+        "text": "저장된 JSONL의 `progress.events`를 보면 됩니다. 한 줄이 시도 한 번입니다 [1].\n\n- **들기**: 큐브가 442번째 스텝에서 들기 높이에 닿습니다. 검사기의 15 Hz로 바꾸면 약 29.5초입니다 [1].\n- **놓기**: 521번째 스텝에서 `object_on_destination`이 통과합니다 [1].\n- 짧은 실행에서는 큐브를 들고도 그릇을 놓칠 수 있습니다. `success`와 최종 위치로 꼭 다시 확인하세요 [2].\n\n이 결과는 프로젝트가 직접 녹화한 실행에서 나왔습니다. 비슷한 주제로, 실행 중인 정책을 사람이 바로잡는 Dex-DAgger가 주간 소식에 있습니다 [3]. GR00T N1.7 체크포인트와 라이선스는 카탈로그에 정리되어 있습니다 [4].",
         "followups": [
           "GR00T가 예측하는 동작은 어떤 모양인가요?",
           "check_result.py는 어떻게 실행하나요?",
@@ -214,7 +239,8 @@
           "snippet": {
             "en": "Collider raised by 12 cm: raised ≈ 0.92 m. The probe appears to stop in midair.",
             "ko": "충돌체를 12 cm 올리면 raised ≈ 0.92 m. 탐침이 공중에서 멈춘 것처럼 보입니다."
-          }
+          },
+          "ref": "lab:physics"
         },
         {
           "source_type": "lab",
@@ -232,7 +258,8 @@
           "snippet": {
             "en": "As friction increased, travel fell from 57.0 to 25.5 to 11.4 cm.",
             "ko": "마찰이 커지자 이동 거리가 57.0, 25.5, 11.4 cm로 줄었습니다."
-          }
+          },
+          "ref": "lab:physics"
         },
         {
           "source_type": "guide",
@@ -300,7 +327,8 @@
           "snippet": {
             "en": "At pixel (u=613, v=231) in the first saved frame, the depth is about 3.164 m and the semantic ID is 2.",
             "ko": "첫 저장 프레임의 픽셀 (u=613, v=231)에서 깊이는 약 3.164 m, 의미 ID는 2입니다."
-          }
+          },
+          "ref": "lab:scene-to-data"
         },
         {
           "source_type": "lab",
@@ -318,7 +346,8 @@
           "snippet": {
             "en": "The four recorded point clouds recovered relative X displacement with a maximum error of about 5.3 mm.",
             "ko": "녹화한 점군 네 개로 X 방향 상대 이동을 최대 약 5.3 mm 오차로 복원했습니다."
-          }
+          },
+          "ref": "lab:scene-to-data"
         }
       ],
       "en": {
@@ -369,7 +398,8 @@
           "snippet": {
             "en": "Follow a run on one RTX 5090 from RGB photos and COLMAP camera poses to NuRec reconstruction and Harmonizer correction.",
             "ko": "RTX 5090 한 장으로 RGB 사진과 COLMAP 카메라 위치에서 NuRec 복원, Harmonizer 보정까지 따라갑니다."
-          }
+          },
+          "ref": "lab:nurec-rgb-reality"
         },
         {
           "source_type": "workflow",
@@ -382,7 +412,8 @@
           "snippet": {
             "en": "Run a driving policy in a scene that reacts to its actions.",
             "ko": "동작에 반응하는 장면에서 주행 정책을 실행합니다."
-          }
+          },
+          "ref": "workflow:alpasim-closed-loop"
         }
       ],
       "en": {
@@ -428,7 +459,8 @@
           "snippet": {
             "en": "After one round of 20 corrections per task, the team reports that average success rose from 29% to 69%.",
             "ko": "작업마다 보정 20회를 한 차례 더하자 평균 성공률이 29%에서 69%로 올랐다고 보고했습니다."
-          }
+          },
+          "ref": "weekly:2026-12-11#dex-dagger"
         },
         {
           "source_type": "weekly",
@@ -489,7 +521,8 @@
           "snippet": {
             "en": "Explore a 3D world generated with WorldGen in the browser.",
             "ko": "WorldGen으로 만든 3D 공간을 브라우저에서 둘러봅니다."
-          }
+          },
+          "ref": "lab:worldgen-scenes"
         },
         {
           "source_type": "lab",
@@ -503,7 +536,8 @@
           "snippet": {
             "en": "A scene reconstructed from captured images.",
             "ko": "촬영한 이미지로 복원한 장면입니다."
-          }
+          },
+          "ref": "lab:spatial-reconstruction"
         }
       ],
       "en": {
