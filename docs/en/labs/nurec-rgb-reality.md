@@ -180,7 +180,7 @@ Start with `rgb` to estimate the cameras and `rig` to enforce their fixed layout
 
 ### 4. Compare depth and normal guidance
 
-Complete the parent pipeline through `prepare` and `perceive` first. Use a **separate output folder** for the comparison. Run these lines one at a time from the repository root. Setup creates a dedicated DA3 environment without changing the parent lab's environment.
+Complete the parent pipeline through `prepare` and `perceive` first. Use a **separate output folder** for the comparison, which splits the photos into 138 training images and 24 check images. Run these lines one at a time from the repository root. Setup creates a dedicated DA3 environment without changing the parent lab's environment.
 
 ```bash
 export RGB_BASE="$HOME/physical-ai-labs/nurec-rgb-road"
@@ -193,7 +193,9 @@ python3 labs/nurec-rgb-reality/guidance/pipeline.py --base "$RGB_BASE" --root "$
 python3 labs/nurec-rgb-reality/guidance/pipeline.py --base "$RGB_BASE" --root "$RGB_GUIDED" evaluate
 ```
 
-`inputs` creates the training/check split; `priors` predicts training depth. For a higher-detail viewer, use a fresh folder with `--production --variant depth`, then run `dense`, `train`, `export`, `package` and `serve`. [Advanced guidance workflow](../../../labs/nurec-rgb-reality/guidance/README.md).
+`inputs` creates the training/check split; `priors` predicts training depth. To try a weaker normal constraint, add `--variant depth-normal-soft` to `train` and run `evaluate` again.
+
+For a higher-detail viewer, use a fresh folder with `--production --variant depth`, then run `dense`, `train`, `export`, `package` and `serve`. The parent lab's `export` must already be complete. [Advanced guidance workflow](../../../labs/nurec-rgb-reality/guidance/README.md).
 
 ### 5. Run temporal enhancement on the GPU
 

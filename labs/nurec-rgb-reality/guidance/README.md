@@ -1,6 +1,6 @@
 # RGB geometry guidance for NuRec
 
-[English walkthrough](../../../docs/en/labs/nurec-rgb-reality.md#6-reduce-smearing-with-rgb-predicted-depth) · [한국어 실습](../../../docs/ko/labs/nurec-rgb-reality.md#6-rgb에서-추정한-깊이로-번짐-줄이기) · [Sources and terms](../SOURCES.md)
+[English walkthrough](../../../docs/en/labs/nurec-rgb-reality.md#4-compare-depth-and-normal-guidance) · [한국어 실습](../../../docs/ko/labs/nurec-rgb-reality.md#4-깊이법선-보조-학습-비교하기) · [Sources and terms](../SOURCES.md)
 
 DA3-BASE predicts training-image depth. RGB-triangulated training points align its scale and shift. Ray-distance and derived world-normal targets feed the pinned NuRec runtime's native differentiable losses. Inputs remain RGB-only; predicted priors are not measured depth.
 

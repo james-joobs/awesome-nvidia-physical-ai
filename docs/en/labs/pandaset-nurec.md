@@ -23,7 +23,7 @@ Six real cameras + intrinsics + timestamped poses
                  Enhanced RGB + Volvo overlay
 ```
 
-An RGB frame is `uint8[576,1024,3]`: one red, green and blue value per pixel. The original 1920×1080 photographs are resized and their camera intrinsics scaled by the same factor. The front camera has approximately:
+An RGB frame is `uint8[576,1024,3]`: one red, green and blue value per pixel. The original 1920×1080 photographs are resized to 1024×576 and their camera intrinsics scaled by the same factor. The front camera has approximately:
 
 ```text
 K = [[1050.674,    0,     517.333],
@@ -89,7 +89,7 @@ bash labs/pandaset-nurec/run.sh render
 
 `prepare` writes NCore data, the LiDAR seed and `ground-plane.json`. `train` fits the scene for 6,000 steps. `render` saves **76 PNGs per view** in `renders/front`, `renders/ego-elevated` and `renders/ego-quarter`.
 
-For optional enhancement, download the [official non-temporal checkpoint](https://huggingface.co/nvidia/Harmonizer) at revision `20ca33d4612b1e98e0526b3a7ee604af5b289f58`, after reviewing its NVIDIA Open Model License. Point to its containing folder:
+For optional enhancement, review the NVIDIA Open Model License, then download `harmonizer_nontemporal.pt` from the [official Harmonizer model](https://huggingface.co/nvidia/Harmonizer) at revision `20ca33d4612b1e98e0526b3a7ee604af5b289f58`. Point to its containing folder:
 
 ```bash
 export HARMONIZER_WEIGHTS="/absolute/path/to/Harmonizer"
