@@ -184,7 +184,7 @@
         "en": "Run run_physx.py and run_newton.py on the same scene.json and compare the saved position arrays.",
         "ko": "같은 scene.json으로 run_physx.py와 run_newton.py를 실행하고 저장된 위치 배열을 비교한다."
       },
-      "anchor": "2-write-the-measurements-to-disk",
+      "anchor": "3-compare-physx-and-newton-numerically",
       "commands": [],
       "check_question": {
         "en": "If the two solvers end at a similar final height, can you conclude they produced the same motion? What else would you check?",
