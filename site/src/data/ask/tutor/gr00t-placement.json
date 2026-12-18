@@ -1,0 +1,225 @@
+{
+  "id": "gr00t-placement",
+  "version": 1,
+  "lab": "gr00t-placement",
+  "title": {"en": "Use GR00T to pick up a cube and place it in a bowl", "ko": "GR00T로 큐브를 집어 그릇에 놓기"},
+  "domain": "robotics",
+  "level": "advanced",
+  "guide": "lab:gr00t-placement",
+  "related_refs": ["guide:isaac-gr00t", "guide:groot-model", "guide:isaac-lab-arena", "guide:isaac-sim", "lab:robot-motion", "onboarding:isaac-sim-tools"],
+  "objectives": {
+    "en": [
+      "Trace how camera views, robot state and the instruction pass through Isaac Lab-Arena to GR00T N1.6-DROID and come back as actions.",
+      "Explain why the runner applies only part of each predicted action sequence before querying the policy again.",
+      "Run the policy server and the Arena client on one machine and read lift and placement from the episode log.",
+      "Convert control steps to seconds and tell a successful lift apart from a successful placement."
+    ],
+    "ko": [
+      "카메라 영상·로봇 상태·작업 지시가 Isaac Lab-Arena를 거쳐 GR00T N1.6-DROID로 들어가고 동작으로 돌아오는 흐름을 따라간다.",
+      "실행기가 예측한 동작 시퀀스의 일부만 적용하고 정책을 다시 부르는 이유를 설명한다.",
+      "한 머신에서 정책 서버와 Arena 클라이언트를 실행하고 에피소드 로그에서 들기와 놓기를 읽는다.",
+      "제어 스텝을 초로 바꾸고 큐브를 든 것과 그릇에 놓은 것을 구분한다."
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "rtx-linux-uv",
+      "check": {"en": "Are you on an RTX Linux machine with a desktop session and `uv` installed?", "ko": "화면을 띄울 수 있는 RTX Linux 머신에 `uv`가 설치되어 있나요?"},
+      "why": {"en": "The model server runs on CUDA and the Isaac Sim window opens on the desktop.", "ko": "모델 서버는 CUDA에서 돌고 Isaac Sim 창은 데스크톱에 열립니다."},
+      "if_missing": {"en": "You can still check the bundled episode logs without a GPU, as shown in Check the result.", "ko": "결과 확인 절처럼 동봉한 에피소드 기록은 GPU 없이도 검사할 수 있습니다."},
+      "ref": "onboarding:isaac-sim-tools"
+    },
+    {
+      "id": "arena-gr00t",
+      "check": {"en": "Have you prepared Arena c7edf3a with the native uv runtime from the official Arena GR00T guide, and are both repositories in your home folder?", "ko": "Arena 공식 GR00T 가이드의 Native uv 환경으로 Arena `c7edf3a`를 준비했고 두 레포가 홈 폴더에 있나요?"},
+      "why": {"en": "The commands cd into $HOME/IsaacLab-Arena and the GR00T submodule (e29d8fc), and ARENA_DIR points at the same folder.", "ko": "명령은 $HOME/IsaacLab-Arena와 GR00T 서브모듈(`e29d8fc`)로 이동하고 ARENA_DIR도 같은 폴더를 가리킵니다."},
+      "if_missing": {"en": "If you cloned them elsewhere, change the cd paths and ARENA_DIR before running anything.", "ko": "다른 곳에 받았다면 실행 전에 cd 경로와 ARENA_DIR을 바꾸세요."}
+    },
+    {
+      "id": "x11-recorder",
+      "check": {"en": "For the optional GUI recording: do you have an X11 desktop with ffmpeg and xwininfo?", "ko": "선택 과정인 GUI 녹화를 하려면 X11 데스크톱과 ffmpeg, xwininfo가 있나요?"},
+      "why": {"en": "The recorder captures the native Isaac Sim window.", "ko": "녹화 스크립트가 실제 Isaac Sim 창을 녹화합니다."},
+      "if_missing": {"en": "Skip the recording and use step 2 as written.", "ko": "녹화는 건너뛰고 2단계를 그대로 실행하세요."}
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": {"en": "Start GR00T in terminal A", "ko": "터미널 A에서 GR00T 켜 두기"},
+      "goal": {"en": "Fetch the GR00T submodule and start the policy server for GR00T N1.6-DROID on 127.0.0.1:5555.", "ko": "GR00T 서브모듈을 받고 127.0.0.1:5555에서 GR00T N1.6-DROID 정책 서버를 실행한다."},
+      "anchor": "1-start-gr00t-in-terminal-a",
+      "commands": [
+        "cd \"$HOME/IsaacLab-Arena\"",
+        "git submodule update --init submodules/Isaac-GR00T",
+        "cd submodules/Isaac-GR00T",
+        "uv run python gr00t/eval/run_gr00t_server.py --model-path nvidia/GR00T-N1.6-DROID \\\n  --embodiment-tag OXE_DROID --device cuda --host 127.0.0.1 --port 5555"
+      ],
+      "check_question": {"en": "Why does the guide ask you to keep terminal A open after the model is ready?", "ko": "가이드는 모델이 준비된 뒤에도 터미널 A를 그대로 두라고 합니다. 왜 그럴까요?"},
+      "expected_answer": {"en": "Terminal A is the policy server. In step 2, Arena asks it for actions at 127.0.0.1:5555, so closing it leaves the robot with no policy.", "ko": "터미널 A가 정책 서버이기 때문입니다. 2단계에서 Arena가 127.0.0.1:5555로 동작을 요청하므로 이 터미널을 닫으면 로봇에게 동작을 줄 정책이 없습니다."},
+      "common_pitfalls": {
+        "en": [
+          "Closing terminal A or pressing Ctrl+C once the model has loaded.",
+          "Assuming the first run hangs while it is still downloading the model files.",
+          "Cloning Arena somewhere other than the home folder and leaving the cd path unchanged."
+        ],
+        "ko": [
+          "모델이 올라온 뒤 터미널 A를 닫거나 Ctrl+C를 누른다.",
+          "첫 실행에서 모델 파일을 내려받는 중인데 멈췄다고 여긴다.",
+          "Arena를 홈 폴더가 아닌 곳에 받아 놓고 cd 경로를 그대로 둔다."
+        ]
+      },
+      "hint_ladder": [
+        {"en": "Two programs need to talk to each other in this lab.", "ko": "이 실습에서는 두 프로그램이 서로 통신합니다."},
+        {"en": "Look at the --host and --port flags, and where step 2 sends its requests.", "ko": "--host와 --port 값, 그리고 2단계가 요청을 보내는 곳을 보세요."},
+        {"en": "Terminal A serves the model at 127.0.0.1:5555; Arena in terminal B asks it for actions.", "ko": "터미널 A가 127.0.0.1:5555에서 모델을 제공하고 터미널 B의 Arena가 여기에 동작을 요청합니다."}
+      ]
+    },
+    {
+      "id": "s2",
+      "title": {"en": "Run the robot in terminal B on the same machine", "ko": "같은 머신의 터미널 B에서 로봇 움직이기"},
+      "goal": {"en": "Activate Arena's Python, run the 70-second trial configuration and watch the arm move in the Isaac Sim window.", "ko": "Arena의 Python을 켜고 70초 시도 설정을 실행해 Isaac Sim 창에서 팔이 움직이는 모습을 본다."},
+      "anchor": "2-run-the-robot-in-terminal-b-on-the-same-machine",
+      "commands": [
+        "ARENA_DIR=\"$HOME/IsaacLab-Arena\"",
+        "source \"$ARENA_DIR/.venv/bin/activate\"",
+        "cd \"$HOME/awesome-nvidia-physical-ai\"",
+        "bash labs/gr00t-placement/run_arena.sh \"$ARENA_DIR\" 70 ./runs/gr00t"
+      ],
+      "check_question": {"en": "One GR00T prediction contains 32 future actions. Why does the runner apply only part of them and then query the policy again?", "ko": "GR00T는 한 번에 미래 동작 32개를 예측합니다. 그런데 실행기는 왜 일부만 적용하고 정책을 다시 부를까요?"},
+      "expected_answer": {"en": "After the arm moves, the camera views and joint state change. Reading a fresh observation and querying again lets the next actions respond to that change instead of replaying a fixed plan.", "ko": "팔이 움직이면 카메라 영상과 관절 상태가 바뀝니다. 새 관측을 읽고 다시 추론하면 정해진 계획을 그대로 재생하지 않고 그 변화에 맞춰 다음 동작을 정할 수 있습니다."},
+      "common_pitfalls": {
+        "en": [
+          "Running the script from the Arena folder instead of this repository, so labs/gr00t-placement is not found.",
+          "Starting terminal B before terminal A's server is ready.",
+          "Ignoring a 404 from Arena's staging asset URL instead of applying the asset URL patch with git apply --unidiff-zero."
+        ],
+        "ko": [
+          "이 레포가 아니라 Arena 폴더에서 스크립트를 실행해 labs/gr00t-placement를 찾지 못한다.",
+          "터미널 A의 서버가 준비되기 전에 터미널 B를 시작한다.",
+          "Arena 스테이징 에셋 주소에서 404가 나는데 에셋 주소 패치를 git apply --unidiff-zero로 적용하지 않는다."
+        ]
+      },
+      "hint_ladder": [
+        {"en": "What does the camera see after the arm has moved a little?", "ko": "팔이 조금 움직인 뒤 카메라에는 무엇이 보일까요?"},
+        {"en": "The guide says the runner applies a configured portion, reads a fresh observation and queries again.", "ko": "가이드는 실행기가 설정된 구간만 적용한 뒤 새 관측을 읽고 다시 추론한다고 설명합니다."},
+        {"en": "Output shape is joint_position[1,32,7] plus gripper_position[1,32,1]. Only part of the 32 steps runs before the next query, so later actions use the new view.", "ko": "출력은 joint_position[1,32,7]과 gripper_position[1,32,1]입니다. 32개 가운데 일부만 실행한 뒤 다시 묻기 때문에 이후 동작은 새 화면을 반영합니다."}
+      ]
+    },
+    {
+      "id": "s3",
+      "title": {"en": "Read your run log in terminal B", "ko": "터미널 B에서 내 실행 기록 읽기"},
+      "goal": {"en": "Find the episode_results JSONL and read lift and placed from the checker.", "ko": "episode_results JSONL을 찾아 검사 코드 출력에서 lift와 placed를 읽는다."},
+      "anchor": "3-read-your-run-log-in-terminal-b",
+      "commands": [
+        "find ./runs/gr00t -name 'episode_results_*.jsonl'",
+        "python labs/gr00t-placement/check_result.py ./runs/gr00t/droid_pnp_gr00t/episode_results_rebuild0.jsonl"
+      ],
+      "check_question": {"en": "The saved 70-second episode has events at steps 1, 442 and 521. At 15 Hz, about when did the cube reach the lift height?", "ko": "저장된 70초 에피소드에는 스텝 1, 442, 521에 이벤트가 있습니다. 초당 15스텝이라면 큐브가 기준 높이에 닿은 때는 대략 몇 초일까요?"},
+      "expected_answer": {"en": "442 ÷ 15 ≈ 29.47 seconds. Step 442 is the lift; step 521 is placement on the destination.", "ko": "442 ÷ 15 ≈ 29.47초입니다. 442스텝이 들기, 521스텝이 그릇에 놓기입니다."},
+      "common_pitfalls": {
+        "en": [
+          "Using the example filename when find printed a different path.",
+          "Running the checker before the Isaac Sim window has closed and the prompt has returned.",
+          "Reading the step numbers as seconds without dividing by the 15 Hz control rate."
+        ],
+        "ko": [
+          "find가 다른 경로를 출력했는데 예시 파일 이름을 그대로 쓴다.",
+          "Isaac Sim 창이 닫히고 프롬프트가 돌아오기 전에 검사 코드를 실행한다.",
+          "15Hz 제어 주기로 나누지 않고 스텝 수를 초로 읽는다."
+        ]
+      },
+      "hint_ladder": [
+        {"en": "Steps count control updates, not seconds.", "ko": "스텝은 초가 아니라 제어 횟수를 셉니다."},
+        {"en": "Divide the lift step by the checker's control rate.", "ko": "들기 스텝을 검사 코드의 제어 주기로 나누세요."},
+        {"en": "Lift at step 442, 15 Hz: 442 ÷ 15 ≈ 29.47 s.", "ko": "들기는 442스텝, 15Hz이므로 442 ÷ 15 ≈ 29.47초입니다."}
+      ]
+    },
+    {
+      "id": "s4",
+      "title": {"en": "Record your own live GUI run", "ko": "실제 GUI 화면도 함께 녹화하기"},
+      "goal": {"en": "With the server still running, use the recorder instead of step 2 to save the Isaac Sim window, an initial USD scene and object positions.", "ko": "서버를 켜 둔 채 2단계 대신 녹화 스크립트로 Isaac Sim 창, 시작 USD 장면, 물체 위치를 저장한다."},
+      "anchor": "record-your-own-live-gui-run",
+      "commands": [
+        "export GR00T_GUI_FFMPEG=\"$(command -v ffmpeg)\"",
+        "bash labs/gr00t-placement/run_recorded.sh \"$ARENA_DIR\" 70 ./runs/gr00t-gui",
+        "python labs/gr00t-placement/check_result.py \\\n  ./runs/gr00t-gui/evaluation/droid_pnp_gr00t/episode_results_rebuild0.jsonl"
+      ],
+      "check_question": {"en": "Does this recorder replay a trajectory that already succeeded, or does it record a new policy run?", "ko": "이 녹화 스크립트는 이미 성공한 궤적을 재생할까요, 아니면 정책을 새로 실행한 모습을 녹화할까요?"},
+      "expected_answer": {"en": "It records a new run driven by the live policy server in terminal A. It does not replay a previously successful trajectory, so the outcome can differ.", "ko": "터미널 A의 정책 서버가 움직이는 새 실행을 녹화합니다. 앞서 성공한 궤적을 재생하지 않으므로 결과가 다를 수 있습니다."},
+      "common_pitfalls": {
+        "en": [
+          "Running the recorder in addition to step 2 instead of in place of it.",
+          "Stopping the policy server in terminal A before recording.",
+          "Recording without X11, ffmpeg or xwininfo available."
+        ],
+        "ko": [
+          "2단계 대신이 아니라 2단계에 더해 녹화 스크립트를 실행한다.",
+          "녹화 전에 터미널 A의 정책 서버를 끈다.",
+          "X11, ffmpeg, xwininfo 없이 녹화를 시도한다."
+        ]
+      },
+      "hint_ladder": [
+        {"en": "Check which terminal still has to be running.", "ko": "어느 터미널이 계속 실행 중이어야 하는지 보세요."},
+        {"en": "The guide says the recorder needs the policy server and states what it does not do.", "ko": "가이드는 녹화 스크립트에 정책 서버가 필요하다고 하고 하지 않는 일도 밝혀 둡니다."},
+        {"en": "It records a fresh live run; it does not replay a previously successful trajectory.", "ko": "새로 실행한 모습을 녹화합니다. 앞서 성공한 궤적을 재생하지 않습니다."}
+      ]
+    },
+    {
+      "id": "s5",
+      "title": {"en": "Check the bundled logs without a GPU", "ko": "동봉한 기록을 GPU 없이 검사하기"},
+      "goal": {"en": "Run the checker on the 24-second, 70-second and later logs and compare lift with object_on_destination.", "ko": "24초, 70초, 이후 시도 기록에 검사 코드를 실행하고 들기와 object_on_destination을 비교한다."},
+      "anchor": "check-the-result",
+      "commands": [
+        "python3 labs/gr00t-placement/check_result.py labs/gr00t-placement/recorded-24s.jsonl",
+        "python3 labs/gr00t-placement/check_result.py labs/gr00t-placement/recorded-70s.jsonl",
+        "python3 labs/gr00t-placement/check_result.py labs/gr00t-placement/recorded-2026-11-19.jsonl"
+      ],
+      "check_question": {"en": "If a log shows a lift, can you conclude the task succeeded? What else do you need to see?", "ko": "로그에 들기가 있으면 과제에 성공했다고 볼 수 있을까요? 무엇을 더 봐야 할까요?"},
+      "expected_answer": {"en": "No. You also need object_on_destination and the final outcome. In the 24-second runs a lift could still end without a placement, and in two later attempts the robot lifted the cube but missed the bowl.", "ko": "아닙니다. object_on_destination과 최종 결과도 봐야 합니다. 24초 설정에서는 큐브를 들고도 놓지 못한 경우가 있었고 이후 두 번의 시도에서도 큐브를 들었지만 그릇에 넣지 못했습니다."},
+      "common_pitfalls": {
+        "en": [
+          "Counting a lift as a success.",
+          "Comparing logs from different trial lengths without noting the 24-second and 70-second settings."
+        ],
+        "ko": [
+          "큐브를 든 것만으로 성공으로 센다.",
+          "24초와 70초 설정이 다르다는 점을 빼고 기록을 비교한다."
+        ]
+      },
+      "hint_ladder": [
+        {"en": "The task has two milestones, not one.", "ko": "이 과제에는 통과해야 할 지점이 하나가 아니라 둘입니다."},
+        {"en": "Look for the placement check by name in the log.", "ko": "로그에서 놓기 판정의 이름을 찾아보세요."},
+        {"en": "Success needs object_on_destination. The later attempts lifted the cube but missed the bowl.", "ko": "성공하려면 object_on_destination이 있어야 합니다. 이후 시도는 큐브를 들었지만 그릇을 놓쳤습니다."}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What shape is each RGB camera input, and what do the dimensions stand for?", "ko": "RGB 카메라 입력의 모양은 무엇이고 각 차원은 무엇을 뜻하나요?"},
+      "answer": {"en": "[1,1,180,320,3]: batch, time, height, width and RGB.", "ko": "[1,1,180,320,3]이며 배치·시간·높이·너비·RGB 순서입니다."},
+      "explanation": {"en": "Inspect the action arrays lists the two camera inputs as [1,1,180,320,3] in that order.", "ko": "행동 배열 읽기 절에 두 카메라 입력이 이 순서의 [1,1,180,320,3]이라고 나옵니다."}
+    },
+    {
+      "q": {"en": "How does the GR00T action head produce one action prediction?", "ko": "GR00T의 행동 생성 부분은 행동 예측 하나를 어떻게 만드나요?"},
+      "answer": {"en": "It starts from a sample of noise and refines it over several steps, conditioned on the vision-language representation and the robot state.", "ko": "노이즈 샘플에서 시작해 시각·언어 표현과 로봇 상태를 조건으로 여러 번 갱신합니다."},
+      "explanation": {"en": "What happens inside GR00T explains that the action head learns this refinement through flow matching, and that these internal updates are not the control steps in the log.", "ko": "GR00T 내부 계산을 다룬 절에서 이 갱신을 플로 매칭으로 학습한다고 설명하고 이 내부 갱신은 로그의 제어 스텝과 다르다고 짚습니다."},
+      "choices": {
+        "en": [
+          "It starts from a sample of noise and refines it over several steps, conditioned on the vision-language representation and the robot state.",
+          "It looks up the closest action in the DROID dataset.",
+          "It replays a previously successful trajectory."
+        ],
+        "ko": [
+          "노이즈 샘플에서 시작해 시각·언어 표현과 로봇 상태를 조건으로 여러 번 갱신합니다.",
+          "DROID 데이터에서 가장 가까운 동작을 찾아옵니다.",
+          "앞서 성공한 궤적을 다시 재생합니다."
+        ]
+      }
+    },
+    {
+      "q": {"en": "In the saved 70-second episode, what does step 521 mark?", "ko": "저장된 70초 에피소드에서 521스텝은 무엇을 나타내나요?"},
+      "answer": {"en": "Placement of the cube on the destination.", "ko": "큐브를 목적지에 놓은 시점입니다."},
+      "explanation": {"en": "Read lift and placement in a saved episode says step 442 is the lift and step 521 is placement on the destination; episode_length is also 521.", "ko": "저장된 로그에서 들기와 놓기를 읽는 절에 442스텝이 들기, 521스텝이 목적지에 놓기라고 나옵니다. episode_length도 521입니다."}
+    }
+  ]
+}

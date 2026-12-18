@@ -1,0 +1,390 @@
+{
+  "id": "pandaset-nurec",
+  "version": 1,
+  "lab": "pandaset-nurec",
+  "title": {
+    "en": "Reconstruct a real road and follow a Volvo in 3D",
+    "ko": "실사 도로를 복원하고 Volvo를 중심으로 둘러보기"
+  },
+  "domain": "driving",
+  "level": "intermediate",
+  "guide": "lab:pandaset-nurec",
+  "related_refs": [
+    "guide:nurec",
+    "lab:rgb-reality-view",
+    "lab:reality-view",
+    "onboarding:nvidia-linux"
+  ],
+  "objectives": {
+    "en": [
+      "Explain what K, a 4×4 camera-to-world matrix and a timestamp each contribute to placing a PandaSet photo in the measured world.",
+      "Recognize that PandaSet LiDAR XYZ is already in world coordinates and must not be transformed a second time.",
+      "Run the NuRec 26.04 container to prepare, train and render front, elevated and quarter views of scene 001.",
+      "Separate what is real, reconstructed or added in the final video, including the Harmonizer pass and the Volvo S90 Recharge overlay."
+    ],
+    "ko": [
+      "K, 4×4 카메라→월드 행렬, 촬영 시각이 PandaSet 사진을 실제 공간에 놓는 데 각각 어떤 역할을 하는지 설명한다.",
+      "PandaSet LiDAR의 XYZ가 이미 월드 좌표이므로 변환을 한 번 더 적용하면 안 된다는 점을 안다.",
+      "NuRec 26.04 컨테이너로 001번 장면을 준비·학습하고 정면, 높은 시점, 사선 시점을 렌더링한다.",
+      "최종 영상에서 실사, 복원, 추가된 부분을 Harmonizer 보정과 Volvo S90 Recharge 합성까지 포함해 구분한다."
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "linux-gpu-docker",
+      "check": {
+        "en": "Do you have an NVIDIA Linux machine where Docker can see the GPU, with at least 15 GB of free disk space?",
+        "ko": "Docker에서 GPU가 보이는 NVIDIA Linux 머신과 15GB 이상의 여유 디스크가 있나요?"
+      },
+      "why": {
+        "en": "Download, training and rendering all run through the NuRec container. The tested machine had an RTX 5090 32 GB and about 32 GB host RAM.",
+        "ko": "다운로드부터 학습·렌더링까지 NuRec 컨테이너로 실행합니다. 검증한 머신은 RTX 5090 32GB, 시스템 RAM 약 32GB입니다."
+      },
+      "if_missing": {
+        "en": "Read the GPU onboarding page if nvidia-smi or Docker cannot see your GPU. Without a GPU, open the saved videos and run check.py.",
+        "ko": "nvidia-smi나 Docker에서 GPU가 보이지 않으면 GPU 환경 설정 문서를 보세요. GPU가 없으면 저장된 영상을 열고 check.py를 실행하면 됩니다."
+      },
+      "ref": "onboarding:nvidia-linux"
+    },
+    {
+      "id": "terms",
+      "check": {
+        "en": "Have you reviewed the PandaSet and vehicle terms in SOURCES.md?",
+        "ko": "SOURCES.md에 있는 PandaSet과 차량 모델 사용 조건을 확인했나요?"
+      },
+      "why": {
+        "en": "The download script pulls one scene from a pinned community mirror and keeps its source notices with the data.",
+        "ko": "다운로드 스크립트는 버전을 고정한 커뮤니티 미러에서 장면 하나를 받고 원본 출처 표기를 데이터와 함께 보존합니다."
+      },
+      "if_missing": {
+        "en": "Read SOURCES.md before running the download step.",
+        "ko": "다운로드 단계 전에 SOURCES.md를 읽으세요."
+      }
+    },
+    {
+      "id": "blender",
+      "check": {
+        "en": "For step 4: is Blender 4.5 installed, and can you download the Volvo archive from the author's page?",
+        "ko": "4단계를 하려면 Blender 4.5가 설치되어 있고 제작자 페이지에서 Volvo 파일을 받을 수 있나요?"
+      },
+      "why": {
+        "en": "The car layer is rendered from the same cameras in Blender and composited over the NuRec views.",
+        "ko": "차량 레이어는 Blender에서 같은 카메라로 렌더링한 뒤 NuRec 화면 위에 합성합니다."
+      },
+      "if_missing": {
+        "en": "Skip step 4 and compare the NuRec views on their own; the saved nurec-quarter video shows the scene without the car layer.",
+        "ko": "4단계는 건너뛰고 NuRec 화면만 비교하세요. 저장된 nurec-quarter 영상에 차량 레이어를 넣기 전 장면이 있습니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": {
+        "en": "Inspect the saved result on any computer",
+        "ko": "저장된 결과부터 확인하기"
+      },
+      "goal": {
+        "en": "Watch the comparison, Volvo quarter and NuRec-only videos, then validate the evidence files without launching a GPU job.",
+        "ko": "비교 영상, Volvo 사선 시점, 차량 레이어 없는 NuRec 영상을 보고 GPU 작업 없이 결과 파일을 검사한다."
+      },
+      "anchor": "1-inspect-the-saved-result-on-any-computer",
+      "commands": [
+        "python3 labs/pandaset-nurec/check.py"
+      ],
+      "check_question": {
+        "en": "In the elevated and quarter views, is anything being replayed from the original video? Where do you expect ghosts or gaps?",
+        "ko": "높은 시점과 사선 시점 화면은 원본 영상을 다시 튼 것일까요? 잔상이나 빈틈은 어디에 생길 것 같나요?"
+      },
+      "expected_answer": {
+        "en": "No. Those views are newly rendered from the NuRec reconstruction. Because it is a static reconstruction, moving traffic can leave ghosts and surfaces no camera saw can have gaps.",
+        "ko": "아닙니다. 두 화면은 NuRec 복원에서 새로 렌더링한 것입니다. 정적 장면 복원이라서 움직이는 차량에는 잔상이, 어떤 카메라도 보지 못한 면에는 빈틈이 남을 수 있습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Expecting check.py to start training; it only reads files.",
+          "Forgetting that --decode-video needs FFmpeg installed."
+        ],
+        "ko": [
+          "check.py가 학습을 시작할 거라고 생각한다. 파일만 읽는다.",
+          "--decode-video를 쓰려면 FFmpeg가 있어야 한다는 점을 잊는다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Was there ever a real camera at the elevated position?",
+          "ko": "높은 시점 위치에 실제 카메라가 있었던 적이 있을까요?"
+        },
+        {
+          "en": "The guide calls this a static reconstruction. Think about what that means for cars that moved during capture.",
+          "ko": "가이드는 이것을 정적 장면 복원이라고 부릅니다. 촬영 중에 움직인 차는 어떻게 될지 생각해 보세요."
+        },
+        {
+          "en": "The added views use fx=fy=512 pinhole cameras that never existed in the data. Moving traffic leaves ghosts and unseen surfaces leave gaps.",
+          "ko": "추가한 시점은 데이터에 없던 fx=fy=512 pinhole 카메라입니다. 움직인 차량은 잔상을, 관측하지 못한 면은 빈틈을 남깁니다."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": {
+        "en": "Download one permitted scene",
+        "ko": "장면 하나 내려받기"
+      },
+      "goal": {
+        "en": "Set PANDASET_ROOT, confirm the GPU, pull the NuRec container and download scene 001 with its LICENSE.txt.",
+        "ko": "PANDASET_ROOT를 정하고 GPU를 확인한 뒤 NuRec 컨테이너를 받고 001번 장면을 LICENSE.txt와 함께 내려받는다."
+      },
+      "anchor": "2-download-one-permitted-scene",
+      "commands": [
+        "export PANDASET_ROOT=\"$HOME/physical-ai-labs/pandaset-road\"",
+        "mkdir -p \"$PANDASET_ROOT\"",
+        "nvidia-smi",
+        "docker pull nvcr.io/nvidia/nre/nre-ga:26.04",
+        "bash labs/pandaset-nurec/run.sh download"
+      ],
+      "check_question": {
+        "en": "About how much data does scene 001 take, and which file must stay with it?",
+        "ko": "001번 장면은 대략 얼마나 받고 어떤 파일을 함께 보관해야 하나요?"
+      },
+      "expected_answer": {
+        "en": "About 416 MiB, and data/001/LICENSE.txt stays with the data.",
+        "ko": "약 416MiB이고 data/001/LICENSE.txt를 데이터와 함께 보관합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Opening a new terminal later and losing the PANDASET_ROOT variable.",
+          "Continuing when nvidia-smi or Docker cannot see the GPU.",
+          "Starting without enough free disk space."
+        ],
+        "ko": [
+          "나중에 새 터미널을 열어 PANDASET_ROOT 변수가 사라진다.",
+          "nvidia-smi나 Docker에서 GPU가 보이지 않는데도 계속 진행한다.",
+          "여유 디스크가 부족한 상태로 시작한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Look at what the download script keeps besides the images.",
+          "ko": "다운로드 스크립트가 이미지 말고 무엇을 함께 보관하는지 보세요."
+        },
+        {
+          "en": "The guide mentions a license file under data/001.",
+          "ko": "가이드는 data/001 아래의 약관 파일을 언급합니다."
+        },
+        {
+          "en": "Scene 001 is about 416 MiB, and the script keeps data/001/LICENSE.txt next to the data.",
+          "ko": "001번 장면은 약 416MiB이고 스크립트가 data/001/LICENSE.txt를 데이터 옆에 둡니다."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": {
+        "en": "Fit the real scene and render three views",
+        "ko": "실사 장면 학습하고 시점 세 개 만들기"
+      },
+      "goal": {
+        "en": "Write NCore data, the LiDAR seed and ground-plane.json, train for 6,000 steps, and save 76 PNGs per view; optionally run Harmonizer.",
+        "ko": "NCore 데이터, LiDAR 초기 점군, ground-plane.json을 만들고 6,000단계 학습한 뒤 시점별 PNG 76장을 저장한다. 원하면 Harmonizer도 실행한다."
+      },
+      "anchor": "3-fit-the-real-scene-and-render-three-views",
+      "commands": [
+        "bash labs/pandaset-nurec/run.sh prepare",
+        "bash labs/pandaset-nurec/run.sh train",
+        "bash labs/pandaset-nurec/run.sh render",
+        "export HARMONIZER_WEIGHTS=\"/absolute/path/to/Harmonizer\"",
+        "bash labs/pandaset-nurec/run.sh enhance"
+      ],
+      "check_question": {
+        "en": "A LiDAR point in frame 0 is [-58.4572,-61.2693,2.8810] m. Before you color the seed, should you apply a sensor-to-world transform to it? What happens if you do?",
+        "ko": "0번 프레임의 LiDAR 점 하나는 [-58.4572,-61.2693,2.8810]m입니다. 초기 점군에 색을 입히기 전에 센서→월드 변환을 적용해야 할까요? 적용하면 어떻게 될까요?"
+      },
+      "expected_answer": {
+        "en": "No. PandaSet LiDAR XYZ is already in world coordinates. A second transform would put the points in the wrong place. To get color, project the world point through the inverse camera pose and K.",
+        "ko": "적용하지 않습니다. PandaSet LiDAR의 XYZ는 이미 월드 좌표라서 한 번 더 변환하면 점이 엉뚱한 곳에 놓입니다. 색을 가져오려면 월드 점을 카메라 역변환과 K로 투영합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Starting the next run.sh stage before the previous one has finished.",
+          "Pointing HARMONIZER_WEIGHTS at the checkpoint file instead of its containing folder.",
+          "Downloading the Harmonizer checkpoint without reviewing the NVIDIA Open Model License or without the pinned revision."
+        ],
+        "ko": [
+          "앞 run.sh 단계가 끝나기 전에 다음 단계를 시작한다.",
+          "HARMONIZER_WEIGHTS에 체크포인트 파일이 들어 있는 폴더가 아니라 파일 자체를 지정한다.",
+          "NVIDIA Open Model License를 확인하지 않거나 고정된 버전이 아닌 Harmonizer 체크포인트를 받는다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Check which coordinate frame the LiDAR table columns x,y,z are expressed in.",
+          "ko": "LiDAR 표의 x,y,z 열이 어느 좌표계 값인지 확인해 보세요."
+        },
+        {
+          "en": "The guide stresses that these are already world coordinates and warns about a second transform.",
+          "ko": "가이드는 이 값이 이미 월드 좌표라고 강조하고 변환을 한 번 더 하지 말라고 경고합니다."
+        },
+        {
+          "en": "Use the points as they are and follow the official devkit: inverse camera pose, then K, to sample RGB. The seed has 320,000 points and every eighth image is kept for validation.",
+          "ko": "점은 그대로 쓰고 공식 devkit처럼 카메라 역변환과 K로 투영해 RGB를 가져옵니다. 초기 점군은 320,000개이고 8번째마다 검사 이미지를 남깁니다."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": {
+        "en": "Render the actual car model and package the video",
+        "ko": "Volvo 모델 넣고 영상 만들기"
+      },
+      "goal": {
+        "en": "Render car and shadow layers in Blender from the same cameras, then composite them over the NuRec views with the packager.",
+        "ko": "Blender에서 같은 카메라로 차량·그림자 레이어를 렌더링하고 패키징 코드로 NuRec 화면 위에 합성한다."
+      },
+      "anchor": "4-render-the-actual-car-model",
+      "commands": [
+        "export VOLVO_BLEND=\"/absolute/path/to/Volvo S90.blend\"",
+        "export VOLVO_TEXTURES=\"/absolute/path/to/textures\"",
+        "blender --background --disable-autoexec \"$VOLVO_BLEND\" \\\n  --python labs/reality-view/render_ego_car.py -- \\\n  --textures \"$VOLVO_TEXTURES\" --views \"$PANDASET_ROOT/ego-views.json\" \\\n  --ground-plane \"$PANDASET_ROOT/ground-plane.json\" \\\n  --output \"$PANDASET_ROOT/vehicle-layers\"",
+        "python3 labs/pandaset-nurec/package.py --input \"$PANDASET_ROOT\" \\\n  --output \"$PANDASET_ROOT/published\" \\\n  --font \"/absolute/path/to/NotoSansKR.ttf\""
+      ],
+      "check_question": {
+        "en": "Why does the Blender command pass --disable-autoexec, and why does it need ground-plane.json from the prepare stage?",
+        "ko": "Blender 명령에 왜 --disable-autoexec를 넣을까요? 또 prepare 단계에서 만든 ground-plane.json은 왜 필요할까요?"
+      },
+      "expected_answer": {
+        "en": "--disable-autoexec stops scripts embedded in the downloaded .blend file from running. ground-plane.json lets the car be aligned to the reconstructed road plane so it sits on the road.",
+        "ko": "--disable-autoexec는 내려받은 .blend 파일 안의 스크립트가 자동으로 실행되지 않게 막습니다. ground-plane.json이 있어야 차를 복원한 도로 평면에 맞춰 도로 위에 올릴 수 있습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Committing the 1.2 GB car archive to Git.",
+          "Leaving the placeholder paths unchanged instead of pointing to your extracted .blend and textures.",
+          "Using a font without Korean glyphs for the packager."
+        ],
+        "ko": [
+          "1.2GB 차량 원본 파일을 Git에 넣는다.",
+          "예시 경로를 압축을 푼 실제 .blend와 텍스처 위치로 바꾸지 않는다.",
+          "한글을 지원하지 않는 폰트로 패키징 코드를 실행한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Think about what a .blend file from the internet might contain besides geometry.",
+          "ko": "인터넷에서 받은 .blend 파일에 형상 말고 무엇이 더 들어 있을 수 있는지 생각해 보세요."
+        },
+        {
+          "en": "One flag is about safety; the other input is about where the car touches the ground.",
+          "ko": "하나는 안전을 위한 옵션이고 다른 하나는 차가 땅에 닿는 위치에 관한 입력입니다."
+        },
+        {
+          "en": "--disable-autoexec prevents embedded Blender scripts from running; ground-plane.json aligns the car to the road plane before the car and shadow PNGs are composited.",
+          "ko": "--disable-autoexec는 파일에 들어 있는 Blender 스크립트 실행을 막고 ground-plane.json은 차량·그림자 PNG를 합성하기 전에 차를 도로 평면에 맞춥니다."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": {
+        "en": "Check the result",
+        "ko": "결과 확인"
+      },
+      "goal": {
+        "en": "Trace a lane edge, building outline or moving car from the front-camera photo through NuRec and Harmonizer, then decode every saved video.",
+        "ko": "전방 카메라 사진의 차선, 건물 경계, 움직이는 차를 NuRec 복원과 Harmonizer 결과에서 차례로 찾고 저장된 영상을 모두 디코딩해 검사한다."
+      },
+      "anchor": "check-the-result",
+      "commands": [
+        "python3 labs/pandaset-nurec/check.py --decode-video"
+      ],
+      "check_question": {
+        "en": "Harmonizer is built on NVIDIA Cosmos and adjusts each frame's appearance. Would you expect it to fix a ghost left by a moving car in the static reconstruction?",
+        "ko": "NVIDIA Cosmos 기반 Harmonizer는 프레임별 외형을 보정합니다. 정적 복원에서 움직이는 차가 남긴 잔상까지 고쳐 줄 거라고 예상하나요?"
+      },
+      "expected_answer": {
+        "en": "Don't assume so. Harmonizer works frame by frame on appearance; the ghost comes from fitting moving traffic into a static scene. Compare the same feature before and after to see what actually changed.",
+        "ko": "그렇게 기대하면 안 됩니다. Harmonizer는 프레임마다 외형을 보정할 뿐이고 잔상은 움직이는 차를 정적 장면에 학습해서 생깁니다. 같은 부분을 보정 전후로 비교해 실제로 무엇이 바뀌었는지 확인해야 합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Judging the result only after Harmonizer without looking at the raw NuRec render.",
+          "Comparing different frames instead of the matched frames in the evidence folder."
+        ],
+        "ko": [
+          "NuRec 원본 렌더링을 보지 않고 Harmonizer 결과만으로 판단한다.",
+          "evidence 폴더에 있는 같은 프레임끼리가 아니라 서로 다른 프레임을 비교한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Where does a ghost come from in the first place?",
+          "ko": "잔상은 애초에 어디서 생길까요?"
+        },
+        {
+          "en": "The guide explains ghosts under \"Why can another viewpoint look imperfect?\" and describes Harmonizer as adjusting appearance per frame.",
+          "ko": "가이드의 \"왜 일부 도로와 주변 차가 번져 보일까?\" 절에서 잔상의 원인을 설명하고 Harmonizer는 프레임별 외형을 보정한다고 말합니다."
+        },
+        {
+          "en": "Pick one lane edge or moving car, find it in the front photo, the NuRec render and the Harmonizer output, and note which differences come from reconstruction and which from enhancement.",
+          "ko": "차선 경계나 움직이는 차 하나를 골라 전방 사진, NuRec 렌더링, Harmonizer 결과에서 찾아보세요. 어떤 차이가 복원에서, 어떤 차이가 보정에서 왔는지 적어 보면 됩니다."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "In K, the front camera has fx ≈ 1050.674. What unit is that?",
+        "ko": "전방 카메라 K의 fx는 약 1050.674입니다. 단위는 무엇인가요?"
+      },
+      "answer": {
+        "en": "Pixels.",
+        "ko": "픽셀입니다."
+      },
+      "explanation": {
+        "en": "What enters the reconstruction? says fx/fy are focal lengths in pixels, not millimeters, and that K was scaled by the same factor as the resized photos.",
+        "ko": "동작 원리의 첫 절에서 fx/fy는 픽셀 단위 초점거리이며 사진을 줄일 때 K도 같은 비율로 바꿨다고 설명합니다."
+      },
+      "choices": {
+        "en": [
+          "Millimeters.",
+          "Pixels.",
+          "Meters."
+        ],
+        "ko": [
+          "밀리미터입니다.",
+          "픽셀입니다.",
+          "미터입니다."
+        ]
+      }
+    },
+    {
+      "q": {
+        "en": "How many images and LiDAR seed points does the example use?",
+        "ko": "예제는 사진 몇 장과 LiDAR 초기 점 몇 개를 사용하나요?"
+      },
+      "answer": {
+        "en": "456 images from six cameras and a 320,000-point LiDAR seed.",
+        "ko": "카메라 6대의 사진 456장과 LiDAR 초기 점 320,000개입니다."
+      },
+      "explanation": {
+        "en": "Both numbers are at the end of What enters the reconstruction?, which also says every eighth image is reserved for validation.",
+        "ko": "동작 원리의 첫 절 끝에 두 숫자가 나오며 8번째마다 검사 이미지를 남긴다는 설명도 함께 있습니다."
+      }
+    },
+    {
+      "q": {
+        "en": "Is the Volvo S90 Recharge in the final video part of the PandaSet reconstruction?",
+        "ko": "최종 영상의 Volvo S90 Recharge는 PandaSet 복원의 일부인가요?"
+      },
+      "answer": {
+        "en": "No. It is a separate model rendered in Blender from the same camera and composited after enhancement to mark the ego position.",
+        "ko": "아닙니다. 자차 위치를 보여 주려고 Blender에서 같은 카메라로 따로 렌더링해 보정 뒤에 합성한 모델입니다."
+      },
+      "explanation": {
+        "en": "What is real, reconstructed or added? lists the road, buildings and traffic as coming from PandaSet and the Volvo as an added reference.",
+        "ko": "화면에서 무엇이 실사이고 무엇이 추가된 모델인지 다룬 절에서 도로·건물·주변 차량은 PandaSet에서 왔고 Volvo는 추가한 기준 모델이라고 설명합니다."
+      }
+    }
+  ]
+}

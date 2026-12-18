@@ -1,0 +1,395 @@
+{
+  "id": "worldgen-isaac",
+  "version": 1,
+  "lab": "worldgen-isaac",
+  "title": {
+    "en": "Drive a robot inside the WorldGen laboratory",
+    "ko": "WorldGen 실험실에서 로봇 움직이기"
+  },
+  "domain": "simulation",
+  "level": "intermediate",
+  "guide": "lab:worldgen-isaac",
+  "related_refs": [
+    "lab:worldgen-scenes",
+    "lab:worldgen-navigation",
+    "guide:isaac-sim",
+    "guide:nvidia-physx",
+    "guide:openusd",
+    "onboarding:nvidia-linux"
+  ],
+  "objectives": {
+    "en": [
+      "Explain how prepare.py turns normalized WorldGen points into Isaac Sim meters using a fitted floor and an assumed 1.5 m camera height.",
+      "Predict how dropped cubes behave with no collider, a static generated-mesh collider and an authored flat floor proxy.",
+      "Trace a wheel command from forward speed and yaw rate to USD angular drives and PhysX motion.",
+      "Compare the blocked and detour runs and check saved results without a GPU."
+    ],
+    "ko": [
+      "prepare.py가 바닥 평면 추정과 1.5m 카메라 높이 가정으로 정규화된 WorldGen 점을 Isaac Sim의 미터 좌표로 바꾸는 과정을 설명한다.",
+      "충돌체가 없을 때, 생성 메시를 정적 충돌체로 쓸 때, 평평한 바닥 충돌체를 따로 둘 때 떨어뜨린 큐브가 어떻게 움직일지 예상한다.",
+      "전진 속도와 회전 속도에서 USD 관절 드라이브, PhysX 움직임으로 이어지는 바퀴 명령의 흐름을 따라간다.",
+      "blocked와 detour 실행을 비교하고 GPU 없이 저장된 결과를 검사한다."
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "isaac-container",
+      "check": {
+        "en": "Does nvidia-smi work, and can you run the Isaac Sim 6.2 container with Docker GPU support on Linux?",
+        "ko": "nvidia-smi가 동작하고 Linux에서 Docker GPU 지원으로 Isaac Sim 6.2 컨테이너를 실행할 수 있나요?"
+      },
+      "why": {
+        "en": "Every run.sh scenario opens Isaac Sim 6.2 through the container.",
+        "ko": "run.sh의 모든 실험은 컨테이너로 Isaac Sim 6.2를 엽니다."
+      },
+      "if_missing": {
+        "en": "Start with the NVIDIA Linux onboarding guide. Without a GPU you can still run check.py on the bundled results.",
+        "ko": "NVIDIA Linux 환경 설정부터 보세요. GPU가 없어도 동봉한 결과로 check.py는 실행할 수 있습니다."
+      },
+      "ref": "onboarding:nvidia-linux"
+    },
+    {
+      "id": "eula",
+      "check": {
+        "en": "Have you read and accepted the NVIDIA Omniverse agreement yourself?",
+        "ko": "NVIDIA Omniverse 약관을 직접 읽고 동의했나요?"
+      },
+      "why": {
+        "en": "The script requires ACCEPT_EULA=Y explicitly, and setting it declares your own acceptance.",
+        "ko": "스크립트가 ACCEPT_EULA=Y를 명시적으로 요구하며 이 값을 설정하면 본인이 동의했다는 뜻이 됩니다."
+      },
+      "if_missing": {
+        "en": "Read the agreement first. Until then, inspect the bundled evidence with the CPU checker.",
+        "ko": "약관을 먼저 읽으세요. 그전까지는 CPU 검사기로 동봉한 결과를 살펴보세요."
+      }
+    },
+    {
+      "id": "x11-recording",
+      "check": {
+        "en": "For the recording step: are you on an X11 desktop with ffmpeg built with x11grab and with xwininfo installed?",
+        "ko": "녹화 단계를 하려면 X11 데스크톱에서 x11grab을 지원하는 ffmpeg와 xwininfo를 쓸 수 있나요?"
+      },
+      "why": {
+        "en": "record_gui.py captures the native Isaac Sim window.",
+        "ko": "record_gui.py가 실제 Isaac Sim 창을 녹화합니다."
+      },
+      "if_missing": {
+        "en": "Skip recording; the other scenarios still save results you can check.",
+        "ko": "녹화는 건너뛰세요. 다른 실험도 검사할 수 있는 결과를 저장합니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": {
+        "en": "Copy the prepared room",
+        "ko": "준비된 장면 복사하기"
+      },
+      "goal": {
+        "en": "Copy the bundled assets into runs/worldgen-isaac, or rebuild them from your own WorldGen output with prepare.py.",
+        "ko": "동봉한 assets를 runs/worldgen-isaac로 복사하거나, 직접 만든 WorldGen 결과에서 prepare.py로 다시 만든다."
+      },
+      "anchor": "1-check-the-machine-and-copy-the-prepared-room",
+      "commands": [
+        "nvidia-smi",
+        "mkdir -p runs/worldgen-isaac",
+        "cp -R labs/worldgen-isaac/assets runs/worldgen-isaac/assets",
+        "runs/worldgen-runtime/.venv/bin/python labs/worldgen-isaac/prepare.py \\\n  --source runs/worldgen/robot-lab --output runs/worldgen-isaac/assets \\\n  --camera-height 1.5 --stride 4"
+      ],
+      "check_question": {
+        "en": "prepare.py takes --camera-height 1.5. If you doubled it, what would happen to the room's size in Isaac Sim, and does either value tell you the real room size?",
+        "ko": "prepare.py에는 --camera-height 1.5가 들어갑니다. 이 값을 두 배로 늘리면 Isaac Sim 안의 방 크기는 어떻게 될까요? 어느 값이든 방의 실제 크기를 알려 줄까요?"
+      },
+      "expected_answer": {
+        "en": "The scale factor would double, so the whole room would grow by the same factor. With 1.5 m the fitted camera-to-floor distance of 0.789658 source units gives 1.899556 meters per unit. The height is an assumption, so neither value recovers the real size of the invented room.",
+        "ko": "환산 비율이 두 배가 되어 방 전체가 같은 비율로 커집니다. 1.5m일 때는 평면까지의 추정 거리 0.789658 원본 단위로 나눠 1단위가 1.899556m가 됩니다. 높이는 가정이므로 어느 값도 생성된 방의 실제 크기를 알려 주지 않습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Treating WorldGen's maximum distance of 20 as 20 meters.",
+          "Moving combined/scene.usdc without the sibling assets/ folder, so the texture does not resolve.",
+          "Changing --camera-height without regenerating the mesh before judging dimensions."
+        ],
+        "ko": [
+          "WorldGen 거리 최댓값 20을 20m로 여긴다.",
+          "combined/scene.usdc만 옮기고 옆의 assets/ 폴더를 두지 않아 텍스처를 읽지 못한다.",
+          "--camera-height를 바꾸고 메시를 다시 만들지 않은 채 크기를 판단한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Ask which number in the transform depends on the flag.",
+          "ko": "변환 과정의 어느 숫자가 이 옵션에 따라 바뀌는지 보세요."
+        },
+        {
+          "en": "meters per source unit = assumed camera height ÷ fitted camera-to-floor distance.",
+          "ko": "원본 1단위의 미터 값 = 가정한 카메라 높이 ÷ 추정한 카메라-바닥 거리입니다."
+        },
+        {
+          "en": "1.5 ÷ 0.789658 = 1.899556. Every vertex gets that same factor, so a different height rescales the whole room, and the result is still only a chosen simulation scale.",
+          "ko": "1.5 ÷ 0.789658 = 1.899556입니다. 모든 정점에 같은 비율을 곱하므로 높이를 바꾸면 방 전체가 다시 확대·축소됩니다. 그래도 결과는 정해 둔 시뮬레이션 크기일 뿐입니다."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": {
+        "en": "Inspect the floor before driving",
+        "ko": "주행 전에 바닥 확인하기"
+      },
+      "goal": {
+        "en": "Run the cube-drop probes with the flat floor proxy, with no collider and with the raw generated-mesh collider, each in its own output folder.",
+        "ko": "평평한 바닥 충돌체, 충돌체 없음, 생성 메시 충돌체 세 가지로 큐브 낙하 실험을 각각 다른 출력 폴더에서 실행한다."
+      },
+      "anchor": "2-inspect-the-floor-before-driving",
+      "commands": [
+        "export ACCEPT_EULA=Y",
+        "export WORLDGEN_DATA_ROOT=\"$PWD/runs/worldgen-isaac\"",
+        "bash labs/worldgen-isaac/run.sh probes --headless",
+        "bash labs/worldgen-isaac/run.sh probes --headless --no-floor \\\n  --output /work/no-floor",
+        "bash labs/worldgen-isaac/run.sh probes --headless --no-floor --raw-collider \\\n  --output /work/raw-mesh"
+      ],
+      "check_question": {
+        "en": "Four 10 cm cubes are dropped in each setup. Predict where they end up with the floor proxy, with --no-floor, and with --no-floor --raw-collider.",
+        "ko": "세 설정 모두 한 변이 10cm인 큐브 네 개를 떨어뜨립니다. 바닥 충돌체가 있을 때, --no-floor일 때, --no-floor --raw-collider일 때 각각 어디서 멈출지 예상해 보세요."
+      },
+      "expected_answer": {
+        "en": "With the proxy, centers rest near Z=0.05 m. With no collider they fall through the visible room. With the static generated mesh they stop at different heights from the proxy result and tilt slightly, because that surface is nonflat and estimated.",
+        "ko": "바닥 충돌체가 있으면 중심이 Z=0.05m 근처에서 멈춥니다. 충돌체가 없으면 보이는 바닥을 뚫고 떨어집니다. 생성 메시를 정적 충돌체로 쓰면 평평한 바닥과 다른 높이에서 조금 기울어져 멈춥니다. 그 표면은 굴곡이 있는 추정값이기 때문입니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Setting ACCEPT_EULA=Y without having read the agreement.",
+          "Creating /work at the Linux filesystem root; it is the container's mapping of WORLDGEN_DATA_ROOT.",
+          "Writing all three runs to the same output folder and overwriting results."
+        ],
+        "ko": [
+          "약관을 읽지 않고 ACCEPT_EULA=Y를 설정한다.",
+          "Linux 루트에 /work를 만든다. /work는 컨테이너 안에서 WORLDGEN_DATA_ROOT를 가리킨다.",
+          "세 실행을 같은 출력 폴더에 저장해 결과를 덮어쓴다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Ask which shape the physics engine uses for contact in each setup.",
+          "ko": "설정마다 물리 엔진이 어떤 형상으로 접촉을 계산하는지 떠올려 보세요."
+        },
+        {
+          "en": "The render mesh only draws the room. Contact needs a collider: none, the estimated mesh, or a flat cuboid with top Z=0.",
+          "ko": "렌더용 메시는 방을 그리기만 합니다. 접촉에는 충돌체가 필요합니다. 없거나, 추정 메시이거나, 윗면이 Z=0인 평평한 상자입니다."
+        },
+        {
+          "en": "A 10 cm cube on a Z=0 floor has its center at 0.05 m. No collider means falling through, and the bumpy estimated mesh gives different, tilted rest poses. Check probes/result.json.",
+          "ko": "Z=0 바닥에 놓인 10cm 큐브의 중심은 0.05m입니다. 충돌체가 없으면 떨어지고 울퉁불퉁한 추정 메시에서는 높이가 다르고 기울어진 자세로 멈춥니다. probes/result.json을 확인하세요."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": {
+        "en": "Compare driving straight with driving around the crate",
+        "ko": "직진과 우회 주행 비교하기"
+      },
+      "goal": {
+        "en": "Run combined, blocked and detour, and compare where the chassis stops and whether it reaches the goal.",
+        "ko": "combined, blocked, detour를 실행하고 몸체가 어디서 멈추는지, 목표에 도착하는지 비교한다."
+      },
+      "anchor": "3-compare-driving-straight-with-driving-around-the-crate",
+      "commands": [
+        "bash labs/worldgen-isaac/run.sh combined",
+        "bash labs/worldgen-isaac/run.sh blocked",
+        "bash labs/worldgen-isaac/run.sh detour"
+      ],
+      "check_question": {
+        "en": "In blocked, both wheels keep receiving a forward command but the chassis center stops near X=-0.50 m. Why there, and what makes the detour succeed?",
+        "ko": "blocked에서는 두 바퀴에 계속 전진 명령을 주는데도 몸체 중심이 X=-0.50m 부근에서 멈춥니다. 왜 그 위치일까요? detour는 무엇 덕분에 성공할까요?"
+      },
+      "expected_answer": {
+        "en": "The chassis front is 0.275 m ahead of its center, so at X=-0.50 m the front touches the crate face at X=-0.225 m and PhysX contact stops it. The detour uses a pose-feedback controller over hand-authored waypoints [-0.85,0] → [-0.85,-0.95] → [0.85,-0.95] → [1.3,0] with a 0.12 m final tolerance; it is not a learned policy.",
+        "ko": "몸체 앞면이 중심보다 0.275m 앞에 있으므로 중심이 X=-0.50m일 때 앞면이 X=-0.225m의 상자 면에 닿고 PhysX 접촉 때문에 멈춥니다. detour는 미리 정한 경유점 [-0.85,0] → [-0.85,-0.95] → [0.85,-0.95] → [1.3,0]을 자세 피드백으로 따라가며 마지막 허용 오차는 0.12m입니다. 학습한 정책이 아닙니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Reading the combined run's phase changes as decisions from a learned detector; they are scheduled.",
+          "Opening the saved scene.usdc, pressing Play and expecting the waypoint controller to run; only run.sh runs it.",
+          "Treating the orange crate as an object detected in the generated image; it was authored for this exercise."
+        ],
+        "ko": [
+          "combined 실행의 단계 전환을 학습한 검출기의 판단으로 여긴다. 전환 시점은 미리 정해 두었다.",
+          "저장된 scene.usdc를 열고 Play를 누르면 경유점 제어기도 돌 거라 기대한다. 제어기는 run.sh로만 실행된다.",
+          "주황색 상자를 생성 이미지에서 찾아낸 물체로 여긴다. 이 실습을 위해 따로 만든 상자다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "The trajectory traces the chassis center, not its front.",
+          "ko": "경로 선은 몸체 앞면이 아니라 중심을 기록합니다."
+        },
+        {
+          "en": "Add the distance from the center to the front of the chassis.",
+          "ko": "중심에서 몸체 앞면까지의 거리를 더해 보세요."
+        },
+        {
+          "en": "-0.50 + 0.275 = -0.225, the crate face. The detour avoids that face with fixed waypoints and pose feedback.",
+          "ko": "-0.50 + 0.275 = -0.225로, 상자 면의 위치입니다. detour는 고정 경유점과 자세 피드백으로 그 면을 피합니다."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": {
+        "en": "Record the native GUI",
+        "ko": "실제 GUI 화면 녹화하기"
+      },
+      "goal": {
+        "en": "Record the combined scenario's real Isaac Sim window and robot trajectory into a fresh folder.",
+        "ko": "combined 실험의 실제 Isaac Sim 창과 로봇 궤적을 새 폴더에 녹화한다."
+      },
+      "anchor": "4-record-the-native-gui",
+      "commands": [
+        "mkdir -p runs/worldgen-recording",
+        "cp -R labs/worldgen-isaac/assets runs/worldgen-recording/assets",
+        "python3 labs/worldgen-isaac/record_gui.py \\\n  --work \"$PWD/runs/worldgen-recording\" --scenario combined --ffmpeg /path/to/ffmpeg"
+      ],
+      "check_question": {
+        "en": "At v=0.32 m/s and ω=0, what angular speed do both wheels target? How does the robot turn instead?",
+        "ko": "v=0.32m/s, ω=0일 때 두 바퀴는 어떤 각속도를 목표로 할까요? 방향을 바꿀 때는 어떻게 할까요?"
+      },
+      "expected_answer": {
+        "en": "About 2.91 rad/s, or 166.7 degrees/s, from 0.32 ÷ 0.11 m wheel radius. Turning uses a difference between the left and right wheel speeds.",
+        "ko": "바퀴 반지름 0.11m로 0.32를 나눈 약 2.91rad/s, 곧 166.7도/s입니다. 방향을 바꿀 때는 좌우 바퀴의 속도에 차이를 줍니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Reusing an earlier recording folder instead of a fresh one.",
+          "Using an ffmpeg build without x11grab, or missing xwininfo.",
+          "Starting capture before the viewport has initialized."
+        ],
+        "ko": [
+          "새 폴더 대신 이전 녹화 폴더를 다시 쓴다.",
+          "x11grab이 없는 ffmpeg를 쓰거나 xwininfo를 설치하지 않는다.",
+          "뷰포트가 준비되기 전에 녹화를 시작한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Linear speed and wheel angular speed are linked by the wheel radius.",
+          "ko": "선속도와 바퀴 각속도는 바퀴 반지름으로 이어집니다."
+        },
+        {
+          "en": "Divide 0.32 m/s by the 0.11 m wheel radius.",
+          "ko": "0.32m/s를 바퀴 반지름 0.11m로 나눠 보세요."
+        },
+        {
+          "en": "That gives about 2.91 rad/s, which USD drives express as 166.7 degrees/s. Unequal wheel speeds make the robot turn.",
+          "ko": "약 2.91rad/s이고 USD 드라이브에서는 166.7도/s로 표현합니다. 바퀴 속도가 다르면 로봇이 회전합니다."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": {
+        "en": "Check the result without a GPU",
+        "ko": "GPU 없이 결과 검사하기"
+      },
+      "goal": {
+        "en": "Run check.py on the bundled results, then on your own detour run.",
+        "ko": "동봉한 결과로 check.py를 실행하고 직접 실행한 detour 결과도 검사한다."
+      },
+      "anchor": "check-the-result-without-a-gpu",
+      "commands": [
+        "python3 labs/worldgen-isaac/check.py",
+        "python3 labs/worldgen-isaac/check.py --run runs/worldgen-isaac/detour"
+      ],
+      "check_question": {
+        "en": "Which saved facts should the checker confirm before you trust a detour run?",
+        "ko": "detour 실행을 믿기 전에 검사기가 확인해야 할 저장 정보는 무엇일까요?"
+      },
+      "expected_answer": {
+        "en": "The saved scale settings, the cube-drop results and raycasts, actual obstacle contacts, where the robot finished the waypoint route, and hashes for the source files and published videos.",
+        "ko": "저장된 크기 설정, 큐브 낙하 결과와 충돌 광선, 실제 장애물 접촉, 경유점 주행의 도착 위치, 소스 파일과 공개 영상의 해시입니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Checking only that a video exists instead of the saved contacts and final pose.",
+          "Pointing --run at the wrong folder for your own detour output."
+        ],
+        "ko": [
+          "저장된 접촉 기록과 최종 위치는 보지 않고 영상이 있는지만 확인한다.",
+          "내 detour 결과가 아닌 다른 폴더를 --run에 넣는다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Think about every claim the lab makes: scale, floor contact, obstacle contact and arrival.",
+          "ko": "실습이 내세우는 주장을 떠올려 보세요. 크기, 바닥 접촉, 장애물 접촉, 도착입니다."
+        },
+        {
+          "en": "Each claim has a saved record: settings, probe results, contacts and the final pose.",
+          "ko": "주장마다 저장 기록이 있습니다. 설정, 낙하 결과, 접촉 기록, 최종 위치입니다."
+        },
+        {
+          "en": "check.py reads scale settings, cube drops, raycasts, contacts and the detour finish, and compares file and video hashes.",
+          "ko": "check.py는 크기 설정, 큐브 낙하, 충돌 광선, 접촉, detour 도착 위치를 읽고 파일과 영상의 해시를 대조합니다."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Why not turn the whole generated room into one dynamic convex-hull collider?",
+        "ko": "생성한 방 전체를 동적 convex hull 충돌체 하나로 만들면 안 되는 이유는 무엇인가요?"
+      },
+      "answer": {
+        "en": "A convex hull does not preserve the hollow interior, so the room's inside would be filled.",
+        "ko": "convex hull은 내부의 빈 공간을 보존하지 못해 방 안이 채워지기 때문입니다."
+      },
+      "explanation": {
+        "en": "Separate appearance from contact geometry recommends a static triangle-mesh collider for the comparison and explains why a single convex hull fails for a room.",
+        "ko": "보이는 표면과 부딪히는 표면을 구분하는 절은 비교 실험에 정적 삼각형 메시 충돌체를 쓰고 방 전체를 convex hull 하나로 만들면 안 되는 이유를 설명합니다."
+      }
+    },
+    {
+      "q": {
+        "en": "With a 1.5 m camera-height assumption, how many meters is one WorldGen source unit?",
+        "ko": "카메라 높이를 1.5m로 가정하면 WorldGen 원본 1단위는 몇 미터인가요?"
+      },
+      "answer": {
+        "en": "About 1.899556 m.",
+        "ko": "약 1.899556m입니다."
+      },
+      "explanation": {
+        "en": "Establish coordinates and an assumed scale divides 1.5 m by the fitted 0.789658-unit camera-to-floor distance.",
+        "ko": "좌표계와 크기 기준을 맞추는 절에서 1.5m를 평면까지의 추정 거리 0.789658 원본 단위로 나눠 구합니다."
+      },
+      "choices": {
+        "en": [
+          "Exactly 1 m.",
+          "About 1.899556 m.",
+          "20 m."
+        ],
+        "ko": [
+          "정확히 1m입니다.",
+          "약 1.899556m입니다.",
+          "20m입니다."
+        ]
+      }
+    },
+    {
+      "q": {
+        "en": "Does the waypoint controller see camera pixels or learn a policy?",
+        "ko": "경유점 제어기는 카메라 영상을 보거나 정책을 학습하나요?"
+      },
+      "answer": {
+        "en": "Neither. It reads the simulator's pose and follows hand-authored waypoints; PhysX resolves the motion from wheel contact.",
+        "ko": "둘 다 아닙니다. 시뮬레이터에서 자세를 읽어 미리 정한 경유점을 따라가고 움직임은 PhysX가 바퀴 접촉으로 계산합니다."
+      },
+      "explanation": {
+        "en": "Turn wheel commands into physical motion says the robot is a simple differential-drive AMR, not Jetbot or a GR00T policy, and that code never moves the chassis directly to the target.",
+        "ko": "바퀴 명령이 실제 움직임으로 이어지는 절은 이 로봇이 Jetbot이나 GR00T 정책이 아닌 간단한 차동구동 AMR이며 코드가 몸체를 목표 좌표로 직접 옮기지 않는다고 설명합니다."
+      }
+    }
+  ]
+}

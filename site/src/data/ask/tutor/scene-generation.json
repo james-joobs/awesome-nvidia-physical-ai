@@ -37,7 +37,7 @@
       },
       "why": {
         "en": "The source used here needs Python 3.11 and Blender's bpy==4.2.0, and every run command calls runs/infinigen-source/.venv/bin/python.",
-        "ko": "이번 소스는 Python 3.11과 Blender의 bpy==4.2.0을 쓰고, 모든 실행 명령이 runs/infinigen-source/.venv/bin/python을 부릅니다."
+        "ko": "이번 소스는 Python 3.11과 Blender의 bpy==4.2.0을 쓰고 모든 실행 명령이 runs/infinigen-source/.venv/bin/python을 부릅니다."
       },
       "if_missing": {
         "en": "Follow the guide's Install a separate environment section with uv. Do not install into Isaac Sim's Python environment. You can still run the CPU check on the bundled result.",
@@ -48,11 +48,11 @@
       "id": "linux-build-deps",
       "check": {
         "en": "On Linux, have you installed the project's system build dependencies, and is ffmpeg available for the video step?",
-        "ko": "Linux에서 프로젝트가 안내하는 시스템 빌드 패키지를 설치했고, 영상 단계에 쓸 ffmpeg가 있나요?"
+        "ko": "Linux에서 프로젝트가 안내하는 시스템 빌드 패키지를 설치했고 영상 단계에 쓸 ffmpeg가 있나요?"
       },
       "why": {
         "en": "The editable install may need system packages, and the final MP4 is assembled from PNG frames with ffmpeg.",
-        "ko": "편집 가능 설치에 시스템 패키지가 필요할 수 있고, 마지막 MP4는 ffmpeg로 PNG 프레임을 묶어 만듭니다."
+        "ko": "편집 가능 설치에 시스템 패키지가 필요할 수 있고 마지막 MP4는 ffmpeg로 PNG 프레임을 묶어 만듭니다."
       },
       "if_missing": {
         "en": "Install the build dependencies the project lists, then install ffmpeg. Without ffmpeg you can still look at the rendered PNG frames.",
@@ -180,7 +180,7 @@
       },
       "expected_answer": {
         "en": "No. It holds camera information for checking or downstream reconstruction; it is not a trained controller or control-policy checkpoint. For robot simulation, check scale and colliders using the official export guide.",
-        "ko": "쓸 수 없습니다. 검사나 다른 복원 작업에 쓰는 카메라 정보이며, 학습한 제어기나 제어 정책 체크포인트가 아닙니다. 로봇 시뮬레이션에 쓰려면 공식 내보내기 문서에 따라 크기와 충돌체를 확인합니다."
+        "ko": "쓸 수 없습니다. 검사나 다른 복원 작업에 쓰는 카메라 정보이며 학습한 제어기나 제어 정책 체크포인트가 아닙니다. 로봇 시뮬레이션에 쓰려면 공식 내보내기 문서에 따라 크기와 충돌체를 확인합니다."
       },
       "common_pitfalls": {
         "en": [
@@ -220,7 +220,7 @@
       },
       "explanation": {
         "en": "Stated in Generate the house and save the scene: you wait for Saved ...house.blend, and rendering is a separate step.",
-        "ko": "집을 생성해 장면 파일로 저장하기 절에 나옵니다. Saved ...house.blend가 나오면 끝나고, 렌더링은 따로 진행합니다."
+        "ko": "집을 생성해 장면 파일로 저장하기 절에 나옵니다. Saved ...house.blend가 나오면 끝나고 렌더링은 따로 진행합니다."
       },
       "choices": {
         "en": [
@@ -242,7 +242,7 @@
       },
       "answer": {
         "en": "The pinned source needs Python 3.11 and bpy==4.2.0, and the guide says not to install it into Isaac Sim's Python environment.",
-        "ko": "고정한 소스가 Python 3.11과 bpy==4.2.0을 요구하고, 가이드가 Isaac Sim의 Python 환경에 설치하지 말라고 하기 때문입니다."
+        "ko": "고정한 소스가 Python 3.11과 bpy==4.2.0을 요구하고 가이드가 Isaac Sim의 Python 환경에 설치하지 말라고 하기 때문입니다."
       },
       "explanation": {
         "en": "Install a separate environment lists the Python and Blender versions and warns against mixing it into Isaac Sim.",

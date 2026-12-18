@@ -1,0 +1,391 @@
+{
+  "id": "worldgen-navigation",
+  "version": 1,
+  "lab": "worldgen-navigation",
+  "title": {
+    "en": "Let range scans choose the robot's route",
+    "ko": "센서로 장애물을 보고 우회하기"
+  },
+  "domain": "robotics",
+  "level": "intermediate",
+  "guide": "lab:worldgen-navigation",
+  "related_refs": [
+    "lab:worldgen-isaac",
+    "lab:worldgen-dynamic-navigation",
+    "guide:isaac-sim",
+    "guide:nvidia-physx",
+    "onboarding:nvidia-linux"
+  ],
+  "objectives": {
+    "en": [
+      "Read a Physics Raycast Sensor frame: 180 rays over 360°, ranges up to 2.5 m and world-space hit positions.",
+      "Explain why the planner inflates measured obstacles by 0.43 m on a 5 cm grid before running A*.",
+      "Trace how a newly planned route becomes forward speed, yaw rate and wheel commands at 10 Hz.",
+      "Compare the fixed-waypoint and sensor-based controllers on the center, lower and upper layouts, and confirm the robot stops without sensor data."
+    ],
+    "ko": [
+      "Physics Raycast Sensor 프레임을 읽는다. 360°에 걸친 광선 180개, 최대 2.5m 거리, 월드 좌표의 충돌 지점이다.",
+      "A*를 돌리기 전에 5cm 격자에서 측정한 장애물을 0.43m 넓히는 이유를 설명한다.",
+      "새로 계산한 경로가 초당 10번 전진 속도, 회전 속도, 바퀴 명령으로 바뀌는 과정을 따라간다.",
+      "중앙·아래·위 배치에서 고정 경유점 제어와 센서 기반 제어를 비교하고 센서 데이터가 없으면 로봇이 멈추는지 확인한다."
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "worldgen-isaac",
+      "check": {
+        "en": "Have you completed the WorldGen import lab, and does the Isaac Sim 6.2 container run on your NVIDIA Linux machine?",
+        "ko": "WorldGen 공간 가져오기 실습을 마쳤고 NVIDIA Linux 머신에서 Isaac Sim 6.2 컨테이너가 실행되나요?"
+      },
+      "why": {
+        "en": "This lab reuses the prepared room assets, floor and colliders from that lab and runs the same container.",
+        "ko": "이 실습은 그 실습에서 준비한 장면 파일·바닥·충돌체를 다시 쓰고 같은 컨테이너로 실행합니다."
+      },
+      "if_missing": {
+        "en": "Do the WorldGen import lab first and check the Linux onboarding guide. Without a GPU, run test_navigation.py and check.py on the saved example.",
+        "ko": "WorldGen 공간 가져오기 실습과 Linux 환경 설정을 먼저 하세요. GPU가 없으면 저장된 예제로 test_navigation.py와 check.py를 실행하세요."
+      },
+      "ref": "lab:worldgen-isaac"
+    },
+    {
+      "id": "eula",
+      "check": {
+        "en": "Have you accepted the NVIDIA Omniverse agreement yourself before setting ACCEPT_EULA=Y?",
+        "ko": "ACCEPT_EULA=Y를 설정하기 전에 NVIDIA Omniverse 약관에 직접 동의했나요?"
+      },
+      "why": {
+        "en": "Setting the variable declares your own acceptance, and the runner requires it.",
+        "ko": "이 환경 변수는 본인의 동의를 나타내며 실행 스크립트가 요구합니다."
+      },
+      "if_missing": {
+        "en": "Read the agreement first, or stay on the CPU inspection path.",
+        "ko": "약관을 먼저 읽거나 CPU 검사 경로로 진행하세요."
+      }
+    },
+    {
+      "id": "x11-recording",
+      "check": {
+        "en": "For the recording step: do you have an X11 desktop with xwininfo and ffmpeg's x11grab support?",
+        "ko": "녹화 단계를 하려면 xwininfo와 x11grab을 지원하는 ffmpeg가 있는 X11 데스크톱이 있나요?"
+      },
+      "why": {
+        "en": "record_gui.py captures the native Isaac Sim window.",
+        "ko": "record_gui.py가 실제 Isaac Sim 창을 녹화합니다."
+      },
+      "if_missing": {
+        "en": "Skip recording; the run.sh scenarios still save result.json and scans.json.",
+        "ko": "녹화는 건너뛰세요. run.sh 실험만으로도 result.json과 scans.json이 저장됩니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": {
+        "en": "Prepare the room and run the sensor controller",
+        "ko": "장면을 준비하고 센서 제어 실행하기"
+      },
+      "goal": {
+        "en": "Copy the prepared assets, run the sensor controller on the center layout, then open sensor/result.json and scans.json.",
+        "ko": "준비된 장면 파일을 복사하고 중앙 배치에서 센서 제어를 실행한 뒤 sensor/result.json과 scans.json을 연다."
+      },
+      "anchor": "1-prepare-the-same-generated-room",
+      "commands": [
+        "nvidia-smi",
+        "mkdir -p runs/worldgen-navigation",
+        "cp -R labs/worldgen-isaac/assets runs/worldgen-navigation/assets",
+        "export WORLDGEN_DATA_ROOT=\"$PWD/runs/worldgen-navigation\"",
+        "export ACCEPT_EULA=Y",
+        "bash labs/worldgen-navigation/run.sh sensor --layout center"
+      ],
+      "check_question": {
+        "en": "In the first recorded scan, ray 90 reads range 1.075 m with hit position [-0.225, 0.0, 0.48]. What does that tell the planner, and what does it not tell it?",
+        "ko": "기록된 첫 스캔에서 90번 광선의 거리는 1.075m, 충돌 지점은 [-0.225, 0.0, 0.48]입니다. 이 값이 계획기에 알려 주는 것과 알려 주지 않는 것은 무엇일까요?"
+      },
+      "expected_answer": {
+        "en": "Something intersects the forward beam 1.075 m ahead, at a world point that happens to be the test box's front face at X=-0.225 m, at the sensor height of about 0.48 m. It does not identify the object as a box. A ray that misses returns 2.5 m and leaves the cell unoccupied.",
+        "ko": "정면 광선 1.075m 앞에 무언가가 있다는 것, 그 월드 좌표가 X=-0.225m의 시험 상자 앞면이고 센서 높이 약 0.48m라는 것입니다. 그 물체가 상자라는 사실은 알려 주지 않습니다. 아무것도 맞지 않은 광선은 2.5m를 돌려주고 그 칸은 비워 둡니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Expecting the planner to know obstacle names or positions in advance; it only receives measured ranges.",
+          "Opening scene.usdc and pressing Play, expecting the waypoint-free controller to run; it runs through the Python script.",
+          "Marking 2.5 m readings as obstacles even though they mean no nearer hit."
+        ],
+        "ko": [
+          "계획기가 장애물 이름이나 위치를 미리 안다고 기대한다. 받는 것은 측정한 거리뿐이다.",
+          "scene.usdc를 열고 Play를 누르면 경유점 없는 제어기도 돌 거라 기대한다. 제어기는 Python 스크립트로 실행된다.",
+          "더 가까운 충돌이 없다는 뜻인 2.5m 값을 장애물로 표시한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "A range sensor returns distances and points, not labels.",
+          "ko": "거리 센서는 이름표가 아니라 거리와 지점을 돌려줍니다."
+        },
+        {
+          "en": "Ray 90 points along +X from a robot near [-1.3, 0]. Where does 1.075 m along +X land?",
+          "ko": "90번 광선은 [-1.3, 0] 부근의 로봇에서 +X를 향합니다. +X로 1.075m 가면 어디에 닿을까요?"
+        },
+        {
+          "en": "-1.3 + 1.075 = -0.225, the box's front face. The sensor knows a surface is there, not what it is.",
+          "ko": "-1.3 + 1.075 = -0.225로, 상자 앞면입니다. 센서는 표면이 있다는 것만 알고 그것이 무엇인지는 모릅니다."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": {
+        "en": "Obstruct the old route",
+        "ko": "기존 경유점 경로 막아 보기"
+      },
+      "goal": {
+        "en": "Run the scripted controller and the sensor controller on the lower layout, then the sensor controller on the upper layout, and compare contacts, poses and plans.",
+        "ko": "lower 배치에서 고정 경로 제어와 센서 제어를, upper 배치에서 센서 제어를 실행하고 접촉·위치·계획 경로를 비교한다."
+      },
+      "anchor": "2-obstruct-the-old-route",
+      "commands": [
+        "bash labs/worldgen-navigation/run.sh scripted --layout lower \\\n  --output /work/scripted-lower --max-seconds 20",
+        "bash labs/worldgen-navigation/run.sh sensor --layout lower \\\n  --output /work/sensor-lower",
+        "bash labs/worldgen-navigation/run.sh sensor --layout upper \\\n  --output /work/sensor-upper"
+      ],
+      "check_question": {
+        "en": "The lower layout puts a second box on the old negative-Y detour. Predict what the scripted controller and the sensor controller each do, and what the upper layout should change.",
+        "ko": "lower 배치는 기존 −Y 방향 우회로에 상자를 하나 더 놓습니다. 고정 경로 제어와 센서 제어가 각각 어떻게 움직일지, upper 배치에서는 무엇이 달라져야 할지 예상해 보세요."
+      },
+      "expected_answer": {
+        "en": "The scripted controller keeps its unchanged waypoint list and runs into the obstruction. The sensor planner sees the new box in its scans and picks the open side. In the upper layout the extra box is mirrored, so a working planner should choose the other side again. The planner never receives the layout name or box transforms.",
+        "ko": "고정 경로 제어는 바뀌지 않은 경유점 목록을 그대로 따라가다 막힙니다. 센서 계획기는 스캔에서 새 상자를 보고 열린 쪽을 고릅니다. upper 배치는 추가 상자를 반대편에 놓으므로, 제대로 계획한다면 다시 다른 쪽을 골라야 합니다. 계획기는 배치 이름이나 상자 좌표를 받지 않습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Creating /work at the filesystem root; it maps to WORLDGEN_DATA_ROOT inside the container.",
+          "Reading three controlled layouts as a general navigation benchmark.",
+          "Comparing only the videos instead of the saved contact reports, poses and plans."
+        ],
+        "ko": [
+          "파일 시스템 루트에 /work를 만든다. /work는 컨테이너 안에서 WORLDGEN_DATA_ROOT를 가리킨다.",
+          "통제된 세 배치를 일반적인 자율주행 벤치마크로 읽는다.",
+          "저장된 접촉 기록·위치·경로는 보지 않고 영상만 비교한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Ask which controller can notice the new box.",
+          "ko": "새 상자를 알아챌 수 있는 제어기는 어느 쪽일까요?"
+        },
+        {
+          "en": "One follows a fixed list; the other replans from each scan at 10 Hz.",
+          "ko": "하나는 고정 목록을 따르고 다른 하나는 초당 10번 스캔마다 경로를 다시 계산합니다."
+        },
+        {
+          "en": "Scripted keeps the blocked negative-Y path. Sensor builds an occupancy grid from hits, inflates it by 0.43 m and lets A* pick the free side, which flips in the upper layout.",
+          "ko": "고정 경로 제어는 막힌 −Y 경로를 그대로 갑니다. 센서 제어는 충돌 지점으로 점유 격자를 만들고 0.43m 넓힌 뒤 A*로 빈 쪽을 고르며 upper 배치에서는 그 방향이 반대가 됩니다."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": {
+        "en": "Remove sensor data deliberately",
+        "ko": "센서 데이터 일부러 끊어 보기"
+      },
+      "goal": {
+        "en": "Run the sensor controller with --sensor-off and confirm the robot stays still.",
+        "ko": "--sensor-off로 센서 제어를 실행하고 로봇이 움직이지 않는지 확인한다."
+      },
+      "anchor": "3-remove-sensor-data-deliberately",
+      "commands": [
+        "bash labs/worldgen-navigation/run.sh sensor --sensor-off \\\n  --output /work/sensor-off --max-seconds 3"
+      ],
+      "check_question": {
+        "en": "If the robot kept driving with --sensor-off, what would that reveal about the controller?",
+        "ko": "--sensor-off인데도 로봇이 계속 달린다면 제어기가 무엇을 따라가고 있다는 뜻일까요?"
+      },
+      "expected_answer": {
+        "en": "That it was following a hidden, preloaded route instead of planning from range frames. The controller should stop when a scan is missing or stale.",
+        "ko": "거리 프레임으로 계획하지 않고 숨겨진, 미리 넣어 둔 경로를 따라가고 있다는 뜻입니다. 스캔이 없거나 오래되면 제어기는 멈춰야 합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Treating the forward-range guard and stop logic as a certified safety function.",
+          "Running without --max-seconds and waiting for a run that is meant to stand still."
+        ],
+        "ko": [
+          "전방 거리 보조 조건과 정지 로직을 안전 인증 기능으로 여긴다.",
+          "--max-seconds 없이 실행해 멈춰 있어야 할 실행을 오래 기다린다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "What should a sensor-driven robot do with no sensor input?",
+          "ko": "센서로 움직이는 로봇이 센서 입력을 받지 못하면 어떻게 해야 할까요?"
+        },
+        {
+          "en": "The guide lists a missing or stale scan as one of the stop conditions.",
+          "ko": "가이드는 스캔이 없거나 오래된 경우를 정지 조건으로 듭니다."
+        },
+        {
+          "en": "Standing still proves the route comes from live scans. Moving would mean some route was preloaded.",
+          "ko": "멈춰 있다면 경로가 실시간 스캔에서 나온다는 증거입니다. 움직인다면 어떤 경로가 미리 들어 있다는 뜻입니다."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": {
+        "en": "Record the native GUI",
+        "ko": "실제 GUI 녹화하기"
+      },
+      "goal": {
+        "en": "Record the sensor controller on the lower layout in a fresh folder, keeping footage, logs, range arrays and trajectory together.",
+        "ko": "새 폴더에서 lower 배치의 센서 제어를 녹화하고 영상·로그·거리 배열·주행 기록을 함께 남긴다."
+      },
+      "anchor": "4-record-the-native-gui",
+      "commands": [
+        "mkdir -p runs/worldgen-navigation-film",
+        "cp -R labs/worldgen-isaac/assets runs/worldgen-navigation-film/assets",
+        "python3 labs/worldgen-navigation/record_gui.py \\\n  --work \"$PWD/runs/worldgen-navigation-film\" --scenario sensor \\\n  --layout lower --max-seconds 30 --ffmpeg /path/to/ffmpeg"
+      ],
+      "check_question": {
+        "en": "In the viewport, the cyan line is the plan and the blue lines are hits. Does either line move the robot body? What does?",
+        "ko": "뷰포트의 청록색 선은 계획 경로, 파란 선은 측정 지점입니다. 둘 중 하나가 로봇 몸체를 움직일까요? 무엇이 움직이나요?"
+      },
+      "expected_answer": {
+        "en": "Neither. The controller picks a look-ahead point on the live plan, sets forward speed (up to 0.32 m/s) and yaw rate, converts them to left and right wheel speeds, and PhysX produces the motion.",
+        "ko": "둘 다 아닙니다. 제어기가 실시간 계획에서 가까운 진행 목표점을 골라 전진 속도(최대 0.32m/s)와 회전 속도를 정하고 이를 좌우 바퀴 속도로 바꾸면 PhysX가 움직임을 계산합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Reusing a recording folder instead of a fresh one.",
+          "Confusing wall-clock recording time with simulation time; they are reported separately.",
+          "Missing a speed adjustment that package.py recorded in the edit metadata."
+        ],
+        "ko": [
+          "새 폴더 대신 쓰던 녹화 폴더를 다시 쓴다.",
+          "실제 녹화 시간과 시뮬레이션 시간을 혼동한다. 두 시간은 따로 기록된다.",
+          "package.py가 편집 메타데이터에 남긴 배속 변경을 놓친다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Lines in the viewport are visualizations.",
+          "ko": "뷰포트의 선은 시각화일 뿐입니다."
+        },
+        {
+          "en": "Follow the pipeline from route to look-ahead point to v and ω.",
+          "ko": "경로에서 진행 목표점, 다시 v와 ω로 이어지는 흐름을 따라가 보세요."
+        },
+        {
+          "en": "v and ω become left and right wheel speeds, and PhysX moves the chassis. Nothing edits the body pose directly.",
+          "ko": "v와 ω가 좌우 바퀴 속도가 되고 PhysX가 몸체를 움직입니다. 몸체 위치를 직접 바꾸는 코드는 없습니다."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": {
+        "en": "Inspect the evidence without an NVIDIA GPU",
+        "ko": "NVIDIA GPU 없이 기록 검사하기"
+      },
+      "goal": {
+        "en": "Test the planner on the saved example, check the bundled evidence, then check your own sensor-lower run.",
+        "ko": "저장된 예제로 계획기를 시험하고 동봉한 결과를 검사한 뒤, 직접 실행한 sensor-lower 결과도 검사한다."
+      },
+      "anchor": "inspect-the-evidence-without-an-nvidia-gpu",
+      "commands": [
+        "python3 labs/worldgen-navigation/test_navigation.py",
+        "python3 labs/worldgen-navigation/check.py",
+        "python3 labs/worldgen-navigation/check.py --run runs/worldgen-navigation/sensor-lower"
+      ],
+      "check_question": {
+        "en": "The planner inflates obstacles by 0.43 m. Why not plan for a single point, given that the robot's circumscribed footprint is only about 0.36 m?",
+        "ko": "계획기는 장애물을 0.43m 넓힙니다. 로봇의 외접 반경이 약 0.36m뿐인데, 왜 점 하나를 기준으로 계획하지 않을까요?"
+      },
+      "expected_answer": {
+        "en": "A path for the robot's center must keep the whole chassis and wheels clear. A gap a point can pass through may be too narrow for the robot. The extra margin beyond 0.36 m covers tracking error.",
+        "ko": "로봇 중심의 경로는 몸체와 바퀴 전체가 부딪히지 않게 해야 합니다. 점 하나는 지나갈 수 있는 틈도 실제 로봇에는 좁을 수 있습니다. 0.36m를 넘는 나머지 여유는 추종 오차를 위한 것입니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Expecting SLAM or wheel odometry; the ego pose comes straight from the simulator.",
+          "Assuming low objects below the sensing plane, stairs or arbitrary generated furniture are detected."
+        ],
+        "ko": [
+          "SLAM이나 바퀴 오도메트리를 기대한다. 로봇 위치는 시뮬레이터에서 바로 읽는다.",
+          "센서 높이보다 낮은 물체, 계단, 생성 공간의 임의 가구도 감지한다고 생각한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "A* plans a path for one cell: the robot's center.",
+          "ko": "A*는 칸 하나, 곧 로봇 중심의 경로를 계획합니다."
+        },
+        {
+          "en": "Inflating obstacles is how the planner accounts for the robot's body.",
+          "ko": "장애물을 넓히는 것이 계획기가 로봇 몸체를 반영하는 방법입니다."
+        },
+        {
+          "en": "0.43 m covers the approximately 0.36 m circumscribed footprint plus tracking margin, on a 5 cm grid.",
+          "ko": "0.43m는 5cm 격자 위에서 약 0.36m의 외접 반경에 추종 여유를 더한 값입니다."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "The controller reads a full range frame every six physics steps at 60 steps/s. How often does it replan?",
+        "ko": "제어기는 초당 60 물리 스텝에서 6스텝마다 거리 프레임 하나를 읽습니다. 경로는 얼마나 자주 다시 계산하나요?"
+      },
+      "answer": {
+        "en": "10 times per second (10 Hz).",
+        "ko": "초당 10번(10Hz)입니다."
+      },
+      "explanation": {
+        "en": "60 ÷ 6 = 10, as What does the sensor return explains; Why inflate an obstacle says the route is recomputed at that rate.",
+        "ko": "60 ÷ 6 = 10입니다. 센서 데이터를 설명한 절에 나오고 장애물을 넓히는 이유를 다룬 절은 그 주기로 경로를 다시 계산한다고 말합니다."
+      },
+      "choices": {
+        "en": [
+          "6 times per second.",
+          "10 times per second (10 Hz).",
+          "60 times per second."
+        ],
+        "ko": [
+          "초당 6번입니다.",
+          "초당 10번(10Hz)입니다.",
+          "초당 60번입니다."
+        ]
+      }
+    },
+    {
+      "q": {
+        "en": "Does this planner erase old obstacle observations when something moves away?",
+        "ko": "이 계획기는 물체가 사라지면 이전 장애물 관측을 지우나요?"
+      },
+      "answer": {
+        "en": "No. It uses static obstacles and keeps accumulated observations; it is not a dynamic-object tracker.",
+        "ko": "지우지 않습니다. 정적인 장애물용이라 관측을 계속 쌓으며 움직이는 물체를 추적하지 않습니다."
+      },
+      "explanation": {
+        "en": "Why inflate an obstacle says the map starts empty, accumulates hits and does not erase old observations. The next lab adds clearing.",
+        "ko": "장애물을 넓히는 이유를 다룬 절은 지도가 비어 있는 상태에서 시작해 관측을 쌓고 지우지 않는다고 설명합니다. 지우는 기능은 다음 실습에서 다룹니다."
+      }
+    },
+    {
+      "q": {
+        "en": "How many points did the first recorded central-box plan contain, and when were they computed?",
+        "ko": "중앙 상자 실험의 첫 경로는 몇 개 지점이었고 언제 계산했나요?"
+      },
+      "answer": {
+        "en": "53 points, computed after reading a scan.",
+        "ko": "53개 지점이며 스캔을 읽은 뒤 계산했습니다."
+      },
+      "explanation": {
+        "en": "Why inflate an obstacle shows the first plan starting at [-1.30, 0.00] and stresses that these coordinates are not a route supplied to the old controller.",
+        "ko": "장애물을 넓히는 이유를 다룬 절에서 첫 경로가 [-1.30, 0.00]에서 시작하며 앞선 제어기처럼 미리 입력한 경로가 아니라고 강조합니다."
+      }
+    }
+  ]
+}

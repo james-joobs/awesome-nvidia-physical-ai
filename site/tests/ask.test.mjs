@@ -118,7 +118,10 @@ test('bundled content validates and stays public', () => {
   for (const c of usecases.categories) for (const card of c.cards) assert.ok(card.q.en && card.q.ko, card.id);
   const experts = publicExperts(json('../src/data/ask/experts.json'));
   assert.ok(experts.experts.length >= 4);
-  assert.ok(experts.disclaimer.ko.includes('실제 인물이 아닌'));
+  assert.match(experts.disclaimer.ko, /실제 (사람|인물)/);
+  assert.match(experts.disclaimer.en, /not a real person/);
+  const ids = new Set(experts.experts.map((e) => e.id));
+  for (const c of usecases.categories) for (const card of c.cards) if (card.mode === 'expert') assert.ok(ids.has(card.target), card.id);
   const dir = new URL('../src/data/ask/tutor/', import.meta.url);
   const labs = new Set(json('../../labs/index.json').labs.map((l) => l.id));
   for (const file of readdirSync(dir)) {

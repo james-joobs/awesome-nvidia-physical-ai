@@ -1,0 +1,386 @@
+{
+  "id": "worldgen-scenes",
+  "version": 1,
+  "lab": "worldgen-scenes",
+  "title": {
+    "en": "Generate and explore a 3D world with WorldGen",
+    "ko": "WorldGen으로 글·이미지에서 3D 공간 만들기"
+  },
+  "domain": "world-models",
+  "level": "advanced",
+  "guide": "lab:worldgen-scenes",
+  "related_refs": [
+    "guide:spatial-worlds",
+    "lab:scene-generation",
+    "lab:spatial-reconstruction",
+    "lab:worldgen-isaac",
+    "guide:fvdb-reality-capture",
+    "onboarding:nvidia-linux"
+  ],
+  "objectives": {
+    "en": [
+      "Trace how WorldGen turns a prompt into an [800, 1600, 3] panorama, an [800, 1600] distance array and a Gaussian scene.",
+      "Compute a Gaussian position as XYZ = ray × distance and explain why the distance is normalized, not meters.",
+      "Explain how the image route keeps observed pixels (mask 0) and generates the rest (mask 255) using known intrinsics.",
+      "Check a new result with audit.py and the bundled evidence with check.py."
+    ],
+    "ko": [
+      "WorldGen이 프롬프트를 [800, 1600, 3] 파노라마, [800, 1600] 거리 배열, Gaussian 장면으로 바꾸는 과정을 따라간다.",
+      "Gaussian 위치를 XYZ = 광선 × 거리로 계산하고 이 거리가 미터가 아니라 정규화 값인 이유를 설명한다.",
+      "이미지 경로에서 카메라 내부 파라미터로 관측 픽셀(마스크 0)을 유지하고 나머지(마스크 255)를 생성하는 방식을 설명한다.",
+      "새 결과는 audit.py로, 동봉한 결과는 check.py로 검사한다."
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "linux-gpu",
+      "check": {
+        "en": "Does nvidia-smi list your GPU without an error, and do you have about 100 GB of free disk space?",
+        "ko": "nvidia-smi가 오류 없이 GPU를 보여 주고 디스크 여유 공간이 약 100GB 있나요?"
+      },
+      "why": {
+        "en": "The recipe ran on an RTX 5090 with 32 GB VRAM and 30 GiB system RAM, using an FP4 build for Linux x86_64 and Blackwell.",
+        "ko": "이 구성은 RTX 5090 32GB, 시스템 메모리 30GiB에서 Linux x86_64·Blackwell용 FP4 빌드로 실행했습니다."
+      },
+      "if_missing": {
+        "en": "Set up the GPU and driver first. Other architectures need their own compatible Nunchaku build. Without a GPU, run check.py on the bundled evidence.",
+        "ko": "GPU와 드라이버부터 준비하세요. 다른 아키텍처는 맞는 Nunchaku 빌드가 따로 필요합니다. GPU가 없으면 동봉한 결과로 check.py를 실행하세요."
+      },
+      "ref": "onboarding:nvidia-linux"
+    },
+    {
+      "id": "flux-access",
+      "check": {
+        "en": "Has the same Hugging Face account accepted the access terms for both FLUX.1-dev and FLUX.1-Fill-dev?",
+        "ko": "같은 Hugging Face 계정으로 FLUX.1-dev와 FLUX.1-Fill-dev 두 모델의 이용 조건에 모두 동의했나요?"
+      },
+      "why": {
+        "en": "Text generation uses FLUX.1-dev and the image route uses FLUX.1-Fill-dev. FLUX weights have separate non-commercial terms.",
+        "ko": "글 입력은 FLUX.1-dev를, 이미지 입력은 FLUX.1-Fill-dev를 씁니다. FLUX 가중치에는 별도의 비상업적 사용 조건이 있습니다."
+      },
+      "if_missing": {
+        "en": "Accept both sets of terms with one account, then log in with the hf CLI in the setup step. Never paste a token into a script or commit it.",
+        "ko": "한 계정으로 두 모델의 조건에 동의한 뒤 설치 단계의 hf CLI로 로그인하세요. 토큰을 스크립트에 적거나 커밋하지 마세요."
+      }
+    },
+    {
+      "id": "fvdb-env",
+      "check": {
+        "en": "For the rendering step: do you have a separate fVDB Reality Capture environment that can import fvdb_reality_capture and run ffmpeg?",
+        "ko": "렌더링 단계를 하려면 fvdb_reality_capture를 import할 수 있고 ffmpeg가 있는 별도 fVDB Reality Capture 환경이 있나요?"
+      },
+      "why": {
+        "en": "The renderer runs outside the WorldGen Torch 2.7 environment and must not be added to it.",
+        "ko": "렌더러는 WorldGen의 Torch 2.7 환경 밖에서 실행하며 그 환경에 추가하면 안 됩니다."
+      },
+      "if_missing": {
+        "en": "Set it up following the 3DGS reconstruction lab, or skip rendering and use the interactive preview.",
+        "ko": "3DGS 복원 실습을 따라 환경을 준비하거나, 렌더링은 건너뛰고 인터랙티브 미리보기를 쓰세요."
+      },
+      "ref": "lab:spatial-reconstruction"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": {
+        "en": "Prepare a separate Linux environment",
+        "ko": "별도 Linux 환경 준비하기"
+      },
+      "goal": {
+        "en": "Create the Python 3.11 runtime with PyTorch 2.7/cu128, Nunchaku 0.2 and pinned WorldGen/DA-2 sources, then log in to Hugging Face.",
+        "ko": "PyTorch 2.7/cu128, Nunchaku 0.2, 고정된 WorldGen·DA-2 소스를 담은 Python 3.11 환경을 만들고 Hugging Face에 로그인한다."
+      },
+      "anchor": "1-prepare-a-separate-linux-environment",
+      "commands": [
+        "bash labs/worldgen-scenes/setup.sh runs/worldgen-runtime",
+        "runs/worldgen-runtime/.venv/bin/hf auth login"
+      ],
+      "check_question": {
+        "en": "Why does this recipe use Nunchaku FP4 and CPU offload, and what happens if you install it into Isaac Sim's Python?",
+        "ko": "이 구성은 왜 Nunchaku FP4와 CPU offload를 쓸까요? Isaac Sim의 Python에 설치하면 어떻게 될까요?"
+      },
+      "expected_answer": {
+        "en": "FP4 and CPU offload let the models fit the recorded 32 GB GPU. The runtime pins its own PyTorch and packages, so it lives in runs/worldgen-runtime and is not installed into Isaac Sim.",
+        "ko": "FP4와 CPU offload 덕분에 촬영에 쓴 32GB GPU에 모델이 들어갑니다. 이 환경은 자체 PyTorch와 패키지 버전을 고정하므로 runs/worldgen-runtime에 두고 Isaac Sim에는 설치하지 않습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Accepting terms for only FLUX.1-dev and later failing on the image route.",
+          "Pasting a Hugging Face token into a script or committing it.",
+          "Expecting the FP4 build to work on a non-Blackwell architecture without a matching Nunchaku build."
+        ],
+        "ko": [
+          "FLUX.1-dev 조건에만 동의해 나중에 이미지 경로에서 실패한다.",
+          "Hugging Face 토큰을 스크립트에 적거나 커밋한다.",
+          "Blackwell이 아닌 아키텍처에서도 맞는 Nunchaku 빌드 없이 FP4 구성이 돌아갈 거라 기대한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Compare the model sizes with the memory of the recorded GPU.",
+          "ko": "모델 크기를 촬영에 쓴 GPU 메모리와 견줘 보세요."
+        },
+        {
+          "en": "The guide says the runner uses FP4, CPU offload and compatible attention to fit this GPU.",
+          "ko": "가이드는 이 GPU에 맞추려고 FP4, CPU offload, 호환 어텐션을 쓴다고 설명합니다."
+        },
+        {
+          "en": "FP4 shrinks the weights and offload moves parts to CPU memory on the RTX 5090 with 32 GB. setup.sh installs into runs/worldgen-runtime, never into Isaac Sim.",
+          "ko": "RTX 5090 32GB에서 FP4는 가중치를 줄이고 offload는 일부를 CPU 메모리로 옮깁니다. setup.sh는 runs/worldgen-runtime에 설치하며 Isaac Sim에는 설치하지 않습니다."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": {
+        "en": "Generate a place from text",
+        "ko": "글로 장소 생성하기"
+      },
+      "goal": {
+        "en": "Generate the robotics laboratory with seed 42 and find panorama.png, distance.npy, scene.ply, scene-mesh.glb and result.json.",
+        "ko": "시드 42로 로봇 실험실을 만들고 panorama.png, distance.npy, scene.ply, scene-mesh.glb, result.json을 찾는다."
+      },
+      "anchor": "2-generate-a-place-from-text",
+      "commands": [
+        "runs/worldgen-runtime/.venv/bin/python labs/worldgen-scenes/generate.py \\\n  --output runs/worldgen/robot-lab --seed 42 \\\n  --prompt \"A spacious realistic robotics laboratory with collaborative robot arms on workbenches, yellow safety markings on a polished concrete floor, metal storage racks, large windows, natural daylight, no people, a coherent modern industrial interior\""
+      ],
+      "check_question": {
+        "en": "distance.npy has a maximum of 20. Is the farthest wall 20 m away? What does one value in that array mean?",
+        "ko": "distance.npy의 최댓값은 20입니다. 가장 먼 벽이 20m 떨어져 있다는 뜻일까요? 배열의 값 하나는 무엇을 뜻하나요?"
+      },
+      "expected_answer": {
+        "en": "No. WorldGen scales the DA-2 estimate so its maximum is 20; it is a normalization, not meters. Each value is the predicted distance along that pixel's viewing ray, not camera-plane Z depth.",
+        "ko": "아닙니다. WorldGen이 DA-2 추정값의 최댓값을 20으로 맞춘 정규화 값이며 미터가 아닙니다. 값 하나는 해당 픽셀의 광선을 따라 표면까지 예측한 거리이고 카메라 평면 기준 Z 깊이와는 다릅니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Breaking the multi-line command by not pasting the whole block, so the backslash continuations are lost.",
+          "Opening panorama.png and assuming the 3D conversion also succeeded before the final JSON message.",
+          "Reading normalized distance as metric depth."
+        ],
+        "ko": [
+          "블록 전체를 붙여 넣지 않아 줄 끝 \\로 이어진 명령이 끊긴다.",
+          "마지막 JSON 메시지가 나오기 전에 panorama.png만 보고 3D 변환까지 끝났다고 여긴다.",
+          "정규화된 거리를 미터 단위 깊이로 읽는다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Ask where the number 20 comes from.",
+          "ko": "20이라는 숫자가 어디서 왔는지 생각해 보세요."
+        },
+        {
+          "en": "The guide says WorldGen scales the estimate so its maximum is 20.",
+          "ko": "가이드는 WorldGen이 추정 거리의 최댓값을 20으로 맞춘다고 설명합니다."
+        },
+        {
+          "en": "Any scene would top out at 20, so it says nothing about meters. The values are distances along each pixel's ray, not Z depth.",
+          "ko": "어느 장면이든 최댓값이 20이므로 미터와는 관계가 없습니다. 값은 픽셀마다 광선을 따라 잰 거리이며 Z 깊이가 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": {
+        "en": "Expand an image with known camera information",
+        "ko": "카메라 정보로 이미지 주변 확장하기"
+      },
+      "goal": {
+        "en": "Expand the bundled Infinigen render into a living-room panorama and inspect generation-mask.png and conditioning.png.",
+        "ko": "동봉한 Infinigen 렌더를 거실 파노라마로 확장하고 generation-mask.png와 conditioning.png를 살펴본다."
+      },
+      "anchor": "3-expand-an-image-with-known-camera-information",
+      "commands": [
+        "runs/worldgen-runtime/.venv/bin/python labs/worldgen-scenes/generate.py \\\n  --output runs/worldgen/livingroom \\\n  --image labs/worldgen-scenes/evidence/input.png \\\n  --intrinsics labs/worldgen-scenes/evidence/input-camera.json \\\n  --prompt \"A coherent spacious living room continuing the input image, matching the pale walls, wooden furniture, indoor materials and natural window light, realistic interior, no people\""
+      ],
+      "check_question": {
+        "en": "In the recorded run, 16.30% of panorama pixels came from the input. What do black and white mask pixels mean, and can you reuse input-camera.json for your own photo?",
+        "ko": "촬영한 실행에서 파노라마 픽셀의 16.30%를 입력에서 가져왔습니다. 마스크의 검정과 흰색은 무엇을 뜻할까요? 내 사진에도 input-camera.json을 그대로 쓸 수 있을까요?"
+      },
+      "expected_answer": {
+        "en": "Black (0) keeps the observed RGB and white (255) asks FLUX.1-Fill-dev to generate content, so 83.70% was generated. The intrinsics (fx=fy=160, principal point 320,180) belong to that 640×360 render, so another camera needs its own values.",
+        "ko": "검정(0)은 관측 RGB를 유지하고 흰색(255)은 FLUX.1-Fill-dev에 생성을 맡깁니다. 그래서 83.70%가 생성됐습니다. 내부 파라미터(fx=fy=160, 주점 320,180)는 그 640×360 렌더의 값이므로 다른 카메라에는 그 카메라의 값이 필요합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Reusing input-camera.json for an arbitrary photograph or for an image whose resolution does not match.",
+          "Judging the panorama without opening generation-mask.png and conditioning.png.",
+          "Expecting lossless recovery of every original pixel; only reprojected, bilinearly sampled panorama pixels are preserved."
+        ],
+        "ko": [
+          "임의의 사진이나 해상도가 다른 이미지에 input-camera.json을 그대로 쓴다.",
+          "generation-mask.png와 conditioning.png를 열지 않고 파노라마를 평가한다.",
+          "원본 픽셀을 모두 무손실로 되찾는다고 기대한다. 유지되는 것은 투영·bilinear 보간을 거친 파노라마 픽셀이다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Think about what the mask tells the fill model.",
+          "ko": "마스크가 채우기 모델에 무엇을 알려 주는지 생각해 보세요."
+        },
+        {
+          "en": "One mask value means keep, the other means generate. The camera file must match the image.",
+          "ko": "마스크 값 하나는 유지, 다른 하나는 생성입니다. 카메라 파일은 이미지와 맞아야 합니다."
+        },
+        {
+          "en": "Black 0 keeps the 16.30% projected from the input; white 255 marks the 83.70% the model filled. The K matrix with fx=fy=160 describes only this render.",
+          "ko": "검정 0은 입력에서 투영한 16.30%를 유지하고 흰색 255는 모델이 채운 83.70%를 가리킵니다. fx=fy=160인 K 행렬은 이 렌더에만 해당합니다."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": {
+        "en": "Render different viewpoints",
+        "ko": "다른 시점에서 렌더링하기"
+      },
+      "goal": {
+        "en": "Render a 20-second MP4 and cameras.json from scene.ply using the separate fVDB environment.",
+        "ko": "별도 fVDB 환경으로 scene.ply에서 20초 MP4와 cameras.json을 만든다."
+      },
+      "anchor": "4-render-genuinely-different-viewpoints",
+      "commands": [
+        "runs/fvdb-runtime/bin/python labs/worldgen-scenes/render.py \\\n  --scene runs/worldgen/robot-lab/scene.ply \\\n  --output runs/worldgen/robot-lab/render --ffmpeg ffmpeg"
+      ],
+      "check_question": {
+        "en": "The source camera sits at [0,0,0] with Z forward. Why does the renderer keep the camera near that viewpoint instead of flying across the room?",
+        "ko": "원본 카메라는 [0,0,0]에 있고 Z가 앞쪽입니다. 렌더러가 방을 가로질러 날아가지 않고 원래 시점 근처에서 카메라를 움직이는 이유는 무엇일까요?"
+      },
+      "expected_answer": {
+        "en": "Each Gaussian comes from one panorama pixel seen from the origin, so the geometry only covers surfaces visible from there. Moving far away exposes gaps behind occluded surfaces, as the forest shows around leaves.",
+        "ko": "Gaussian은 원점에서 본 파노라마 픽셀 하나하나에서 나오므로, 형상은 그 자리에서 보이던 표면만 담습니다. 멀리 이동하면 가려졌던 면 뒤의 빈틈이 드러납니다. 숲 장면의 잎 주변이 그 예입니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Installing fvdb_reality_capture into the WorldGen Torch 2.7 environment.",
+          "Running the renderer from an environment that cannot import fvdb_reality_capture or has no ffmpeg."
+        ],
+        "ko": [
+          "fvdb_reality_capture를 WorldGen의 Torch 2.7 환경에 설치한다.",
+          "fvdb_reality_capture를 import할 수 없거나 ffmpeg가 없는 환경에서 렌더러를 실행한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Where was the camera when every Gaussian was created?",
+          "ko": "Gaussian을 만들 때 카메라는 어디에 있었을까요?"
+        },
+        {
+          "en": "Each panorama pixel becomes one Gaussian placed along its ray from [0,0,0].",
+          "ko": "파노라마 픽셀 하나가 [0,0,0]에서 뻗은 광선 위의 Gaussian 하나가 됩니다."
+        },
+        {
+          "en": "Only surfaces visible from the origin exist in the scene. The guide notes more gaps around leaves and occluded surfaces in the forest.",
+          "ko": "장면에는 원점에서 보이던 표면만 있습니다. 가이드는 숲에서 잎과 가려진 면 주변에 빈틈이 더 많다고 말합니다."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": {
+        "en": "Check the data on a CPU",
+        "ko": "CPU에서 데이터 검사하기"
+      },
+      "goal": {
+        "en": "Run check.py on the bundled evidence without CUDA, and audit.py on your own folder to write geometry-audit.json.",
+        "ko": "CUDA 없이 동봉한 결과로 check.py를 실행하고 직접 만든 폴더는 audit.py로 검사해 geometry-audit.json을 만든다."
+      },
+      "anchor": "check-the-data-and-understand-the-limits",
+      "commands": [
+        "python3 labs/worldgen-scenes/check.py",
+        "runs/worldgen-runtime/.venv/bin/python labs/worldgen-scenes/audit.py \\\n  --folder runs/worldgen/robot-lab"
+      ],
+      "check_question": {
+        "en": "The recorded pixel [800, 400] has ray [0.001963, 0.001963, 0.999996] and distance 7.208282. Predict its XYZ before reading the audit, and say what audit.py checks besides that formula.",
+        "ko": "기록된 픽셀 [800, 400]의 광선은 [0.001963, 0.001963, 0.999996], 거리는 7.208282입니다. 검사 결과를 보기 전에 XYZ를 예상해 보고 audit.py가 이 공식 말고 무엇을 더 검사하는지 말해 보세요."
+      },
+      "expected_answer": {
+        "en": "About [0.014154, 0.014153, 7.208254], mostly along +Z. audit.py also checks finite positive distances and normalized rotations, and for the image route it verifies that observed panorama pixels were preserved exactly.",
+        "ko": "약 [0.014154, 0.014153, 7.208254]로, 대부분 +Z 방향입니다. audit.py는 거리가 유한한 양수인지, 회전이 정규화됐는지도 확인하고 이미지 경로에서는 관측한 파노라마 픽셀이 그대로 유지됐는지도 검사합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Judging a new run by filenames alone instead of the data checks.",
+          "Running audit.py with the system Python instead of the generation environment.",
+          "Expecting identical outputs after changing the prompt or package versions."
+        ],
+        "ko": [
+          "데이터 검사 없이 파일 이름만 보고 새 실행을 판단한다.",
+          "audit.py를 생성 환경이 아닌 시스템 Python으로 실행한다.",
+          "프롬프트나 패키지 버전을 바꾼 뒤에도 같은 결과를 기대한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Multiply each ray component by the distance.",
+          "ko": "광선 성분마다 거리를 곱해 보세요."
+        },
+        {
+          "en": "The ray points almost straight ahead, so Z gets nearly the whole distance.",
+          "ko": "광선이 거의 정면을 향하므로 Z가 거리의 거의 전부를 받습니다."
+        },
+        {
+          "en": "0.001963 × 7.208282 gives about 0.014154 for X and Y, and Z is about 7.208254. The audit also checks positive finite distances, normalized rotations and exact keep-region pixels.",
+          "ko": "X와 Y는 0.001963 × 7.208282로 약 0.014154, Z는 약 7.208254입니다. 검사는 양수·유한 거리, 정규화된 회전, 유지 영역 픽셀까지 확인합니다."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "What does a DA-2 distance value of 7.2 mean in this lab?",
+        "ko": "이 실습에서 DA-2 거리 값 7.2는 무엇을 뜻하나요?"
+      },
+      "answer": {
+        "en": "A normalized distance along the pixel's viewing ray, in WorldGen units with a maximum of 20.",
+        "ko": "최댓값을 20으로 맞춘 WorldGen 단위에서, 픽셀 광선을 따라 잰 정규화 거리입니다."
+      },
+      "explanation": {
+        "en": "Generate appearance, then estimate geometry says the distance is along the viewing ray, differs from camera-plane Z depth, and is not a measurement in meters.",
+        "ko": "겉모습을 만들고 거리를 추정하는 절은 이 값이 광선 방향 거리이고 카메라 평면 기준 Z 깊이와 다르며 실측 미터가 아니라고 설명합니다."
+      },
+      "choices": {
+        "en": [
+          "7.2 meters of camera-plane depth.",
+          "A normalized distance along the pixel's viewing ray, in WorldGen units with a maximum of 20.",
+          "A pixel brightness value."
+        ],
+        "ko": [
+          "카메라 평면 기준 깊이 7.2미터입니다.",
+          "최댓값을 20으로 맞춘 WorldGen 단위에서, 픽셀 광선을 따라 잰 정규화 거리입니다.",
+          "픽셀 밝기 값입니다."
+        ]
+      }
+    },
+    {
+      "q": {
+        "en": "In the image route, what share of the panorama came from the input image, and what share was generated?",
+        "ko": "이미지 경로에서 파노라마의 몇 퍼센트를 입력 이미지에서 가져오고 몇 퍼센트를 생성했나요?"
+      },
+      "answer": {
+        "en": "16.30% came from the input and 83.70% was generated.",
+        "ko": "16.30%를 입력에서 가져오고 83.70%를 생성했습니다."
+      },
+      "explanation": {
+        "en": "Reported in What changes when the input is an image, which also says the saved keep-region RGB error is zero.",
+        "ko": "이미지 입력을 다룬 동작 원리 절에 나오며 유지 영역의 저장된 RGB 오차는 0이라고 덧붙입니다."
+      }
+    },
+    {
+      "q": {
+        "en": "Why must the fVDB renderer run in a separate environment?",
+        "ko": "fVDB 렌더러를 별도 환경에서 실행해야 하는 이유는 무엇인가요?"
+      },
+      "answer": {
+        "en": "It needs a compatible fVDB Reality Capture setup that should not be added to the WorldGen Torch 2.7 environment.",
+        "ko": "WorldGen의 Torch 2.7 환경에 추가하면 안 되는 호환 fVDB Reality Capture 구성이 필요하기 때문입니다."
+      },
+      "explanation": {
+        "en": "Render genuinely different viewpoints tells you to use a separate interpreter that already imports fvdb_reality_capture and has ffmpeg.",
+        "ko": "다른 시점 렌더링 절은 fvdb_reality_capture를 import할 수 있고 ffmpeg가 있는 별도 Python을 쓰라고 안내합니다."
+      }
+    }
+  ]
+}

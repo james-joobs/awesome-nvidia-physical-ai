@@ -1,0 +1,420 @@
+{
+  "id": "rgb-reality-view",
+  "version": 1,
+  "lab": "rgb-reality-view",
+  "title": {
+    "en": "Reconstruct a road from RGB on one RTX 5090",
+    "ko": "RGB 카메라만으로 도로를 복원하고 자유 시점으로 보기"
+  },
+  "domain": "data-3d",
+  "level": "intermediate",
+  "guide": "lab:rgb-reality-view",
+  "related_refs": [
+    "lab:nurec-rgb-reality",
+    "lab:pandaset-nurec",
+    "onboarding:nvidia-linux"
+  ],
+  "objectives": {
+    "en": [
+      "Explain how COLMAP turns matched features in overlapping photos into estimated K, camera poses and sparse 3D points, and what bundle adjustment refines.",
+      "Describe what NVIDIA 3DGUT optimizes when it fits Gaussians to the RGB-derived COLMAP points.",
+      "Read Mask R-CNN outputs (boxes, labels, scores, masks) and explain how a bottom-mask ray and the road plane give an approximate 3D contact point.",
+      "Run the staged pipeline on PandaSet scene 001 and inspect each stage's output files.",
+      "Plan your own capture so the camera moves along a mostly static road with overlap between views."
+    ],
+    "ko": [
+      "COLMAP이 겹쳐 찍은 사진의 특징점 대응에서 K, 카메라 자세, 희소 3D 점을 어떻게 추정하는지, bundle adjustment가 무엇을 다듬는지 설명한다.",
+      "NVIDIA 3DGUT이 RGB에서 얻은 COLMAP 점에서 출발해 Gaussian의 무엇을 학습하는지 설명한다.",
+      "Mask R-CNN 출력(박스, 클래스, 점수, 마스크)을 읽고 마스크 아래쪽 광선과 도로면으로 대략적인 3D 접점을 구하는 방법을 설명한다.",
+      "PandaSet 001번 장면에 단계별 파이프라인을 실행하고 단계마다 생기는 파일을 확인한다.",
+      "카메라가 대체로 정지한 도로를 따라 이동하고 시점끼리 겹치도록 내 촬영을 계획한다."
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "browser-webgl2",
+      "check": {
+        "en": "Does your browser support WebGL2?",
+        "ko": "브라우저가 WebGL2를 지원하나요?"
+      },
+      "why": {
+        "en": "The interactive 3D viewer needs WebGL2. Watching the MP4 and checking the evidence do not need NVIDIA hardware.",
+        "ko": "3D 뷰어에는 WebGL2가 필요합니다. MP4 재생과 결과 파일 검사에는 NVIDIA 하드웨어가 필요 없습니다."
+      },
+      "if_missing": {
+        "en": "Open the saved mouse-control recording and run check.py instead.",
+        "ko": "저장된 조작 영상을 보고 check.py를 실행하세요."
+      }
+    },
+    {
+      "id": "gpu-cuda",
+      "check": {
+        "en": "For reconstruction: do you have Linux x86_64 with an RTX 5090, a working NVIDIA driver, the CUDA 12.8 or 12.9 development toolkit, Python, a C++ compiler, uv, Git and Node.js/npm?",
+        "ko": "복원을 직접 하려면 RTX 5090이 달린 Linux x86_64, 동작하는 NVIDIA 드라이버, CUDA 12.8 또는 12.9 개발 도구, Python, C++ 컴파일러, uv, Git, Node.js/npm이 있나요?"
+      },
+      "why": {
+        "en": "Setup compiles native extensions for compute capability 12.0 and needs a toolkit that supports the RTX 5090.",
+        "ko": "설치 단계에서 compute capability 12.0용 확장을 컴파일하므로 RTX 5090을 지원하는 개발 도구가 있어야 합니다."
+      },
+      "if_missing": {
+        "en": "Start with the Linux GPU onboarding page and the official uv installer, or stay on the no-GPU path in step 1.",
+        "ko": "Linux GPU 온보딩 문서와 uv 공식 설치 안내부터 보거나, 1단계의 GPU 없는 경로까지만 진행하세요."
+      },
+      "ref": "onboarding:nvidia-linux"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": {
+        "en": "Explore the saved result without a CUDA GPU",
+        "ko": "NVIDIA GPU 없이 저장된 결과 보기"
+      },
+      "goal": {
+        "en": "Rotate, zoom and pan the bundled scene, try driver view and path replay, and verify the evidence with check.py.",
+        "ko": "저장된 장면을 회전·확대·이동해 보고 운전자 시점과 경로 재생을 써 본 뒤 check.py로 결과 파일을 검사한다."
+      },
+      "anchor": "1-explore-the-saved-result-without-a-cuda-gpu",
+      "commands": [
+        "python3 labs/rgb-reality-view/check.py",
+        "python3 labs/rgb-reality-view/serve.py --root site/public/showcase/rgb-reality-view"
+      ],
+      "check_question": {
+        "en": "When you drag the camera to a new angle, is the browser playing back a video, or computing a new image? What should you expect to see from a very different viewpoint?",
+        "ko": "카메라를 드래그해 새 각도로 옮기면 브라우저는 영상을 재생하는 걸까요, 새 이미지를 계산하는 걸까요? 아주 다른 시점에서는 무엇이 보일까요?"
+      },
+      "expected_answer": {
+        "en": "Spark projects and blends the same Gaussians for the current camera, so it renders a new image. A very different view reveals real parallax plus gaps and occlusion artifacts in the reconstruction.",
+        "ko": "Spark가 같은 Gaussian을 현재 카메라에서 투영해 새로 그립니다. 시점이 많이 달라지면 실제 시차와 함께 복원의 빈틈과 가림 오류가 드러납니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Running serve.py without an internet connection; the viewer loads pinned public JavaScript modules.",
+          "Reading viewer coordinates as meters; camera-to-road height is normalized to one display unit."
+        ],
+        "ko": [
+          "인터넷 연결 없이 serve.py를 실행한다. 뷰어가 버전을 고정한 공개 JavaScript 모듈을 불러온다.",
+          "뷰어 좌표를 미터로 읽는다. 카메라와 도로 사이 높이를 화면 단위 1로 맞춘 상대 좌표다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Ask what the browser has: a video file or a 3D scene.",
+          "ko": "브라우저가 가진 것이 영상 파일인지 3D 장면인지 생각해 보세요."
+        },
+        {
+          "en": "The guide says the compressed SPZ is a persistent 3D scene that Spark can render from any browser camera.",
+          "ko": "가이드는 압축한 SPZ 장면을 브라우저에서 카메라를 바꿀 때마다 새로 렌더링한다고 설명합니다."
+        },
+        {
+          "en": "Dragging changes the camera in 3D and Spark re-renders the Gaussians, so you see true parallax and also the holes where no photo observed the surface.",
+          "ko": "드래그하면 3D 카메라가 바뀌고 Spark가 Gaussian을 다시 그립니다. 그래서 실제 시차도 보이고 어떤 사진도 관측하지 못한 면의 구멍도 보입니다."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": {
+        "en": "Prepare the GPU machine",
+        "ko": "GPU 머신 준비하기"
+      },
+      "goal": {
+        "en": "Confirm the GPU, set RGB_VIEW_ROOT and run setup to build isolated environments and native extensions.",
+        "ko": "GPU를 확인하고 RGB_VIEW_ROOT를 정한 뒤 setup으로 별도 Python 환경과 확장 모듈을 빌드한다."
+      },
+      "anchor": "2-prepare-the-gpu-machine",
+      "commands": [
+        "nvidia-smi",
+        "export RGB_VIEW_ROOT=\"$HOME/physical-ai-labs/rgb-road\"",
+        "python3 labs/rgb-reality-view/pipeline.py --root \"$RGB_VIEW_ROOT\" setup"
+      ],
+      "check_question": {
+        "en": "Your shell finds an old nvcc first, but you also have CUDA 12.9 installed. What could go wrong, and how can you steer the runner?",
+        "ko": "터미널에서 오래된 nvcc가 먼저 잡히는데, CUDA 12.9도 설치되어 있습니다. 어떤 문제가 생길 수 있고 실행기를 어떻게 올바른 쪽으로 보낼 수 있을까요?"
+      },
+      "expected_answer": {
+        "en": "The first nvcc may be too old for the RTX 5090. The runner picks a compatible 12.8/12.9 directory when several exist, and you can force it with --cuda-home pointing at the 12.9 toolkit.",
+        "ko": "먼저 잡히는 nvcc는 RTX 5090에 비해 너무 오래됐을 수 있습니다. CUDA가 여러 개면 실행기가 호환되는 12.8/12.9 폴더를 고르고 --cuda-home으로 12.9 개발 도구를 직접 지정할 수도 있습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Trusting whichever nvcc appears first on PATH.",
+          "Expecting the first setup to be quick; it downloads several GB and builds native extensions."
+        ],
+        "ko": [
+          "PATH에서 먼저 잡히는 nvcc를 그대로 믿는다.",
+          "첫 setup이 금방 끝날 거라고 예상한다. 몇 GB를 받고 확장을 컴파일한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Which CUDA versions does the guide require for this GPU?",
+          "ko": "가이드는 이 GPU에 어떤 CUDA 버전을 요구하나요?"
+        },
+        {
+          "en": "The guide mentions an option that sets the CUDA home directory explicitly.",
+          "ko": "가이드에 CUDA 폴더를 직접 지정하는 옵션이 나옵니다."
+        },
+        {
+          "en": "Use the 12.8 or 12.9 toolkit; add --cuda-home with the path to your cuda-12.9 directory if the runner does not pick it on its own.",
+          "ko": "12.8 또는 12.9 개발 도구를 쓰세요. 실행기가 알아서 고르지 못하면 --cuda-home에 cuda-12.9 폴더 경로를 넣으면 됩니다."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": {
+        "en": "Reconstruct the public RGB example",
+        "ko": "공개 RGB 예제 복원하기"
+      },
+      "goal": {
+        "en": "Run example, sfm, train and export on PandaSet scene 001 and inspect sfm-result.json, training-result.json and viewer/road.spz.",
+        "ko": "PandaSet 001번 장면에 example, sfm, train, export를 실행하고 sfm-result.json, training-result.json, viewer/road.spz를 확인한다."
+      },
+      "anchor": "3-reconstruct-the-public-rgb-example",
+      "commands": [
+        "python3 labs/rgb-reality-view/pipeline.py --root \"$RGB_VIEW_ROOT\" all",
+        "python3 labs/rgb-reality-view/pipeline.py --root \"$RGB_VIEW_ROOT\" example",
+        "python3 labs/rgb-reality-view/pipeline.py --root \"$RGB_VIEW_ROOT\" sfm",
+        "python3 labs/rgb-reality-view/pipeline.py --root \"$RGB_VIEW_ROOT\" train",
+        "python3 labs/rgb-reality-view/pipeline.py --root \"$RGB_VIEW_ROOT\" export"
+      ],
+      "check_question": {
+        "en": "After the example stage, work/images/ holds only JPEGs. Where do K and the camera poses come from, if no calibration is supplied?",
+        "ko": "example 단계가 끝나면 work/images/에는 JPEG만 있습니다. 보정값을 주지 않는데 K와 카메라 자세는 어디서 나올까요?"
+      },
+      "expected_answer": {
+        "en": "COLMAP estimates them from the images by matching features across overlapping photos and refining with bundle adjustment. In the example it connects 162 images and recovers about 29,000 sparse points.",
+        "ko": "COLMAP이 겹쳐 찍은 사진의 특징점을 맞추고 bundle adjustment로 다듬어 이미지에서 직접 추정합니다. 예제에서는 이미지 162장을 연결하고 약 2만9천 개의 희소 점을 찾았습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Reusing the same output folder for a different capture.",
+          "Skipping the check that registered-image counts match between the selected and undistorted models.",
+          "Expecting moving traffic to reconstruct cleanly in a static Gaussian scene."
+        ],
+        "ko": [
+          "다른 촬영본을 같은 출력 폴더에서 돌린다.",
+          "선택한 모델과 왜곡 보정 후 모델의 연결 이미지 수가 같은지 확인하지 않는다.",
+          "움직이는 차량이 정적인 Gaussian 장면에서 깔끔하게 복원될 거라고 기대한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "One pixel gives color, not distance. What can several overlapping photos give?",
+          "ko": "픽셀 하나는 색만 알려 줍니다. 겹쳐 찍은 사진 여러 장이라면 무엇을 알려 줄까요?"
+        },
+        {
+          "en": "Look at the stage table: the COLMAP row produces sfm-result.json and the undistorted sparse model.",
+          "ko": "단계 표에서 COLMAP 줄을 보세요. sfm-result.json과 왜곡 보정한 희소 모델이 나옵니다."
+        },
+        {
+          "en": "COLMAP matches features, estimates cameras and triangulated points, and bundle adjustment reduces reprojection distance. 3DGUT then trains 16,000 iterations with 400,000 Gaussians from those points.",
+          "ko": "COLMAP이 특징점을 맞춰 카메라와 삼각측량한 점을 추정하고 bundle adjustment가 재투영 거리를 줄입니다. 그다음 3DGUT이 이 점에서 출발해 Gaussian 400,000개로 16,000단계를 학습합니다."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": {
+        "en": "Recognize road users and serve the viewer",
+        "ko": "주변 차량과 사람 인식하고 뷰어 열기"
+      },
+      "goal": {
+        "en": "Run Mask R-CNN on the undistorted photos, keep road users with score ≥ 0.8, place approximate 3D markers and open the viewer on port 8090.",
+        "ko": "왜곡 보정한 사진에 Mask R-CNN을 실행해 점수 0.8 이상인 도로 사용자를 남기고 대략적인 3D 표식을 놓은 뒤 8090 포트로 뷰어를 연다."
+      },
+      "anchor": "4-recognize-cars-and-pedestrians-in-the-actual-rgb",
+      "commands": [
+        "python3 labs/rgb-reality-view/pipeline.py --root \"$RGB_VIEW_ROOT\" perceive",
+        "python3 labs/rgb-reality-view/pipeline.py --root \"$RGB_VIEW_ROOT\" serve"
+      ],
+      "check_question": {
+        "en": "A pedestrian is detected with score 0.9982. Does that mean the detector is 99.82% likely to be right? And how does a 2D mask become a 3D marker without a 3D detector?",
+        "ko": "보행자가 점수 0.9982로 검출됐습니다. 검출기가 99.82% 확률로 맞다는 뜻일까요? 3D 검출기 없이 2D 마스크가 어떻게 3D 표식이 될까요?"
+      },
+      "expected_answer": {
+        "en": "No. The score is model confidence, not calibrated accuracy. A ray cast through a bottom-mask pixel with the estimated K and camera pose meets the estimated road plane, which gives an approximate contact point.",
+        "ko": "아닙니다. 점수는 모델의 확신도이지 보정된 정확도가 아닙니다. 마스크 아래쪽 픽셀에서 추정한 K와 카메라 자세로 광선을 쏘아 추정 도로면과 만나는 곳을 대략적인 접점으로 삼습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Treating the contact point as a measured position in meters; it lives in the relative viewer frame.",
+          "Expecting the detector to read dataset annotations; it only sees RGB.",
+          "Opening the viewer on your own computer while it runs on a remote GPU host without forwarding port 8090 over SSH."
+        ],
+        "ko": [
+          "접점을 미터 단위 실측 위치로 여긴다. 뷰어의 상대 좌표계 값이다.",
+          "검출기가 데이터셋 라벨을 읽는다고 생각한다. RGB만 본다.",
+          "원격 GPU 머신에서 뷰어를 띄워 놓고 SSH로 8090 포트를 연결하지 않은 채 내 컴퓨터에서 연다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Check how the guide labels the scores line in the output format.",
+          "ko": "출력 형식에서 scores 줄에 뭐라고 적혀 있는지 보세요."
+        },
+        {
+          "en": "For the 3D part, think about where a person's feet touch the scene.",
+          "ko": "3D 부분은 사람의 발이 장면 어디에 닿는지 생각해 보세요."
+        },
+        {
+          "en": "Scores are \"model confidence, not calibrated accuracy\". The bottom of the mask marks the feet; its ray hits the road plane at the contact point, e.g. contact_pixel [280.0, 363.0] maps to estimated_ground_xyz [-5.95426, 11.1151, 0.0].",
+          "ko": "점수는 \"모델 점수이며 실측 정확도를 뜻하지 않음\"이라고 적혀 있습니다. 마스크 아래쪽이 발 위치이고 그 광선이 도로면과 만나는 곳이 접점입니다. 예를 들어 contact_pixel [280.0, 363.0]은 estimated_ground_xyz [-5.95426, 11.1151, 0.0]이 됩니다."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": {
+        "en": "Bring your own camera footage",
+        "ko": "내가 찍은 RGB 영상으로 실행하기"
+      },
+      "goal": {
+        "en": "Run the same RGB pipeline on your own video, sampled at 3 fps, or on synchronized camera folders.",
+        "ko": "내 영상을 초당 3프레임으로 뽑거나 동기화된 카메라별 폴더를 넣어 같은 RGB 파이프라인을 실행한다."
+      },
+      "anchor": "4-bring-your-own-camera-footage",
+      "commands": [
+        "python3 labs/rgb-reality-view/pipeline.py \\\n  --root \"$HOME/physical-ai-labs/my-road\" \\\n  --video \"/absolute/path/to/road.mp4\" --sample-fps 3 all"
+      ],
+      "check_question": {
+        "en": "You film by standing still and turning in place, then by walking along the road. Which clip do you expect COLMAP to handle better, and why?",
+        "ko": "한 번은 제자리에서 돌며 찍고 한 번은 도로를 따라 걸으며 찍었습니다. COLMAP은 어느 영상을 더 잘 처리할까요? 이유는 무엇일까요?"
+      },
+      "expected_answer": {
+        "en": "The walking clip. Depth comes from views taken at different positions with overlap; rotating in place gives no baseline, and featureless surfaces give nothing to match.",
+        "ko": "걸으며 찍은 영상입니다. 깊이는 서로 다른 위치에서 겹치게 찍은 시점에서 나옵니다. 제자리 회전은 위치 차이가 없고 무늬가 없는 표면은 맞출 특징점이 없습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Filming a busy road with lots of moving traffic and expecting a clean static scene.",
+          "Expecting a single forward camera to reconstruct the rear or hidden regions.",
+          "Forgetting to give a fresh --root folder for each new capture."
+        ],
+        "ko": [
+          "움직이는 차가 많은 도로를 찍고 깨끗한 정적 장면을 기대한다.",
+          "전방 카메라 하나로 뒤쪽이나 가려진 면까지 복원될 거라고 기대한다.",
+          "새 촬영본마다 새 --root 폴더를 주지 않는다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Triangulation needs the same point seen from two different places.",
+          "ko": "삼각측량하려면 같은 점을 서로 다른 두 위치에서 봐야 합니다."
+        },
+        {
+          "en": "The guide warns about one camera motion and one kind of surface.",
+          "ko": "가이드는 카메라 움직임 하나와 표면 종류 하나를 경고합니다."
+        },
+        {
+          "en": "Move the camera along a mostly static road with overlap between views; rotating in place or filming featureless surfaces makes depth hard to estimate.",
+          "ko": "대체로 정지한 도로를 따라 시점이 겹치게 카메라를 옮기세요. 제자리 회전이나 무늬 없는 표면은 깊이를 추정하기 어렵게 만듭니다."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": {
+        "en": "Check the result",
+        "ko": "결과 확인"
+      },
+      "goal": {
+        "en": "Decode both recordings, drag the camera and confirm that path playback advances the time.",
+        "ko": "두 영상을 모두 디코딩해 검사하고 카메라를 드래그하고 경로 재생에서 시간이 흐르는지 확인한다."
+      },
+      "anchor": "check-the-result",
+      "commands": [
+        "python3 labs/rgb-reality-view/check.py --decode-video"
+      ],
+      "check_question": {
+        "en": "Which part of the work happens on the NVIDIA GPU and which in your browser?",
+        "ko": "작업 중 어느 부분이 NVIDIA GPU에서, 어느 부분이 브라우저에서 일어날까요?"
+      },
+      "expected_answer": {
+        "en": "The GPU reconstructs the scene (COLMAP, 3DGUT training, perception). The browser renders each new viewpoint from the exported Gaussians.",
+        "ko": "GPU는 장면을 복원합니다(COLMAP, 3DGUT 학습, 인식). 브라우저는 내보낸 Gaussian으로 새 시점을 매번 렌더링합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Running --decode-video without FFmpeg installed.",
+          "Assuming the viewer needs the GPU machine once the SPZ has been exported."
+        ],
+        "ko": [
+          "FFmpeg 없이 --decode-video를 실행한다.",
+          "SPZ를 내보낸 뒤에도 뷰어를 보려면 GPU 머신이 있어야 한다고 생각한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Which step needs CUDA, and which needs only WebGL2?",
+          "ko": "어느 단계에 CUDA가, 어느 단계에 WebGL2만 필요할까요?"
+        },
+        {
+          "en": "The last paragraph of Check the result splits the work in two.",
+          "ko": "결과 확인 절의 마지막 문단이 일을 둘로 나눕니다."
+        },
+        {
+          "en": "The NVIDIA GPU reconstructs the scene once; your browser renders every new viewpoint with Spark.",
+          "ko": "NVIDIA GPU가 장면을 한 번 복원하고 새 시점은 브라우저가 Spark로 그때마다 렌더링합니다."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "In the example output, what does camera_position [-0.0, 0.0, 0.9482] measure?",
+        "ko": "예제 출력의 camera_position [-0.0, 0.0, 0.9482]는 무엇을 나타내나요?"
+      },
+      "answer": {
+        "en": "A position in relative viewer units, not meters.",
+        "ko": "미터가 아니라 뷰어의 상대 단위로 적은 위치입니다."
+      },
+      "explanation": {
+        "en": "How can images describe a 3D road? says K is in pixels while camera_position uses relative viewer units; the viewer normalizes camera-to-road height to one unit.",
+        "ko": "사진에서 3D 위치를 찾는 절에서 K는 픽셀 단위, camera_position은 뷰어의 상대 단위라고 설명하며 카메라와 도로 사이 높이를 화면 단위 1로 맞춥니다."
+      },
+      "choices": {
+        "en": [
+          "Meters in the world frame.",
+          "Pixels in the front image.",
+          "A position in relative viewer units, not meters."
+        ],
+        "ko": [
+          "월드 좌표계의 미터입니다.",
+          "전방 이미지의 픽셀입니다.",
+          "미터가 아니라 뷰어의 상대 단위로 적은 위치입니다."
+        ]
+      }
+    },
+    {
+      "q": {
+        "en": "Which six road-user classes does the demo keep, and at what score threshold?",
+        "ko": "데모는 어떤 도로 사용자 클래스 여섯 가지를 몇 점 이상에서 남기나요?"
+      },
+      "answer": {
+        "en": "Person, car, truck, bus, bicycle and motorcycle, with scores ≥ 0.8.",
+        "ko": "사람, 차량, 트럭, 버스, 자전거, 이륜차를 점수 0.8 이상에서 남깁니다."
+      },
+      "explanation": {
+        "en": "Listed in Recognize cars and pedestrians in the actual RGB, which uses TorchVision Mask R-CNN ResNet50 FPN v2, COCO_V1.",
+        "ko": "실사 RGB에서 주변 차량과 사람을 인식하는 절에 나오며 TorchVision Mask R-CNN ResNet50 FPN v2, COCO_V1을 씁니다."
+      }
+    },
+    {
+      "q": {
+        "en": "Why can a static Gaussian scene of a real road show ghosts?",
+        "ko": "실제 도로를 정적인 Gaussian 장면으로 만들면 왜 잔상이 생길 수 있나요?"
+      },
+      "answer": {
+        "en": "Moving traffic is fitted into a scene that assumes nothing moves.",
+        "ko": "아무것도 움직이지 않는다고 가정한 장면에 움직이는 차량까지 학습하기 때문입니다."
+      },
+      "explanation": {
+        "en": "What does NVIDIA 3DGUT learn? notes that moving traffic can leave ghosts and that unseen surfaces can stay incomplete.",
+        "ko": "NVIDIA 3DGUT이 무엇을 학습하는지 다룬 절에서 움직이는 차량은 잔상을 남기고 관측하지 못한 면은 불완전할 수 있다고 설명합니다."
+      }
+    }
+  ]
+}

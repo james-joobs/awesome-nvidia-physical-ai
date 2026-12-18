@@ -1,0 +1,386 @@
+{
+  "id": "reality-view",
+  "version": 1,
+  "lab": "reality-view",
+  "title": {
+    "en": "Synthetic road test with NuRec, Harmonizer and Alpamayo",
+    "ko": "합성 도로로 NuRec·Harmonizer·Alpamayo 연결 확인하기"
+  },
+  "domain": "driving",
+  "level": "advanced",
+  "guide": "lab:reality-view",
+  "related_refs": [
+    "guide:nurec",
+    "guide:alpamayo",
+    "workflow:alpasim-closed-loop",
+    "lab:world-driving",
+    "onboarding:nvidia-linux",
+    "onboarding:isaac-sim-tools"
+  ],
+  "objectives": {
+    "en": [
+      "Turn a depth pixel into a 3D point with K and a camera-to-world matrix, and explain why USD and OpenCV/NCore camera axes need a basis change.",
+      "Explain how NuRec renders a held-out camera path 1 m above the training tracks and why that path never enters fitting.",
+      "Compare NuRec and Harmonizer against the original USD render using held-out PSNR.",
+      "Read the Alpamayo 2 Edge input and output shapes and place its 64 ego-frame poses on the display.",
+      "Distinguish one saved open-loop prediction from closed-loop vehicle control."
+    ],
+    "ko": [
+      "K와 카메라→월드 행렬로 깊이 픽셀을 3D 점으로 바꾸고 USD와 OpenCV·NCore 카메라 축을 왜 바꿔야 하는지 설명한다.",
+      "NuRec이 학습 경로보다 1m 높은 검사용 카메라 경로를 어떻게 렌더링하는지, 그 경로를 왜 학습에 넣지 않는지 설명한다.",
+      "NuRec과 Harmonizer 결과를 원래 USD 렌더링과 비교해 검사 시점 PSNR로 평가한다.",
+      "Alpamayo 2 Edge의 입출력 모양을 읽고 차량 기준 미래 자세 64개를 화면에 놓는다.",
+      "한 번 저장한 예측 경로와 폐루프 차량 제어를 구분한다."
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "cpu-check-env",
+      "check": {
+        "en": "Can you create a small Python virtual environment and install NumPy and Pillow?",
+        "ko": "작은 Python 가상환경을 만들고 NumPy와 Pillow를 설치할 수 있나요?"
+      },
+      "why": {
+        "en": "Step 1 checks the saved example on a CPU, separate from the GPU frameworks.",
+        "ko": "1단계는 GPU 프레임워크와 분리된 환경에서 저장된 예제를 CPU로 검사합니다."
+      },
+      "if_missing": {
+        "en": "You can still open the saved comparison videos in a browser or media player.",
+        "ko": "그래도 저장된 비교 영상은 브라우저나 동영상 플레이어로 열어 볼 수 있습니다."
+      }
+    },
+    {
+      "id": "gpu-isaac",
+      "check": {
+        "en": "For steps 2-5: do you have an NVIDIA Linux machine with Docker GPU access, an Isaac Lab Python environment and at least 40 GB of free disk space?",
+        "ko": "2~5단계를 하려면 GPU를 쓸 수 있는 Docker, Isaac Lab Python 환경, 40GB 이상의 여유 디스크가 있는 NVIDIA Linux 머신이 있나요?"
+      },
+      "why": {
+        "en": "Capture runs in Isaac Sim and NuRec, Harmonizer and Alpamayo run on the GPU. The preset ran on an RTX 5090 32 GB with about 32 GB host RAM, Isaac Sim 6.1.0.0 / Isaac Lab 17.0.2.",
+        "ko": "촬영은 Isaac Sim에서, NuRec·Harmonizer·Alpamayo는 GPU에서 돌립니다. 이 예제는 RTX 5090 32GB, 시스템 메모리 약 32GB, Isaac Sim 6.1.0.0 / Isaac Lab 17.0.2에서 실행했습니다."
+      },
+      "if_missing": {
+        "en": "Work through the Linux GPU and Isaac Sim onboarding pages first, or stay on the CPU inspection path in step 1.",
+        "ko": "Linux GPU와 Isaac Sim 온보딩 문서를 먼저 따라 하거나, 1단계의 CPU 검사까지만 진행하세요."
+      },
+      "ref": "onboarding:isaac-sim-tools"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": {
+        "en": "Inspect the saved example without a GPU",
+        "ko": "GPU 없이 저장된 결과부터 확인하기"
+      },
+      "goal": {
+        "en": "Watch the comparison and per-stage videos, then run check.py to verify hashes, 64 finite poses, rotation matrices and PSNR of the saved triplets.",
+        "ko": "비교 영상과 단계별 영상을 보고 check.py로 파일 해시, 유한한 미래 자세 64개, 회전 행렬, 저장된 이미지 묶음의 PSNR을 검사한다."
+      },
+      "anchor": "1-inspect-the-saved-example-without-a-gpu",
+      "commands": [
+        "python3 -m venv .venv-reality-check",
+        "source .venv-reality-check/bin/activate",
+        "python -m pip install numpy Pillow",
+        "python labs/reality-view/check.py"
+      ],
+      "check_question": {
+        "en": "Harmonizer makes the image look smoother. Do you expect its held-out PSNR against the original USD to be higher or lower than NuRec's?",
+        "ko": "Harmonizer를 거치면 화면이 더 매끄러워 보입니다. 원래 USD와 비교한 검사 시점 PSNR은 NuRec보다 높을까요, 낮을까요?"
+      },
+      "expected_answer": {
+        "en": "Lower in this example: 29.21 dB for NuRec and 27.09 dB after Harmonizer. A smoother image does not always stay closer to the reference.",
+        "ko": "이 예제에서는 더 낮았습니다. NuRec은 29.21dB, Harmonizer 보정 후는 27.09dB였습니다. 매끄러워 보여도 정답 영상과의 차이는 오히려 커질 수 있습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Installing the check dependencies into a GPU framework environment instead of a small separate venv.",
+          "Adding --decode-video without FFmpeg installed.",
+          "Judging the enhanced image by how it looks instead of comparing it with the original USD render."
+        ],
+        "ko": [
+          "작은 별도 가상환경이 아니라 GPU 프레임워크 환경에 검사용 패키지를 설치한다.",
+          "FFmpeg 없이 --decode-video를 붙인다.",
+          "원래 USD 렌더링과 비교하지 않고 보기 좋은지만으로 보정 결과를 판단한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "PSNR measures closeness to a reference, not how pleasant an image looks.",
+          "ko": "PSNR은 보기 좋은 정도가 아니라 정답 영상과 얼마나 가까운지를 잽니다."
+        },
+        {
+          "en": "The guide warns that Harmonizer can smooth out an artifact or move a lane edge.",
+          "ko": "가이드는 Harmonizer가 결함을 매끄럽게 지우기도 하고 차선 경계를 옮기기도 한다고 경고합니다."
+        },
+        {
+          "en": "The Verify the result section reports 29.21 dB for NuRec and 27.09 dB after Harmonizer.",
+          "ko": "결과 확인 절에 NuRec 29.21dB, 보정 후 27.09dB라고 나옵니다."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": {
+        "en": "Prepare the GPU machine and model environment",
+        "ko": "GPU 머신과 모델 환경 준비하기"
+      },
+      "goal": {
+        "en": "Set the output, model and Isaac Python variables, confirm the GPU, download the pinned models and pull the NuRec container.",
+        "ko": "결과·모델 폴더와 Isaac Python 경로 변수를 정하고 GPU를 확인한 뒤, 고정된 모델을 받고 NuRec 컨테이너를 내려받는다."
+      },
+      "anchor": "2-prepare-the-gpu-machine-and-model-environment",
+      "commands": [
+        "export REALITY_VIEW_ROOT=\"$HOME/physical-ai-labs/road-view\"",
+        "export ALPAMAYO_ROOT=\"$HOME/physical-ai-labs/road-models\"",
+        "export ISAAC_PYTHON=\"/absolute/path/to/isaaclab/.venv/bin/python\"",
+        "mkdir -p \"$REALITY_VIEW_ROOT\" \"$ALPAMAYO_ROOT\"",
+        "nvidia-smi",
+        "bash labs/reality-view/setup_models.sh",
+        "docker pull nvcr.io/nvidia/nre/nre-ga:26.04"
+      ],
+      "check_question": {
+        "en": "NuRec recommends more host RAM for general reconstruction than this machine has. Why does this preset still run?",
+        "ko": "NuRec은 일반 재구성 작업에 이 머신보다 많은 시스템 메모리를 권장합니다. 그런데도 이 예제가 돌아가는 이유는 무엇일까요?"
+      },
+      "expected_answer": {
+        "en": "The preset reduces data-loader workers and uses a small static scene.",
+        "ko": "데이터 로더 프로세스 수를 줄이고 작은 정적 장면을 쓰기 때문입니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Leaving ISAAC_PYTHON as the placeholder instead of your own Isaac Lab executable.",
+          "Upgrading the tested runtime in place instead of keeping the pinned versions.",
+          "Skipping the Hugging Face sign-in when the model download needs it."
+        ],
+        "ko": [
+          "ISAAC_PYTHON을 예시 경로 그대로 두고 자신의 Isaac Lab 실행 파일로 바꾸지 않는다.",
+          "검증된 버전을 따로 두지 않고 기존 환경을 바로 업그레이드한다.",
+          "모델을 받는 데 Hugging Face 인증이 필요한데 로그인하지 않는다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "What in this lab is smaller than a typical reconstruction job?",
+          "ko": "이 실습에서 일반 재구성 작업보다 작은 것은 무엇일까요?"
+        },
+        {
+          "en": "The guide names two adjustments: one about the data loader, one about the scene.",
+          "ko": "가이드는 두 가지를 조정했다고 말합니다. 하나는 데이터 로더, 하나는 장면입니다."
+        },
+        {
+          "en": "Fewer data-loader workers and a small static scene let the preset run on an RTX 5090 32 GB with about 32 GB host RAM.",
+          "ko": "데이터 로더 프로세스를 줄이고 작은 정적 장면을 써서 RTX 5090 32GB, 시스템 메모리 약 32GB에서도 돌아갑니다."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": {
+        "en": "Capture the road and convert its data",
+        "ko": "도로를 촬영하고 NCore로 변환하기"
+      },
+      "goal": {
+        "en": "Capture 120 training, 40 held-out and 22 policy frames from the USD road, then write prepared.json and ncore/own-road.json.",
+        "ko": "USD 도로에서 학습용 120장, 검사용 40장, 정책 입력용 22장을 촬영하고 prepared.json과 ncore/own-road.json을 만든다."
+      },
+      "anchor": "3-capture-the-road-and-convert-its-data",
+      "commands": [
+        "export OMNI_KIT_ACCEPT_EULA=YES",
+        "bash labs/reality-view/run.sh capture",
+        "bash labs/reality-view/run.sh prepare"
+      ],
+      "check_question": {
+        "en": "With K = [[512,0,512],[0,512,288],[0,0,1]], a depth pixel sits exactly at the principal point. What are its camera-space X and Y, and which depth maps are used to seed the Gaussians?",
+        "ko": "K = [[512,0,512],[0,512,288],[0,0,1]]일 때 깊이 픽셀이 정확히 주점에 있다면 카메라 기준 X와 Y는 얼마일까요? Gaussian 초기화에는 어떤 깊이를 쓸까요?"
+      },
+      "expected_answer": {
+        "en": "X = (u-cx)·Z/fx and Y = (v-cy)·Z/fy are both 0 because u = 512 and v = 288. Only training-view depth seeds the 90,028 Gaussians; held-out views stay out.",
+        "ko": "u = 512, v = 288이라서 X = (u-cx)·Z/fx와 Y = (v-cy)·Z/fy가 모두 0입니다. Gaussian 90,028개는 학습용 촬영의 깊이로만 초기화하고 검사 시점은 넣지 않습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Running capture before reviewing the Omniverse license and setting OMNI_KIT_ACCEPT_EULA.",
+          "Reusing an old output folder for a new attempt instead of a fresh one.",
+          "Forgetting that USD cameras look along -Z with +Y up, while OpenCV/NCore use right, down, forward."
+        ],
+        "ko": [
+          "Omniverse 약관을 확인하고 OMNI_KIT_ACCEPT_EULA를 설정하기 전에 capture를 실행한다.",
+          "다시 시도하면서 새 결과 폴더가 아니라 예전 폴더를 그대로 쓴다.",
+          "USD 카메라는 -Z 방향을 보고 +Y가 위쪽이지만 OpenCV·NCore는 오른쪽·아래·앞 기준이라는 점을 잊는다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Where is the principal point in this K?",
+          "ko": "이 K에서 주점은 어디인가요?"
+        },
+        {
+          "en": "Plug u = 512, v = 288 into the two formulas the guide gives.",
+          "ko": "가이드에 나온 두 식에 u = 512, v = 288을 넣어 보세요."
+        },
+        {
+          "en": "Both offsets vanish, so the point is (0, 0, Z) in camera space. The seed uses only training-view depth, which is simulator ground truth rather than geometry recovered from video.",
+          "ko": "두 차이가 0이 되므로 카메라 기준 점은 (0, 0, Z)입니다. 초기화에는 학습용 촬영의 깊이만 쓰는데, 이는 영상에서 알아낸 기하가 아니라 시뮬레이터의 정답 깊이입니다."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": {
+        "en": "Fit NuRec, render the elevated camera, then run Harmonizer",
+        "ko": "NuRec 학습 → 새 시점 렌더링 → Harmonizer 실행"
+      },
+      "goal": {
+        "en": "Produce train/<run-id>/artifacts/last.usdz, 40 PNGs in novel/, 40 PNGs in enhanced/ and harmonizer-result.json.",
+        "ko": "train/<run-id>/artifacts/last.usdz, novel/의 PNG 40장, enhanced/의 PNG 40장, harmonizer-result.json을 만든다."
+      },
+      "anchor": "4-fit-nurec-render-the-elevated-camera-then-run-harmonizer",
+      "commands": [
+        "bash labs/reality-view/run.sh train",
+        "bash labs/reality-view/run.sh render",
+        "bash labs/reality-view/run.sh enhance"
+      ],
+      "check_question": {
+        "en": "The 40 novel poses sit 1 m higher, between the training tracks. Why is it important that their RGB and depth never enter fitting or initialization?",
+        "ko": "새 시점 40곳은 학습 경로 사이에서 1m 높은 곳에 있습니다. 이 시점의 RGB와 깊이는 왜 학습이나 초기화에 넣지 않을까요?"
+      },
+      "expected_answer": {
+        "en": "Because they are the test. The original USD is rendered from the same 40 poses as a reference, so you can measure how well NuRec predicts a view it never saw.",
+        "ko": "그 시점이 시험 문제이기 때문입니다. 같은 40곳에서 원래 USD도 렌더링해 정답으로 삼으므로, NuRec이 본 적 없는 시점을 얼마나 잘 그리는지 잴 수 있습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Expecting the Gaussian scene to provide vehicle dynamics, colliders or a controller.",
+          "Running enhance before render has written the novel/ frames.",
+          "Assuming Harmonizer uses neighboring frames; this example runs non-temporal inference, one image at a time."
+        ],
+        "ko": [
+          "Gaussian 장면에 차량 동역학, 충돌체, 제어기가 들어 있다고 기대한다.",
+          "render가 novel/ 프레임을 만들기 전에 enhance를 실행한다.",
+          "Harmonizer가 앞뒤 프레임을 쓴다고 생각한다. 이 예제는 이미지를 한 장씩 처리하는 프레임별 보정이다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "What would the PSNR mean if the model had trained on those exact views?",
+          "ko": "모델이 바로 그 시점으로 학습했다면 PSNR이 무엇을 뜻하게 될까요?"
+        },
+        {
+          "en": "The guide renders the original USD from the same 40 poses to get a reference.",
+          "ko": "가이드는 같은 40곳에서 원래 USD를 렌더링해 정답을 얻습니다."
+        },
+        {
+          "en": "Keeping the elevated path out of training makes it a held-out test. NuRec 26.04 trains 2,400 steps with the gsplat renderer, and only then renders those 40 poses for comparison.",
+          "ko": "높은 경로를 학습에서 빼야 검사 시점이 됩니다. NuRec 26.04가 gsplat 렌더러로 2,400스텝을 학습한 뒤에야 이 40곳을 렌더링해 비교합니다."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": {
+        "en": "Run the driving model and make your own videos",
+        "ko": "주행 모델을 실행하고 영상 만들기"
+      },
+      "goal": {
+        "en": "Get alpamayo/output.safetensors and receipt.json, then build English/Korean comparison videos, per-stage clips and sample frames.",
+        "ko": "alpamayo/output.safetensors와 receipt.json을 얻고 영문·한국어 비교 영상과 단계별 영상, 샘플 이미지를 만든다."
+      },
+      "anchor": "5-run-the-driving-model-and-make-your-own-videos",
+      "commands": [
+        "bash labs/reality-view/run.sh policy",
+        "python labs/reality-view/package.py \\\n  --input \"$REALITY_VIEW_ROOT\" \\\n  --output \"$REALITY_VIEW_ROOT/published\" \\\n  --font /absolute/path/to/NotoSansKR.ttf"
+      ],
+      "check_question": {
+        "en": "Does Alpamayo see the Harmonizer output? And how many seconds does its 64-pose prediction cover?",
+        "ko": "Alpamayo는 Harmonizer 출력을 볼까요? 미래 자세 64개는 몇 초 구간을 다루나요?"
+      },
+      "expected_answer": {
+        "en": "No. It receives raw Isaac Sim images from six cameras (22 images), 20 past poses and a text instruction. The 64 poses are 0.1 s apart, so they cover 6.4 seconds.",
+        "ko": "보지 않습니다. 여섯 카메라의 Isaac Sim 원본 이미지 22장, 과거 자세 20개, 주행 지시 문장을 받습니다. 64개 자세가 0.1초 간격이므로 6.4초 구간입니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Reading the predicted coordinates as world coordinates; they are relative to the ego vehicle at query time, x forward, y left, z up.",
+          "Treating the overlay as closed-loop driving; it replays one saved prediction.",
+          "Using a font without Korean glyphs for the compositor."
+        ],
+        "ko": [
+          "예측 좌표를 월드 좌표로 읽는다. 추론 시점의 차량 기준이며 x는 앞, y는 왼쪽, z는 위다.",
+          "경로 표시를 폐루프 주행으로 여긴다. 한 번 저장한 예측을 재생할 뿐이다.",
+          "한글 글꼴이 없는 폰트로 영상 합성 코드를 실행한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Look at which branch of the pipeline diagram feeds Alpamayo.",
+          "ko": "파이프라인 그림에서 어느 흐름이 Alpamayo로 들어가는지 보세요."
+        },
+        {
+          "en": "The guide lists image_frames as uint8[22,1,3,360,640] and says the poses are spaced 0.1 s apart.",
+          "ko": "가이드는 image_frames를 uint8[22,1,3,360,640]으로 적고 자세 간격이 0.1초라고 설명합니다."
+        },
+        {
+          "en": "Alpamayo gets raw Isaac Sim images, not Harmonizer output. 64 × 0.1 s = 6.4 s; the last predicted point is about [30.2868, -0.08339, 0.0] m ahead of the ego vehicle.",
+          "ko": "Alpamayo는 Harmonizer 출력이 아니라 Isaac Sim 원본 영상을 받습니다. 64 × 0.1초 = 6.4초이고 마지막 예측 위치는 차량 기준 약 [30.2868, -0.08339, 0.0]m입니다."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "What does the published harmonizer_nontemporal.pt checkpoint take as input?",
+        "ko": "공개된 harmonizer_nontemporal.pt 체크포인트는 어떤 입력을 받나요?"
+      },
+      "answer": {
+        "en": "float[1,3,1,576,1024] RGB normalized to [-1,1].",
+        "ko": "[-1,1]로 정규화한 float[1,3,1,576,1024] RGB입니다."
+      },
+      "explanation": {
+        "en": "What does Harmonizer change? gives this shape and says the output has the same shape and is converted back to RGB PNG without an extra color-transfer pass.",
+        "ko": "Harmonizer가 화면을 어떻게 바꾸는지 다룬 절에 이 모양이 나오며 같은 크기로 출력해 별도 색 전이 없이 RGB PNG로 저장한다고 설명합니다."
+      },
+      "choices": {
+        "en": [
+          "uint8[22,1,3,360,640] camera frames.",
+          "float[1,3,1,576,1024] RGB normalized to [-1,1].",
+          "float[1,3,5,576,1024] with four previous outputs."
+        ],
+        "ko": [
+          "uint8[22,1,3,360,640] 카메라 프레임입니다.",
+          "[-1,1]로 정규화한 float[1,3,1,576,1024] RGB입니다.",
+          "이전 출력 네 장을 포함한 float[1,3,5,576,1024]입니다."
+        ]
+      }
+    },
+    {
+      "q": {
+        "en": "Where does the compositor place the origin of the ego-frame trajectory in the USD world?",
+        "ko": "영상 합성 코드는 차량 기준 경로의 원점을 USD 세계의 어디에 놓나요?"
+      },
+      "answer": {
+        "en": "At [0,-1.8,0].",
+        "ko": "[0,-1.8,0]에 놓습니다."
+      },
+      "explanation": {
+        "en": "Where does the green route come from? says the compositor puts the origin there, applies the display camera's inverse pose and projects with K; BEV shows points outside the image.",
+        "ko": "초록색 경로를 누가 계산했는지 다룬 절에서 원점을 그 위치에 놓고 표시용 카메라의 역변환과 K로 투영하며 화면 밖 점은 BEV로 보여 준다고 설명합니다."
+      }
+    },
+    {
+      "q": {
+        "en": "Does a Gaussian scene from NuRec give you a drivable simulation on its own?",
+        "ko": "NuRec으로 만든 Gaussian 장면만으로 주행 시뮬레이션을 할 수 있나요?"
+      },
+      "answer": {
+        "en": "No. It describes appearance; vehicle dynamics, colliders and a controller have to come from elsewhere.",
+        "ko": "아닙니다. 보이는 모습을 표현할 뿐이고 차량 동역학·충돌체·제어기는 따로 있어야 합니다."
+      },
+      "explanation": {
+        "en": "Stated at the end of What does NuRec learn, and what makes a view new?; closed-loop evaluation is covered in the AlpaSim workflow.",
+        "ko": "NuRec이 무엇을 학습하는지 다룬 절 끝에 나옵니다. 폐루프 평가는 AlpaSim 실습에서 다룹니다."
+      }
+    }
+  ]
+}

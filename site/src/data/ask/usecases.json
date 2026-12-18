@@ -3,303 +3,729 @@
   "categories": [
     {
       "id": "start",
-      "icon": "terminal",
+      "emoji": "🧭",
       "title": {
-        "en": "New here",
+        "en": "Getting started",
         "ko": "처음 시작"
       },
-      "cards": [
-        {
-          "id": "first-week",
-          "title": {
-            "en": "Plan a first week without a GPU",
-            "ko": "GPU 없이 첫 주 계획 세우기"
-          },
-          "desc": {
-            "en": "Which labs run in a browser or on plain Python, and what to try first.",
-            "ko": "브라우저나 Python만으로 돌아가는 실습과 먼저 해 볼 순서를 알려 줍니다."
-          },
-          "mode": "ask",
-          "target": null,
-          "q": {
-            "en": "I don't have an NVIDIA GPU yet. Which labs can I run this week, and in what order?",
-            "ko": "아직 NVIDIA GPU가 없어요. 이번 주에 해 볼 수 있는 실습과 순서를 알려 주세요."
-          },
-          "domain": null
-        },
-        {
-          "id": "isaac-setup",
-          "title": {
-            "en": "Set up Isaac Sim on Linux",
-            "ko": "Linux에 Isaac Sim 설치하기"
-          },
-          "desc": {
-            "en": "Driver, tools and the first scene to open.",
-            "ko": "드라이버와 도구를 갖추고 첫 장면을 열어 봅니다."
-          },
-          "mode": "ask",
-          "target": null,
-          "q": {
-            "en": "What do I need to install before opening my first Isaac Sim scene on Linux?",
-            "ko": "Linux에서 Isaac Sim 장면을 처음 열기 전에 무엇을 설치해야 하나요?"
-          },
-          "domain": "simulation"
-        }
-      ]
-    },
-    {
-      "id": "robotics",
-      "icon": "robot",
-      "title": {
-        "en": "Robotics",
-        "ko": "로봇"
+      "desc": {
+        "en": "Find a first lab that runs on the hardware you have.",
+        "ko": "가진 장비로 돌릴 수 있는 첫 실습을 찾아보세요."
       },
       "cards": [
         {
-          "id": "gr00t-score",
+          "id": "start-first-lab",
+          "emoji": "🧭",
           "title": {
-            "en": "Score a GR00T pick-and-place run",
-            "ko": "GR00T 집기 결과 판정하기"
+            "en": "Which lab first?",
+            "ko": "어떤 실습부터 할까"
           },
           "desc": {
-            "en": "Read lift and placement steps from a saved episode.",
-            "ko": "저장한 에피소드에서 들기와 놓기 단계를 찾아 읽습니다."
-          },
-          "mode": "ask",
-          "target": null,
-          "q": {
-            "en": "How do I tell from the saved JSONL whether GR00T lifted the cube and placed it in the bowl?",
-            "ko": "저장된 JSONL만 보고 GR00T가 큐브를 들어서 그릇에 놓았는지 어떻게 판단하나요?"
-          },
-          "domain": "robotics"
-        },
-        {
-          "id": "gr00t-actions",
-          "title": {
-            "en": "From camera image to arm action",
-            "ko": "카메라 영상이 팔 동작이 되기까지"
-          },
-          "desc": {
-            "en": "What goes into GR00T and what comes out.",
-            "ko": "GR00T에 무엇이 들어가고 무엇이 나오는지 따라갑니다."
-          },
-          "mode": "ask",
-          "target": null,
-          "q": {
-            "en": "What does GR00T take as input in the placement lab, and what shape is the action it predicts?",
-            "ko": "집기 실습에서 GR00T는 무엇을 입력받고, 예측하는 동작은 어떤 모양인가요?"
-          },
-          "domain": "robotics"
-        },
-        {
-          "id": "expert-robot",
-          "title": {
-            "en": "Ask the robot learning guide",
-            "ko": "로봇 학습 가이드에게 묻기"
-          },
-          "desc": {
-            "en": "An AI guide that answers from the robotics labs and guides.",
-            "ko": "로봇 실습과 가이드를 근거로 답하는 AI 가이드입니다."
+            "en": "Tell the mentor your goal and hardware and get a short path.",
+            "ko": "목표와 장비를 알려 주면 멘토가 짧은 학습 경로를 짜 줍니다."
           },
           "mode": "expert",
-          "target": "robot-learning",
+          "target": "learning-mentor",
           "q": {
-            "en": "How do I tell from the JSONL whether GR00T placed the cube?",
-            "ko": "JSONL만 보고 GR00T가 큐브를 놓았는지 어떻게 아나요?"
-          },
-          "domain": "robotics"
-        }
-      ]
-    },
-    {
-      "id": "driving",
-      "icon": "car",
-      "title": {
-        "en": "Driving",
-        "ko": "자율주행"
-      },
-      "cards": [
-        {
-          "id": "rgb-road",
-          "title": {
-            "en": "Rebuild a road from RGB photos",
-            "ko": "RGB 사진으로 도로 복원하기"
-          },
-          "desc": {
-            "en": "Camera poses, NuRec reconstruction and correction on one GPU.",
-            "ko": "카메라 위치 계산부터 NuRec 복원과 보정까지 GPU 한 장으로 따라갑니다."
-          },
-          "mode": "ask",
-          "target": null,
-          "q": {
-            "en": "Walk me through reconstructing a street from RGB photos with NuRec. What runs at each stage?",
-            "ko": "NuRec으로 RGB 사진에서 도로를 복원하는 과정을 단계별로 설명해 주세요."
-          },
-          "domain": "driving"
+            "en": "I'm new to physical AI and have a Linux PC with an RTX GPU. Which lab should I try first?",
+            "ko": "피지컬 AI는 처음이고 RTX GPU가 달린 Linux PC가 있어요. 어떤 실습부터 해 보면 좋을까요?"
+          }
         },
         {
-          "id": "closed-loop",
+          "id": "start-no-gpu",
+          "emoji": "💻",
           "title": {
-            "en": "Open-loop vs closed-loop evaluation",
-            "ko": "개루프와 폐루프 평가의 차이"
+            "en": "No NVIDIA GPU?",
+            "ko": "NVIDIA GPU가 없다면"
           },
           "desc": {
-            "en": "Why a driving model needs a simulator that reacts.",
-            "ko": "주행 모델을 평가할 때 반응하는 시뮬레이터가 왜 필요한지 봅니다."
+            "en": "Several labs ship recorded results you can check on a CPU.",
+            "ko": "여러 실습이 CPU만으로 확인할 수 있는 실행 기록을 함께 제공합니다."
           },
-          "mode": "ask",
-          "target": null,
+          "mode": "expert",
+          "target": "learning-mentor",
           "q": {
-            "en": "What is the difference between open-loop and closed-loop evaluation for a driving model?",
-            "ko": "주행 모델을 개루프로 평가할 때와 폐루프로 평가할 때 무엇이 다른가요?"
-          },
-          "domain": "driving"
-        }
-      ]
-    },
-    {
-      "id": "simulation",
-      "icon": "cube",
-      "title": {
-        "en": "Simulation & data",
-        "ko": "시뮬레이션·데이터"
-      },
-      "cards": [
-        {
-          "id": "collider",
-          "title": {
-            "en": "Why does my object float?",
-            "ko": "물체가 공중에 떠 있는 이유"
-          },
-          "desc": {
-            "en": "Visible mesh versus collider, friction and bounce.",
-            "ko": "눈에 보이는 메시와 충돌체, 마찰과 반발력을 비교합니다."
-          },
-          "mode": "ask",
-          "target": null,
-          "q": {
-            "en": "An object stops in midair above the table in Isaac Sim. What should I check?",
-            "ko": "Isaac Sim에서 물체가 테이블 위 공중에 멈춰요. 무엇을 확인해야 하나요?"
-          },
-          "domain": "simulation"
+            "en": "I don't have an NVIDIA GPU. Which labs can I still run or inspect?",
+            "ko": "NVIDIA GPU가 없어요. 어떤 실습을 돌려 보거나 결과를 확인할 수 있나요?"
+          }
         },
         {
-          "id": "rgbd-points",
+          "id": "start-big-picture",
+          "emoji": "🗺️",
           "title": {
-            "en": "Turn depth and masks into points",
-            "ko": "깊이와 마스크로 점군 만들기"
+            "en": "How the pieces connect",
+            "ko": "도구들이 연결되는 방식"
           },
           "desc": {
-            "en": "Backproject one labeled pixel into the 3D scene.",
-            "ko": "라벨이 붙은 픽셀 하나를 3D 장면 좌표로 옮겨 봅니다."
+            "en": "Isaac Sim, Isaac Lab, Cosmos and GR00T in one picture.",
+            "ko": "Isaac Sim, Isaac Lab, Cosmos, GR00T를 한 번에 정리합니다."
           },
           "mode": "ask",
           "target": null,
           "q": {
-            "en": "How does the scene-to-data lab turn an RGB-D frame and a segmentation mask into a point cloud?",
-            "ko": "scene-to-data 실습은 RGB-D 프레임과 분할 마스크로 어떻게 점군을 만드나요?"
-          },
-          "domain": "simulation"
+            "en": "How do Isaac Sim, Isaac Lab, Cosmos and GR00T fit together?",
+            "ko": "Isaac Sim, Isaac Lab, Cosmos, GR00T는 서로 어떻게 연결되나요?"
+          }
         },
         {
-          "id": "tutor-physics",
+          "id": "start-first-scene",
+          "emoji": "🧪",
           "title": {
-            "en": "Practice with the physics tutor",
-            "ko": "물리 실습 튜터와 연습하기"
+            "en": "Open your first USD scene",
+            "ko": "첫 USD 장면 열기"
           },
           "desc": {
-            "en": "Step through the collider lab with check questions and hints.",
-            "ko": "확인 질문과 힌트를 받으며 충돌체 실습을 단계별로 진행합니다."
+            "en": "Learn the Isaac Sim window, then press Play on a physics scene.",
+            "ko": "Isaac Sim 창 구성을 익히고 물리 장면에서 Play를 눌러 봅니다."
           },
           "mode": "tutor",
           "target": "physics",
           "q": {
-            "en": "I want to start the physics lab. Where should I begin?",
-            "ko": "물리 실습을 시작하고 싶어요. 어디서부터 하면 되나요?"
+            "en": "I want to start the physics lab. I've never opened Isaac Sim before.",
+            "ko": "물리 실습을 시작하고 싶어요. Isaac Sim은 한 번도 열어 본 적이 없어요."
+          }
+        },
+        {
+          "id": "start-industry",
+          "emoji": "🏭",
+          "title": {
+            "en": "Who uses this, and how?",
+            "ko": "누가 어떻게 쓰고 있나"
           },
-          "domain": "simulation"
+          "desc": {
+            "en": "Company announcements in driving, factories, robots and field equipment.",
+            "ko": "자동차, 공장, 로봇, 현장 장비 분야 기업들의 발표를 모았습니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "How are companies using NVIDIA Physical AI in factories and vehicles?",
+            "ko": "기업들은 공장과 자동차에서 NVIDIA 피지컬 AI를 어떻게 쓰고 있나요?"
+          }
         }
-      ]
+      ],
+      "icon": "terminal"
+    },
+    {
+      "id": "robotics",
+      "emoji": "🤖",
+      "title": {
+        "en": "Robotics",
+        "ko": "로보틱스"
+      },
+      "desc": {
+        "en": "Robot foundation models, demonstrations and motion planning.",
+        "ko": "로봇 파운데이션 모델, 시연 데이터, 동작 계획을 다룹니다."
+      },
+      "cards": [
+        {
+          "id": "robotics-gr00t-action",
+          "emoji": "🦾",
+          "title": {
+            "en": "Image to robot action",
+            "ko": "영상에서 로봇 동작으로"
+          },
+          "desc": {
+            "en": "Follow one camera frame through GR00T to an action chunk.",
+            "ko": "카메라 프레임 하나가 GR00T를 거쳐 행동 묶음이 되는 과정을 따라갑니다."
+          },
+          "mode": "expert",
+          "target": "robot-learning",
+          "q": {
+            "en": "How does a camera image become a robot action in the GR00T placement lab?",
+            "ko": "GR00T 배치 실습에서 카메라 영상은 어떻게 로봇 동작이 되나요?"
+          }
+        },
+        {
+          "id": "robotics-choose-model",
+          "emoji": "🧠",
+          "title": {
+            "en": "Pick a robot model",
+            "ko": "로봇 모델 고르기"
+          },
+          "desc": {
+            "en": "What to start with, and the first result to verify.",
+            "ko": "무엇으로 시작하고 어떤 결과부터 확인할지 정리합니다."
+          },
+          "mode": "expert",
+          "target": "robot-learning",
+          "q": {
+            "en": "How should I choose and evaluate a robot foundation model for a pick-and-place task?",
+            "ko": "집어서 옮기는 작업에 쓸 로봇 파운데이션 모델은 어떻게 고르고 평가하나요?"
+          }
+        },
+        {
+          "id": "robotics-gr00t-tutor",
+          "emoji": "🥣",
+          "title": {
+            "en": "Cube into a bowl",
+            "ko": "큐브를 그릇에 담기"
+          },
+          "desc": {
+            "en": "Run GR00T in Isaac Lab-Arena with a tutor checking each step.",
+            "ko": "튜터와 단계별로 확인하며 Isaac Lab-Arena에서 GR00T를 실행합니다."
+          },
+          "mode": "tutor",
+          "target": "gr00t-placement",
+          "q": {
+            "en": "Walk me through the GR00T placement lab.",
+            "ko": "GR00T 배치 실습을 단계별로 같이 해 주세요."
+          }
+        },
+        {
+          "id": "robotics-curobo-vs-mimicgen",
+          "emoji": "🛤️",
+          "title": {
+            "en": "Plan a path or make demos?",
+            "ko": "경로 계획과 시연 생성"
+          },
+          "desc": {
+            "en": "How cuRobo and MimicGen solve different problems.",
+            "ko": "cuRobo와 MimicGen이 각각 어떤 문제를 푸는지 비교합니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "What is the difference between planning a path with cuRobo and generating demonstrations with MimicGen?",
+            "ko": "cuRobo로 경로를 계획하는 것과 MimicGen으로 시연을 만드는 것은 무엇이 다른가요?"
+          }
+        },
+        {
+          "id": "robotics-microduck",
+          "emoji": "🦆",
+          "title": {
+            "en": "Teach a duck to walk",
+            "ko": "오리 로봇 걷게 하기"
+          },
+          "desc": {
+            "en": "Train a walking policy in Isaac Lab and replay it in Newton.",
+            "ko": "Isaac Lab에서 걷기 정책을 학습하고 Newton에서 다시 돌려 봅니다."
+          },
+          "mode": "tutor",
+          "target": "microduck",
+          "q": {
+            "en": "I want to train and replay Microduck. Where do I start?",
+            "ko": "Microduck을 학습시키고 다시 돌려 보고 싶어요. 어디서부터 시작하나요?"
+          }
+        },
+        {
+          "id": "robotics-deploy",
+          "emoji": "📟",
+          "title": {
+            "en": "Policy onto the robot",
+            "ko": "정책을 로봇에 올리기"
+          },
+          "desc": {
+            "en": "From a trained policy to a ROS 2 node with Isaac ROS Deploy.",
+            "ko": "학습한 정책을 Isaac ROS Deploy로 ROS 2 노드에서 실행하는 과정입니다."
+          },
+          "mode": "expert",
+          "target": "edge-deployment",
+          "q": {
+            "en": "How does Isaac ROS Deploy run a trained policy on a robot?",
+            "ko": "Isaac ROS Deploy는 학습한 정책을 로봇에서 어떻게 실행하나요?"
+          }
+        }
+      ],
+      "icon": "robot"
+    },
+    {
+      "id": "simulation",
+      "emoji": "⚙️",
+      "title": {
+        "en": "Physics & simulation",
+        "ko": "물리·시뮬레이션"
+      },
+      "desc": {
+        "en": "Isaac Sim, Isaac Lab, PhysX, Newton and Warp.",
+        "ko": "Isaac Sim, Isaac Lab, PhysX, Newton, Warp를 다룹니다."
+      },
+      "cards": [
+        {
+          "id": "sim-midair",
+          "emoji": "🪨",
+          "title": {
+            "en": "Stopped in midair?",
+            "ko": "공중에 멈춘 물체"
+          },
+          "desc": {
+            "en": "Why the collider, not the mesh, decides where things stop.",
+            "ko": "물체가 멈추는 위치를 메시가 아니라 충돌체가 정하는 이유입니다."
+          },
+          "mode": "expert",
+          "target": "sim-physics",
+          "q": {
+            "en": "Why can an object look like it stops in midair in Isaac Sim?",
+            "ko": "Isaac Sim에서 물체가 공중에 멈춘 것처럼 보이는 이유는 무엇인가요?"
+          }
+        },
+        {
+          "id": "sim-512-robots",
+          "emoji": "🐾",
+          "title": {
+            "en": "512 robots, one policy",
+            "ko": "로봇 512대, 정책 하나"
+          },
+          "desc": {
+            "en": "How Isaac Lab trains one policy across many environments.",
+            "ko": "Isaac Lab이 여러 환경에서 정책 하나를 학습하는 방식입니다."
+          },
+          "mode": "expert",
+          "target": "sim-physics",
+          "q": {
+            "en": "How does one policy learn from 512 simulated robots in Isaac Lab?",
+            "ko": "Isaac Lab에서는 한 정책이 시뮬레이션 로봇 512대로부터 어떻게 배우나요?"
+          }
+        },
+        {
+          "id": "sim-cloth",
+          "emoji": "🧵",
+          "title": {
+            "en": "Cloth and cables",
+            "ko": "천과 케이블"
+          },
+          "desc": {
+            "en": "Compute deformable states in Newton, then review them in Isaac Sim.",
+            "ko": "Newton으로 변형되는 물체의 상태를 계산하고 Isaac Sim에서 확인합니다."
+          },
+          "mode": "tutor",
+          "target": "newton-materials",
+          "q": {
+            "en": "Help me run the Newton cloth and cable lab.",
+            "ko": "Newton 천·케이블 실습을 같이 진행해 주세요."
+          }
+        },
+        {
+          "id": "sim-warp",
+          "emoji": "✨",
+          "title": {
+            "en": "Particles on the GPU",
+            "ko": "GPU 위의 입자"
+          },
+          "desc": {
+            "en": "Why Warp searches only nearby particles for contacts.",
+            "ko": "Warp가 접촉을 찾을 때 가까운 입자만 살피는 이유입니다."
+          },
+          "mode": "tutor",
+          "target": "warp-particles",
+          "q": {
+            "en": "I want to try the Warp particle simulation.",
+            "ko": "Warp 입자 시뮬레이션을 해 보고 싶어요."
+          }
+        },
+        {
+          "id": "sim-physx-newton",
+          "emoji": "⚖️",
+          "title": {
+            "en": "PhysX or Newton?",
+            "ko": "PhysX와 Newton"
+          },
+          "desc": {
+            "en": "What each engine writes out and how the physics lab compares them.",
+            "ko": "두 엔진이 무엇을 출력하는지, 물리 실습에서 어떻게 비교하는지 봅니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "What does a Newton step write out, and how does the physics lab compare it with PhysX?",
+            "ko": "Newton은 한 스텝마다 무엇을 출력하고 물리 실습에서는 PhysX와 어떻게 비교하나요?"
+          }
+        },
+        {
+          "id": "sim-simready",
+          "emoji": "📦",
+          "title": {
+            "en": "Is this asset sim-ready?",
+            "ko": "시뮬레이션용 에셋 기준"
+          },
+          "desc": {
+            "en": "What SimReady checks beyond how an asset looks.",
+            "ko": "SimReady가 겉모습 말고 무엇을 확인하는지 알아봅니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "When is a good-looking asset ready to simulate, according to SimReady?",
+            "ko": "SimReady 기준으로 겉보기에 좋은 에셋은 언제 시뮬레이션에 쓸 수 있나요?"
+          }
+        }
+      ],
+      "icon": "cube"
     },
     {
       "id": "world-models",
-      "icon": "layers",
+      "emoji": "🌐",
       "title": {
-        "en": "3D worlds",
-        "ko": "3D 세계"
+        "en": "3D worlds & world models",
+        "ko": "3D 세계·월드 모델"
+      },
+      "desc": {
+        "en": "Cosmos, synthetic data, reconstruction and generated worlds.",
+        "ko": "Cosmos, 합성 데이터, 3D 재구성, 생성한 세계를 다룹니다."
       },
       "cards": [
         {
-          "id": "splat-vs-gen",
+          "id": "wm-cosmos-io",
+          "emoji": "🎬",
           "title": {
-            "en": "Reconstructed or generated?",
-            "ko": "복원한 공간과 생성한 공간"
+            "en": "What Cosmos takes and makes",
+            "ko": "Cosmos의 입력과 출력"
           },
           "desc": {
-            "en": "Compare 3D Gaussian reconstruction with generated worlds.",
-            "ko": "3DGS 복원 결과와 모델이 만든 공간을 비교합니다."
+            "en": "Predict2 and Reason2 side by side.",
+            "ko": "Predict2와 Reason2를 나란히 비교합니다."
+          },
+          "mode": "expert",
+          "target": "world-models",
+          "q": {
+            "en": "What do Cosmos Predict2 and Cosmos Reason2 each take as input and produce?",
+            "ko": "Cosmos Predict2와 Cosmos Reason2는 각각 무엇을 입력받아 무엇을 만드나요?"
+          }
+        },
+        {
+          "id": "wm-replicator",
+          "emoji": "🏷️",
+          "title": {
+            "en": "RGB, depth and masks",
+            "ko": "RGB, 깊이, 마스크"
+          },
+          "desc": {
+            "en": "Render twelve matching frames and read the same pixel in each file.",
+            "ko": "짝이 맞는 프레임 12장을 렌더링하고 같은 픽셀을 파일마다 읽어 봅니다."
+          },
+          "mode": "tutor",
+          "target": "replicator-outputs",
+          "q": {
+            "en": "Guide me through the Replicator outputs lab.",
+            "ko": "Replicator 출력 실습을 단계별로 안내해 주세요."
+          }
+        },
+        {
+          "id": "wm-video-or-3d",
+          "emoji": "🗺️",
+          "title": {
+            "en": "Video or explorable 3D?",
+            "ko": "영상이냐 3D 공간이냐"
+          },
+          "desc": {
+            "en": "Choose between new pixels, a radiance field, geometry or physics.",
+            "ko": "새 픽셀, 래디언스 필드, 형상, 물리 가운데 무엇이 필요한지 고릅니다."
+          },
+          "mode": "expert",
+          "target": "world-models",
+          "q": {
+            "en": "When should I use a generated video versus a 3D scene I can explore?",
+            "ko": "생성 영상을 써야 할 때와 돌아다닐 수 있는 3D 장면을 써야 할 때는 어떻게 구분하나요?"
+          }
+        },
+        {
+          "id": "wm-3dgs-plaza",
+          "emoji": "🧊",
+          "title": {
+            "en": "Explore a 3DGS plaza",
+            "ko": "3DGS 광장 둘러보기"
+          },
+          "desc": {
+            "en": "How camera images become a space you can walk through.",
+            "ko": "카메라 이미지가 걸어 다닐 수 있는 공간이 되는 과정입니다."
+          },
+          "mode": "expert",
+          "target": "reconstruction-3d",
+          "q": {
+            "en": "How do camera images become a 3D Gaussian scene I can explore?",
+            "ko": "카메라 이미지는 어떻게 둘러볼 수 있는 3D 가우시안 장면이 되나요?"
+          }
+        },
+        {
+          "id": "wm-worldgen",
+          "emoji": "🏗️",
+          "title": {
+            "en": "Text to a 3D room",
+            "ko": "텍스트로 3D 방 만들기"
+          },
+          "desc": {
+            "en": "Generate a world with WorldGen, then drive a robot inside it.",
+            "ko": "WorldGen으로 세계를 만들고 그 안에서 로봇을 움직여 봅니다."
+          },
+          "mode": "tutor",
+          "target": "worldgen-scenes",
+          "q": {
+            "en": "I want to generate and explore a 3D world with WorldGen.",
+            "ko": "WorldGen으로 3D 세계를 만들어 둘러보고 싶어요."
+          }
+        },
+        {
+          "id": "wm-human-4d",
+          "emoji": "🕺",
+          "title": {
+            "en": "A moving person in 3D",
+            "ko": "움직이는 사람을 3D로"
+          },
+          "desc": {
+            "en": "Reconstruct human motion as 4D Gaussians from one video.",
+            "ko": "영상 하나에서 사람의 움직임을 4D 가우시안으로 재구성합니다."
+          },
+          "mode": "expert",
+          "target": "reconstruction-3d",
+          "q": {
+            "en": "How does the human 4D Gaussian lab get human motion from a single video?",
+            "ko": "human 4D Gaussian 실습은 영상 하나에서 사람의 움직임을 어떻게 얻나요?"
+          }
+        }
+      ],
+      "icon": "layers"
+    },
+    {
+      "id": "driving",
+      "emoji": "🚗",
+      "title": {
+        "en": "Autonomous driving",
+        "ko": "자율주행"
+      },
+      "desc": {
+        "en": "Reconstruct drives, render new views and test driving models.",
+        "ko": "주행을 재구성하고 새 시점을 렌더링하고 주행 모델을 시험합니다."
+      },
+      "cards": [
+        {
+          "id": "drive-nurec",
+          "emoji": "📷",
+          "title": {
+            "en": "A drive from a new camera",
+            "ko": "새 카메라 위치에서 본 주행"
+          },
+          "desc": {
+            "en": "How NuRec renders a recorded drive from somewhere else.",
+            "ko": "NuRec이 기록된 주행을 다른 위치에서 렌더링하는 방식입니다."
+          },
+          "mode": "expert",
+          "target": "av-simulation",
+          "q": {
+            "en": "How can NuRec render a recorded drive from a new camera position?",
+            "ko": "NuRec은 기록된 주행을 어떻게 새 카메라 위치에서 렌더링하나요?"
+          }
+        },
+        {
+          "id": "drive-alpamayo",
+          "emoji": "🛣️",
+          "title": {
+            "en": "Cameras to a trajectory",
+            "ko": "카메라 영상에서 궤적으로"
+          },
+          "desc": {
+            "en": "How Alpamayo turns camera views and ego motion into a path.",
+            "ko": "Alpamayo가 카메라 영상과 자차 움직임을 경로로 바꾸는 과정입니다."
+          },
+          "mode": "expert",
+          "target": "av-simulation",
+          "q": {
+            "en": "How do camera views and ego motion become a trajectory in Alpamayo?",
+            "ko": "Alpamayo에서 카메라 영상과 자차 움직임은 어떻게 궤적이 되나요?"
+          }
+        },
+        {
+          "id": "drive-closed-loop",
+          "emoji": "🔁",
+          "title": {
+            "en": "Open loop vs closed loop",
+            "ko": "개방 루프와 폐쇄 루프"
+          },
+          "desc": {
+            "en": "Why testing a policy in AlpaSim differs from running it on images.",
+            "ko": "AlpaSim에서 정책을 시험하는 것이 이미지로 돌려 보는 것과 다른 이유입니다."
           },
           "mode": "ask",
           "target": null,
           "q": {
-            "en": "How is a scene reconstructed with 3D Gaussians different from a world generated by WorldGen?",
-            "ko": "3D 가우시안으로 복원한 장면과 WorldGen이 생성한 공간은 무엇이 다른가요?"
+            "en": "What is the difference between running Alpamayo on images and testing it closed-loop in AlpaSim?",
+            "ko": "이미지로 Alpamayo를 돌려 보는 것과 AlpaSim에서 폐쇄 루프로 시험하는 것은 무엇이 다른가요?"
+          }
+        },
+        {
+          "id": "drive-carla",
+          "emoji": "🚙",
+          "title": {
+            "en": "Four roads, ego camera",
+            "ko": "도로 네 곳, 자차 카메라"
           },
-          "domain": "world-models"
+          "desc": {
+            "en": "Record CARLA ego cameras with a tutor.",
+            "ko": "튜터와 함께 CARLA 자차 카메라를 녹화합니다."
+          },
+          "mode": "tutor",
+          "target": "carla-ego",
+          "q": {
+            "en": "Help me record ego-camera drives in CARLA.",
+            "ko": "CARLA에서 자차 카메라 주행을 녹화하는 걸 도와주세요."
+          }
+        },
+        {
+          "id": "drive-reality-view",
+          "emoji": "🌉",
+          "title": {
+            "en": "Synthetic road test",
+            "ko": "합성 도로 시험"
+          },
+          "desc": {
+            "en": "NuRec, Harmonizer and Alpamayo in one pipeline.",
+            "ko": "NuRec, Harmonizer, Alpamayo를 한 파이프라인으로 엮습니다."
+          },
+          "mode": "tutor",
+          "target": "reality-view",
+          "q": {
+            "en": "Walk me through the synthetic road test with NuRec, Harmonizer and Alpamayo.",
+            "ko": "NuRec, Harmonizer, Alpamayo로 하는 합성 도로 시험을 단계별로 안내해 주세요."
+          }
+        },
+        {
+          "id": "drive-rgb-only",
+          "emoji": "🎥",
+          "title": {
+            "en": "Road from RGB only",
+            "ko": "RGB만으로 도로 재구성"
+          },
+          "desc": {
+            "en": "Rebuild a road on one RTX 5090 from camera images alone.",
+            "ko": "카메라 이미지만으로 RTX 5090 한 장에서 도로를 재구성합니다."
+          },
+          "mode": "tutor",
+          "target": "rgb-reality-view",
+          "q": {
+            "en": "I want to reconstruct a road from RGB video only.",
+            "ko": "RGB 영상만으로 도로를 재구성해 보고 싶어요."
+          }
         }
-      ]
+      ],
+      "icon": "car"
     },
     {
       "id": "whats-new",
-      "icon": "file",
+      "emoji": "🆕",
       "title": {
-        "en": "This week",
+        "en": "New this week",
         "ko": "이번 주 새 소식"
+      },
+      "desc": {
+        "en": "Recent releases and papers from the weekly roundup.",
+        "ko": "주간 소식에 실린 최근 공개와 논문입니다."
       },
       "cards": [
         {
-          "id": "weekly-dexdagger",
+          "id": "new-alpasim-2026-12",
+          "emoji": "🔁",
           "title": {
-            "en": "Dex-DAgger in one minute",
-            "ko": "1분 만에 보는 Dex-DAgger"
+            "en": "AlpaSim v2026.12",
+            "ko": "AlpaSim v2026.12"
           },
           "desc": {
-            "en": "Correcting a robot hand while its policy runs.",
-            "ko": "정책이 도는 동안 사람이 로봇 손 동작을 바로잡는 연구입니다."
+            "en": "Run Alpamayo 2 Super or Edge in closed loop and score sampled paths.",
+            "ko": "Alpamayo 2 Super나 Edge를 폐쇄 루프로 돌리고 제안 경로에 점수를 매깁니다."
           },
           "mode": "ask",
           "target": null,
           "q": {
-            "en": "Summarize Dex-DAgger from this week's update. What changed after the corrections?",
-            "ko": "이번 주 소식의 Dex-DAgger를 요약해 주세요. 보정 뒤 무엇이 달라졌나요?"
+            "en": "What changed in AlpaSim v2026.12?",
+            "ko": "AlpaSim v2026.12에서는 무엇이 달라졌나요?"
           },
-          "domain": "robotics",
-          "source_type": [
-            "weekly"
-          ]
+          "ref": "weekly:2026-12-11#alpasim-2026-12"
         },
         {
-          "id": "weekly-digest",
+          "id": "new-halos",
+          "emoji": "🛡️",
           "title": {
-            "en": "What's new this week",
-            "ko": "이번 주에 새로 나온 것"
+            "en": "Halos Safety Reasoner",
+            "ko": "Halos Safety Reasoner"
           },
           "desc": {
-            "en": "The latest weekly update, grouped by domain.",
-            "ko": "가장 최근 주간 소식을 분야별로 묶어 봅니다."
+            "en": "Review a recorded driving simulation for collisions and road departures.",
+            "ko": "기록된 주행 시뮬레이션에서 충돌과 도로 이탈을 판정합니다."
           },
           "mode": "ask",
           "target": null,
           "q": {
-            "en": "What are the most important updates in the latest weekly edition?",
-            "ko": "가장 최근 주간 소식에서 꼭 봐야 할 내용은 무엇인가요?"
+            "en": "What does Halos Safety Reasoner take as input and what does it output?",
+            "ko": "Halos Safety Reasoner는 무엇을 입력받아 무엇을 출력하나요?"
           },
-          "domain": null,
-          "source_type": [
-            "weekly"
-          ]
+          "ref": "weekly:2026-12-11#halos-safety-reasoner"
+        },
+        {
+          "id": "new-dex-dagger",
+          "emoji": "🧤",
+          "title": {
+            "en": "Dex-DAgger",
+            "ko": "Dex-DAgger"
+          },
+          "desc": {
+            "en": "Correct a robot hand through a glove while its policy keeps running.",
+            "ko": "정책이 도는 동안 사람이 장갑으로 로봇 손 동작을 바로잡습니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "How does Dex-DAgger use human corrections to retrain a robot hand policy?",
+            "ko": "Dex-DAgger는 사람의 보정 동작으로 로봇 손 정책을 어떻게 다시 학습하나요?"
+          },
+          "ref": "weekly:2026-12-11#dex-dagger"
+        },
+        {
+          "id": "new-mawam",
+          "emoji": "👥",
+          "title": {
+            "en": "MAWAM",
+            "ko": "MAWAM"
+          },
+          "desc": {
+            "en": "Predict each robot's next action and camera view in a team.",
+            "ko": "여러 로봇이 함께 일할 때 각 로봇의 다음 동작과 카메라 장면을 예측합니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "What does MAWAM predict for a team of robots?",
+            "ko": "MAWAM은 여러 로봇이 함께 일할 때 무엇을 예측하나요?"
+          },
+          "ref": "weekly:2026-12-11#mawam"
+        },
+        {
+          "id": "new-alpamayo-robotics",
+          "emoji": "🧭",
+          "title": {
+            "en": "Alpamayo 2 Edge for Robotics",
+            "ko": "Alpamayo 2 Edge for Robotics"
+          },
+          "desc": {
+            "en": "From recent RGB frames and a goal to eight waypoints.",
+            "ko": "최근 RGB 영상과 목표로 경유점 8개를 예측합니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "What does Alpamayo 2 Edge for Robotics predict, and which lab is related?",
+            "ko": "Alpamayo 2 Edge for Robotics는 무엇을 예측하고 관련 실습은 무엇인가요?"
+          },
+          "ref": "weekly:2026-12-04#alpamayo-2-edge-robotics"
+        },
+        {
+          "id": "new-usdcraft",
+          "emoji": "🧺",
+          "title": {
+            "en": "USDCraft v2",
+            "ko": "USDCraft v2"
+          },
+          "desc": {
+            "en": "A physics model for each part of a generated object.",
+            "ko": "생성한 물체의 부품마다 물리 모델을 지정합니다."
+          },
+          "mode": "ask",
+          "target": null,
+          "q": {
+            "en": "What does USDCraft v2 add to a generated object?",
+            "ko": "USDCraft v2는 생성한 물체에 무엇을 더하나요?"
+          },
+          "ref": "weekly:2026-12-04#usdcraft-v2"
         }
-      ]
+      ],
+      "icon": "file"
     }
   ]
 }

@@ -79,7 +79,7 @@
         "python3 labs/cli.py --json run curobo-replan \\\n  --python /path/to/curobo-env/bin/python --output ./runs/curobo-001",
         "python3 labs/cli.py --json verify ./runs/curobo-001"
       ],
-      "check_question": {"en": "result.json has a field called replanned_tool_enters_obstacle. What exactly does it check, and what does it leave to the planner?", "ko": "result.json에는 replanned_tool_enters_obstacle 필드가 있습니다. 이 값은 정확히 무엇을 검사하고, 무엇은 플래너에게 맡길까요?"},
+      "check_question": {"en": "result.json has a field called replanned_tool_enters_obstacle. What exactly does it check, and what does it leave to the planner?", "ko": "result.json에는 replanned_tool_enters_obstacle 필드가 있습니다. 이 값은 정확히 무엇을 검사하고 무엇은 플래너에게 맡길까요?"},
       "expected_answer": {"en": "It checks sampled tool positions from the new path against the new box. Collision of the whole arm is checked separately by the planner using the arm's collision geometry.", "ko": "새 경로에서 뽑은 팔 끝 위치 표본이 새 상자 안에 들어가는지 검사합니다. 팔 전체의 충돌은 플래너가 팔의 충돌 형상으로 따로 판정합니다."},
       "common_pitfalls": {
         "en": [
@@ -102,13 +102,13 @@
     {
       "id": "s3",
       "title": {"en": "View the newly calculated paths", "ko": "방금 계산한 경로를 장면으로 보기"},
-      "goal": {"en": "Turn the new path arrays into curobo-replan.usda and compare the baseline path on the left with the obstacle path on the right.", "ko": "새 경로 배열로 curobo-replan.usda를 만들고, 왼쪽 기준 경로와 오른쪽 장애물 경로를 비교한다."},
+      "goal": {"en": "Turn the new path arrays into curobo-replan.usda and compare the baseline path on the left with the obstacle path on the right.", "ko": "새 경로 배열로 curobo-replan.usda를 만들고 왼쪽 기준 경로와 오른쪽 장애물 경로를 비교한다."},
       "anchor": "3-view-the-newly-calculated-paths",
       "commands": [
         "python labs/robot-motion/make_scene.py ./runs/curobo-001 ./runs/curobo-scene-001",
         "python labs/physics/capture_gui.py ./runs/curobo-scene-001 ./runs/curobo-gui-001 \\\n  /path/to/ffmpeg --plan ./runs/curobo-scene-001/takes.json --viz kit"
       ],
-      "check_question": {"en": "The review scene shows spheres moving along the path. What are those spheres, and why is this scene not a robot policy running?", "ko": "검토 장면에서는 구들이 경로를 따라 움직입니다. 이 구들은 무엇이고, 왜 이 장면을 로봇 정책의 실행으로 볼 수 없을까요?"},
+      "check_question": {"en": "The review scene shows spheres moving along the path. What are those spheres, and why is this scene not a robot policy running?", "ko": "검토 장면에서는 구들이 경로를 따라 움직입니다. 이 구들은 무엇이고 왜 이 장면을 로봇 정책의 실행으로 볼 수 없을까요?"},
       "expected_answer": {"en": "They are cuRobo's collision representation of the arm. The scene replays their saved positions on the timeline, so it shows calculated collision shapes, not decisions made by a live policy.", "ko": "cuRobo가 팔의 충돌을 검사할 때 쓰는 형상입니다. 장면은 저장된 위치를 타임라인에서 재생할 뿐이므로 정책이 그때그때 내린 판단이 아니라 계산된 충돌 형상을 보여 줍니다."},
       "common_pitfalls": {
         "en": [
@@ -124,7 +124,7 @@
       },
       "hint_ladder": [
         {"en": "A planner needs a simple shape to test the arm against obstacles.", "ko": "플래너가 팔과 장애물의 충돌을 검사하려면 단순한 형상이 필요합니다."},
-        {"en": "The guide calls the spheres cuRobo's collision representation of the arm and says their saved positions are replayed.", "ko": "가이드는 이 구를 cuRobo가 쓰는 팔의 충돌 형상이라고 부르고, 저장된 위치를 재생한다고 설명합니다."},
+        {"en": "The guide calls the spheres cuRobo's collision representation of the arm and says their saved positions are replayed.", "ko": "가이드는 이 구를 cuRobo가 쓰는 팔의 충돌 형상이라고 부르고 저장된 위치를 재생한다고 설명합니다."},
         {"en": "Spheres = arm collision shapes. Left = baseline path, right = path planned with the red obstacle. Nothing is decided live.", "ko": "구는 팔의 충돌 형상입니다. 왼쪽은 기준 경로, 오른쪽은 빨간 장애물을 반영한 경로이며 실시간으로 결정되는 것은 없습니다."}
       ]
     },
@@ -140,7 +140,7 @@
         "python labs/robot-motion/audit.py ./runs/autodata/franka-generated.hdf5 ./runs/autodata-audit"
       ],
       "check_question": {"en": "MimicGen reuses segments of a successful demonstration. Why does the simulation still check every attempt before saving it?", "ko": "MimicGen은 성공한 시연의 구간을 재사용합니다. 그런데도 시뮬레이션이 저장 전에 모든 시도를 검사하는 이유는 무엇일까요?"},
-      "expected_answer": {"en": "The reused segments are adapted to a changed object arrangement, and an adapted attempt can still fail. Only successful attempts are kept: in the recording, 3 of 6 attempts succeeded, and all 3 succeeded again on replay.", "ko": "재사용한 구간을 바뀐 물체 배치에 맞춰 고친 것이라 실패할 수 있기 때문입니다. 성공한 시도만 남깁니다. 기록에서는 6번 시도해 3번 성공했고, 그 3개는 다시 재생해도 모두 성공했습니다."},
+      "expected_answer": {"en": "The reused segments are adapted to a changed object arrangement, and an adapted attempt can still fail. Only successful attempts are kept: in the recording, 3 of 6 attempts succeeded, and all 3 succeeded again on replay.", "ko": "재사용한 구간을 바뀐 물체 배치에 맞춰 고친 것이라 실패할 수 있기 때문입니다. 성공한 시도만 남깁니다. 기록에서는 6번 시도해 3번 성공했고 그 3개는 다시 재생해도 모두 성공했습니다."},
       "common_pitfalls": {
         "en": [
           "Running the block without replacing the AUTODATA_DIR and DEMO_FILE paths in the first two lines.",
@@ -178,7 +178,7 @@
     {
       "q": {"en": "AutoData recorded num_attempts: 6 and num_success: 3. How many generated demonstrations succeeded again on replay?", "ko": "AutoData 기록은 num_attempts: 6, num_success: 3입니다. 생성한 시연 가운데 다시 재생했을 때도 성공한 것은 몇 개인가요?"},
       "answer": {"en": "Three.", "ko": "3개입니다."},
-      "explanation": {"en": "Check the result says three of the six attempts succeeded and all three succeeded again on replay.", "ko": "결과 확인 절에 여섯 번 시도해 세 번 성공했고, 그 세 시연은 다시 재생해도 모두 성공했다고 나옵니다."},
+      "explanation": {"en": "Check the result says three of the six attempts succeeded and all three succeeded again on replay.", "ko": "결과 확인 절에 여섯 번 시도해 세 번 성공했고 그 세 시연은 다시 재생해도 모두 성공했다고 나옵니다."},
       "choices": {"en": ["Three.", "Six.", "One."], "ko": ["3개입니다.", "6개입니다.", "1개입니다."]}
     }
   ]
