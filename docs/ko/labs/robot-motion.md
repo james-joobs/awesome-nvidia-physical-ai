@@ -33,7 +33,7 @@ python3 labs/cli.py --json run curobo-replan \
 python3 labs/cli.py --json verify ./runs/curobo-001
 ```
 
-Python 경로를 내 cuRobo 환경의 경로로 바꿔 넣으세요. 실행할 때마다 새 결과 폴더를 지정하면 해당 시도의 명령어와 측정값이 함께 보존됩니다. [실습 CLI 안내](../../../labs/cli/README.ko.md)
+`doctor`는 이 시나리오에 필요한 소스 파일, Python 모듈, `nvidia-smi`, 화면·녹화 도구가 준비됐는지 확인하고, 빠진 것이 있으면 종료 코드 1로 끝납니다. 시뮬레이터를 띄우거나 모델을 받지 않으며, 모델이 GPU 메모리에 올라가는지도 확인하지 않습니다. Python 경로는 내 cuRobo 환경의 경로로 바꿔 넣으세요. 실행할 때마다 새 결과 폴더를 지정하면 해당 시도의 명령어와 측정값이 함께 보존됩니다. [실습 CLI 안내](../../../labs/cli/README.ko.md)
 
 ### 3. 방금 계산한 경로를 장면으로 보기
 
@@ -65,6 +65,6 @@ python labs/robot-motion/audit.py ./runs/autodata/franka-generated.hdf5 ./runs/a
 
 ## 테스트 결과
 
-기존 경로를 따라가면 팔 끝의 중심이 새 장애물을 통과합니다. 경로를 다시 계산하자 팔이 장애물을 돌아갔습니다. 경유점은 기존 24개에서 26개로 늘었습니다. AutoData가 여섯 번 시도해 세 번 성공했습니다. 성공한 세 시연은 다시 재생했을 때도 모두 성공했습니다. HDF5 검사 코드에서 시연별 첫 성공 프레임을 확인할 수 있습니다. [촬영 당시 결과](../../../labs/robot-motion/recorded.json)
+기존 경로를 따라가면 팔 끝의 중심이 새 장애물을 통과합니다. 경로를 다시 계산하자 팔이 장애물을 돌아갔습니다. 경유점은 24개에서 26개로 늘었지만 출발 위치와 목표 위치는 그대로입니다. AutoData가 여섯 번 시도해 세 번 성공했습니다. 성공한 세 시연은 다시 재생했을 때도 모두 성공했습니다. HDF5 검사 코드에서 시연별 첫 성공 프레임을 확인할 수 있습니다. [촬영 당시 결과](../../../labs/robot-motion/recorded.json)
 
 더 자세히 확인하려면 경로를 따라가는 팔의 충돌 구체를 살펴보세요. [팔 전체 충돌 검사](../../../labs/robot-motion/replan-2026-11-19.json).

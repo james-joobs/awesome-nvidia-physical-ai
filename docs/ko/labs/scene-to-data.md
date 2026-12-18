@@ -46,4 +46,4 @@ python labs/scene-to-data/check_workbench.py runs/workbench-replay --recorded
 
 ## 테스트 결과
 
-STEP을 다시 읽어 상판의 가로·세로·두께가 1,200 × 600 × 40mm인지 검사했습니다. 큐브 중심은 0.8615m에서 멈췄습니다. 첫 프레임에 보이는 표면을 기준으로 점군 네 개에서 X축 이동량을 계산했습니다. 최대 오차는 약 5.3mm였습니다. [촬영 당시 측정값](../../../labs/scene-to-data/recorded.json)
+CAD를 만들 때 `make_step.py`가 STEP을 다시 읽어 상판의 가로·세로·두께가 1,200 × 600 × 40mm인지 검사했습니다. 재생 검사 코드도 USD 장면에서 같은 크기를 확인합니다. 큐브 중심은 0.8615m에서 멈췄습니다. 첫 프레임에 보이는 표면을 기준으로 점군 네 개에서 X축 이동량을 계산했습니다. 최대 오차는 약 5.3mm였습니다. [촬영 당시 측정값](../../../labs/scene-to-data/recorded.json)

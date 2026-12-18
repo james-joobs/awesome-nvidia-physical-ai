@@ -71,7 +71,7 @@ python3 labs/spatial-reconstruction/compress_web.py runs/plaza-3dgs/town03.ply r
 
 ### 3. 사진 한 장으로도 비교하기
 
-선택 실습입니다. [SHARP](https://github.com/apple-aiml-research/ml-sharp)와 의존성을 fVDB도 불러올 수 있는 환경에 설치합니다. 연구용 모델 라이선스를 확인한 뒤 [공식 체크포인트](https://ml-site.cdn-apple.com/models/sharp/sharp_2572gikvuh.pt)를 받으세요. 앞서 찍은 CARLA 운전자 JPEG들을 `runs/sharp-input/`에 넣고 실행합니다.
+선택 실습입니다. [SHARP](https://github.com/apple-aiml-research/ml-sharp)와 의존성을 fVDB도 불러올 수 있는 환경에 설치합니다. 연구용 모델 라이선스를 확인한 뒤 [공식 체크포인트](https://ml-site.cdn-apple.com/models/sharp/sharp_2572gikvuh.pt)를 받으세요. [CARLA 자차 카메라 실습](carla-ego.md)에서 찍은 운전자 시점 JPEG들을 `runs/sharp-input/`에 넣고 실행합니다.
 
 ```bash
 python labs/spatial-reconstruction/reconstruct_single.py \
@@ -79,7 +79,7 @@ python labs/spatial-reconstruction/reconstruct_single.py \
   --checkpoint /path/to/sharp_2572gikvuh.pt --ffmpeg ffmpeg
 ```
 
-이 코드는 이번 CARLA의 90° 카메라를 가정합니다. 다른 사진에는 해당 초점거리를 사용해야 합니다. 좌우 ±0.35m 범위로 시점을 움직입니다. 크게 이동하면 입력에서 보지 못한 빈 공간이 드러납니다.
+이 코드는 입력이 CARLA 자차 실습의 90° 카메라에서 나왔다고 가정합니다. 위의 72장 촬영에 쓴 80° 카메라와는 다릅니다. 다른 사진에는 해당 초점거리를 사용해야 합니다. 좌우 ±0.35m 범위로 시점을 움직입니다. 크게 이동하면 입력에서 보지 못한 빈 공간이 드러납니다.
 
 ## GPU 없이 결과 검사하기
 

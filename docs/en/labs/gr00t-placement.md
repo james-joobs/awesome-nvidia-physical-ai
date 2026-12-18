@@ -30,7 +30,7 @@ Here is a projection of a few fields from the [first 70-second trial](../../../l
 }
 ```
 
-Step 1 marks the objects settling, step 442 marks the cube reaching the lift height, and step 521 marks placement on the destination. Convert steps to time using the control rate. The checker uses 15 Hz, so `442 ÷ 15 ≈ 29.47 seconds`. In the shorter 24-second runs, a successful lift could still end without a placement. Check for `object_on_destination` and the final outcome when you replay your own episode. [Result checker](../../../labs/gr00t-placement/check_result.py)
+Step 1 marks the objects settling, step 442 marks the cube reaching the lift height, and step 521 marks placement on the destination. Convert steps to time using the control rate. The checker uses 15 Hz, so `442 ÷ 15 ≈ 29.47 seconds`. In the earlier 24-second runs, the attempts that lifted the cube still ended without a placement. Check for `object_on_destination` and the final outcome when you replay your own episode. [Result checker](../../../labs/gr00t-placement/check_result.py)
 
 ### Inspect the action arrays
 

@@ -34,7 +34,7 @@ bash labs/microduck/train.sh "$ISAAC_LAB_DIR"
 프롬프트가 돌아오면 로그에 나온 `model_499.pt` 경로를 확인합니다. 아래 첫 줄의 예시를 내 파일의 전체 경로로 바꾼 뒤, 같은 터미널에서 두 줄을 실행합니다. 재생은 학습된 정책으로 가상 로봇을 걷게 합니다.
 
 ```sh
-CHECKPOINT="/실제/학습/폴더/model_499.pt"
+CHECKPOINT="/actual/training/path/model_499.pt"
 bash labs/microduck/play.sh "$ISAAC_LAB_DIR" "$CHECKPOINT"
 ```
 
