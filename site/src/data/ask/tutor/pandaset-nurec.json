@@ -208,12 +208,12 @@
         "en": [
           "Starting the next run.sh stage before the previous one has finished.",
           "Pointing HARMONIZER_WEIGHTS at the checkpoint file instead of its containing folder.",
-          "Downloading the Harmonizer checkpoint without reviewing the NVIDIA Open Model License or without the pinned revision."
+          "Downloading harmonizer_nontemporal.pt without reviewing the NVIDIA Open Model License or without the pinned revision."
         ],
         "ko": [
           "앞 run.sh 단계가 끝나기 전에 다음 단계를 시작한다.",
           "HARMONIZER_WEIGHTS에 체크포인트 파일이 들어 있는 폴더가 아니라 파일 자체를 지정한다.",
-          "NVIDIA Open Model License를 확인하지 않거나 고정된 버전이 아닌 Harmonizer 체크포인트를 받는다."
+          "NVIDIA Open Model License를 확인하지 않거나 고정된 버전이 아닌 harmonizer_nontemporal.pt를 받는다."
         ]
       },
       "hint_ladder": [

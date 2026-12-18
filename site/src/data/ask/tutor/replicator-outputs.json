@@ -2,11 +2,21 @@
   "id": "replicator-outputs",
   "version": 1,
   "lab": "replicator-outputs",
-  "title": {"en": "Advanced Replicator lab · RGB, depth, and masks in 12 frames", "ko": "Replicator 심화 · 12프레임에서 RGB·깊이·분할 얻기"},
+  "title": {
+    "en": "Advanced Replicator lab · RGB, depth, and masks in 12 frames",
+    "ko": "Replicator 심화 · 12프레임에서 RGB·깊이·분할 얻기"
+  },
   "domain": "world-models",
   "level": "advanced",
   "guide": "lab:replicator-outputs",
-  "related_refs": ["guide:replicator", "guide:isaac-sim", "guide:openusd", "lab:workbench-capstone", "lab:scene-to-data", "onboarding:isaac-sim-tools"],
+  "related_refs": [
+    "guide:replicator",
+    "guide:isaac-sim",
+    "guide:openusd",
+    "lab:workbench-capstone",
+    "lab:scene-to-data",
+    "onboarding:isaac-sim-tools"
+  ],
   "objectives": {
     "en": [
       "Explain how a Replicator render product and three annotators produce color, camera-plane depth and semantic labels from the same view.",
@@ -24,30 +34,60 @@
   "prerequisites": [
     {
       "id": "isaac-lab-env",
-      "check": {"en": "On your RTX machine, is the Isaac Lab Python environment paired with Isaac Sim 6.1 active?", "ko": "RTX 머신에서 Isaac Sim 6.1과 연결된 Isaac Lab Python 환경을 활성화했나요?"},
-      "why": {"en": "capture.py uses Isaac Lab's app launcher, which a generic Python environment with NumPy does not provide.", "ko": "capture.py는 Isaac Lab의 앱 실행기를 쓰므로 일반 Python에 NumPy만 설치한 환경으로는 캡처할 수 없습니다."},
-      "if_missing": {"en": "See the Isaac Sim setup guide for installation types. Until then, read the recorded manifest in recorded.json.", "ko": "설치 방식은 Isaac Sim 설치 안내를 보세요. 그 전까지는 recorded.json에 남은 프레임 기록을 읽어 보세요."},
+      "check": {
+        "en": "On your RTX machine, is the Isaac Lab Python environment paired with Isaac Sim 6.1 active?",
+        "ko": "RTX 머신에서 Isaac Sim 6.1과 연결된 Isaac Lab Python 환경을 활성화했나요?"
+      },
+      "why": {
+        "en": "capture.py uses Isaac Lab's app launcher, which a generic Python environment with NumPy does not provide.",
+        "ko": "capture.py는 Isaac Lab의 앱 실행기를 쓰므로 일반 Python에 NumPy만 설치한 환경으로는 캡처할 수 없습니다."
+      },
+      "if_missing": {
+        "en": "See the Isaac Sim setup guide for installation types. Without Isaac Sim, read recorded.json and run labs/verify.py (NumPy and Pillow only) in step s5.",
+        "ko": "설치 방식은 Isaac Sim 설치 안내를 보세요. Isaac Sim이 없으면 s5 단계에서 recorded.json을 읽고 labs/verify.py를 실행하세요. NumPy와 Pillow만 있으면 됩니다."
+      },
       "ref": "onboarding:isaac-sim-tools"
     },
     {
       "id": "capture-basics",
-      "check": {"en": "Have you captured camera data from Isaac Sim before?", "ko": "Isaac Sim에서 카메라 데이터를 만들어 본 적이 있나요?"},
-      "why": {"en": "This is an optional advanced lab that assumes the basics of camera capture.", "ko": "이 실습은 카메라 캡처의 기본을 안다고 보고 진행하는 선택 심화 과정입니다."},
-      "if_missing": {"en": "Start with the Isaac Sim 6.2 workbench capstone.", "ko": "Isaac Sim 6.2 작업대 완주 과제부터 시작하세요."},
+      "check": {
+        "en": "Have you captured camera data from Isaac Sim before?",
+        "ko": "Isaac Sim에서 카메라 데이터를 만들어 본 적이 있나요?"
+      },
+      "why": {
+        "en": "This is an optional advanced lab that assumes the basics of camera capture.",
+        "ko": "이 실습은 카메라 캡처의 기본을 안다고 보고 진행하는 선택 심화 과정입니다."
+      },
+      "if_missing": {
+        "en": "Start with the Isaac Sim 6.2 workbench capstone.",
+        "ko": "Isaac Sim 6.2 작업대 완주 과제부터 시작하세요."
+      },
       "ref": "lab:workbench-capstone"
     }
   ],
   "steps": [
     {
       "id": "s1",
-      "title": {"en": "Open the stage and capture the frames", "ko": "장면을 열고 캡처하기"},
-      "goal": {"en": "Run capture.py on replicator-live.usda and save 960 × 540 frames to ./runs/replicator with the window open.", "ko": "replicator-live.usda로 capture.py를 실행해 960 × 540 프레임을 ./runs/replicator에 저장하고 창에서 장면을 본다."},
+      "title": {
+        "en": "Open the stage and capture the frames",
+        "ko": "장면을 열고 캡처하기"
+      },
+      "goal": {
+        "en": "Run capture.py on replicator-live.usda and save 960 × 540 frames to ./runs/replicator with the window open.",
+        "ko": "replicator-live.usda로 capture.py를 실행해 960 × 540 프레임을 ./runs/replicator에 저장하고 창에서 장면을 본다."
+      },
       "anchor": "1-open-the-stage-and-capture-the-frames",
       "commands": [
         "python labs/replicator-outputs/capture.py \\\n  labs/replicator-outputs/replicator-live.usda ./runs/replicator --viz kit"
       ],
-      "check_question": {"en": "The script reads color, depth and labels through three annotators on one render product. Why does it matter that all three come from the same render?", "ko": "스크립트는 렌더 프로덕트 하나에 어노테이터 세 개를 붙여 색·깊이·라벨을 읽습니다. 세 데이터가 같은 렌더에서 나와야 하는 이유는 무엇일까요?"},
-      "expected_answer": {"en": "So the same pixel (u, v) refers to the same point in all three outputs. The render product fixes one camera and one resolution, so the arrays line up pixel for pixel.", "ko": "그래야 같은 픽셀 (u, v)가 세 데이터에서 같은 점을 가리킵니다. 렌더 프로덕트가 카메라와 해상도를 하나로 묶어 두므로 배열이 픽셀 단위로 맞습니다."},
+      "check_question": {
+        "en": "The script reads color, depth and labels through three annotators on one render product. Why does it matter that all three come from the same render?",
+        "ko": "스크립트는 렌더 프로덕트 하나에 어노테이터 세 개를 붙여 색·깊이·라벨을 읽습니다. 세 데이터가 같은 렌더에서 나와야 하는 이유는 무엇일까요?"
+      },
+      "expected_answer": {
+        "en": "So the same pixel (u, v) refers to the same point in all three outputs. The render product fixes one camera and one resolution, so the arrays line up pixel for pixel.",
+        "ko": "그래야 같은 픽셀 (u, v)가 세 데이터에서 같은 점을 가리킵니다. 렌더 프로덕트가 카메라와 해상도를 하나로 묶어 두므로 배열이 픽셀 단위로 맞습니다."
+      },
       "common_pitfalls": {
         "en": [
           "Running capture.py in a generic Python with NumPy instead of the Isaac Lab environment.",
@@ -61,22 +101,43 @@
         ]
       },
       "hint_ladder": [
-        {"en": "Imagine reading depth from one camera and labels from a slightly different one.", "ko": "깊이는 한 카메라에서, 라벨은 조금 다른 카메라에서 읽는다고 상상해 보세요."},
-        {"en": "A render product pairs one USD camera with one capture resolution.", "ko": "렌더 프로덕트는 USD 카메라 하나와 해상도 하나를 묶습니다."},
-        {"en": "Same camera and resolution means rgb[v, u], depth[v, u] and ids[v, u] describe the same point.", "ko": "카메라와 해상도가 같으므로 rgb[v, u], depth[v, u], ids[v, u]가 같은 점을 가리킵니다."}
+        {
+          "en": "Imagine reading depth from one camera and labels from a slightly different one.",
+          "ko": "깊이는 한 카메라에서, 라벨은 조금 다른 카메라에서 읽는다고 상상해 보세요."
+        },
+        {
+          "en": "A render product pairs one USD camera with one capture resolution.",
+          "ko": "렌더 프로덕트는 USD 카메라 하나와 해상도 하나를 묶습니다."
+        },
+        {
+          "en": "Same camera and resolution means rgb[v, u], depth[v, u] and ids[v, u] describe the same point.",
+          "ko": "카메라와 해상도가 같으므로 rgb[v, u], depth[v, u], ids[v, u]가 같은 점을 가리킵니다."
+        }
       ]
     },
     {
       "id": "s2",
-      "title": {"en": "Read the first frame's files", "ko": "프레임 하나의 파일을 나란히 보기"},
-      "goal": {"en": "List frames/00, open rgb.png and semantic_labels.json, and run the checker on the capture.", "ko": "frames/00을 나열하고 rgb.png와 semantic_labels.json을 연 뒤 캡처 결과에 검사 코드를 실행한다."},
+      "title": {
+        "en": "Read the first frame's files",
+        "ko": "프레임 하나의 파일을 나란히 보기"
+      },
+      "goal": {
+        "en": "List frames/00, open rgb.png and semantic_labels.json, and run the checker on the capture. It checks that the three arrays share the same dimensions and that the cube's depth pixels are finite and positive.",
+        "ko": "frames/00을 나열하고 rgb.png와 semantic_labels.json을 연 뒤 캡처 결과에 검사 코드를 실행한다. 검사 코드는 색·깊이·분할 배열의 크기가 같은지, 큐브 픽셀의 깊이가 유한한 양수인지 확인한다."
+      },
       "anchor": "2-read-the-first-frames-files",
       "commands": [
         "ls ./runs/replicator/frames/00",
         "python labs/replicator-outputs/check_capture.py ./runs/replicator"
       ],
-      "check_question": {"en": "You want the depth at image coordinate (u, v). Why do you write depth[v, u] and not depth[u, v]?", "ko": "이미지 좌표 (u, v)의 깊이를 읽으려 합니다. 왜 depth[u, v]가 아니라 depth[v, u]로 써야 할까요?"},
-      "expected_answer": {"en": "u runs right and v runs down from the top-left corner, and NumPy indexes the row first. The row is v, so the index is [v, u]; the arrays are [540, 960].", "ko": "u는 왼쪽 위에서 오른쪽으로, v는 아래로 커지고 NumPy는 행을 먼저 씁니다. 행이 v이므로 [v, u]로 읽습니다. 배열 모양도 [540, 960]입니다."},
+      "check_question": {
+        "en": "You want the depth at image coordinate (u, v). Why do you write depth[v, u] and not depth[u, v]?",
+        "ko": "이미지 좌표 (u, v)의 깊이를 읽으려 합니다. 왜 depth[u, v]가 아니라 depth[v, u]로 써야 할까요?"
+      },
+      "expected_answer": {
+        "en": "u runs right and v runs down from the top-left corner, and NumPy indexes the row first. The row is v, so the index is [v, u]; the arrays are [540, 960].",
+        "ko": "u는 왼쪽 위에서 오른쪽으로, v는 아래로 커지고 NumPy는 행을 먼저 씁니다. 행이 v이므로 [v, u]로 읽습니다. 배열 모양도 [540, 960]입니다."
+      },
       "common_pitfalls": {
         "en": [
           "Indexing [u, v] and reading the wrong pixel or going out of range.",
@@ -90,19 +151,40 @@
         ]
       },
       "hint_ladder": [
-        {"en": "Look at the array shape: which number is the height?", "ko": "배열 모양을 보세요. 어느 숫자가 높이인가요?"},
-        {"en": "The arrays are [540, 960], so the first index runs over 540 rows.", "ko": "배열은 [540, 960]이므로 첫 번째 인덱스가 540개의 행을 훑습니다."},
-        {"en": "Row = v, column = u. Read rgb[v, u], depth[v, u] and ids[v, u].", "ko": "행은 v, 열은 u입니다. rgb[v, u], depth[v, u], ids[v, u]로 읽으세요."}
+        {
+          "en": "Look at the array shape: which number is the height?",
+          "ko": "배열 모양을 보세요. 어느 숫자가 높이인가요?"
+        },
+        {
+          "en": "The arrays are [540, 960], so the first index runs over 540 rows.",
+          "ko": "배열은 [540, 960]이므로 첫 번째 인덱스가 540개의 행을 훑습니다."
+        },
+        {
+          "en": "Row = v, column = u. Read rgb[v, u], depth[v, u] and ids[v, u].",
+          "ko": "행은 v, 열은 u입니다. rgb[v, u], depth[v, u], ids[v, u]로 읽으세요."
+        }
       ]
     },
     {
       "id": "s3",
-      "title": {"en": "Turn a mask into a box", "ko": "마스크에서 경계 상자 구하기"},
-      "goal": {"en": "Compute the target box for frame 0 and compare its area with the number of target pixels.", "ko": "프레임 0의 target 경계 상자를 구하고 그 넓이를 target 픽셀 수와 비교한다."},
+      "title": {
+        "en": "Turn a mask into a box",
+        "ko": "마스크에서 경계 상자 구하기"
+      },
+      "goal": {
+        "en": "Compute the target box for frame 0 and compare its area with the number of target pixels.",
+        "ko": "프레임 0의 target 경계 상자를 구하고 그 넓이를 target 픽셀 수와 비교한다."
+      },
       "anchor": "how-does-a-mask-turn-into-a-box",
       "commands": [],
-      "check_question": {"en": "Frame 0's box is [264, 159, 401, 292] with inclusive extremes. How big is it, and is its area a good measure of how much cube is visible?", "ko": "프레임 0의 상자는 끝 좌표를 포함하는 [264, 159, 401, 292]입니다. 크기는 얼마이고 그 넓이로 큐브가 얼마나 보이는지 잴 수 있을까요?"},
-      "expected_answer": {"en": "138 × 134 pixels. Its area is not a good measure, because the box also contains background pixels. Use the mask count, 15121 target pixels.", "ko": "138 × 134픽셀입니다. 상자 안에는 배경 픽셀도 있으므로 넓이로는 잴 수 없습니다. 마스크의 target 픽셀 수인 15121개를 써야 합니다."},
+      "check_question": {
+        "en": "Frame 0's box is [264, 159, 401, 292] with inclusive extremes. How big is it, and is its area a good measure of how much cube is visible?",
+        "ko": "프레임 0의 상자는 끝 좌표를 포함하는 [264, 159, 401, 292]입니다. 크기는 얼마이고 그 넓이로 큐브가 얼마나 보이는지 잴 수 있을까요?"
+      },
+      "expected_answer": {
+        "en": "138 × 134 pixels. Its area is not a good measure, because the box also contains background pixels. Use the mask count, 15121 target pixels.",
+        "ko": "138 × 134픽셀입니다. 상자 안에는 배경 픽셀도 있으므로 넓이로는 잴 수 없습니다. 마스크의 target 픽셀 수인 15121개를 써야 합니다."
+      },
       "common_pitfalls": {
         "en": [
           "Forgetting the extremes are inclusive and getting 137 × 133.",
@@ -114,19 +196,40 @@
         ]
       },
       "hint_ladder": [
-        {"en": "Width is right minus left, plus something because both ends count.", "ko": "너비는 오른쪽에서 왼쪽을 뺀 값에 무언가를 더해야 합니다. 양 끝이 모두 포함되기 때문입니다."},
-        {"en": "401 − 264 + 1 and 292 − 159 + 1. Then ask whether every pixel in that rectangle is cube.", "ko": "401 − 264 + 1과 292 − 159 + 1을 계산하세요. 그다음 그 사각형 안의 픽셀이 모두 큐브인지 생각해 보세요."},
-        {"en": "138 × 134 pixels, but only 15121 of them are target. Count the mask for visible area.", "ko": "138 × 134픽셀이지만 target은 15121개뿐입니다. 보이는 면적은 마스크 픽셀 수로 세세요."}
+        {
+          "en": "Width is right minus left, plus something because both ends count.",
+          "ko": "너비는 오른쪽에서 왼쪽을 뺀 값에 무언가를 더해야 합니다. 양 끝이 모두 포함되기 때문입니다."
+        },
+        {
+          "en": "401 − 264 + 1 and 292 − 159 + 1. Then ask whether every pixel in that rectangle is cube.",
+          "ko": "401 − 264 + 1과 292 − 159 + 1을 계산하세요. 그다음 그 사각형 안의 픽셀이 모두 큐브인지 생각해 보세요."
+        },
+        {
+          "en": "138 × 134 pixels, but only 15121 of them are target. Count the mask for visible area.",
+          "ko": "138 × 134픽셀이지만 target은 15121개뿐입니다. 보이는 면적은 마스크 픽셀 수로 세세요."
+        }
       ]
     },
     {
       "id": "s4",
-      "title": {"en": "Check the occluded frames", "ko": "가려진 프레임 확인하기"},
-      "goal": {"en": "Confirm 12 sets of 960 × 540 frames and compare the visible cube pixels in occluded frames 03, 07 and 11.", "ko": "960 × 540 프레임 12세트를 확인하고 가려진 03, 07, 11번 프레임에서 보이는 큐브 픽셀을 비교한다."},
+      "title": {
+        "en": "Check the occluded frames",
+        "ko": "가려진 프레임 확인하기"
+      },
+      "goal": {
+        "en": "Confirm 12 sets of 960 × 540 frames and compare the visible cube pixels in occluded frames 03, 07 and 11.",
+        "ko": "960 × 540 프레임 12세트를 확인하고 가려진 03, 07, 11번 프레임에서 보이는 큐브 픽셀을 비교한다."
+      },
       "anchor": "check-the-result",
       "commands": [],
-      "check_question": {"en": "Frame 3 has 4102 target pixels and frame 0 has 15121. Can you say occlusion alone caused the drop? How would you test it?", "ko": "프레임 3은 target 픽셀이 4102개, 프레임 0은 15121개입니다. 이 차이가 가림 때문이라고만 말할 수 있을까요? 어떻게 확인하면 될까요?"},
-      "expected_answer": {"en": "No. The cube also moved between these frames. To isolate occlusion, fix the camera and cube and change only the blocker.", "ko": "아닙니다. 두 프레임 사이에 큐브 위치도 바뀌었습니다. 가림 효과만 보려면 카메라와 큐브를 고정하고 가림막만 바꿔야 합니다."},
+      "check_question": {
+        "en": "Frame 3 has 4102 target pixels and frame 0 has 15121. Can you say occlusion alone caused the drop? How would you test it?",
+        "ko": "프레임 3은 target 픽셀이 4102개, 프레임 0은 15121개입니다. 이 차이가 가림 때문이라고만 말할 수 있을까요? 어떻게 확인하면 될까요?"
+      },
+      "expected_answer": {
+        "en": "No. The cube also moved between these frames. To isolate occlusion, fix the camera and cube and change only the blocker.",
+        "ko": "아닙니다. 두 프레임 사이에 큐브 위치도 바뀌었습니다. 가림 효과만 보려면 카메라와 큐브를 고정하고 가림막만 바꿔야 합니다."
+      },
       "common_pitfalls": {
         "en": [
           "Attributing the whole pixel drop to the blocker.",
@@ -138,32 +241,136 @@
         ]
       },
       "hint_ladder": [
-        {"en": "List everything that differs between frame 0 and frame 3.", "ko": "프레임 0과 프레임 3 사이에 달라진 것을 모두 적어 보세요."},
-        {"en": "The lab varies cube position, lighting, camera settings and occlusion across frames.", "ko": "이 실습은 프레임마다 큐브 위치·조명·카메라 설정·가림 조건을 바꿉니다."},
-        {"en": "Position changed too. Keep camera and cube fixed and toggle only the blocker.", "ko": "위치도 바뀌었습니다. 카메라와 큐브를 고정하고 가림막만 바꿔 보세요."}
+        {
+          "en": "List everything that differs between frame 0 and frame 3.",
+          "ko": "프레임 0과 프레임 3 사이에 달라진 것을 모두 적어 보세요."
+        },
+        {
+          "en": "The lab varies cube position, lighting, camera settings and occlusion across frames.",
+          "ko": "이 실습은 프레임마다 큐브 위치·조명·카메라 설정·가림 조건을 바꿉니다."
+        },
+        {
+          "en": "Position changed too. Keep camera and cube fixed and toggle only the blocker.",
+          "ko": "위치도 바뀌었습니다. 카메라와 큐브를 고정하고 가림막만 바꿔 보세요."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": {
+        "en": "Read the recorded run without a GPU",
+        "ko": "GPU 없이 저장된 기록 읽기"
+      },
+      "goal": {
+        "en": "Open recorded.json and run labs/verify.py in a small NumPy and Pillow environment to confirm 12 distinct RGB hashes at 960 × 540 and occluded frames 3, 7 and 11.",
+        "ko": "recorded.json을 열고 NumPy와 Pillow만 담은 작은 환경에서 labs/verify.py를 실행해 960 × 540 해상도의 서로 다른 RGB 해시 12개와 가림 프레임 3, 7, 11번을 확인한다."
+      },
+      "anchor": "3-read-the-recorded-run-without-a-gpu",
+      "commands": [
+        "python3 -m venv .venv-lab-checks",
+        ".venv-lab-checks/bin/python -m pip install -r labs/requirements-check.txt",
+        ".venv-lab-checks/bin/python labs/verify.py"
+      ],
+      "check_question": {
+        "en": "Without Isaac Sim, can you run check_capture.py on the recorded run? Which fields in recorded.json tell you a frame is occluded and how much of the cube is visible?",
+        "ko": "Isaac Sim 없이 저장된 기록에 check_capture.py를 돌릴 수 있을까요? recorded.json의 어떤 필드를 보면 가림 프레임인지, 큐브가 얼마나 보이는지 알 수 있나요?"
+      },
+      "expected_answer": {
+        "en": "No. The recorded frame files are not in the repository, so check_capture.py needs your own capture; labs/verify.py checks the record instead. Each frame row has candidate_occluded for the occluded case and target_pixels and target_bbox_xyxy for the visible cube, plus the RGB hash and the cube's median depth.",
+        "ko": "아닙니다. 촬영한 프레임 파일은 저장소에 없어서 check_capture.py는 직접 캡처한 결과에만 쓸 수 있고 저장된 기록은 labs/verify.py가 검사합니다. 프레임마다 가림 조건은 candidate_occluded, 보이는 큐브는 target_pixels와 target_bbox_xyxy로 알 수 있고 RGB 해시와 큐브 깊이의 중앙값도 들어 있습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Running check_capture.py on a folder that has no captured frames.",
+          "Installing the checker packages into the Isaac Lab environment instead of the separate .venv-lab-checks."
+        ],
+        "ko": [
+          "캡처한 프레임이 없는 폴더에 check_capture.py를 실행한다.",
+          "검사용 패키지를 별도 .venv-lab-checks가 아니라 Isaac Lab 환경에 설치한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Ask which files the repository actually ships for this lab.",
+          "ko": "이 실습에서 저장소에 실제로 들어 있는 파일이 무엇인지 떠올려 보세요."
+        },
+        {
+          "en": "The repository keeps recorded.json, not the frame PNG and .npy files.",
+          "ko": "저장소에는 recorded.json만 있고 프레임 PNG와 .npy 파일은 없습니다."
+        },
+        {
+          "en": "check_capture.py needs your own capture. labs/verify.py reads recorded.json, where candidate_occluded marks frames 3, 7 and 11 and target_pixels counts the visible cube.",
+          "ko": "check_capture.py는 직접 캡처한 결과가 있어야 합니다. labs/verify.py는 recorded.json을 읽습니다. 거기서 candidate_occluded가 3, 7, 11번 프레임을 표시하고 target_pixels가 보이는 큐브 픽셀 수를 셉니다."
+        }
       ]
     }
   ],
   "quiz": [
     {
-      "q": {"en": "What does depth_m.npy store for each pixel?", "ko": "depth_m.npy는 픽셀마다 무엇을 담고 있나요?"},
-      "answer": {"en": "Depth in meters along the camera's forward axis.", "ko": "카메라 앞 방향으로 잰 깊이(m)입니다."},
-      "explanation": {"en": "The file table in Look up the same pixel in the frame directory says the depth is camera-plane depth, which can differ from straight-line distance to the camera.", "ko": "프레임 폴더에서 같은 픽셀을 찾는 절의 파일 표에 카메라 평면 기준 깊이이며 카메라까지의 직선거리와 다를 수 있다고 나옵니다."},
+      "q": {
+        "en": "What does depth_m.npy store for each pixel?",
+        "ko": "depth_m.npy는 픽셀마다 무엇을 담고 있나요?"
+      },
+      "answer": {
+        "en": "Depth in meters along the camera's forward axis.",
+        "ko": "카메라 앞 방향으로 잰 깊이(m)입니다."
+      },
+      "explanation": {
+        "en": "The file table in Look up the same pixel in the frame directory says the depth is camera-plane depth, which can differ from straight-line distance to the camera.",
+        "ko": "프레임 폴더에서 같은 픽셀을 찾는 절의 파일 표에 카메라 평면 기준 깊이이며 카메라까지의 직선거리와 다를 수 있다고 나옵니다."
+      },
       "choices": {
-        "en": ["Depth in meters along the camera's forward axis.", "Straight-line distance from the camera center in meters.", "Depth in millimeters stored as uint8."],
-        "ko": ["카메라 앞 방향으로 잰 깊이(m)입니다.", "카메라 중심에서 잰 직선거리(m)입니다.", "uint8로 저장한 밀리미터 단위 깊이입니다."]
+        "en": [
+          "Depth in meters along the camera's forward axis.",
+          "Straight-line distance from the camera center in meters.",
+          "Depth in millimeters stored as uint8."
+        ],
+        "ko": [
+          "카메라 앞 방향으로 잰 깊이(m)입니다.",
+          "카메라 중심에서 잰 직선거리(m)입니다.",
+          "uint8로 저장한 밀리미터 단위 깊이입니다."
+        ]
       }
     },
     {
-      "q": {"en": "Where do the semantic IDs come from?", "ko": "의미 분할 번호는 어디에서 나오나요?"},
-      "answer": {"en": "From class labels authored on the USD prims.", "ko": "USD 프림에 붙인 클래스 라벨에서 나옵니다."},
-      "explanation": {"en": "Read color, depth, and labels from the same view states that semantic IDs come from class labels on the USD prims; semantic_labels.json maps each ID to its label.", "ko": "같은 화면을 색·깊이·라벨로 읽는 절에 분할 번호는 USD에 붙인 클래스 라벨에서 나온다고 설명합니다. semantic_labels.json이 번호와 라벨을 이어 줍니다."}
+      "q": {
+        "en": "Where do the semantic IDs come from?",
+        "ko": "의미 분할 번호는 어디에서 나오나요?"
+      },
+      "answer": {
+        "en": "From class labels authored on the USD prims.",
+        "ko": "USD 프림에 붙인 클래스 라벨에서 나옵니다."
+      },
+      "explanation": {
+        "en": "Read color, depth, and labels from the same view states that semantic IDs come from class labels on the USD prims; semantic_labels.json maps each ID to its label.",
+        "ko": "같은 화면을 색·깊이·라벨로 읽는 절에 분할 번호는 USD에 붙인 클래스 라벨에서 나온다고 설명합니다. semantic_labels.json이 번호와 라벨을 이어 줍니다."
+      }
     },
     {
-      "q": {"en": "Which frames are the occluded ones in this capture?", "ko": "이 캡처에서 가려진 프레임은 몇 번인가요?"},
-      "answer": {"en": "Frames 03, 07 and 11.", "ko": "03, 07, 11번 프레임입니다."},
-      "explanation": {"en": "Check the result names frames 03, 07 and 11 as the occluded frames with fewer visible cube pixels.", "ko": "결과 확인 절에 03, 07, 11번 프레임이 가려져 보이는 큐브 픽셀이 적다고 나옵니다."},
-      "choices": {"en": ["Frames 00, 04 and 08.", "Frames 03, 07 and 11.", "Frames 05, 06 and 07."], "ko": ["00, 04, 08번 프레임입니다.", "03, 07, 11번 프레임입니다.", "05, 06, 07번 프레임입니다."]}
+      "q": {
+        "en": "Which frames are the occluded ones in this capture?",
+        "ko": "이 캡처에서 가려진 프레임은 몇 번인가요?"
+      },
+      "answer": {
+        "en": "Frames 03, 07 and 11.",
+        "ko": "03, 07, 11번 프레임입니다."
+      },
+      "explanation": {
+        "en": "Check the result names frames 03, 07 and 11 as the occluded frames with fewer visible cube pixels.",
+        "ko": "결과 확인 절에 03, 07, 11번 프레임이 가려져 보이는 큐브 픽셀이 적다고 나옵니다."
+      },
+      "choices": {
+        "en": [
+          "Frames 00, 04 and 08.",
+          "Frames 03, 07 and 11.",
+          "Frames 05, 06 and 07."
+        ],
+        "ko": [
+          "00, 04, 08번 프레임입니다.",
+          "03, 07, 11번 프레임입니다.",
+          "05, 06, 07번 프레임입니다."
+        ]
+      }
     }
   ]
 }

@@ -138,8 +138,8 @@
         "ko": "글로 장소 생성하기"
       },
       "goal": {
-        "en": "Generate the robotics laboratory with seed 42 and find panorama.png, distance.npy, scene.ply, scene-mesh.glb and result.json.",
-        "ko": "시드 42로 로봇 실험실을 만들고 panorama.png, distance.npy, scene.ply, scene-mesh.glb, result.json을 찾는다."
+        "en": "Generate the robotics laboratory with seed 42 and wait for panorama.png, distance.npy, scene.ply, scene-mesh.ply, scene-mesh.glb and the final result.json. With the models cached, the recorded run took about 43 s: 6 s to load, 24 s for the panorama and 14 s for geometry.",
+        "ko": "시드 42로 로봇 실험실을 만들고 panorama.png, distance.npy, scene.ply, scene-mesh.ply, scene-mesh.glb에 이어 마지막 result.json까지 기다린다. 모델을 캐시에 받아 둔 뒤 기록된 실행은 약 43초 걸렸다. 로딩 6초, 파노라마 24초, 3D 변환 14초다."
       },
       "anchor": "2-generate-a-place-from-text",
       "commands": [
@@ -267,8 +267,8 @@
           "ko": "Gaussian을 만들 때 카메라는 어디에 있었을까요?"
         },
         {
-          "en": "Each panorama pixel becomes one Gaussian placed along its ray from [0,0,0].",
-          "ko": "파노라마 픽셀 하나가 [0,0,0]에서 뻗은 광선 위의 Gaussian 하나가 됩니다."
+          "en": "Each of the 800 × 1600 panorama pixels becomes one Gaussian placed along its ray from [0,0,0], 1.28 million in all.",
+          "ko": "800 × 1600 파노라마 픽셀이 하나씩 [0,0,0]에서 뻗은 광선 위의 Gaussian이 되어 모두 128만 개가 됩니다."
         },
         {
           "en": "Only surfaces visible from the origin exist in the scene. The guide notes more gaps around leaves and occluded surfaces in the forest.",

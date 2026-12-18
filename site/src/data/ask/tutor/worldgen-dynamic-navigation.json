@@ -290,12 +290,14 @@
         "en": [
           "Reusing an old recording folder.",
           "Opening the saved USD and expecting the robot and moving body to run; the Python script runs both.",
-          "Starting capture before the real viewport is ready."
+          "Starting capture before the real viewport is ready.",
+          "Taking the moving box in the 6.2 render path for a replay of requested targets. A separate display mesh without a collider is moved to the actual PhysX pose every step, and the checker compares render_position_xyz with the collider's position."
         ],
         "ko": [
           "예전 녹화 폴더를 다시 쓴다.",
           "저장된 USD를 열면 로봇과 움직이는 장애물도 돌 거라 기대한다. 둘 다 Python 스크립트가 실행한다.",
-          "실제 뷰포트가 준비되기 전에 녹화를 시작한다."
+          "실제 뷰포트가 준비되기 전에 녹화를 시작한다.",
+          "6.2 호환 렌더링 경로에서 움직이는 상자를 요청한 목표 좌표의 재생으로 여긴다. 충돌체 없는 표시용 메시를 매 스텝 실제 PhysX 위치로 옮기고 검사기는 render_position_xyz와 충돌체 위치를 비교한다."
         ]
       },
       "hint_ladder": [

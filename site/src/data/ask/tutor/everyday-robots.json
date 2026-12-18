@@ -2,11 +2,19 @@
   "id": "everyday-robots",
   "version": 1,
   "lab": "everyday-robots",
-  "title": {"en": "Control a snack drawer with a virtual camera", "ko": "가상 카메라로 과자 서랍 제어하기"},
+  "title": {
+    "en": "Control a snack drawer with a virtual camera",
+    "ko": "가상 카메라로 과자 서랍 제어하기"
+  },
   "domain": "robotics",
   "level": "beginner",
   "guide": "lab:everyday-robots",
-  "related_refs": ["guide:isaac-sim", "guide:nvidia-physx", "guide:openusd", "onboarding:isaac-sim-tools"],
+  "related_refs": [
+    "guide:isaac-sim",
+    "guide:nvidia-physx",
+    "guide:openusd",
+    "onboarding:isaac-sim-tools"
+  ],
   "objectives": {
     "en": [
       "Explain how OpenCV color-range masks on three regions of interest become the decisions badge_seen and slot_occupied.",
@@ -24,27 +32,57 @@
   "prerequisites": [
     {
       "id": "isaac-sim",
-      "check": {"en": "Can you open a USD file in Isaac Sim with File → Open and switch to FilmCamera?", "ko": "Isaac Sim에서 File → Open으로 USD 파일을 열고 FilmCamera로 바꿀 수 있나요?"},
-      "why": {"en": "Steps 1 and 3 watch the scenes in the Isaac Sim GUI.", "ko": "1단계와 3단계는 Isaac Sim 창에서 장면을 봅니다."},
-      "if_missing": {"en": "Read the Isaac Sim tools onboarding page. Step 2 runs on a CPU, so you can still produce and read the decision log.", "ko": "Isaac Sim 도구 온보딩 문서를 보세요. 2단계는 GPU 없이 돌아가므로 판단 로그는 만들고 읽을 수 있습니다."},
+      "check": {
+        "en": "Can you open a USD file in Isaac Sim with File → Open and switch to FilmCamera?",
+        "ko": "Isaac Sim에서 File → Open으로 USD 파일을 열고 FilmCamera로 바꿀 수 있나요?"
+      },
+      "why": {
+        "en": "Steps 1 and 3 watch the scenes in the Isaac Sim GUI.",
+        "ko": "1단계와 3단계는 Isaac Sim 창에서 장면을 봅니다."
+      },
+      "if_missing": {
+        "en": "Read the Isaac Sim tools onboarding page. Step 2 runs on a CPU, so you can still produce and read the decision log.",
+        "ko": "Isaac Sim 도구 온보딩 문서를 보세요. 2단계는 GPU 없이 돌아가므로 판단 로그는 만들고 읽을 수 있습니다."
+      },
       "ref": "onboarding:isaac-sim-tools"
     },
     {
       "id": "ffmpeg",
-      "check": {"en": "Does `command -v ffmpeg` print a path in your terminal?", "ko": "터미널에서 `command -v ffmpeg`를 실행하면 경로가 나오나요?"},
-      "why": {"en": "The story script takes the ffmpeg path as its second argument.", "ko": "실습 스크립트가 ffmpeg 경로를 두 번째 인자로 받습니다."},
-      "if_missing": {"en": "Install FFmpeg and check again before running step 2.", "ko": "FFmpeg를 설치하고 다시 확인한 뒤 2단계를 실행하세요."}
+      "check": {
+        "en": "Does `command -v ffmpeg` print a path in your terminal?",
+        "ko": "터미널에서 `command -v ffmpeg`를 실행하면 경로가 나오나요?"
+      },
+      "why": {
+        "en": "The story script takes the ffmpeg path as its second argument.",
+        "ko": "실습 스크립트가 ffmpeg 경로를 두 번째 인자로 받습니다."
+      },
+      "if_missing": {
+        "en": "Install FFmpeg and check again before running step 2.",
+        "ko": "FFmpeg를 설치하고 다시 확인한 뒤 2단계를 실행하세요."
+      }
     }
   ],
   "steps": [
     {
       "id": "s1",
-      "title": {"en": "Watch the drawer in Isaac Sim", "ko": "Isaac Sim에서 서랍 동작 보기"},
-      "goal": {"en": "Open snack-guard.usda, choose FilmCamera, press Play and see how the drawer reacts to a card or a blocked slot.", "ko": "snack-guard.usda를 열고 FilmCamera를 고른 뒤 Play를 눌러 카드나 막힌 입구에 서랍이 어떻게 반응하는지 본다."},
+      "title": {
+        "en": "Watch the drawer in Isaac Sim",
+        "ko": "Isaac Sim에서 서랍 동작 보기"
+      },
+      "goal": {
+        "en": "Open snack-guard.usda, choose FilmCamera, press Play and see how the drawer reacts to a card or a blocked slot.",
+        "ko": "snack-guard.usda를 열고 FilmCamera를 고른 뒤 Play를 눌러 카드나 막힌 입구에 서랍이 어떻게 반응하는지 본다."
+      },
       "anchor": "1-watch-the-drawer-in-isaac-sim",
       "commands": [],
-      "check_question": {"en": "A hand reaches in while a green card is visible. Before you press Play, should the drawer close? What about when the card is gone and the slot is clear?", "ko": "초록 카드가 보이는 상태에서 손이 들어옵니다. Play를 누르기 전에 예상해 보세요. 서랍이 닫힐까요? 카드가 없고 입구가 비었을 때는 어떨까요?"},
-      "expected_answer": {"en": "With the card visible, the target closure stays at 0 and the drawer stays open. With no card and a clear slot, the target becomes 1 and the drawer closes a little each frame.", "ko": "카드가 보이면 닫힘 목표가 0에 머물러 서랍은 열려 있습니다. 카드가 없고 입구가 비면 목표가 1로 바뀌고 서랍이 프레임마다 조금씩 닫힙니다."},
+      "check_question": {
+        "en": "A hand reaches in while a green card is visible. Before you press Play, should the drawer close? What about when the card is gone and the slot is clear?",
+        "ko": "초록 카드가 보이는 상태에서 손이 들어옵니다. Play를 누르기 전에 예상해 보세요. 서랍이 닫힐까요? 카드가 없고 입구가 비었을 때는 어떨까요?"
+      },
+      "expected_answer": {
+        "en": "With the card visible, the target closure stays at 0 and the drawer stays open. With no card and a clear slot, the target becomes 1 and the drawer closes a little each frame.",
+        "ko": "카드가 보이면 닫힘 목표가 0에 머물러 서랍은 열려 있습니다. 카드가 없고 입구가 비면 목표가 1로 바뀌고 서랍이 프레임마다 조금씩 닫힙니다."
+      },
       "common_pitfalls": {
         "en": [
           "Watching from the default camera instead of FilmCamera.",
@@ -58,15 +96,30 @@
         ]
       },
       "hint_ladder": [
-        {"en": "The hand only starts the check. Two other conditions decide the result.", "ko": "손은 검사를 시작하게 할 뿐입니다. 결과는 다른 두 조건이 정합니다."},
-        {"en": "A visible green card or an obstruction at the slot keeps the target at 0.", "ko": "초록 카드가 보이거나 입구에 장애물이 있으면 목표는 0에 머뭅니다."},
-        {"en": "Card visible or slot blocked: stays open. No card and slot clear: target 1, drawer closes frame by frame.", "ko": "카드가 보이거나 입구가 막히면 열린 채입니다. 카드가 없고 입구가 비면 목표가 1이 되어 프레임마다 닫힙니다."}
+        {
+          "en": "The hand only starts the check. Two other conditions decide the result.",
+          "ko": "손은 검사를 시작하게 할 뿐입니다. 결과는 다른 두 조건이 정합니다."
+        },
+        {
+          "en": "A visible green card or an obstruction at the slot keeps the target at 0.",
+          "ko": "초록 카드가 보이거나 입구에 장애물이 있으면 목표는 0에 머뭅니다."
+        },
+        {
+          "en": "Card visible or slot blocked: stays open. No card and slot clear: target 1, drawer closes frame by frame.",
+          "ko": "카드가 보이거나 입구가 막히면 열린 채입니다. 카드가 없고 입구가 비면 목표가 1이 되어 프레임마다 닫힙니다."
+        }
       ]
     },
     {
       "id": "s2",
-      "title": {"en": "Generate a decision log on your computer", "ko": "내 컴퓨터에서 판단 로그 만들기"},
-      "goal": {"en": "Run the story demos on a CPU and read badge_seen, slot_occupied and drawer_closed_fraction in runs/stories/28-snack-guard/result/result.json.", "ko": "GPU 없이 스토리 데모를 실행하고 runs/stories/28-snack-guard/result/result.json에서 badge_seen, slot_occupied, drawer_closed_fraction을 읽는다."},
+      "title": {
+        "en": "Generate a decision log on your computer",
+        "ko": "내 컴퓨터에서 판단 로그 만들기"
+      },
+      "goal": {
+        "en": "Run the story demos on a CPU and read badge_seen, slot_occupied and drawer_closed_fraction in runs/stories/28-snack-guard/result/result.json.",
+        "ko": "GPU 없이 스토리 데모를 실행하고 runs/stories/28-snack-guard/result/result.json에서 badge_seen, slot_occupied, drawer_closed_fraction을 읽는다."
+      },
       "anchor": "2-generate-a-decision-log-on-your-computer",
       "commands": [
         "python3 -m venv .venv-desk",
@@ -74,8 +127,14 @@
         "python -m pip install numpy opencv-python-headless",
         "python labs/everyday-robots/run_story_demos.py ./runs/stories \"$(command -v ffmpeg)\""
       ],
-      "check_question": {"en": "The card crop is masked with a green BGR range. How does the script turn that mask into badge_seen?", "ko": "카드 영역은 초록 BGR 범위로 마스크를 만듭니다. 스크립트는 이 마스크를 어떻게 badge_seen으로 바꿀까요?"},
-      "expected_answer": {"en": "It counts the pixels in the card crop that fall in the green range. If more than 160 match, badge_seen is set to true.", "ko": "카드 영역에서 초록 범위에 들어온 픽셀 수를 셉니다. 160개를 넘으면 badge_seen을 참으로 기록합니다."},
+      "check_question": {
+        "en": "The card crop is masked with a green BGR range. How does the script turn that mask into badge_seen?",
+        "ko": "카드 영역은 초록 BGR 범위로 마스크를 만듭니다. 스크립트는 이 마스크를 어떻게 badge_seen으로 바꿀까요?"
+      },
+      "expected_answer": {
+        "en": "It counts the pixels in the card crop that fall in the green range. If more than 160 match, badge_seen is set to true.",
+        "ko": "카드 영역에서 초록 범위에 들어온 픽셀 수를 셉니다. 160개를 넘으면 badge_seen을 참으로 기록합니다."
+      },
       "common_pitfalls": {
         "en": [
           "Running the last line when `command -v ffmpeg` prints nothing, so the ffmpeg argument is empty.",
@@ -89,19 +148,40 @@
         ]
       },
       "hint_ladder": [
-        {"en": "A mask is just a yes/no per pixel. What number could you take from it?", "ko": "마스크는 픽셀마다 예/아니오만 표시합니다. 여기서 어떤 수를 얻을 수 있을까요?"},
-        {"en": "Count the matching pixels in the card crop and compare the count with a threshold.", "ko": "카드 영역에서 범위에 든 픽셀을 세고 그 수를 기준값과 비교합니다."},
-        {"en": "More than 160 green pixels in the card crop sets badge_seen to true.", "ko": "카드 영역의 초록 픽셀이 160개를 넘으면 badge_seen이 참이 됩니다."}
+        {
+          "en": "A mask is just a yes/no per pixel. What number could you take from it?",
+          "ko": "마스크는 픽셀마다 예/아니오만 표시합니다. 여기서 어떤 수를 얻을 수 있을까요?"
+        },
+        {
+          "en": "Count the matching pixels in the card crop and compare the count with a threshold.",
+          "ko": "카드 영역에서 범위에 든 픽셀을 세고 그 수를 기준값과 비교합니다."
+        },
+        {
+          "en": "More than 160 green pixels in the card crop sets badge_seen to true.",
+          "ko": "카드 영역의 초록 픽셀이 160개를 넘으면 badge_seen이 참이 됩니다."
+        }
       ]
     },
     {
       "id": "s3",
-      "title": {"en": "Try another scene", "ko": "다른 장면도 바꿔 보기"},
-      "goal": {"en": "Open the alarm, cleanup or cart scene the same way and name the input that drives each decision.", "ko": "알람, 책상 정리, 카트 장면을 같은 방법으로 열고 각 판단을 움직이는 입력이 무엇인지 말한다."},
+      "title": {
+        "en": "Try another scene",
+        "ko": "다른 장면도 바꿔 보기"
+      },
+      "goal": {
+        "en": "Open the alarm, cleanup or cart scene the same way and name the input that drives each decision.",
+        "ko": "알람, 책상 정리, 카트 장면을 같은 방법으로 열고 각 판단을 움직이는 입력이 무엇인지 말한다."
+      },
       "anchor": "3-try-another-scene",
       "commands": [],
-      "check_question": {"en": "The cart does not use a camera image. What input does it decide from, and what rule should it apply?", "ko": "카트는 카메라 영상을 쓰지 않습니다. 무엇을 입력으로 판단하고 어떤 규칙을 적용할까요?"},
-      "expected_answer": {"en": "It uses passage width. An aisle must be at least 80 cm wide: 55 cm and 75 cm fail, 95 cm passes.", "ko": "통로 폭을 입력으로 씁니다. 폭이 80cm 이상이어야 지나갈 수 있어서 55cm와 75cm는 통과하지 못하고 95cm만 통과합니다."},
+      "check_question": {
+        "en": "The cart does not use a camera image. What input does it decide from, and what rule should it apply?",
+        "ko": "카트는 카메라 영상을 쓰지 않습니다. 무엇을 입력으로 판단하고 어떤 규칙을 적용할까요?"
+      },
+      "expected_answer": {
+        "en": "It uses passage width. An aisle must be at least 80 cm wide: 55 cm and 75 cm fail, 95 cm passes.",
+        "ko": "통로 폭을 입력으로 씁니다. 폭이 80cm 이상이어야 지나갈 수 있어서 55cm와 75cm는 통과하지 못하고 95cm만 통과합니다."
+      },
       "common_pitfalls": {
         "en": [
           "Moving cart-clearance.usda away from workbench-asset.usda, which it references.",
@@ -115,19 +195,40 @@
         ]
       },
       "hint_ladder": [
-        {"en": "A cart has to fit through a gap.", "ko": "카트는 틈을 지나가야 합니다."},
-        {"en": "The guide names passage width as the cart's input and applies a clearance rule.", "ko": "가이드는 카트의 입력을 통로 폭이라고 하고 여유 폭 규칙을 적용합니다."},
-        {"en": "Rule: at least 80 cm. Results: 55 cm and 75 cm fail, 95 cm passes.", "ko": "규칙은 80cm 이상입니다. 55cm와 75cm는 실패, 95cm는 통과입니다."}
+        {
+          "en": "A cart has to fit through a gap.",
+          "ko": "카트는 틈을 지나가야 합니다."
+        },
+        {
+          "en": "The guide names passage width as the cart's input and applies a clearance rule.",
+          "ko": "가이드는 카트의 입력을 통로 폭이라고 하고 여유 폭 규칙을 적용합니다."
+        },
+        {
+          "en": "Rule: at least 80 cm. Results: 55 cm and 75 cm fail, 95 cm passes.",
+          "ko": "규칙은 80cm 이상입니다. 55cm와 75cm는 실패, 95cm는 통과입니다."
+        }
       ]
     },
     {
       "id": "s4",
-      "title": {"en": "Compare with the recorded results", "ko": "기록된 결과와 비교하기"},
-      "goal": {"en": "Check your observations against recorded.json for the drawer, alarm, cleanup and cart.", "ko": "서랍·알람·책상 정리·카트에서 본 내용을 recorded.json과 비교한다."},
+      "title": {
+        "en": "Compare with the recorded results",
+        "ko": "기록된 결과와 비교하기"
+      },
+      "goal": {
+        "en": "Check your observations against recorded.json for the drawer, alarm, cleanup and cart.",
+        "ko": "서랍·알람·책상 정리·카트에서 본 내용을 recorded.json과 비교한다."
+      },
       "anchor": "check-the-result",
       "commands": [],
-      "check_question": {"en": "The alarm robot reaches the desk edge. Which move keeps it on the desk: reversing in a straight line or turning at the edge?", "ko": "알람 로봇이 책상 가장자리에 닿았습니다. 똑바로 후진하는 것과 가장자리에서 방향을 트는 것 중 어느 쪽이 책상 위에 남을까요?"},
-      "expected_answer": {"en": "Turning at the edge. Reversing in a straight line took it off the desk.", "ko": "가장자리에서 방향을 트는 쪽입니다. 똑바로 후진하면 책상 밖으로 떨어졌습니다."},
+      "check_question": {
+        "en": "The alarm robot reaches the desk edge. Which move keeps it on the desk: reversing in a straight line or turning at the edge?",
+        "ko": "알람 로봇이 책상 가장자리에 닿았습니다. 똑바로 후진하는 것과 가장자리에서 방향을 트는 것 중 어느 쪽이 책상 위에 남을까요?"
+      },
+      "expected_answer": {
+        "en": "Turning at the edge. Reversing in a straight line took it off the desk.",
+        "ko": "가장자리에서 방향을 트는 쪽입니다. 똑바로 후진하면 책상 밖으로 떨어졌습니다."
+      },
       "common_pitfalls": {
         "en": [
           "Expecting the drawer to close when the card is visible; it closed about 30.5 cm only when the card was absent.",
@@ -139,28 +240,75 @@
         ]
       },
       "hint_ladder": [
-        {"en": "Think about where a straight reverse path ends at a table edge.", "ko": "책상 끝에서 똑바로 뒤로 가면 어디에 닿는지 생각해 보세요."},
-        {"en": "Only one of the two moves keeps the robot's path over the desk surface.", "ko": "두 동작 가운데 하나만 로봇의 경로를 책상 위에 남겨 둡니다."},
-        {"en": "Recorded: reversing straight went off the desk; turning at the edge stayed on.", "ko": "기록에서 똑바로 후진하면 책상을 벗어났고 가장자리에서 방향을 틀면 책상 위에 남았습니다."}
+        {
+          "en": "Think about where a straight reverse path ends at a table edge.",
+          "ko": "책상 끝에서 똑바로 뒤로 가면 어디에 닿는지 생각해 보세요."
+        },
+        {
+          "en": "Only one of the two moves keeps the robot's path over the desk surface.",
+          "ko": "두 동작 가운데 하나만 로봇의 경로를 책상 위에 남겨 둡니다."
+        },
+        {
+          "en": "Recorded: reversing straight went off the desk; turning at the edge stayed on.",
+          "ko": "기록에서 똑바로 후진하면 책상을 벗어났고 가장자리에서 방향을 틀면 책상 위에 남았습니다."
+        }
       ]
     }
   ],
   "quiz": [
     {
-      "q": {"en": "What does drawer_closed_fraction = 1 mean?", "ko": "drawer_closed_fraction이 1이면 무슨 뜻인가요?"},
-      "answer": {"en": "The drawer is fully closed.", "ko": "서랍이 완전히 닫혔습니다."},
-      "explanation": {"en": "The trace table in Connect the decision to motion gives closure from 0 (open) to 1 (closed).", "ko": "의사결정과 이동을 잇는 절의 추적 필드 표에 닫힘 정도는 0(열림)부터 1(닫힘)까지라고 나옵니다."},
-      "choices": {"en": ["The drawer is fully open.", "The drawer is fully closed.", "The card was seen once."], "ko": ["서랍이 완전히 열렸습니다.", "서랍이 완전히 닫혔습니다.", "카드를 한 번 봤습니다."]}
+      "q": {
+        "en": "What does drawer_closed_fraction = 1 mean?",
+        "ko": "drawer_closed_fraction이 1이면 무슨 뜻인가요?"
+      },
+      "answer": {
+        "en": "The drawer is fully closed.",
+        "ko": "서랍이 완전히 닫혔습니다."
+      },
+      "explanation": {
+        "en": "The trace table in Connect the decision to motion gives closure from 0 (open) to 1 (closed).",
+        "ko": "의사결정과 이동을 잇는 절의 추적 필드 표에 닫힘 정도는 0(열림)부터 1(닫힘)까지라고 나옵니다."
+      },
+      "choices": {
+        "en": [
+          "The drawer is fully open.",
+          "The drawer is fully closed.",
+          "The card was seen once."
+        ],
+        "ko": [
+          "서랍이 완전히 열렸습니다.",
+          "서랍이 완전히 닫혔습니다.",
+          "카드를 한 번 봤습니다."
+        ]
+      }
     },
     {
-      "q": {"en": "Two different people hold the same green card. Do they get the same decision?", "ko": "서로 다른 두 사람이 같은 초록 카드를 들고 있습니다. 두 사람은 같은 판정을 받을까요?"},
-      "answer": {"en": "Yes. The decision comes from the card's color in the image, not from who holds it.", "ko": "예. 판정은 누가 들었는지가 아니라 영상 속 카드 색에서 나옵니다."},
-      "explanation": {"en": "The trace table says the same green card yields the same decision for different people.", "ko": "추적 필드 표에 같은 초록 카드라면 사람이 달라도 같은 판정이 나온다고 적혀 있습니다."}
+      "q": {
+        "en": "Two different people hold the same green card. Do they get the same decision?",
+        "ko": "서로 다른 두 사람이 같은 초록 카드를 들고 있습니다. 두 사람은 같은 판정을 받을까요?"
+      },
+      "answer": {
+        "en": "Yes. The decision comes from the card's color in the image, not from who holds it.",
+        "ko": "예. 판정은 누가 들었는지가 아니라 영상 속 카드 색에서 나옵니다."
+      },
+      "explanation": {
+        "en": "The trace table says the same green card yields the same decision for different people.",
+        "ko": "추적 필드 표에 같은 초록 카드라면 사람이 달라도 같은 판정이 나온다고 적혀 있습니다."
+      }
     },
     {
-      "q": {"en": "In the saved results, how far did the drawer slide in the run with no card and a clear slot?", "ko": "저장된 결과에서 카드가 없고 입구가 빈 경우 서랍은 얼마나 미끄러져 움직였나요?"},
-      "answer": {"en": "About 0.305 m.", "ko": "약 0.305m입니다."},
-      "explanation": {"en": "The drawer_final_m row of the trace table gives about 0.305 m, and Check the result says about 30.5 cm.", "ko": "추적 필드 표의 drawer_final_m 행에 약 0.305m로, 결과 확인 절에 약 30.5cm로 나옵니다."}
+      "q": {
+        "en": "In the saved results, how far did the drawer slide in the run with no card and a clear slot?",
+        "ko": "저장된 결과에서 카드가 없고 입구가 빈 경우 서랍은 얼마나 미끄러져 움직였나요?"
+      },
+      "answer": {
+        "en": "About 0.305 m.",
+        "ko": "약 0.305m입니다."
+      },
+      "explanation": {
+        "en": "The drawer_final_m row of the trace table gives about 0.305 m, and Check the result says about 30.5 cm.",
+        "ko": "추적 필드 표의 drawer_final_m 행에 약 0.305m로, 결과 확인 절에 약 30.5cm로 나옵니다."
+      }
     }
   ]
 }
