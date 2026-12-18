@@ -59,7 +59,7 @@
           "id": "gr00t-score",
           "title": {
             "en": "Score a GR00T pick-and-place run",
-            "ko": "GR00T 집기 실행 판정하기"
+            "ko": "GR00T 집기 결과 판정하기"
           },
           "desc": {
             "en": "Read lift and placement steps from a saved episode.",
