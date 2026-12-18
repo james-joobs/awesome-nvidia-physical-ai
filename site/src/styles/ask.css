@@ -236,8 +236,8 @@ a.ask-src-title:hover { color: var(--accent); }
 .ask-quiz { margin-top: 32px; }
 .ask-quiz fieldset { margin: 12px 0 0; padding: 14px 16px; border: 1px solid var(--edge); border-radius: 8px; }
 .ask-quiz legend { padding-inline: 4px; font-weight: 650; line-height: 1.5; }
-.ask-quiz label { display: flex; gap: 10px; align-items: center; min-height: 40px; }
-.ask-quiz input { accent-color: var(--accent); width: 18px; height: 18px; }
+.ask-quiz label { display: flex; gap: 10px; align-items: flex-start; min-height: 40px; padding-block: 8px; line-height: 1.5; }
+.ask-quiz input { accent-color: var(--accent); width: 18px; height: 18px; flex: none; margin-top: 3px; }
 .ask-feedback { margin-top: 6px; font-size: .9rem; line-height: 1.6; }
 .ask-feedback[data-ok="true"] strong { color: var(--teal); }
 .ask-feedback[data-ok="false"] strong { color: var(--warning); }
