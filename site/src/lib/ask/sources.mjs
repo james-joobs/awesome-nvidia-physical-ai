@@ -61,7 +61,18 @@ export function youtubeFromUrl(raw) {
   return { id, start: Number.parseInt(url.searchParams.get('t') || '0', 10) || 0 };
 }
 
-/** Splits a public-site URL into [path, anchor] when it points inside siteUrl. */
+/**
+ * The query string of a site URL, re-encoded (e.g. a catalog row's "?q=Isaac%20Lab").
+ * Over 200 characters it is dropped, so the link still opens the page.
+ */
+function cleanQuery(url) {
+  const out = new URLSearchParams();
+  for (const [k, v] of url.searchParams) if (/^[a-z_]{1,20}$/.test(k)) out.append(k, v);
+  const query = out.toString();
+  return query && query.length <= 200 ? `?${query}` : '';
+}
+
+/** Splits a public-site URL into [path, anchor, query] when it points inside siteUrl. */
 export function sitePath(raw, siteUrl) {
   const href = safeHttpsUrl(raw);
   const root = safeHttpsUrl(siteUrl);
@@ -69,7 +80,7 @@ export function sitePath(raw, siteUrl) {
   const url = new URL(href);
   const rest = url.pathname.slice(new URL(root).pathname.replace(/\/?$/, '/').length);
   const path = cleanPath(rest);
-  return path ? [path, url.hash.slice(1)] : null;
+  return path ? [path, url.hash.slice(1), cleanQuery(url)] : null;
 }
 
 /**
@@ -115,7 +126,7 @@ export function normalizeSource(raw, { locale = 'en', base = '/', siteUrl = '' }
   let external = false;
   if (path) {
     const root = base.endsWith('/') ? base : `${base}/`;
-    href = `${root}${locale === 'ko' ? 'ko/' : ''}${path}/` + (ANCHOR.test(anchor) ? `#${anchor}` : '');
+    href = `${root}${locale === 'ko' ? 'ko/' : ''}${path}/${onSite?.[2] || ''}` + (ANCHOR.test(anchor) ? `#${anchor}` : '');
   } else {
     href = safeHttpsUrl(raw.url);
     external = Boolean(href);

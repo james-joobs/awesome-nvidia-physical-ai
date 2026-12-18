@@ -54,6 +54,19 @@ test('site sources are rewritten to this build and the reader language', () => {
   assert.equal(fromKo.href, '/awesome-nvidia-physical-ai/tools/isaac-lab/');
 });
 
+test('site source query strings survive the rewrite (catalog ?q= rows)', () => {
+  const site = 'https://example.github.io/awesome-nvidia-physical-ai/';
+  const cat = normalizeSource({ n: 1, source_type: 'catalog', title: 'Isaac Lab', url: `${site}ko/catalog/?q=Isaac%20Lab` }, ctx);
+  assert.equal(cat.href, '/awesome-nvidia-physical-ai/ko/catalog/?q=Isaac+Lab');
+  assert.equal(cat.external, false);
+  const en = normalizeSource({ n: 2, source_type: 'catalog', url: `${site}ko/catalog/?q=GR00T%20N1.6&sort=name#rows` }, { ...ctx, locale: 'en' });
+  assert.equal(en.href, '/awesome-nvidia-physical-ai/catalog/?q=GR00T+N1.6&sort=name#rows');
+  const odd = normalizeSource({ n: 3, source_type: 'catalog', url: `${site}catalog/?q=%22%3E%3Cscript%3E` }, ctx);
+  assert.equal(odd.href, '/awesome-nvidia-physical-ai/ko/catalog/?q=%22%3E%3Cscript%3E');
+  const long = normalizeSource({ n: 4, source_type: 'catalog', url: `${site}catalog/?q=${'x'.repeat(400)}` }, ctx);
+  assert.equal(long.href, '/awesome-nvidia-physical-ai/ko/catalog/');
+});
+
 test('unsafe or malformed sources are dropped', () => {
   assert.equal(normalizeSource({ n: 1, source_type: 'guide', url: 'javascript:alert(1)' }, ctx), null);
   assert.equal(normalizeSource({ n: 1, source_type: 'guide', path: '../../etc' }, ctx), null);
