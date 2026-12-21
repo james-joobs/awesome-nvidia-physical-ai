@@ -13,6 +13,7 @@ const t = askCopy[locale];
   <div class="shell ask-page" data-tutor-index data-labels={JSON.stringify({ tutorContinue: t.tutorContinue, stepDone: t.stepDone })}>
     <h1>{t.tutorTitle}</h1>
     <p class="ask-lede">{t.tutorIntro}</p>
+    <p class="ask-disclaimer">{t.tutorDisclaimer}</p>
     <ul class="ask-tutor-list">
       {tutorFlows.map((flow) => (
         <li>

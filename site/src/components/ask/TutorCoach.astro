@@ -24,6 +24,7 @@ const tutorData = { id: flow.id, steps: flow.steps.map((s) => s.id), courses: la
       {flow.minutes && <span class="ask-badge">{fill(t.minutes, { n: flow.minutes })}</span>}
       <a class="plain-link" href={labUrl}>{locale === 'ko' ? '실습 페이지 열기' : 'Open the lab page'} <Icon name="right" size={16} /></a>
     </div>
+    <p class="ask-disclaimer">{t.tutorDisclaimer}</p>
     {flow.objectives[locale].length > 0 && (
       <details class="ask-details" open style="margin-top: 16px">
         <summary>{t.objectives}</summary>
