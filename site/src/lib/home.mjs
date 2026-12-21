@@ -1,6 +1,13 @@
 export const homeCopy = {
   en: {
     description: 'Try NVIDIA tools for robotics, physics simulation, world models and autonomous driving. Start with a recording or a browser exercise, then run the code yourself.',
+    askTitle: 'Ask questions as you learn',
+    askIntro: 'Ask in English or Korean. Answers draw on this site’s guides, labs and NVIDIA talks, and each claim links to its source.',
+    askCards: {
+      ask: ['Ask a question', 'Type any Physical AI question and get an answer with sources, including the moment in a talk where it was said.'],
+      experts: ['Pick an AI guide', 'Choose a guide by field, from learning paths and robot learning to edge deployment.'],
+      tutor: ['Practice with the lab tutor', 'Work through a lab step by step with check questions and hints.'],
+    },
     siteTour: 'Site tour video',
     tourDescription: 'This 48-second tour covers four demos, the 3D controls in Reality View, lab search and how to resume a lesson. It plays at 1.5× speed.',
     journey: 'Start at your level',
@@ -40,6 +47,13 @@ export const homeCopy = {
   },
   ko: {
     description: 'NVIDIA 도구로 로봇 제어, 물리 시뮬레이션, 월드 모델, 자율주행을 배워 보세요. 영상을 보거나 브라우저에서 실습한 뒤 예제 코드를 직접 실행할 수 있습니다.',
+    askTitle: '배우다가 막히면 물어보세요',
+    askIntro: '한국어나 영어로 물어보세요. 이 사이트의 가이드와 실습, NVIDIA 발표 영상을 근거로 답하고 내용마다 출처를 연결합니다.',
+    askCards: {
+      ask: ['질문하기', 'Physical AI에 대해 자유롭게 묻고 출처가 달린 답을 받습니다. 영상은 해당 발언 지점부터 재생됩니다.'],
+      experts: ['AI 가이드 고르기', '학습 경로, 로봇 학습, 엣지 배포 등 분야별 가이드에게 묻습니다.'],
+      tutor: ['실습 튜터와 연습하기', '확인 질문과 힌트를 받으며 실습을 한 단계씩 진행합니다.'],
+    },
     siteTour: '사이트 둘러보기 영상',
     tourDescription: '네 분야의 데모를 보고 Reality View에서 시점을 바꾸는 법, 실습을 검색하고 이어서 하는 법을 익혀 보세요. 1.5배속으로 편집한 48초 영상입니다.',
     journey: '지금 환경에서 시작하기',
