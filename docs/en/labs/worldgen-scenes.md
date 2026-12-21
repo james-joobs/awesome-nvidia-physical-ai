@@ -29,7 +29,7 @@ angular pixel footprint + distance → Gaussian scale
 local surface frame → rotation quaternion [w, x, y, z]
 ```
 
-The source camera is at `[0,0,0]`, with X right, Y down and Z forward. Each panorama pixel becomes one Gaussian with position, scale, rotation, opacity and color. The PLY stores log scale and logit opacity; the exporter decodes them and handles the panorama poles. The mesh connects neighboring back-projected pixels into triangles.
+The source camera is at `[0,0,0]`, with X right, Y down and Z forward. Each panorama pixel becomes one Gaussian with position, scale, rotation, opacity and color, so the scene holds **1.28 million Gaussians**. The PLY stores log scale and logit opacity; the exporter decodes them and handles the panorama poles. The mesh connects neighboring back-projected pixels into triangles.
 
 A real pixel from our generated laboratory follows below. Values are rounded; the audit retains full precision. The near-forward ray places this Gaussian mostly along +Z. Distance remains in normalized WorldGen units.
 
@@ -102,7 +102,7 @@ runs/worldgen-runtime/.venv/bin/python labs/worldgen-scenes/generate.py \
   --prompt "A spacious realistic robotics laboratory with collaborative robot arms on workbenches, yellow safety markings on a polished concrete floor, metal storage racks, large windows, natural daylight, no people, a coherent modern industrial interior"
 ```
 
-The first run downloads the pinned models; later runs reuse the cache. Look for `panorama.png`, `distance.npy`, `scene.ply`, `scene-mesh.glb` and the final `result.json`.
+The first run downloads the pinned models; later runs reuse the cache. `panorama.png` appears first, followed by `distance.npy`, `scene.ply`, `scene-mesh.ply`, `scene-mesh.glb` and `result.json`. A panorama alone does not mean the 3D conversion worked, so wait for the final result file. On our machine, after the models were cached, the robotics lab took **about 43 seconds** including model loading: 6 s to load, 24 s for the panorama and 14 s for geometry. It is a single run, so do not use it to compare hardware.
 
 ### 3. Expand an image with known camera information
 

@@ -24,6 +24,16 @@ Newton이 GPU에서 천과 케이블의 움직임을 계산해 OpenUSD로 저장
 
 ## 직접 실행하기
 
+### GPU 없이 저장된 기록 읽기
+
+GPU가 없다면 [recorded.json](../../../labs/newton-materials/recorded.json)을 열어 보세요. 세 실험마다 실행 명령, 공식 예제 테스트 통과 여부, 움직이는 배열의 형태와 최대 이동량, 장면 범위가 들어 있습니다. `labs/verify.py`는 모든 실습의 저장 기록을 검사하며 NumPy와 Pillow만 있으면 됩니다. 이 실습에서는 세 실험이 모두 공식 테스트를 통과했는지, 솔버 결과를 USD로 저장해 재생했는지, GUI 촬영이 세 개인지 확인합니다.
+
+```sh
+python3 -m venv .venv-lab-checks
+.venv-lab-checks/bin/python -m pip install -r labs/requirements-check.txt
+.venv-lab-checks/bin/python labs/verify.py
+```
+
 ### 계산할 Python 환경 준비하기
 
 NVIDIA GPU가 있는 Linux 머신에서 Newton 예제 의존성, NumPy, `usd-core`를 준비합니다. 촬영에 쓴 계산 환경은 Newton `1.9.0.dev0`, Warp `1.17.0`입니다. 버전에 따라 API가 바뀔 수 있으므로 먼저 `python -m newton.examples cloth_hanging --help`가 실행되는지 확인하세요. [Newton 공식 예제 안내](https://newton-physics.github.io/newton/latest/guide/examples.html)

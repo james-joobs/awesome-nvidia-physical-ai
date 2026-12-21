@@ -44,7 +44,7 @@ python labs/replicator-outputs/capture.py \
 
 ### 2. 프레임 하나의 파일을 나란히 보기
 
-실행이 끝나면 같은 터미널에서 아래 명령을 실행합니다. `rgb.png`는 이미지 뷰어로, `semantic_labels.json`은 텍스트 편집기로 열어 보세요. `.npy` 두 개는 숫자 배열이므로 검사 코드가 읽습니다. 검사 코드는 색·깊이·분할이 같은 크기인지, 큐브 픽셀의 깊이값이 정상인지 확인합니다.
+실행이 끝나면 같은 터미널에서 아래 명령을 실행합니다. `rgb.png`는 이미지 뷰어로, `semantic_labels.json`은 텍스트 편집기로 열어 보세요. `.npy` 두 개는 숫자 배열이므로 검사 코드가 읽습니다. 검사 코드는 색·깊이·분할 배열의 크기가 같은지, 큐브 픽셀의 깊이가 유한한 양수인지 확인합니다.
 
 ```sh
 ls ./runs/replicator/frames/00
@@ -53,6 +53,18 @@ python labs/replicator-outputs/check_capture.py ./runs/replicator
 
 FFmpeg가 설치돼 있다면 `python labs/replicator-outputs/preview_dataset.py ./runs/replicator`로 세 채널을 나란히 보는 미리보기도 만들 수 있습니다. [NVIDIA Replicator 튜토리얼](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/replicator_tutorials/tutorial_replicator_getting_started.html)
 
+### 3. GPU 없이 저장된 기록 읽기
+
+Isaac Sim이 없다면 [recorded.json](../../../labs/replicator-outputs/recorded.json)을 열어 보세요. 프레임 12개마다 RGB 해시, `target_pixels`, `target_bbox_xyxy`, 큐브 깊이의 중앙값, 가림 조건인지 나타내는 `candidate_occluded`가 들어 있습니다. `labs/verify.py`는 모든 실습의 저장 기록을 검사하며 NumPy와 Pillow만 있으면 됩니다. 이 실습에서는 기록이 960 × 540 해상도에 서로 다른 RGB 해시 12개를 갖는지, 가림 프레임이 3, 7, 11번인지 확인합니다.
+
+```sh
+python3 -m venv .venv-lab-checks
+.venv-lab-checks/bin/python -m pip install -r labs/requirements-check.txt
+.venv-lab-checks/bin/python labs/verify.py
+```
+
+촬영한 프레임 파일은 저장소에 없으므로 `check_capture.py`는 직접 캡처한 결과에만 쓸 수 있습니다.
+
 ## 테스트 결과
 
-출력 폴더에서 960 × 540 프레임 12개를 확인하세요. 03, 07, 11번 프레임의 RGB 이미지와 분할 마스크를 나란히 열어 보세요. 가림판 뒤에 숨은 부분에는 큐브 라벨이 없습니다. 검사 코드는 배열 크기, RGB 해시, 큐브 픽셀 수를 기록과 대조합니다. 큐브로 표시한 픽셀의 깊이가 유한한 양수인지도 검사합니다. [촬영 당시 프레임 기록](../../../labs/replicator-outputs/recorded.json)
+출력 폴더에 960 × 540 프레임 12세트가 있는지 확인하세요. 세트마다 RGB 이미지, 깊이 지도, 분할 마스크가 들어 있습니다. 03, 07, 11번 프레임의 RGB 이미지와 분할 마스크를 나란히 열어 보면 가림판 뒤에 숨은 부분에는 큐브 라벨이 없어 큐브 픽셀이 적습니다. 검사 코드는 배열 크기, 프레임별 RGB 해시, 큐브 픽셀 수를 기록과 대조합니다. 큐브로 표시한 픽셀의 깊이가 유한한 양수인지도 검사합니다. [촬영 당시 프레임 기록](../../../labs/replicator-outputs/recorded.json)

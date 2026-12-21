@@ -24,6 +24,16 @@ Newton computes the cloth and cable motion on the GPU and saves it as OpenUSD. I
 
 ## Run it
 
+### Read the recorded run without a GPU
+
+Without a GPU, open [recorded.json](../../../labs/newton-materials/recorded.json). For each of the three cases it keeps the command, whether the official example's tests passed, the animated array shapes, their maximum displacement and the scene bounds. `labs/verify.py` checks the recorded evidence of every lab and needs only NumPy and Pillow. For this lab, it confirms three cases with passing official tests, the solver-to-USD replay mode and three GUI takes:
+
+```sh
+python3 -m venv .venv-lab-checks
+.venv-lab-checks/bin/python -m pip install -r labs/requirements-check.txt
+.venv-lab-checks/bin/python labs/verify.py
+```
+
 ### Prepare the Python environment
 
 Use Linux with an NVIDIA GPU and a Newton environment that includes its examples, NumPy and `usd-core`. These runs used Newton `1.9.0.dev0` and Warp `1.17.0`. The API of a different Newton version can change; check `python -m newton.examples cloth_hanging --help` first. [Newton examples](https://newton-physics.github.io/newton/latest/guide/examples.html)

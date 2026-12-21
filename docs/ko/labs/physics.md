@@ -35,6 +35,8 @@ python labs/physics/capture_gui.py labs/physics/scenes ./runs/physics "$(command
   --plan labs/physics/takes.json --takes simready offset --viz kit
 ```
 
+### 3. PhysX와 Newton을 수치로 비교하기
+
 Newton과 PhysX가 계산한 위치를 수치로 비교하려면 [공통 설정 `scene.json`](../../../labs/physics/scene.json)을 읽는 [PhysX](../../../labs/physics/run_physx.py)·[Newton](../../../labs/physics/run_newton.py) 스크립트를 각 엔진의 Python 환경에서 실행합니다. 두 스크립트 모두 결과 폴더 경로를 인자로 받습니다. 실행이 끝나면 각 폴더에 위치 배열이 저장됩니다. [SimReady 검증](https://github.com/NVIDIA/simready-foundation/blob/main/nv_core/sr_specs/docs/guides/validate_workflow.md) · [PhysX](https://docs.omniverse.nvidia.com/kit/docs/omni_physics/latest/dev_guide/simulation_control/simulation_control.html) · [Newton XPBD](https://newton-physics.github.io/newton/latest/api/_generated/newton.solvers.SolverXPBD.html)
 
 ## 테스트 결과

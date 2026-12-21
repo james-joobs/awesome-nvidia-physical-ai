@@ -43,7 +43,7 @@ Alpamayo2-Edge combines camera observations, recent ego motion and navigation te
 | Position history | `float32 [1, 20, 3]`; ego-frame XYZ at 0.1-second steps, accompanied by `[1, 20, 3, 3]` rotation matrices. Our synthetic camera rig moves at 5 m/s. |
 | Predicted positions | `[1, 1, 1, 64, 3]`; one batch, one trajectory set, one candidate, 64 XYZ poses from 0.1 to 6.4 seconds. Rotation output is `[1, 1, 1, 64, 3, 3]`. |
 
-For example, a predicted position `[5.0, 0.4, 0.0]` means 5 m forward and 0.4 m left of the reference ego pose. This example explains the coordinate convention; it is not a measured prediction. Our rendered road is a **synthetic interface test**, outside the model's real driving-data evaluation. It checks actual weight loading and valid outputs. It does not test a car in closed loop.
+Positions use the ego frame at query time: X forward, Y left, Z up. For example, a predicted position `[5.0, 0.4, 0.0]` means 5 m forward and 0.4 m left of the reference ego pose. This example explains the coordinate convention; it is not a measured prediction. Our rendered road is a **synthetic interface test**, outside the model's real driving-data evaluation. It checks actual weight loading and valid outputs. It does not test a car in closed loop.
 
 ## Run
 

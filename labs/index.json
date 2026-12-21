@@ -159,6 +159,7 @@
         "viewer.js",
         "record_tour.mjs",
         "motion-policy.mjs",
+        "serve.py",
         "check.py"
       ],
       "evidence": "recorded.json"

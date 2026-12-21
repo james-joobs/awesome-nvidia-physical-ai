@@ -33,7 +33,7 @@ python3 labs/cli.py --json run curobo-replan \
 python3 labs/cli.py --json verify ./runs/curobo-001
 ```
 
-Replace the Python path with your cuRobo environment. Each run needs a new output folder so the commands and measurements remain attached to that attempt. [CLI reference](../../../labs/cli/README.md)
+`doctor` checks the source files, Python modules, `nvidia-smi` and the display and recorder tools this scenario needs, and exits with status 1 if something is missing. It does not start a simulator, download models or confirm that a model fits in GPU memory. Replace the Python path with your cuRobo environment. Each run needs a new output folder so the commands and measurements remain attached to that attempt. [CLI reference](../../../labs/cli/README.md)
 
 ### 3. View the newly calculated paths
 

@@ -46,4 +46,4 @@ Open `check/frame-00.png` in that folder to see the photo, depth, and mask side 
 
 ## Check the result
 
-Reopening the STEP file lets you check that the tabletop still measures 1,200 × 600 × 40 mm. In our run the cube center stopped at 0.8615 m. The four recorded point clouds recovered relative X displacement with a maximum error of about 5.3 mm. It compares the visible surface to the first frame, so the measurement describes movement of the surface rather than absolute cube-center position. [Recorded measurements](../../../labs/scene-to-data/recorded.json)
+When it generated the CAD, `make_step.py` reopened the STEP file and checked that the tabletop measures 1,200 × 600 × 40 mm. The replay checker confirms the same size in the USD scene. In our run the cube center stopped at 0.8615 m. The four recorded point clouds recovered relative X displacement with a maximum error of about 5.3 mm. It compares the visible surface to the first frame, so the measurement describes movement of the surface rather than absolute cube-center position. [Recorded measurements](../../../labs/scene-to-data/recorded.json)

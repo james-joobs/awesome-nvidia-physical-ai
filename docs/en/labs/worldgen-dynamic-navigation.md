@@ -62,7 +62,7 @@ range frame + measured ego pose + measurement time
 
 The magenta body is a **kinematic PhysX rigid body**. `actors.py` supplies continuous targets through `set_kinematic_targets()` every physics step. The range sensor sees the resulting collider, and recorded poses confirm the actual body follows those targets. Robot motion comes from its wheel drives, not direct chassis pose edits. Orange dots visualize the controller's remembered cells; cyan is the current planned axle path.
 
-The viewport follows the moving collider, while orange dots show remembered obstacles and cyan shows the current planned route.
+On the 6.2-compatible render path, a separate display mesh is moved to the **actual PhysX pose every step**. That mesh has no collider, and it does not replay requested targets or a recorded trajectory. The checker confirms that `render_position_xyz` matches the collider's position. When no route exists, the path line is hidden so an old cyan route does not linger while the robot waits.
 
 ![Actual gate, range beams and robot in the Isaac Sim GUI](../../../assets/lessons/worldgen-dynamic-navigation/closed.webp)
 

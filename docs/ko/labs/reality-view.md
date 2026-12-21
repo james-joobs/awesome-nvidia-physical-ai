@@ -1,6 +1,6 @@
 # 합성 도로로 NuRec·Harmonizer·Alpamayo 연결 확인하기
 
-[전체 실습](../../../labs/README.md) · [English](../../en/labs/reality-view.md)
+[전체 실습](../../../labs/README.ko.md) · [English](../../en/labs/reality-view.md)
 
 직접 만든 도로 위로 카메라를 올리면 도로가 어떻게 보일까요? NuRec으로 그 시점을 복원하고 Harmonizer 적용 전후를 비교해 보세요. 그 위에 Alpamayo 2 Edge가 예측한 경로를 표시합니다. 먼저 GPU 없이 저장된 결과를 확인하고, GPU 실습에서 같은 과정을 직접 실행해 보세요. 여기서는 정적인 장면을 복원하고 주행 모델로 경로를 한 번 예측합니다.
 
@@ -113,7 +113,7 @@ bash labs/reality-view/run.sh capture
 bash labs/reality-view/run.sh prepare
 ```
 
-`CAPTURE complete: 120 training, 40 held-out, 22 policy frames`가 출력되는지 확인하세요. 변환 후에는 `prepared.json`과 `ncore/own-road.json`이 생깁니다. 다시 시도할 때는 새 결과 폴더를 사용하세요. NCore 작성기는 기존 데이터 그룹에 같은 항목을 덧쓰지 않습니다.
+`CAPTURE complete: 120 training, 40 held-out, 22 policy frames`가 출력되는지 확인하세요. 변환 후에는 `prepared.json`과 `ncore/own-road.json`이 생깁니다. 다시 시도할 때는 새 결과 폴더를 사용하세요.
 
 카메라는 수평 화각 90°의 pinhole 모델을 사용합니다.
 

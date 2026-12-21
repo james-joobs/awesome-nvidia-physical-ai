@@ -71,7 +71,7 @@ python3 labs/spatial-reconstruction/compress_web.py runs/plaza-3dgs/town03.ply r
 
 ### 3. Optional single-image comparison
 
-Install [SHARP](https://github.com/apple-aiml-research/ml-sharp) and its dependencies in an environment where fVDB also imports. Review the model's research-only license before downloading the [official checkpoint](https://ml-site.cdn-apple.com/models/sharp/sharp_2572gikvuh.pt). Put the ego JPEGs from the CARLA exercise in `runs/sharp-input/`, then run:
+Install [SHARP](https://github.com/apple-aiml-research/ml-sharp) and its dependencies in an environment where fVDB also imports. Review the model's research-only license before downloading the [official checkpoint](https://ml-site.cdn-apple.com/models/sharp/sharp_2572gikvuh.pt). Put the ego JPEGs from the [CARLA ego-camera lab](carla-ego.md) in `runs/sharp-input/`, then run:
 
 ```bash
 python labs/spatial-reconstruction/reconstruct_single.py \
@@ -79,7 +79,7 @@ python labs/spatial-reconstruction/reconstruct_single.py \
   --checkpoint /path/to/sharp_2572gikvuh.pt --ffmpeg ffmpeg
 ```
 
-This helper assumes those inputs are our 90° CARLA cameras. Change the focal length for other images. It uses a ±0.35 m lateral camera movement; large translations would reveal unsupported regions.
+This helper assumes those inputs come from the CARLA ego lab's 90° cameras, not the 80° cameras used for the 72-view capture above. Change the focal length for other images. It uses a ±0.35 m lateral camera movement; large translations would reveal unsupported regions.
 
 ## Inspect the result without a GPU
 

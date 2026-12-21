@@ -35,6 +35,8 @@ python labs/physics/capture_gui.py labs/physics/scenes ./runs/physics "$(command
   --plan labs/physics/takes.json --takes simready offset --viz kit
 ```
 
+### 3. Compare PhysX and Newton numerically
+
 To compare the two solvers numerically, run the [PhysX](../../../labs/physics/run_physx.py) and [Newton](../../../labs/physics/run_newton.py) scripts in their respective Python environments. Both accept an output folder, read the same [`scene.json`](../../../labs/physics/scene.json), and write position arrays. [SimReady validation](https://github.com/NVIDIA/simready-foundation/blob/main/nv_core/sr_specs/docs/guides/validate_workflow.md) · [PhysX](https://docs.omniverse.nvidia.com/kit/docs/omni_physics/latest/dev_guide/simulation_control/simulation_control.html) · [Newton XPBD](https://newton-physics.github.io/newton/latest/api/_generated/newton.solvers.SolverXPBD.html)
 
 ## Check the result
