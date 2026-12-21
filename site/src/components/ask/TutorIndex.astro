@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import '../../styles/ask.css';
+import { pageUrl } from '../../lib/catalog.mjs';
+import { askCopy, fill } from '../../lib/ask/copy.mjs';
+import { tutorFlows } from '../../lib/ask/content.mjs';
+
+const { locale } = Astro.props;
+const t = askCopy[locale];
+---
+<Base locale={locale} page="tutor" title={t.tutorTitle} description={t.tutorIntro}>
+  <div class="shell ask-page" data-tutor-index data-labels={JSON.stringify({ tutorContinue: t.tutorContinue, stepDone: t.stepDone })}>
+    <h1>{t.tutorTitle}</h1>
+    <p class="ask-lede">{t.tutorIntro}</p>
+    <ul class="ask-tutor-list">
+      {tutorFlows.map((flow) => (
+        <li>
+          <a href={pageUrl(locale, `tutor/${flow.id}`)} data-lab={flow.id} data-steps={JSON.stringify(flow.steps.map((s) => s.id))} data-keep-mock>
+            <strong>{flow.title[locale]}</strong>
+            <span data-progress><Icon name="right" size={18} /></span>
+            <small>
+              {[flow.level && t.level[flow.level], flow.minutes && fill(t.minutes, { n: flow.minutes }), `${flow.steps.length} ${t.steps.toLowerCase()}`].filter(Boolean).join(' · ')}
+            </small>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<script>
+  import { fill } from '../../lib/ask/copy.mjs';
+  import { readTutor } from '../../lib/ask/tutor-progress.mjs';
+
+  const root = document.querySelector<HTMLElement>('[data-tutor-index]')!;
+  const labels = JSON.parse(root.dataset.labels!);
+  const mock = new URLSearchParams(location.search).get('mock') === '1';
+  for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-lab]')) {
+    if (mock) link.search = '?mock=1';
+    try {
+      const steps: string[] = JSON.parse(link.dataset.steps!);
+      const { done } = readTutor(localStorage, link.dataset.lab!, steps);
+      if (done.length) {
+        link.querySelector('[data-progress]')!.textContent = done.length === steps.length
+          ? labels.stepDone
+          : fill(labels.tutorContinue, { done: done.length, total: steps.length });
+      }
+    } catch { /* storage blocked */ }
+  }
+</script>

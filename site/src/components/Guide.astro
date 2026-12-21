@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import AskLauncher from './ask/AskLauncher.astro';
 import RealityHighresViewer from './RealityHighresViewer.astro';
 import FrankfurtFrames from './FrankfurtFrames.astro';
 import LessonLanding from './LessonLanding.astro';
@@ -75,6 +76,7 @@ const preparation = isWorkbench
         </a>
       )}
       <a class="plain-link" href={repositoryFile(sourcePath)}>{labels.source} <Icon name="external" size={17} /></a>
+      <AskLauncher locale={locale} title={entry.title} />
       {frankfurt && <a class="plain-link" href="#inspect-data">{ko ? '코드로 따라 하기' : 'Follow the code'} <Icon name="down" size={16} /></a>}
       {isWorkbench && (
         <a class="plain-link" href={catalogSearchUrl(locale, 'Replicator')}>

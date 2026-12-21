@@ -1,0 +1,40 @@
+// Starts one chat panel (AskChat.astro) on the page.
+import { mountChat } from './chat.mjs';
+import { createBackend } from './client.mjs';
+
+/**
+ * @param {HTMLElement} page   element carrying data-ask-config JSON {apiBase, base, siteUrl, locale}
+ * @param {{ labels: object, mode: 'ask'|'expert'|'tutor', target?: string|null, extras?: object,
+ *   request?: () => object, onSaved?: (c: object) => void,
+ *   scope?: () => string, greeting?: () => string, onTutor?: (event: object) => void }} opts  (see mountChat)
+ */
+export async function bootChat(page, opts) {
+  const config = JSON.parse(page.dataset.askConfig);
+  const root = page.querySelector('[data-ask-chat]');
+  const { mode, backend } = await createBackend(config.apiBase, opts.extras);
+  root.querySelector('[data-ask-mock]').hidden = mode !== 'mock';
+  const off = root.querySelector('[data-ask-off]');
+  off.hidden = mode !== 'off';
+  const mockLink = off.querySelector('[data-mock-link]');
+  const url = new URL(location.href);
+  url.searchParams.set('mock', '1');
+  mockLink.href = url.pathname + url.search + url.hash;
+  if (!backend) return { mode, chat: null, config, backend: null };
+  root.querySelector('form[data-composer]').hidden = false;
+  const chat = mountChat(root, {
+    backend, mode: opts.mode, target: opts.target ?? null, locale: config.locale, labels: opts.labels,
+    base: config.base, siteUrl: config.siteUrl, mock: mode === 'mock', request: opts.request, onSaved: opts.onSaved,
+    scope: opts.scope, greeting: opts.greeting, onTutor: opts.onTutor,
+  });
+  return { mode, chat, config, backend };
+}
+
+/** Keeps ?mock=1 on internal links inside `scope` while in sample mode. */
+export function keepMockLinks(scope, mode) {
+  if (mode !== 'mock') return;
+  for (const a of scope.querySelectorAll('a[data-keep-mock]')) {
+    const url = new URL(a.href, location.href);
+    url.searchParams.set('mock', '1');
+    a.href = url.pathname + url.search + url.hash;
+  }
+}

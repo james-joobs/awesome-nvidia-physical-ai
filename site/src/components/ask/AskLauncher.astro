@@ -1,0 +1,16 @@
+---
+// Links from guide and lab pages into Ask (pre-filled with the page title) and the lab tutor.
+// Plain links: no script on the host page.
+import Icon from '../Icon.astro';
+import { pageUrl } from '../../lib/catalog.mjs';
+import { askCopy, fill } from '../../lib/ask/copy.mjs';
+import { tutorById } from '../../lib/ask/content.mjs';
+
+const { locale, title, lab } = Astro.props;
+const t = askCopy[locale];
+const askHref = `${pageUrl(locale, 'ask')}?q=${encodeURIComponent(fill(t.launcherPrompt, { title }))}`;
+---
+{lab && tutorById.has(lab) && (
+  <a class="plain-link" href={pageUrl(locale, `tutor/${lab}`)}>{t.tutorEntry} <Icon name="right" size={16} /></a>
+)}
+<a class="plain-link" href={askHref}>{t.onThisPage} <Icon name="right" size={16} /></a>

@@ -1,0 +1,267 @@
+{
+  "id": "scene-generation",
+  "version": 1,
+  "lab": "scene-generation",
+  "title": {
+    "en": "Generate a furnished house and a camera tour",
+    "ko": "가구가 있는 집을 생성하고 안으로 들어가 보기"
+  },
+  "domain": "world-models",
+  "level": "intermediate",
+  "guide": "lab:scene-generation",
+  "related_refs": [
+    "guide:spatial-worlds",
+    "lab:spatial-reconstruction",
+    "lab:worldgen-scenes"
+  ],
+  "objectives": {
+    "en": [
+      "Describe how Infinigen turns a seed and room rules into a floor plan, furniture, materials and lights.",
+      "Explain why the saved .blend stays editable while a rendered MP4 does not.",
+      "Separate the save step (--save_blend) from the render step (--load_blend) and predict what each produces.",
+      "Recognize that the RRT path is a camera-navigation example and camera.npz is not a control-policy checkpoint."
+    ],
+    "ko": [
+      "Infinigen이 시드와 방 생성 규칙으로 평면 배치·가구·재질·조명을 만드는 과정을 설명한다.",
+      "저장한 .blend는 다시 편집할 수 있고 렌더링한 MP4는 그렇지 않은 이유를 설명한다.",
+      "저장 단계(--save_blend)와 렌더링 단계(--load_blend)를 나누고 각각 무엇을 만드는지 예상한다.",
+      "RRT 경로는 카메라 이동 예제이며 camera.npz가 제어 정책 체크포인트가 아님을 안다."
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "infinigen-env",
+      "check": {
+        "en": "Have you installed Infinigen at the pinned revision in its own Python 3.11 environment under runs/infinigen-source, following the guide's install step?",
+        "ko": "가이드의 설치 단계대로 고정 리비전의 Infinigen을 runs/infinigen-source 아래 별도 Python 3.11 환경에 설치했나요?"
+      },
+      "why": {
+        "en": "The source used here needs Python 3.11 and Blender's bpy==4.2.0, and every run command calls runs/infinigen-source/.venv/bin/python.",
+        "ko": "이번 소스는 Python 3.11과 Blender의 bpy==4.2.0을 쓰고 모든 실행 명령이 runs/infinigen-source/.venv/bin/python을 부릅니다."
+      },
+      "if_missing": {
+        "en": "Follow the guide's Install a separate environment section with uv. Do not install into Isaac Sim's Python environment. You can still run the CPU check on the bundled result.",
+        "ko": "가이드의 별도 실행 환경 준비하기 절을 따라 uv로 설치하세요. Isaac Sim의 Python 환경에 섞지 마세요. 설치 전에도 동봉한 결과로 CPU 검사는 할 수 있습니다."
+      }
+    },
+    {
+      "id": "linux-build-deps",
+      "check": {
+        "en": "On Linux, have you installed the project's system build dependencies, and is ffmpeg available for the video step?",
+        "ko": "Linux에서 프로젝트가 안내하는 시스템 빌드 패키지를 설치했고 영상 단계에 쓸 ffmpeg가 있나요?"
+      },
+      "why": {
+        "en": "The editable install may need system packages, and the final MP4 is assembled from PNG frames with ffmpeg.",
+        "ko": "편집 가능 설치에 시스템 패키지가 필요할 수 있고 마지막 MP4는 ffmpeg로 PNG 프레임을 묶어 만듭니다."
+      },
+      "if_missing": {
+        "en": "Install the build dependencies the project lists, then install ffmpeg. Without ffmpeg you can still look at the rendered PNG frames.",
+        "ko": "프로젝트가 안내하는 빌드 패키지를 설치하고 ffmpeg도 설치하세요. ffmpeg가 없어도 렌더링한 PNG 프레임은 볼 수 있습니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": {
+        "en": "Generate the house and save the scene",
+        "ko": "집을 생성해 장면 파일로 저장하기"
+      },
+      "goal": {
+        "en": "Generate a three-room house from seed 0 and see Saved ...house.blend.",
+        "ko": "시드 0으로 방 세 개짜리 집을 만들고 Saved ...house.blend 메시지를 확인한다."
+      },
+      "anchor": "2-generate-the-house-and-save-the-scene",
+      "commands": [
+        "runs/infinigen-source/.venv/bin/python labs/scene-generation/run.py \\\n  --source runs/infinigen-source --seed 0 --frames 1 48 \\\n  --room_count 3 --resolution 640 360 --samples 16 \\\n  --save_blend runs/house.blend --output runs/house-build"
+      ],
+      "check_question": {
+        "en": "The command passes --frames 1 48 and --resolution 640 360. After it finishes, how many rendered frames do you expect to find, and why?",
+        "ko": "명령에 --frames 1 48과 --resolution 640 360이 들어 있습니다. 실행이 끝나면 렌더링된 프레임이 몇 장 있을까요? 왜 그렇게 생각하나요?"
+      },
+      "expected_answer": {
+        "en": "None. The official example's --save_blend saves the .blend and exits without rendering video. Rendering happens in the next step with --load_blend.",
+        "ko": "한 장도 없습니다. 공식 예제의 --save_blend는 .blend를 저장하고 종료하며 영상을 렌더링하지 않습니다. 렌더링은 다음 단계에서 --load_blend로 합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Running with the system Python or Isaac Sim's Python instead of the new Infinigen environment.",
+          "Assuming every seed works; a layout can be rejected, so read the message and try another seed.",
+          "Waiting for video output from the save run."
+        ],
+        "ko": [
+          "새 Infinigen 환경이 아니라 시스템 Python이나 Isaac Sim의 Python으로 실행한다.",
+          "모든 시드가 된다고 생각한다. 배치가 거부될 수 있으니 메시지를 읽고 다른 시드로 시도한다.",
+          "저장 단계에서 영상이 나오기를 기다린다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Look at what the --save_blend option does in the official example.",
+          "ko": "공식 예제에서 --save_blend 옵션이 하는 일을 보세요."
+        },
+        {
+          "en": "The guide puts it in bold: the option saves and exits.",
+          "ko": "가이드는 이 옵션이 저장하고 종료한다는 점을 굵게 표시합니다."
+        },
+        {
+          "en": "Expect runs/house.blend and no frames yet. The 48 frames come from the render step, which loads that file.",
+          "ko": "runs/house.blend만 생기고 프레임은 아직 없습니다. 48프레임은 이 파일을 불러오는 렌더링 단계에서 나옵니다."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": {
+        "en": "Render the saved geometry",
+        "ko": "저장한 기하 구조를 렌더링하기"
+      },
+      "goal": {
+        "en": "Ray-trace 48 frames from the saved camera path and assemble runs/house-tour.mp4.",
+        "ko": "저장된 카메라 경로에서 48프레임을 광선 추적으로 그리고 runs/house-tour.mp4로 묶는다."
+      },
+      "anchor": "3-render-the-saved-geometry",
+      "commands": [
+        "runs/infinigen-source/.venv/bin/python labs/scene-generation/run.py \\\n  --source runs/infinigen-source --seed 0 --frames 1 48 \\\n  --resolution 640 360 --samples 16 \\\n  --load_blend runs/house.blend --output runs/house-render",
+        "ffmpeg -framerate 8 -start_number 1 -i runs/house-render/Camera/%04d.png \\\n  -c:v libx264 -crf 23 -pix_fmt yuv420p -movflags +faststart runs/house-tour.mp4"
+      ],
+      "check_question": {
+        "en": "If you want to move a sofa after watching house-tour.mp4, which file do you edit, and what do you rerun?",
+        "ko": "house-tour.mp4를 보고 소파 위치를 바꾸고 싶다면 어떤 파일을 고치고 무엇을 다시 실행해야 할까요?"
+      },
+      "expected_answer": {
+        "en": "Edit runs/house.blend, which keeps meshes, materials, lights and camera paths in editable form, then rerun the render command and ffmpeg. The MP4 is flattened pixels and cannot be edited that way.",
+        "ko": "메시·재질·조명·카메라 경로를 편집 가능한 상태로 담은 runs/house.blend를 고친 뒤 렌더링 명령과 ffmpeg를 다시 실행합니다. MP4는 픽셀로 평평하게 굳은 결과라 그렇게 고칠 수 없습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Leaving out --load_blend, so the run regenerates instead of rendering the saved scene.",
+          "Raising samples and resolution before checking a few frames, then waiting a long time for a CPU render with 12 Cycles threads.",
+          "Pointing ffmpeg at the wrong frame folder; the frames are under runs/house-render/Camera."
+        ],
+        "ko": [
+          "--load_blend를 빠뜨려 저장한 장면을 렌더링하지 않고 다시 생성한다.",
+          "몇 프레임을 확인하기 전에 샘플 수와 해상도부터 올려 Cycles 12스레드 CPU 렌더링을 오래 기다린다.",
+          "ffmpeg에 엉뚱한 프레임 폴더를 준다. 프레임은 runs/house-render/Camera 아래에 있다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Think about which output still holds geometry and which holds only pixels.",
+          "ko": "어느 결과물에 형상이 남아 있고 어느 쪽에 픽셀만 있는지 생각해 보세요."
+        },
+        {
+          "en": "The guide contrasts the editable .blend with a flattened MP4.",
+          "ko": "가이드는 편집 가능한 .blend와 평평하게 굳은 MP4를 대비합니다."
+        },
+        {
+          "en": "Change the furniture in runs/house.blend, then run the --load_blend command and the ffmpeg line again.",
+          "ko": "runs/house.blend에서 가구를 바꾼 뒤 --load_blend 명령과 ffmpeg 줄을 다시 실행하세요."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": {
+        "en": "Inspect the saved result",
+        "ko": "저장된 결과 확인하기"
+      },
+      "goal": {
+        "en": "Run the CPU checker on the bundled recording and review rooms, furniture placement and the camera path.",
+        "ko": "동봉한 기록으로 CPU 검사기를 실행하고 방 연결·가구 배치·카메라 경로를 살펴본다."
+      },
+      "anchor": "inspect-the-saved-result",
+      "commands": [
+        "python3 labs/scene-generation/check.py"
+      ],
+      "check_question": {
+        "en": "camera.npz records a camera path planned with RRT. Could you load it as a robot controller? What would you check before using this house in a robot simulation?",
+        "ko": "camera.npz에는 RRT로 계획한 카메라 경로가 있습니다. 이것을 로봇 제어기로 쓸 수 있을까요? 이 집을 로봇 시뮬레이션에 쓰기 전에는 무엇을 확인해야 할까요?"
+      },
+      "expected_answer": {
+        "en": "No. It holds camera information for checking or downstream reconstruction; it is not a trained controller or control-policy checkpoint. For robot simulation, check scale and colliders using the official export guide.",
+        "ko": "쓸 수 없습니다. 검사나 다른 복원 작업에 쓰는 카메라 정보이며 학습한 제어기나 제어 정책 체크포인트가 아닙니다. 로봇 시뮬레이션에 쓰려면 공식 내보내기 문서에 따라 크기와 충돌체를 확인합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Reading the RRT camera path as a trained robot controller.",
+          "Importing the house into a robot simulator without checking scale and colliders."
+        ],
+        "ko": [
+          "RRT 카메라 경로를 학습한 로봇 제어기로 여긴다.",
+          "크기와 충돌체를 확인하지 않고 집을 로봇 시뮬레이터로 가져간다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Ask what the RRT path was planned for.",
+          "ko": "RRT 경로를 무엇을 위해 계획했는지 떠올려 보세요."
+        },
+        {
+          "en": "The guide calls it a camera-navigation example in the official house-tour script.",
+          "ko": "가이드는 이것을 공식 집 둘러보기 예제의 카메라 이동 경로라고 설명합니다."
+        },
+        {
+          "en": "camera.npz stores viewpoints, not actions. Before robot use, follow the official export guide to check scale and colliders.",
+          "ko": "camera.npz에는 행동이 아니라 시점이 담깁니다. 로봇에 쓰기 전에 공식 내보내기 문서로 크기와 충돌체를 확인하세요."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "What does --save_blend do in the official Infinigen house-tour example?",
+        "ko": "공식 Infinigen 집 둘러보기 예제에서 --save_blend는 무엇을 하나요?"
+      },
+      "answer": {
+        "en": "It saves the scene and exits without rendering video.",
+        "ko": "장면을 저장하고 영상 렌더링 없이 종료합니다."
+      },
+      "explanation": {
+        "en": "Stated in Generate the house and save the scene: you wait for Saved ...house.blend, and rendering is a separate step.",
+        "ko": "집을 생성해 장면 파일로 저장하기 절에 나옵니다. Saved ...house.blend가 나오면 끝나고 렌더링은 따로 진행합니다."
+      },
+      "choices": {
+        "en": [
+          "It saves the scene and exits without rendering video.",
+          "It renders the video and then saves the scene.",
+          "It saves only the camera path."
+        ],
+        "ko": [
+          "장면을 저장하고 영상 렌더링 없이 종료합니다.",
+          "영상을 렌더링한 뒤 장면을 저장합니다.",
+          "카메라 경로만 저장합니다."
+        ]
+      }
+    },
+    {
+      "q": {
+        "en": "Why install Infinigen in its own environment instead of Isaac Sim's Python?",
+        "ko": "Infinigen을 Isaac Sim의 Python이 아니라 별도 환경에 설치하는 이유는 무엇인가요?"
+      },
+      "answer": {
+        "en": "The pinned source needs Python 3.11 and bpy==4.2.0, and the guide says not to install it into Isaac Sim's Python environment.",
+        "ko": "고정한 소스가 Python 3.11과 bpy==4.2.0을 요구하고 가이드가 Isaac Sim의 Python 환경에 설치하지 말라고 하기 때문입니다."
+      },
+      "explanation": {
+        "en": "Install a separate environment lists the Python and Blender versions and warns against mixing it into Isaac Sim.",
+        "ko": "별도 실행 환경 준비하기 절이 Python·Blender 버전을 밝히고 Isaac Sim 환경에 섞지 말라고 안내합니다."
+      }
+    },
+    {
+      "q": {
+        "en": "A generated layout is rejected and no camera tour is produced. What should you do?",
+        "ko": "생성한 배치가 거부되어 카메라 둘러보기가 나오지 않았습니다. 어떻게 해야 하나요?"
+      },
+      "answer": {
+        "en": "Read the message and try another seed.",
+        "ko": "메시지를 확인하고 다른 시드로 시도합니다."
+      },
+      "explanation": {
+        "en": "Generate the house and save the scene notes that not every random house supports a camera tour, so a rejected layout calls for a different seed.",
+        "ko": "집을 생성해 장면 파일로 저장하기 절은 모든 랜덤 배치에서 카메라 경로를 찾는 것은 아니므로 다른 시드로 시도하라고 말합니다."
+      }
+    }
+  ]
+}

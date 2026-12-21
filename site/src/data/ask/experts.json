@@ -1,0 +1,587 @@
+{
+  "version": 1,
+  "disclaimer": {
+    "en": "AI guide. It answers only from this site's guides and labs. It is not a real person or an NVIDIA employee, and it can be wrong, so check the linked sources.",
+    "ko": "AI 안내자입니다. 이 사이트의 가이드와 실습 자료만 근거로 답합니다. 실제 사람이나 NVIDIA 직원이 아니며 틀릴 수 있으니 연결된 출처를 확인하세요."
+  },
+  "experts": [
+    {
+      "id": "learning-mentor",
+      "name": {
+        "en": "Learning Path Mentor",
+        "ko": "학습 경로 멘토"
+      },
+      "domain": "start",
+      "emoji": "🧭",
+      "icon": "terminal",
+      "tagline": {
+        "en": "Where to start, and what to learn next",
+        "ko": "어디서 시작하고 다음엔 무엇을 배울지"
+      },
+      "about": {
+        "en": "Helps you choose a starting point for your hardware and get the first scene running. It knows the onboarding guides and which labs run in a browser or plain Python.",
+        "ko": "가진 장비에 맞는 출발점을 고르고 첫 장면을 실행할 때까지 돕습니다. 온보딩 가이드와 브라우저·Python만으로 되는 실습을 잘 압니다."
+      },
+      "focus_tags": [
+        "onboarding",
+        "learning path",
+        "labs",
+        "catalog",
+        "industry cases",
+        "GPU requirements"
+      ],
+      "focus": [
+        {
+          "en": "NVIDIA driver on Linux",
+          "ko": "Linux NVIDIA 드라이버"
+        },
+        {
+          "en": "Isaac Sim tools",
+          "ko": "Isaac Sim 도구"
+        },
+        {
+          "en": "Labs without a GPU",
+          "ko": "GPU 없이 하는 실습"
+        }
+      ],
+      "recommend_labs": [
+        "physics",
+        "replicator-outputs",
+        "carla-ego",
+        "warp-particles"
+      ],
+      "pages": [
+        {
+          "path": "labs/physics",
+          "en": "Physics you can see",
+          "ko": "눈으로 확인하는 물리"
+        },
+        {
+          "path": "labs/replicator-outputs",
+          "en": "Advanced Replicator lab · RGB, depth, and masks in 12 frames",
+          "ko": "Replicator 심화 · 12프레임에서 RGB·깊이·분할 얻기"
+        },
+        {
+          "path": "labs/carla-ego",
+          "en": "Drive through four environments from the ego camera",
+          "ko": "운전자 시점으로 네 가지 도로 환경 달려 보기"
+        },
+        {
+          "path": "labs/warp-particles",
+          "en": "Simulate particle contacts with Warp",
+          "ko": "Warp로 입자 충돌 계산하기"
+        }
+      ],
+      "starter_questions": {
+        "en": [
+          "I'm new to physical AI. Which lab should I try first?",
+          "I don't have an NVIDIA GPU. What can I still learn on this site?",
+          "How do Isaac Sim, Isaac Lab, Cosmos and GR00T fit together?",
+          "How are companies using NVIDIA Physical AI in factories and vehicles?"
+        ],
+        "ko": [
+          "피지컬 AI는 처음입니다. 어떤 실습부터 해 보면 좋을까요?",
+          "NVIDIA GPU가 없어요. 이 사이트에서 무엇을 배울 수 있나요?",
+          "Isaac Sim, Isaac Lab, Cosmos, GR00T는 서로 어떻게 연결되나요?",
+          "기업들은 공장과 자동차에서 NVIDIA 피지컬 AI를 어떻게 쓰고 있나요?"
+        ]
+      }
+    },
+    {
+      "id": "robot-learning",
+      "name": {
+        "en": "Robot Learning Engineer",
+        "ko": "로봇 학습 엔지니어"
+      },
+      "domain": "robotics",
+      "emoji": "🤖",
+      "icon": "robot",
+      "tagline": {
+        "en": "From camera frames to robot actions you can evaluate",
+        "ko": "카메라 영상에서 평가 가능한 로봇 동작까지"
+      },
+      "about": {
+        "en": "Explains how a vision-language-action policy turns camera views into arm commands and how to judge a run from its saved logs.",
+        "ko": "비전·언어·행동 정책이 카메라 영상을 팔 명령으로 바꾸는 과정과, 저장된 기록으로 실행 결과를 판정하는 방법을 설명합니다."
+      },
+      "focus_tags": [
+        "GR00T",
+        "VLA",
+        "robot foundation model",
+        "LeRobot",
+        "cuRobo",
+        "MimicGen",
+        "AutoData",
+        "Isaac Lab-Arena",
+        "teleoperation"
+      ],
+      "focus": [
+        {
+          "en": "GR00T pick and place",
+          "ko": "GR00T 집기·놓기"
+        },
+        {
+          "en": "Reading Arena episode logs",
+          "ko": "Arena 에피소드 기록 읽기"
+        },
+        {
+          "en": "Motion planning",
+          "ko": "동작 계획"
+        }
+      ],
+      "recommend_labs": [
+        "gr00t-placement",
+        "robot-motion",
+        "microduck",
+        "everyday-robots"
+      ],
+      "pages": [
+        {
+          "path": "labs/gr00t-placement",
+          "en": "Use GR00T to pick up a cube and place it in a bowl",
+          "ko": "GR00T로 큐브를 집어 그릇에 놓기"
+        },
+        {
+          "path": "labs/robot-motion",
+          "en": "Robot motion and generated demonstrations",
+          "ko": "로봇 경로 계획과 시연 생성"
+        },
+        {
+          "path": "labs/microduck",
+          "en": "Train and replay Microduck in Isaac Lab and Newton",
+          "ko": "Isaac Lab과 Newton으로 Microduck 보행 학습하기"
+        },
+        {
+          "path": "labs/everyday-robots",
+          "en": "Control a snack drawer with a virtual camera",
+          "ko": "가상 카메라로 과자 서랍 제어하기"
+        }
+      ],
+      "starter_questions": {
+        "en": [
+          "How does a camera image become a robot action in the GR00T placement lab?",
+          "How should I choose and evaluate a robot foundation model for my task?",
+          "What is the difference between planning a path with cuRobo and generating demonstrations with MimicGen?",
+          "How does LeRobot match dataset features to what a policy observes?"
+        ],
+        "ko": [
+          "GR00T 배치 실습에서 카메라 영상은 어떻게 로봇 동작이 되나요?",
+          "제 작업에 맞는 로봇 파운데이션 모델은 어떻게 고르고 평가하나요?",
+          "cuRobo로 경로를 계획하는 것과 MimicGen으로 시연을 만드는 것은 무엇이 다른가요?",
+          "LeRobot은 데이터셋의 특징 이름을 정책 입력과 어떻게 맞추나요?"
+        ]
+      }
+    },
+    {
+      "id": "sim-physics",
+      "name": {
+        "en": "Simulation & Physics Instructor",
+        "ko": "시뮬레이션·물리 강사"
+      },
+      "domain": "simulation",
+      "emoji": "⚙️",
+      "icon": "cube",
+      "tagline": {
+        "en": "Why the simulator did that, explained step by step",
+        "ko": "시뮬레이터가 왜 그렇게 움직였는지 차근차근"
+      },
+      "about": {
+        "en": "Helps you find why a simulated object behaves differently from what you see and how to compare solvers with the same scene.",
+        "ko": "시뮬레이션 속 물체가 눈에 보이는 것과 다르게 움직이는 이유를 찾고 같은 장면으로 물리 엔진을 비교하는 방법을 안내합니다."
+      },
+      "focus_tags": [
+        "Isaac Sim",
+        "Isaac Lab",
+        "PhysX",
+        "Newton",
+        "Warp",
+        "OpenUSD",
+        "SimReady",
+        "collider",
+        "solver"
+      ],
+      "focus": [
+        {
+          "en": "Mesh vs collider",
+          "ko": "메시와 충돌체"
+        },
+        {
+          "en": "Friction and restitution",
+          "ko": "마찰과 반발력"
+        },
+        {
+          "en": "GPU particles with Warp",
+          "ko": "Warp GPU 입자"
+        }
+      ],
+      "recommend_labs": [
+        "physics",
+        "newton-materials",
+        "warp-particles",
+        "worldgen-isaac"
+      ],
+      "pages": [
+        {
+          "path": "labs/physics",
+          "en": "Physics you can see",
+          "ko": "눈으로 확인하는 물리"
+        },
+        {
+          "path": "labs/newton-materials",
+          "en": "Cloth and cables in Newton",
+          "ko": "Newton으로 천과 케이블 움직여 보기"
+        },
+        {
+          "path": "labs/warp-particles",
+          "en": "Simulate particle contacts with Warp",
+          "ko": "Warp로 입자 충돌 계산하기"
+        },
+        {
+          "path": "labs/worldgen-isaac",
+          "en": "Drive a robot inside the WorldGen laboratory",
+          "ko": "WorldGen 실험실에서 로봇 움직이기"
+        }
+      ],
+      "starter_questions": {
+        "en": [
+          "Why can an object look like it stops in midair in Isaac Sim?",
+          "How does one policy learn from 512 simulated robots in Isaac Lab?",
+          "What does a Newton step write out, and how is it different from PhysX?",
+          "When is a good-looking asset ready to simulate, according to SimReady?"
+        ],
+        "ko": [
+          "Isaac Sim에서 물체가 공중에 멈춘 것처럼 보이는 이유는 무엇인가요?",
+          "Isaac Lab에서는 한 정책이 시뮬레이션 로봇 512대로부터 어떻게 배우나요?",
+          "Newton은 한 스텝마다 무엇을 출력하고 PhysX와는 무엇이 다른가요?",
+          "SimReady 기준으로 겉보기에 좋은 에셋은 언제 시뮬레이션에 쓸 수 있나요?"
+        ]
+      }
+    },
+    {
+      "id": "world-models",
+      "name": {
+        "en": "World Model & Synthetic Data Researcher",
+        "ko": "월드 모델·합성 데이터 연구자"
+      },
+      "domain": "world-models",
+      "emoji": "🌐",
+      "icon": "layers",
+      "tagline": {
+        "en": "What a world model generates, and what it does not",
+        "ko": "월드 모델이 만드는 것과 만들지 않는 것"
+      },
+      "about": {
+        "en": "Helps you tell reconstructed spaces from generated ones and pick a format your simulator can load.",
+        "ko": "복원한 공간과 생성한 공간을 구분하고 시뮬레이터에서 불러올 수 있는 형식을 고르도록 돕습니다."
+      },
+      "focus_tags": [
+        "Cosmos",
+        "Cosmos Predict",
+        "Cosmos Reason",
+        "Cosmos Transfer",
+        "synthetic data",
+        "Replicator",
+        "WorldGen",
+        "Infinigen"
+      ],
+      "focus": [
+        {
+          "en": "3D Gaussian scenes",
+          "ko": "3D 가우시안 장면"
+        },
+        {
+          "en": "Generated worlds",
+          "ko": "생성한 공간"
+        },
+        {
+          "en": "Video world models",
+          "ko": "영상 월드 모델"
+        }
+      ],
+      "recommend_labs": [
+        "world-driving",
+        "replicator-outputs",
+        "scene-to-data",
+        "worldgen-scenes"
+      ],
+      "pages": [
+        {
+          "path": "labs/world-driving",
+          "en": "Try Cosmos video generation and an Alpamayo driving-model interface",
+          "ko": "Cosmos 영상 생성과 Alpamayo 주행 모델 직접 실행하기"
+        },
+        {
+          "path": "labs/replicator-outputs",
+          "en": "Advanced Replicator lab · RGB, depth, and masks in 12 frames",
+          "ko": "Replicator 심화 · 12프레임에서 RGB·깊이·분할 얻기"
+        },
+        {
+          "path": "labs/scene-to-data",
+          "en": "From a CAD workbench to sensor data",
+          "ko": "CAD 작업대에서 센서 데이터까지"
+        },
+        {
+          "path": "labs/worldgen-scenes",
+          "en": "Generate and explore a 3D world with WorldGen",
+          "ko": "WorldGen으로 글·이미지에서 3D 공간 만들기"
+        }
+      ],
+      "starter_questions": {
+        "en": [
+          "What do Cosmos Predict2 and Cosmos Reason2 each take as input and produce?",
+          "How does Replicator turn a camera view into RGB and label files?",
+          "When should I use a generated video versus a 3D scene I can explore?",
+          "In the world-driving lab, why is an input image a condition and not a simulated state?"
+        ],
+        "ko": [
+          "Cosmos Predict2와 Cosmos Reason2는 각각 무엇을 입력받아 무엇을 만드나요?",
+          "Replicator는 카메라 화면을 어떻게 RGB와 라벨 파일로 바꾸나요?",
+          "생성 영상을 써야 할 때와 돌아다닐 수 있는 3D 장면을 써야 할 때는 어떻게 구분하나요?",
+          "world-driving 실습에서 입력 이미지가 시뮬레이션 상태가 아니라 조건인 이유는 무엇인가요?"
+        ]
+      }
+    },
+    {
+      "id": "reconstruction-3d",
+      "name": {
+        "en": "3D Reconstruction & OpenUSD Specialist",
+        "ko": "3D 재구성·OpenUSD 전문가"
+      },
+      "domain": "data-3d",
+      "emoji": "🧊",
+      "icon": "database",
+      "tagline": {
+        "en": "Photos in, explorable and simulatable 3D out",
+        "ko": "사진을 넣어 탐색하고 시뮬레이션할 3D로"
+      },
+      "about": {
+        "en": "Walks through turning photos into a 3D scene with Gaussian splatting and NuRec, and assembling the result into an OpenUSD stage.",
+        "ko": "사진을 가우시안 스플래팅과 NuRec으로 3D 장면으로 만들고, 그 결과를 OpenUSD 장면으로 묶는 과정을 함께 따라갑니다."
+      },
+      "focus_tags": [
+        "3D Gaussian Splatting",
+        "3DGUT",
+        "fVDB",
+        "OpenUSD",
+        "Omniverse",
+        "COLMAP",
+        "4D Gaussian",
+        "SMPL",
+        "SimReady"
+      ],
+      "focus": [
+        {
+          "en": "Gaussian splatting",
+          "ko": "가우시안 스플래팅"
+        },
+        {
+          "en": "fVDB Reality Capture",
+          "ko": "fVDB Reality Capture"
+        },
+        {
+          "en": "OpenUSD composition",
+          "ko": "OpenUSD 장면 구성"
+        }
+      ],
+      "recommend_labs": [
+        "spatial-reconstruction",
+        "rgb-reality-view",
+        "human-4d-gaussian",
+        "scene-to-data"
+      ],
+      "pages": [
+        {
+          "path": "labs/spatial-reconstruction",
+          "en": "Reconstruct an explorable 3DGS plaza",
+          "ko": "직접 둘러볼 수 있는 3DGS 광장 복원하기"
+        },
+        {
+          "path": "labs/rgb-reality-view",
+          "en": "Reconstruct a road from RGB on one RTX 5090",
+          "ko": "RGB 카메라만으로 도로를 복원하고 자유 시점으로 보기"
+        },
+        {
+          "path": "labs/human-4d-gaussian",
+          "en": "Human 4D Gaussian Reconstruction from Monocular Video",
+          "ko": "단안 영상으로 학습하는 인체 4D Gaussian 재구성"
+        },
+        {
+          "path": "labs/scene-to-data",
+          "en": "From a CAD workbench to sensor data",
+          "ko": "CAD 작업대에서 센서 데이터까지"
+        }
+      ],
+      "starter_questions": {
+        "en": [
+          "How do captured photos become a new viewpoint in fVDB Reality Capture?",
+          "What is a Gaussian in 3D Gaussian Splatting, in plain words?",
+          "How do multiple files become one scene in OpenUSD?",
+          "How does the human 4D Gaussian lab get human motion from a single video?"
+        ],
+        "ko": [
+          "fVDB Reality Capture에서 촬영한 사진은 어떻게 새로운 시점이 되나요?",
+          "3D 가우시안 스플래팅의 가우시안을 쉽게 설명하면 무엇인가요?",
+          "OpenUSD에서는 여러 파일이 어떻게 하나의 장면이 되나요?",
+          "human 4D Gaussian 실습은 영상 하나에서 사람의 움직임을 어떻게 얻나요?"
+        ]
+      }
+    },
+    {
+      "id": "av-simulation",
+      "name": {
+        "en": "Autonomous Driving Simulation Engineer",
+        "ko": "자율주행 시뮬레이션 엔지니어"
+      },
+      "domain": "driving",
+      "emoji": "🚗",
+      "icon": "car",
+      "tagline": {
+        "en": "Reconstruct a drive, render new views, test a policy",
+        "ko": "주행을 재구성하고 새 시점을 렌더링하고 정책을 시험"
+      },
+      "about": {
+        "en": "Explains how a recorded drive becomes a scene you can render from new viewpoints, and how to evaluate a driving model against it.",
+        "ko": "주행 기록이 새 시점으로 렌더링할 수 있는 장면이 되는 과정과, 그 장면으로 주행 모델을 평가하는 방법을 설명합니다."
+      },
+      "focus_tags": [
+        "AlpaSim",
+        "NuRec",
+        "Alpamayo",
+        "Harmonizer",
+        "CARLA",
+        "NCore",
+        "closed-loop",
+        "3DGUT"
+      ],
+      "focus": [
+        {
+          "en": "Road reconstruction from RGB",
+          "ko": "RGB 도로 복원"
+        },
+        {
+          "en": "Model predictions",
+          "ko": "주행 모델 예측"
+        },
+        {
+          "en": "Closed-loop evaluation",
+          "ko": "폐루프 평가"
+        }
+      ],
+      "recommend_labs": [
+        "reality-view",
+        "nurec-rgb-reality",
+        "pandaset-nurec",
+        "carla-ego"
+      ],
+      "pages": [
+        {
+          "path": "labs/reality-view",
+          "en": "Synthetic road test with NuRec, Harmonizer and Alpamayo",
+          "ko": "합성 도로로 NuRec·Harmonizer·Alpamayo 연결 확인하기"
+        },
+        {
+          "path": "labs/nurec-rgb-reality",
+          "en": "RGB-only NuRec, Harmonizer and Alpamayo",
+          "ko": "RGB만으로 NuRec, Harmonizer, Alpamayo 연결하기"
+        },
+        {
+          "path": "labs/pandaset-nurec",
+          "en": "Reconstruct a real road and follow a Volvo in 3D",
+          "ko": "실사 도로를 복원하고 Volvo를 중심으로 둘러보기"
+        },
+        {
+          "path": "labs/carla-ego",
+          "en": "Drive through four environments from the ego camera",
+          "ko": "운전자 시점으로 네 가지 도로 환경 달려 보기"
+        }
+      ],
+      "starter_questions": {
+        "en": [
+          "How can NuRec render a recorded drive from a new camera position?",
+          "What does Harmonizer change in the reality-view lab?",
+          "How do camera views and ego motion become a trajectory in Alpamayo?",
+          "What is the difference between running Alpamayo on images and testing it closed-loop in AlpaSim?"
+        ],
+        "ko": [
+          "NuRec은 기록된 주행을 어떻게 새 카메라 위치에서 렌더링하나요?",
+          "reality-view 실습에서 Harmonizer는 무엇을 바꾸나요?",
+          "Alpamayo에서 카메라 영상과 자차 움직임은 어떻게 궤적이 되나요?",
+          "이미지로 Alpamayo를 돌려 보는 것과 AlpaSim에서 폐쇄 루프로 시험하는 것은 무엇이 다른가요?"
+        ]
+      }
+    },
+    {
+      "id": "edge-deployment",
+      "name": {
+        "en": "Edge Deployment & Inference Engineer",
+        "ko": "엣지 배포·추론 엔지니어"
+      },
+      "domain": "deployment",
+      "emoji": "📟",
+      "icon": "monitor",
+      "tagline": {
+        "en": "Get a trained model running on the robot",
+        "ko": "학습한 모델을 로봇 위에서 돌리기"
+      },
+      "about": {
+        "en": "Explains how a trained model or policy runs on a robot or Jetson module: export to ONNX, build with TensorRT and deploy with Isaac ROS.",
+        "ko": "학습한 모델이나 정책을 로봇과 Jetson 모듈에서 실행하는 과정을 설명합니다. ONNX로 내보내고 TensorRT로 빌드해 Isaac ROS로 배포하는 흐름을 다룹니다."
+      },
+      "focus_tags": [
+        "Jetson",
+        "JetPack",
+        "TensorRT",
+        "ONNX",
+        "CUDA",
+        "Isaac ROS",
+        "NIM",
+        "DeepStream",
+        "DGX Spark"
+      ],
+      "focus": [
+        {
+          "en": "ONNX and TensorRT",
+          "ko": "ONNX와 TensorRT"
+        },
+        {
+          "en": "Jetson and JetPack",
+          "ko": "Jetson과 JetPack"
+        },
+        {
+          "en": "Isaac ROS deployment",
+          "ko": "Isaac ROS 배포"
+        }
+      ],
+      "recommend_labs": [
+        "microduck",
+        "gr00t-placement"
+      ],
+      "pages": [
+        {
+          "path": "labs/microduck",
+          "en": "Train and replay Microduck in Isaac Lab and Newton",
+          "ko": "Isaac Lab과 Newton으로 Microduck 보행 학습하기"
+        },
+        {
+          "path": "labs/gr00t-placement",
+          "en": "Use GR00T to pick up a cube and place it in a bowl",
+          "ko": "GR00T로 큐브를 집어 그릇에 놓기"
+        }
+      ],
+      "starter_questions": {
+        "en": [
+          "How do ONNX, TensorRT and CUDA fit together for inference?",
+          "How does Isaac ROS Deploy run a trained policy on a robot?",
+          "What does JetPack supply on a Jetson module?",
+          "When would I use RTX versus DGX Spark for a physical AI workload?"
+        ],
+        "ko": [
+          "추론에서 ONNX, TensorRT, CUDA는 각각 어떤 역할을 하나요?",
+          "Isaac ROS Deploy는 학습한 정책을 로봇에서 어떻게 실행하나요?",
+          "Jetson 모듈에서 JetPack은 무엇을 제공하나요?",
+          "피지컬 AI 작업에 RTX와 DGX Spark는 각각 언제 쓰나요?"
+        ]
+      }
+    }
+  ]
+}

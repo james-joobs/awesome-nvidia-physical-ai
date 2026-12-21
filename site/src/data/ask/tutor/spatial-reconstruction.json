@@ -1,0 +1,320 @@
+{
+  "id": "spatial-reconstruction",
+  "version": 1,
+  "lab": "spatial-reconstruction",
+  "title": {
+    "en": "Reconstruct an explorable 3DGS plaza",
+    "ko": "직접 둘러볼 수 있는 3DGS 광장 복원하기"
+  },
+  "domain": "data-3d",
+  "level": "intermediate",
+  "guide": "lab:spatial-reconstruction",
+  "related_refs": [
+    "guide:fvdb-reality-capture",
+    "guide:spatial-worlds",
+    "lab:carla-ego",
+    "lab:scene-generation",
+    "onboarding:nvidia-linux"
+  ],
+  "objectives": {
+    "en": [
+      "Explain how intrinsics K, a camera-to-world matrix and metric depth place a pixel in a shared 3D scene.",
+      "Describe what one Gaussian stores and how fVDB adjusts, splits and removes Gaussians to reduce rendering error.",
+      "Capture 72 known CARLA camera views and fit a Gaussian model with fVDB Reality Capture while keeping held-out views out of training.",
+      "Tell reconstruction of a supplied scene apart from generating a world, and compare multi-view fitting with single-image Apple SHARP."
+    ],
+    "ko": [
+      "카메라 내부 파라미터 K, 카메라→월드 행렬, 미터 단위 깊이로 픽셀 하나를 공용 3D 공간에 놓는 과정을 설명한다.",
+      "Gaussian 하나에 무엇이 저장되는지, fVDB가 렌더링 오차를 줄이려고 Gaussian을 어떻게 조정하고 늘리고 지우는지 설명한다.",
+      "CARLA에서 카메라 자세를 아는 72개 시점을 찍고 검사용 시점은 학습에서 뺀 채 fVDB Reality Capture로 Gaussian을 학습한다.",
+      "주어진 장면을 복원하는 일과 세계를 생성하는 일을 구분하고 여러 시점 복원과 사진 한 장으로 하는 Apple SHARP를 비교한다."
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "carla-server",
+      "check": {
+        "en": "Can you start the pinned CARLA 0.9.16 server and activate the CARLA Python environment from the CARLA ego-camera lab?",
+        "ko": "CARLA 운전자 카메라 실습에서 쓴 0.9.16 서버를 띄우고 CARLA용 Python 환경을 켤 수 있나요?"
+      },
+      "why": {
+        "en": "Step 1 drives RGB and depth sensors around a Town03 plaza through that server.",
+        "ko": "1단계에서 그 서버로 RGB·깊이 센서를 Town03 광장 주변으로 움직입니다."
+      },
+      "if_missing": {
+        "en": "Follow the CARLA setup in the ego-camera lab first. Without a GPU you can still run check.py on the saved results.",
+        "ko": "운전자 카메라 실습의 CARLA 설치 순서를 먼저 따라 하세요. GPU가 없어도 저장된 결과로 check.py는 실행할 수 있습니다."
+      },
+      "ref": "lab:carla-ego"
+    },
+    {
+      "id": "fvdb-env",
+      "check": {
+        "en": "Do you have a separate environment with fVDB and fVDB Reality Capture installed, with PyTorch/CUDA matched to your GPU?",
+        "ko": "GPU에 맞는 PyTorch·CUDA 조합으로 fVDB와 fVDB Reality Capture를 설치한 별도 환경이 있나요?"
+      },
+      "why": {
+        "en": "The CARLA wheel is not an fVDB installation; Gaussian fitting runs in its own environment. The verified run used fVDB 0.6.0 and PyTorch 2.13.0+cu130 on an RTX 5090.",
+        "ko": "CARLA 패키지와 fVDB는 별개라서 Gaussian 학습은 따로 만든 환경에서 돌립니다. 검증한 환경은 RTX 5090, fVDB 0.6.0, PyTorch 2.13.0+cu130입니다."
+      },
+      "if_missing": {
+        "en": "Follow the official fVDB Reality Capture installation guide, then install plyfile, Pillow and SciPy in that environment.",
+        "ko": "fVDB Reality Capture 공식 설치 가이드를 따른 뒤 같은 환경에 plyfile, Pillow, SciPy를 설치하세요."
+      },
+      "ref": "guide:fvdb-reality-capture"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": {
+        "en": "Capture known camera views",
+        "ko": "여러 시점 촬영하기"
+      },
+      "goal": {
+        "en": "Save 72 views with color PNGs in images/, metric depth arrays in depth/ and exact poses in cameras.json.",
+        "ko": "images/에 색 PNG, depth/에 미터 단위 깊이 배열, cameras.json에 정확한 자세가 담긴 72개 시점을 저장한다."
+      },
+      "anchor": "1-capture-known-camera-views",
+      "commands": [
+        "python labs/spatial-reconstruction/capture.py --output runs/plaza-input"
+      ],
+      "check_question": {
+        "en": "This lab skips COLMAP entirely. Why is that safe here, and what would go wrong if the left-handed CARLA world were exported without reflecting Y?",
+        "ko": "이 실습은 COLMAP을 아예 쓰지 않습니다. 왜 그래도 될까요? CARLA의 왼손 좌표계를 Y축 반전 없이 내보내면 어떤 문제가 생길까요?"
+      },
+      "expected_answer": {
+        "en": "The simulator supplies the exact camera poses, so nothing needs to be estimated. Without the Y reflection and the switch to OpenCV right/down/forward axes, the reconstructed scene would come out mirrored.",
+        "ko": "시뮬레이터가 정확한 카메라 자세를 주므로 추정할 것이 없습니다. Y축을 반전하고 OpenCV의 오른쪽·아래·전방 축으로 바꾸지 않으면 복원한 장면이 거울처럼 뒤집힙니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Stopping before Saved view 72/72 appears.",
+          "Leaving the CARLA container running when the next GPU job starts.",
+          "Using the evaluation views (index 0, 8, 16, ...) or their depth to build the seed point cloud."
+        ],
+        "ko": [
+          "Saved view 72/72가 나오기 전에 멈춘다.",
+          "다음 GPU 작업을 시작할 때 CARLA 컨테이너를 그대로 켜 둔다.",
+          "검사용 시점(0, 8, 16, … 번)이나 그 깊이로 초기 점군을 만든다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "What does COLMAP normally estimate?",
+          "ko": "COLMAP이 보통 무엇을 추정하는지 떠올려 보세요."
+        },
+        {
+          "en": "In a simulator the camera pose is an input you set, not something you have to recover. Then think about handedness.",
+          "ko": "시뮬레이터에서는 카메라 자세를 직접 정해 넣습니다. 그다음 좌표계가 왼손인지 오른손인지 생각해 보세요."
+        },
+        {
+          "en": "Known simulator cameras replace pose estimation. The exporter reflects world Y and converts camera axes to OpenCV's convention; a wrong sign would mirror the scene.",
+          "ko": "시뮬레이터가 아는 카메라 자세가 자세 추정을 대신합니다. 내보내기 코드는 월드 Y축을 반전하고 카메라 축을 OpenCV 기준으로 바꿉니다. 부호가 틀리면 장면이 거울처럼 뒤집힙니다."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": {
+        "en": "Optimize the 3D Gaussians",
+        "ko": "Gaussian 학습하기"
+      },
+      "goal": {
+        "en": "Fit 63 RGB views for 40 epochs, export a PLY and a compact .splat with a new camera-path video, then compress the full PLY for the web.",
+        "ko": "RGB 63장으로 40에포크를 학습해 PLY, 가벼운 .splat, 새 카메라 경로 영상을 얻고 전체 PLY를 웹용으로 압축한다."
+      },
+      "anchor": "2-optimize-the-3d-gaussians",
+      "commands": [
+        "python labs/spatial-reconstruction/reconstruct.py \\\n  --input runs/plaza-input --output runs/plaza-3dgs --ffmpeg ffmpeg",
+        "python3 labs/spatial-reconstruction/compress_web.py runs/plaza-3dgs/town03.ply runs/plaza-3dgs/town03.spz"
+      ],
+      "check_question": {
+        "en": "You captured 72 views, but training uses 63. Where did the other 9 go, and why keep them out?",
+        "ko": "72개 시점을 찍었는데 학습에는 63장만 씁니다. 나머지 9장은 어디로 갔고 왜 빼 둘까요?"
+      },
+      "expected_answer": {
+        "en": "Every eighth view (index 0, 8, 16, ...) is reserved for evaluation. Keeping them out of training and out of the seed lets you judge the model on views it has never seen.",
+        "ko": "8번째마다(0, 8, 16, … 번) 검사용으로 남겨 둡니다. 학습과 초기 점군 모두에서 빼야 모델이 본 적 없는 시점으로 성능을 판단할 수 있습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Running reconstruct.py in the CARLA environment instead of the fVDB one.",
+          "Installing a PyTorch/CUDA build that does not match the GPU.",
+          "Thinning Gaussians for the web preview; the guide keeps every Gaussian and compresses the full PLY."
+        ],
+        "ko": [
+          "fVDB 환경이 아니라 CARLA 환경에서 reconstruct.py를 실행한다.",
+          "GPU와 맞지 않는 PyTorch·CUDA 빌드를 설치한다.",
+          "웹 미리보기용으로 Gaussian을 솎아 낸다. 가이드는 Gaussian을 하나도 버리지 않고 전체 PLY를 압축한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "72 minus 63 is 9. Look for a pattern in the indices.",
+          "ko": "72에서 63을 빼면 9입니다. 번호에서 규칙을 찾아보세요."
+        },
+        {
+          "en": "The capture step lists which indices are reserved and says what prepare_seed.py does not use.",
+          "ko": "촬영 단계 설명에 어떤 번호를 남겨 두는지, prepare_seed.py가 무엇을 쓰지 않는지 나옵니다."
+        },
+        {
+          "en": "Every eighth index (0, 8, 16, ...) gives 9 held-out views. They are excluded from the seed and from fitting, which leaves 63 training views.",
+          "ko": "8번째마다(0, 8, 16, … 번) 남겨 둔 9장이 검사용입니다. 초기 점군과 학습에서 모두 빠지므로 학습 시점은 63장이 남습니다."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": {
+        "en": "Optional single-image comparison",
+        "ko": "사진 한 장으로도 비교하기 (선택)"
+      },
+      "goal": {
+        "en": "Predict Gaussians from a single ego JPEG taken in the CARLA ego-camera lab with Apple SHARP and compare its coverage with the multi-view model.",
+        "ko": "CARLA 자차 카메라 실습에서 찍은 운전자 시점 JPEG 한 장으로 Apple SHARP가 Gaussian을 예측하게 하고 여러 시점으로 복원한 모델과 관측 범위를 비교한다."
+      },
+      "anchor": "3-optional-single-image-comparison",
+      "commands": [
+        "python labs/spatial-reconstruction/reconstruct_single.py \\\n  --input runs/sharp-input --output runs/sharp-output \\\n  --checkpoint /path/to/sharp_2572gikvuh.pt --ffmpeg ffmpeg"
+      ],
+      "check_question": {
+        "en": "The helper only moves the camera ±0.35 m sideways. What do you expect to see if you push the camera much further?",
+        "ko": "이 코드는 카메라를 좌우로 ±0.35m만 움직입니다. 훨씬 멀리 옮기면 무엇이 보일까요?"
+      },
+      "expected_answer": {
+        "en": "Unsupported regions. One image only covers what that camera saw, so large translations reveal empty or missing areas.",
+        "ko": "입력에서 보지 못한 빈 공간이 드러납니다. 사진 한 장은 그 카메라가 본 부분만 담기 때문에 크게 이동하면 비어 있는 영역이 보입니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Downloading the checkpoint without reviewing its research-only license.",
+          "Feeding images from a different camera without changing the focal length. The helper assumes the 90° cameras of the CARLA ego-camera lab, not the 80° cameras of the 72-view capture.",
+          "Installing SHARP in an environment where fVDB no longer imports."
+        ],
+        "ko": [
+          "연구용 라이선스를 확인하지 않고 체크포인트를 받는다.",
+          "다른 카메라 사진을 넣으면서 초점거리를 바꾸지 않는다. 이 코드는 CARLA 자차 카메라 실습의 90° 카메라를 가정한다. 72장 촬영에 쓴 80° 카메라와는 다르다.",
+          "fVDB를 불러올 수 없는 환경에 SHARP를 설치한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "How much of the plaza does one photo actually observe?",
+          "ko": "사진 한 장이 광장의 어느 정도를 실제로 볼까요?"
+        },
+        {
+          "en": "Compare it with the 63 views around the fountain in the multi-view run.",
+          "ko": "분수 주변을 63개 시점으로 찍은 여러 시점 복원과 비교해 보세요."
+        },
+        {
+          "en": "The guide limits motion to ±0.35 m because large translations would reveal regions the single input never saw.",
+          "ko": "가이드는 크게 이동하면 입력이 보지 못한 영역이 드러나기 때문에 움직임을 ±0.35m로 제한합니다."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": {
+        "en": "Inspect the result without a GPU",
+        "ko": "GPU 없이 결과 검사하기"
+      },
+      "goal": {
+        "en": "Run check.py to validate saved cameras, model parameters and videos, then compare reference and reconstructed views.",
+        "ko": "check.py로 저장된 카메라·모델 파라미터·영상을 검사하고 원본과 복원 화면을 비교한다."
+      },
+      "anchor": "inspect-the-result-without-a-gpu",
+      "commands": [
+        "python3 labs/spatial-reconstruction/check.py"
+      ],
+      "check_question": {
+        "en": "Pixel (320,180) in view_000.png has depth 21.237 m. Before check.py recomputes it, what camera-space point do you expect, and why are X and Y zero?",
+        "ko": "view_000.png의 픽셀 (320,180)은 깊이가 21.237m입니다. check.py가 다시 계산하기 전에 예상해 보세요. 카메라 기준 점은 무엇이고 왜 X와 Y가 0일까요?"
+      },
+      "expected_answer": {
+        "en": "About [0,0,21.237] m. The pixel is the principal point (cx=320, cy=180), so (u-cx)/fx and (v-cy)/fy are both zero. The saved pose then maps it to world [0.958,0,2.131] m.",
+        "ko": "약 [0,0,21.237]m입니다. 이 픽셀이 주점(cx=320, cy=180)이라서 (u-cx)/fx와 (v-cy)/fy가 모두 0입니다. 저장한 자세를 적용하면 월드 좌표 [0.958,0,2.131]m가 됩니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Treating the rounded matrix in the guide as exact; full values are in evidence/cameras.json.",
+          "Judging quality only from inside the capture area instead of also moving beyond it."
+        ],
+        "ko": [
+          "가이드에 반올림해 적은 행렬을 정확한 값으로 여긴다. 전체 값은 evidence/cameras.json에 있다.",
+          "촬영 범위 안에서만 보고 품질을 판단한다. 범위 밖으로도 카메라를 옮겨 봐야 한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Compare the pixel coordinates with the last column of K.",
+          "ko": "픽셀 좌표를 K의 마지막 열과 비교해 보세요."
+        },
+        {
+          "en": "K has cx = 320 and cy = 180, so plug those into (u-cx)/fx and (v-cy)/fy.",
+          "ko": "K에서 cx = 320, cy = 180입니다. (u-cx)/fx와 (v-cy)/fy에 넣어 보세요."
+        },
+        {
+          "en": "Both offsets are zero, so the ray points straight ahead and the point is [0,0,21.237] m in camera space; the camera-to-world transform gives [0.958,0,2.131] m.",
+          "ko": "두 값이 모두 0이라 광선이 정면을 향하고 카메라 기준 점은 [0,0,21.237]m입니다. 카메라→월드 변환을 적용하면 [0.958,0,2.131]m가 됩니다."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Which of these does a single Gaussian in this model store?",
+        "ko": "이 모델의 Gaussian 하나에 저장되는 것은 무엇인가요?"
+      },
+      "answer": {
+        "en": "A center, three scales, a rotation quaternion, an opacity and color coefficients.",
+        "ko": "중심 좌표, 세 축의 크기, 회전 쿼터니언, 불투명도, 색 계수입니다."
+      },
+      "explanation": {
+        "en": "Listed in the section What is a Gaussian?, which describes it as a soft ellipsoid in space.",
+        "ko": "Gaussian 하나에 무엇이 들어 있는지 다룬 절에 나오며 공간에 놓인 부드러운 타원체라고 설명합니다."
+      },
+      "choices": {
+        "en": [
+          "A mesh triangle with a texture.",
+          "A center, three scales, a rotation quaternion, an opacity and color coefficients.",
+          "A voxel with a signed distance value."
+        ],
+        "ko": [
+          "텍스처가 붙은 메시 삼각형입니다.",
+          "중심 좌표, 세 축의 크기, 회전 쿼터니언, 불투명도, 색 계수입니다.",
+          "부호 거리 값을 가진 복셀입니다."
+        ]
+      }
+    },
+    {
+      "q": {
+        "en": "How many Gaussians does the final plaza model contain?",
+        "ko": "최종 광장 모델에는 Gaussian이 몇 개 들어 있나요?"
+      },
+      "answer": {
+        "en": "345,318.",
+        "ko": "345,318개입니다."
+      },
+      "explanation": {
+        "en": "Stated in What is a Gaussian?, after the description of how fVDB splits and removes Gaussians during refinement.",
+        "ko": "Gaussian 하나에 무엇이 들어 있는지 다룬 절에서 fVDB가 Gaussian을 늘리거나 지우는 과정을 설명한 뒤 나옵니다."
+      }
+    },
+    {
+      "q": {
+        "en": "Can you drop this Gaussian scene straight into a robot simulation and have robots collide with the fountain?",
+        "ko": "이 Gaussian 장면을 그대로 로봇 시뮬레이션에 넣으면 로봇이 분수와 충돌할까요?"
+      },
+      "answer": {
+        "en": "No. You need to add separate collision geometry and a controller.",
+        "ko": "아닙니다. 충돌체와 제어기를 따로 구성해야 합니다."
+      },
+      "explanation": {
+        "en": "The end of What is a Gaussian? says the browser preview is for viewing and that robot simulation needs separate collision geometry and a controller.",
+        "ko": "Gaussian 하나에 무엇이 들어 있는지 다룬 절 끝에서 브라우저 미리보기는 보기용이고 로봇 시뮬레이션에는 충돌체와 제어기를 별도로 구성해야 한다고 설명합니다."
+      }
+    }
+  ]
+}

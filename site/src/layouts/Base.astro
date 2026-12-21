@@ -6,6 +6,7 @@ import '../styles/site.css';
 import Icon from '../components/Icon.astro';
 import ThemeSelect from '../components/ThemeSelect.astro';
 import TopicMenu from '../components/TopicMenu.astro';
+import { askCopy } from '../lib/ask/copy.mjs';
 import { copy, languages, pageUrl, catalogs, repository, repositoryFile } from '../lib/catalog.mjs';
 import { heroImage } from '../lib/assets.mjs';
 import { industryCopy, industryRoute } from '../lib/industry.mjs';
@@ -19,6 +20,7 @@ const brand = 'Awesome NVIDIA Physical AI';
 const fullTitle = title ? `${title} · ${brand}` : brand;
 const absolute = (path) => new URL(path, Astro.site);
 const activeTopic = page.startsWith('topics/') || Boolean(topicForPage(page));
+const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || page.startsWith('tutor/');
 ---
 <!doctype html>
 <html lang={locale}>
@@ -88,6 +90,7 @@ const activeTopic = page.startsWith('topics/') || Boolean(topicForPage(page));
           <TopicMenu locale={locale} page={page} activeTopic={activeTopic} />
           <a href={`${pageUrl(locale)}#workflows`}>{labels.workflows}</a>
           <a href={pageUrl(locale, 'catalog')} aria-current={page === 'catalog' ? 'page' : undefined}>{labels.browseCatalog}</a>
+          <a href={pageUrl(locale, 'ask')} aria-current={page === 'ask' ? 'page' : activeAsk ? 'location' : undefined}>{askCopy[locale].nav}</a>
           <a class="site-search-link" href={pageUrl(locale, 'search')} aria-current={page === 'search' ? 'page' : undefined}
             aria-label={locale === 'ko' ? '통합 검색' : 'Search the site'}>
             <Icon name="search" size={19} /><span>{locale === 'ko' ? '검색' : 'Search'}</span>
@@ -114,6 +117,8 @@ const activeTopic = page.startsWith('topics/') || Boolean(topicForPage(page));
         <div class="footer-links">
           <a href={`${pageUrl(locale)}#onboarding`}>{labels.setup}</a>
           <a href={pageUrl(locale, 'showcase')}>{showcaseCopy[locale].nav}</a>
+          <a href={pageUrl(locale, 'experts')}>{askCopy[locale].expertsNav}</a>
+          <a href={pageUrl(locale, 'tutor')}>{askCopy[locale].tutorTitle}</a>
           <a href={pageUrl(locale, industryRoute)}>{industryCopy[locale].title}</a>
           <a href={`${pageUrl(locale)}#ecosystem`}>{labels.ecosystem}</a>
           <a href={`${pageUrl(locale)}#models`}>{labels.models}</a>

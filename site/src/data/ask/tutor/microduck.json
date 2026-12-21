@@ -1,0 +1,314 @@
+{
+  "id": "microduck",
+  "version": 1,
+  "lab": "microduck",
+  "title": {
+    "en": "Train and replay Microduck in Isaac Lab and Newton",
+    "ko": "Isaac Lab과 Newton으로 Microduck 보행 학습하기"
+  },
+  "domain": "robotics",
+  "level": "intermediate",
+  "guide": "lab:microduck",
+  "related_refs": [
+    "guide:microduck",
+    "guide:isaac-lab",
+    "guide:newton",
+    "lab:robot-motion"
+  ],
+  "objectives": {
+    "en": [
+      "Describe the loop between the policy's observations, its joint actions and Newton's contact simulation.",
+      "Explain how one shared policy learns from 512 environments with RSL-RL and what a reward measures.",
+      "Train a walking policy and replay it from the model_499.pt checkpoint.",
+      "Read mean_reward and mean_episode_length correctly, including on a CPU from the saved training log."
+    ],
+    "ko": [
+      "정책의 관측, 관절 동작, Newton의 접촉 계산이 이어지는 순환을 설명한다.",
+      "정책 하나가 RSL-RL로 환경 512개에서 배우는 과정과 보상이 무엇을 재는지 설명한다.",
+      "보행 정책을 학습하고 model_499.pt 체크포인트로 재생한다.",
+      "mean_reward와 mean_episode_length를 바르게 읽고 저장된 학습 로그는 GPU 없이 확인한다."
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "isaac-lab-env",
+      "check": {
+        "en": "Do you have an RTX machine with the Isaac Lab d7e49f0 environment and `uv`, set up following the NVIDIA Microduck guide?",
+        "ko": "NVIDIA Microduck 안내대로 RTX 머신에 Isaac Lab `d7e49f0` 환경과 `uv`를 준비했나요?"
+      },
+      "why": {
+        "en": "Training and replay run in Isaac Lab on the GPU.",
+        "ko": "학습과 재생은 GPU에서 Isaac Lab으로 실행합니다."
+      },
+      "if_missing": {
+        "en": "Skip to the CPU checks: read the saved training log with read_training.py, and check the ONNX policy with check_policy.py.",
+        "ko": "GPU 없이 할 수 있는 확인부터 하세요. read_training.py로 저장된 학습 로그를 읽고 check_policy.py로 ONNX 정책을 검사합니다."
+      }
+    },
+    {
+      "id": "isaac-lab-path",
+      "check": {
+        "en": "Is your Isaac Lab checkout in your home folder at $HOME/IsaacLab?",
+        "ko": "Isaac Lab을 홈 폴더의 $HOME/IsaacLab에 받았나요?"
+      },
+      "why": {
+        "en": "The commands pass ISAAC_LAB_DIR to both train.sh and play.sh.",
+        "ko": "명령이 ISAAC_LAB_DIR을 train.sh와 play.sh에 모두 넘깁니다."
+      },
+      "if_missing": {
+        "en": "Change the first line, ISAAC_LAB_DIR, to where you cloned Isaac Lab.",
+        "ko": "첫 줄의 ISAAC_LAB_DIR을 Isaac Lab을 받은 위치로 바꾸세요."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": {
+        "en": "Train a walking policy",
+        "ko": "보행 정책 학습하기"
+      },
+      "goal": {
+        "en": "Run train.sh with 512 simulated environments for 500 iterations and watch the iteration count and reward in the terminal.",
+        "ko": "가상 환경 512개로 train.sh를 500회 반복 실행하고 터미널에서 반복 횟수와 보상을 지켜본다."
+      },
+      "anchor": "1-train-a-walking-policy",
+      "commands": [
+        "ISAAC_LAB_DIR=\"$HOME/IsaacLab\"",
+        "bash labs/microduck/train.sh \"$ISAAC_LAB_DIR\""
+      ],
+      "check_question": {
+        "en": "A reward appears in the terminal at every iteration. Before training starts, what do you expect it to measure, and should it go up or down?",
+        "ko": "반복마다 터미널에 보상이 표시됩니다. 학습을 시작하기 전에 예상해 보세요. 보상은 무엇을 재고 올라가야 할까요 내려가야 할까요?"
+      },
+      "expected_answer": {
+        "en": "It scores each movement against the task objectives, such as how closely the robot follows the requested speed. It should rise as the policy improves.",
+        "ko": "로봇이 목표 속도를 얼마나 잘 따라가는지처럼 과제 기준에 맞춰 동작을 매긴 점수입니다. 정책이 나아지면 올라가야 합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Leaving ISAAC_LAB_DIR at $HOME/IsaacLab when Isaac Lab is cloned elsewhere.",
+          "Running outside this repository, so labs/microduck/train.sh is not found.",
+          "Stopping training early and then looking for model_499.pt."
+        ],
+        "ko": [
+          "Isaac Lab을 다른 곳에 받았는데 ISAAC_LAB_DIR을 $HOME/IsaacLab으로 둔다.",
+          "이 레포 밖에서 실행해 labs/microduck/train.sh를 찾지 못한다.",
+          "학습을 중간에 멈춰 놓고 model_499.pt를 찾는다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "The task asks the robot to walk at a target velocity.",
+          "ko": "이 과제는 로봇에게 목표 속도로 걸으라고 요구합니다."
+        },
+        {
+          "en": "A reward compares each movement with that goal.",
+          "ko": "보상은 각 동작을 그 목표와 비교합니다."
+        },
+        {
+          "en": "Reward scores how well the robot follows the requested speed; it should rise during training.",
+          "ko": "보상은 로봇이 요청한 속도를 얼마나 잘 따르는지 나타내며 학습 중에 올라가야 합니다."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": {
+        "en": "Replay the learned policy",
+        "ko": "학습을 마친 로봇 재생하기"
+      },
+      "goal": {
+        "en": "Find the model_499.pt path in the training output and replay it with play.sh.",
+        "ko": "학습 출력에서 model_499.pt 경로를 찾아 play.sh로 재생한다."
+      },
+      "anchor": "2-replay-the-learned-policy",
+      "commands": [
+        "CHECKPOINT=\"/actual/training/path/model_499.pt\"",
+        "bash labs/microduck/play.sh \"$ISAAC_LAB_DIR\" \"$CHECKPOINT\""
+      ],
+      "check_question": {
+        "en": "Training ran 500 iterations. Why is the checkpoint called model_499.pt?",
+        "ko": "학습은 500회 반복했습니다. 그런데 체크포인트 이름은 왜 model_499.pt일까요?"
+      },
+      "expected_answer": {
+        "en": "Iterations are counted from 0, so the last of 500 iterations is 499. The training record's last iteration is also 499.",
+        "ko": "반복 번호가 0부터 시작하므로 500번째 반복의 번호가 499입니다. 학습 기록의 마지막 반복 번호도 499입니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Running play.sh with the placeholder path /actual/training/path/model_499.pt.",
+          "Passing the ONNX file to play.sh; the Isaac Lab replay uses the training .pt checkpoint.",
+          "Running the two lines in a new terminal where ISAAC_LAB_DIR is no longer set."
+        ],
+        "ko": [
+          "예시 경로 /actual/training/path/model_499.pt를 그대로 둔 채 play.sh를 실행한다.",
+          "play.sh에 ONNX 파일을 넘긴다. Isaac Lab 재생에는 학습에서 나온 .pt 체크포인트를 쓴다.",
+          "ISAAC_LAB_DIR이 설정되지 않은 새 터미널에서 두 줄을 실행한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "How does a counter that starts at zero end after 500 steps?",
+          "ko": "0부터 세는 카운터는 500번 센 뒤 어떤 숫자에서 끝날까요?"
+        },
+        {
+          "en": "Look at the iteration value in the training record snippet.",
+          "ko": "학습 기록 예시에서 iteration 값을 보세요."
+        },
+        {
+          "en": "Iterations run 0 to 499; the record shows iteration 499 as the last one.",
+          "ko": "반복 번호는 0부터 499까지이고 기록의 마지막 반복도 499입니다."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": {
+        "en": "Check the exported ONNX policy",
+        "ko": "내보낸 ONNX 정책 확인하기"
+      },
+      "goal": {
+        "en": "In a separate environment with onnxruntime==1.32.0, run check_policy.py on a CPU and confirm the policy's input and output sizes.",
+        "ko": "onnxruntime==1.32.0을 설치한 별도 환경에서 GPU 없이 check_policy.py를 실행해 정책의 입출력 크기를 확인한다."
+      },
+      "anchor": "2-replay-the-learned-policy",
+      "commands": [],
+      "check_question": {
+        "en": "How many observations does the published policy take, and how many joint targets does it output?",
+        "ko": "공개 정책은 관측값을 몇 개 받고 관절 목표값을 몇 개 내보낼까요?"
+      },
+      "expected_answer": {
+        "en": "It maps 61 observations to 14 joint targets.",
+        "ko": "관측값 61개를 받아 관절 목표값 14개를 출력합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Installing onnxruntime into the Isaac Lab environment instead of a separate one.",
+          "Treating the ONNX file as the checkpoint for the Isaac Lab replay."
+        ],
+        "ko": [
+          "onnxruntime을 별도 환경이 아니라 Isaac Lab 환경에 설치한다.",
+          "ONNX 파일을 Isaac Lab 재생용 체크포인트로 여긴다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "The ONNX section gives the model's interface in one sentence.",
+          "ko": "ONNX 설명에 모델의 입출력이 한 문장으로 나옵니다."
+        },
+        {
+          "en": "Inputs are observations; outputs are joint targets.",
+          "ko": "입력은 관측값, 출력은 관절 목표값입니다."
+        },
+        {
+          "en": "61 observations in, 14 joint targets out.",
+          "ko": "관측값 61개가 들어가고 관절 목표값 14개가 나옵니다."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": {
+        "en": "Read the saved training log on a CPU",
+        "ko": "GPU 없이 기존 학습 기록 읽기"
+      },
+      "goal": {
+        "en": "Compute the averages for the first and last 50 iterations from training-metrics.txt and compare reward and episode length.",
+        "ko": "training-metrics.txt에서 처음과 마지막 50회의 평균을 계산해 보상과 에피소드 길이를 비교한다."
+      },
+      "anchor": "check-the-result",
+      "commands": [
+        "python3 labs/microduck/read_training.py labs/microduck/training-metrics.txt ./runs/microduck-metrics"
+      ],
+      "check_question": {
+        "en": "mean_episode_length rose from 35.50 to 320.94. Can you read that as the robot walking faster or for more seconds?",
+        "ko": "mean_episode_length가 35.50에서 320.94로 늘었습니다. 이것을 로봇이 더 빨리 걸었다거나 더 오래(초 단위) 걸었다고 읽어도 될까요?"
+      },
+      "expected_answer": {
+        "en": "No. It is a mean in steps, not a speed or a time in seconds. It does show that episodes lasted longer before termination or the time limit.",
+        "ko": "아닙니다. 이 값은 평균 스텝 수이지 속도나 초 단위 시간이 아닙니다. 다만 에피소드가 종료 조건이나 시간 제한에 닿기 전까지 더 오래 이어졌다는 뜻은 됩니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Reading mean_episode_length as seconds.",
+          "Comparing the 50-iteration averages (0.65 to 23.46) with the single last-iteration value 32.69 as if they were the same measure."
+        ],
+        "ko": [
+          "mean_episode_length를 초 단위로 읽는다.",
+          "50회 평균(0.65에서 23.46)과 마지막 반복 하나의 값 32.69를 같은 지표처럼 비교한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Check the unit the guide gives for episode length.",
+          "ko": "가이드가 에피소드 길이에 붙인 단위를 확인하세요."
+        },
+        {
+          "en": "The guide says neither field gives a speed or a time in seconds.",
+          "ko": "가이드는 두 값 모두 속도나 초 단위 시간이 아니라고 말합니다."
+        },
+        {
+          "en": "Episode length is a mean in steps: 35.50 at first, 320.94 by the end. Mean reward went from 0.65 to 23.46.",
+          "ko": "에피소드 길이는 평균 스텝 수로 처음 35.50, 마지막 320.94입니다. 평균 보상은 0.65에서 23.46으로 올랐습니다."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "In this lab, which component simulates the contact between the feet and the ground?",
+        "ko": "이 실습에서 발과 바닥의 접촉을 계산하는 것은 무엇인가요?"
+      },
+      "answer": {
+        "en": "Newton.",
+        "ko": "Newton입니다."
+      },
+      "explanation": {
+        "en": "What does the policy observe before it moves a foot? says Newton simulates foot-ground contact and the resulting motion, which becomes the next observation.",
+        "ko": "발을 움직이기 전에 무엇을 관측하는지 다룬 절에 Newton이 발과 바닥의 접촉과 그에 따른 움직임을 계산하고 그 결과가 다음 관측이 된다고 나옵니다."
+      },
+      "choices": {
+        "en": [
+          "RSL-RL.",
+          "Newton.",
+          "ONNX Runtime."
+        ],
+        "ko": [
+          "RSL-RL입니다.",
+          "Newton입니다.",
+          "ONNX Runtime입니다."
+        ]
+      }
+    },
+    {
+      "q": {
+        "en": "How many environments does the shared policy run across during training?",
+        "ko": "학습 중 정책 하나가 동시에 실행되는 환경은 몇 개인가요?"
+      },
+      "answer": {
+        "en": "512.",
+        "ko": "512개입니다."
+      },
+      "explanation": {
+        "en": "How one policy learns across 512 environments says the lab runs one shared policy across 512 environments and RSL-RL updates it from the collected experience.",
+        "ko": "512개 환경에서 정책 하나가 배우는 과정을 다룬 절에 같은 정책을 512개 환경에서 실행하고 RSL-RL이 모은 경험으로 정책을 갱신한다고 나옵니다."
+      }
+    },
+    {
+      "q": {
+        "en": "Which file do you use for the Isaac Lab replay, and which one carries the policy to another runtime?",
+        "ko": "Isaac Lab 재생에는 어떤 파일을 쓰고 다른 런타임으로 정책을 옮길 때는 어떤 파일을 쓰나요?"
+      },
+      "answer": {
+        "en": "model_499.pt for the Isaac Lab replay; the ONNX export for another runtime.",
+        "ko": "Isaac Lab 재생에는 model_499.pt, 다른 런타임에는 ONNX 파일을 씁니다."
+      },
+      "explanation": {
+        "en": "Replay the learned policy says to use the training .pt checkpoint for the Isaac Lab replay and describes the ONNX file as the export for other runtimes.",
+        "ko": "학습한 정책을 재생하는 절에서 Isaac Lab 재생에는 학습한 .pt 체크포인트를 쓰고 ONNX 파일은 다른 런타임으로 내보낸 모델이라고 설명합니다."
+      }
+    }
+  ]
+}

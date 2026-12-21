@@ -1,0 +1,324 @@
+{
+  "id": "physics",
+  "version": 1,
+  "lab": "physics",
+  "title": {
+    "en": "Physics you can see",
+    "ko": "눈으로 확인하는 물리"
+  },
+  "domain": "simulation",
+  "level": "beginner",
+  "guide": "lab:physics",
+  "related_refs": [
+    "guide:nvidia-physx",
+    "guide:newton",
+    "guide:simready",
+    "onboarding:isaac-sim-tools"
+  ],
+  "objectives": {
+    "en": [
+      "Tell a render mesh apart from the collider the physics engine actually uses.",
+      "Predict where an object stops when its collider is aligned, raised by 12 cm or disabled.",
+      "Read friction and restitution effects from travel distance and rebound height.",
+      "Compare PhysX and Newton runs that start from the same scene.json."
+    ],
+    "ko": [
+      "화면에 그려지는 메시와 물리 엔진이 실제로 쓰는 충돌체를 구분한다.",
+      "충돌체가 맞을 때, 12cm 올라갔을 때, 꺼졌을 때 물체가 어디서 멈출지 예상한다.",
+      "마찰과 반발계수의 효과를 이동 거리와 반동 높이로 읽는다.",
+      "같은 scene.json에서 시작한 PhysX와 Newton 실행 결과를 비교한다."
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "isaac-sim",
+      "check": {
+        "en": "Do you have Isaac Sim 6.1 installed and can you open a USD file with File → Open?",
+        "ko": "Isaac Sim 6.1이 설치되어 있고 File → Open으로 USD 파일을 열 수 있나요?"
+      },
+      "why": {
+        "en": "Step 1 happens entirely in the Isaac Sim GUI.",
+        "ko": "1단계는 처음부터 끝까지 Isaac Sim 창에서 진행합니다."
+      },
+      "if_missing": {
+        "en": "Read the onboarding page on opening a USD scene first. You can still read the recorded measurements in recorded.json without a GPU.",
+        "ko": "USD 장면 여는 법을 다룬 온보딩 문서를 먼저 보세요. GPU가 없어도 recorded.json에 남은 측정값은 읽을 수 있습니다."
+      },
+      "ref": "onboarding:isaac-sim-tools"
+    },
+    {
+      "id": "scene-folder",
+      "check": {
+        "en": "Are simready-before.usda and simready-after.usda in the same folder as simready-live.usda?",
+        "ko": "simready-before.usda와 simready-after.usda가 simready-live.usda와 같은 폴더에 있나요?"
+      },
+      "why": {
+        "en": "The live scene references both files, so moving it alone breaks the comparison.",
+        "ko": "simready-live.usda가 두 파일을 참조하므로 이 파일만 옮기면 비교 장면이 깨집니다."
+      },
+      "if_missing": {
+        "en": "Keep the whole labs/physics/scenes folder together.",
+        "ko": "labs/physics/scenes 폴더를 통째로 함께 두세요."
+      }
+    },
+    {
+      "id": "linux-ffmpeg",
+      "check": {
+        "en": "For step 2: are you on Linux X11 with the Isaac Lab Python environment active, and does `command -v ffmpeg` print a path?",
+        "ko": "2단계를 하려면 Linux X11에서 Isaac Lab Python 환경을 켰고 `command -v ffmpeg`가 경로를 출력하나요?"
+      },
+      "why": {
+        "en": "The capture script records the viewport and passes the ffmpeg path as an argument.",
+        "ko": "캡처 스크립트가 뷰포트를 녹화하면서 ffmpeg 경로를 인자로 받습니다."
+      },
+      "if_missing": {
+        "en": "Do step 1 in the GUI only, then compare your observations with recorded.json.",
+        "ko": "1단계만 창에서 해 보고 본 내용을 recorded.json과 비교하세요."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": {
+        "en": "Compare collision shapes in the GUI",
+        "ko": "창에서 충돌체 비교하기"
+      },
+      "goal": {
+        "en": "See that two objects with the same look can stop at different heights, then compare an aligned, raised and disabled collider.",
+        "ko": "겉모습이 같은 두 물체가 서로 다른 높이에서 멈추는 모습을 보고 충돌체를 맞춘 경우·올린 경우·끈 경우를 비교한다."
+      },
+      "anchor": "1-compare-collision-shapes-in-the-gui",
+      "commands": [],
+      "check_question": {
+        "en": "Before you press Play on collider-live.usda: where do you expect the probe to stop when the table collider is raised 12 cm, and why?",
+        "ko": "collider-live.usda에서 Play를 누르기 전에 예상해 보세요. 상판 충돌체를 12cm 올리면 탐침은 어디서 멈출까요? 왜 그렇게 생각하나요?"
+      },
+      "expected_answer": {
+        "en": "It stops about 12 cm above the visible tabletop (about 0.92 m instead of 0.80 m), because contact is computed against the collider, not the drawn mesh.",
+        "ko": "보이는 상판보다 약 12cm 위(0.80m가 아니라 약 0.92m)에서 멈춥니다. 접촉은 화면에 그려진 메시가 아니라 충돌체를 기준으로 계산하기 때문입니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Opening simready-live.usda after moving it away from the two files it references.",
+          "Watching from the default camera instead of choosing FilmCamera, which makes the height difference hard to see.",
+          "Forgetting to press Stop before opening the next scene, so the objects do not start from their initial state."
+        ],
+        "ko": [
+          "참조하는 두 파일과 떨어진 곳으로 simready-live.usda를 옮긴 뒤 연다.",
+          "FilmCamera를 고르지 않고 기본 카메라로 보다가 높이 차이를 놓친다.",
+          "다음 장면을 열기 전에 Stop을 누르지 않아 물체가 초기 상태에서 시작하지 않는다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Ask yourself which shape the physics engine uses when two objects touch.",
+          "ko": "두 물체가 닿을 때 물리 엔진이 어떤 형상을 쓰는지 떠올려 보세요."
+        },
+        {
+          "en": "The guide separates the mesh, which the renderer draws, from the collider, which the engine uses for contacts. Only the collider was moved.",
+          "ko": "가이드는 렌더러가 그리는 메시와 엔진이 접촉 계산에 쓰는 충돌체를 나눠 설명합니다. 이번에 옮긴 것은 충돌체뿐입니다."
+        },
+        {
+          "en": "In the recorded run the probe's bottom face ends at about 0.80 m with an aligned collider, about 0.92 m with the collider raised 12 cm, and about 0 m with it disabled.",
+          "ko": "실행 기록에서 탐침 밑면은 충돌체가 맞을 때 약 0.80m, 12cm 올렸을 때 약 0.92m, 껐을 때 약 0m에서 멈췄습니다."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": {
+        "en": "Write the measurements to disk",
+        "ko": "좌표를 파일로 저장하기"
+      },
+      "goal": {
+        "en": "Record the simready and offset takes and get capture.json plus per-take physics samples.",
+        "ko": "simready와 offset 두 장면을 녹화하고 capture.json과 장면별 물리 샘플을 얻는다."
+      },
+      "anchor": "2-write-the-measurements-to-disk",
+      "commands": [
+        "python labs/physics/capture_gui.py labs/physics/scenes ./runs/physics \"$(command -v ffmpeg)\" \\\n  --plan labs/physics/takes.json --takes simready offset --viz kit"
+      ],
+      "check_question": {
+        "en": "What does the `--takes simready offset` option change compared with running every take in takes.json?",
+        "ko": "`--takes simready offset` 옵션을 주면 takes.json의 모든 장면을 돌릴 때와 무엇이 달라지나요?"
+      },
+      "expected_answer": {
+        "en": "It selects only the two scenes viewed in step 1 (the SimReady comparison and the collider offset) from the plan.",
+        "ko": "계획 파일에서 1단계에서 본 두 장면(SimReady 비교와 충돌체 오프셋)만 골라 실행합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Running the command outside the repository root, so the relative labs/physics paths do not resolve.",
+          "Running without the Isaac Lab Python environment active.",
+          "Passing an empty ffmpeg path because `command -v ffmpeg` returns nothing."
+        ],
+        "ko": [
+          "레포 루트가 아닌 곳에서 실행해 labs/physics 상대 경로를 찾지 못한다.",
+          "Isaac Lab Python 환경을 켜지 않은 채 실행한다.",
+          "`command -v ffmpeg`가 아무것도 출력하지 않아 ffmpeg 경로가 빈 값으로 들어간다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Look at what the option names match in takes.json.",
+          "ko": "옵션에 적은 이름이 takes.json의 무엇과 맞는지 보세요."
+        },
+        {
+          "en": "The guide says the option picks the two scenes you just viewed.",
+          "ko": "가이드는 이 옵션이 방금 본 두 장면을 고른다고 설명합니다."
+        },
+        {
+          "en": "simready is the before/after SimReady pair; offset is the aligned/raised/disabled collider scene. Other takes are skipped.",
+          "ko": "simready는 SimReady 이전·이후 비교이고 offset은 충돌체를 맞춘·올린·끈 장면입니다. 나머지 장면은 건너뜁니다."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": {
+        "en": "Compare PhysX and Newton numerically",
+        "ko": "PhysX와 Newton을 수치로 비교하기"
+      },
+      "goal": {
+        "en": "Run run_physx.py and run_newton.py on the same scene.json and compare the saved position arrays.",
+        "ko": "같은 scene.json으로 run_physx.py와 run_newton.py를 실행하고 저장된 위치 배열을 비교한다."
+      },
+      "anchor": "3-compare-physx-and-newton-numerically",
+      "commands": [],
+      "check_question": {
+        "en": "If the two solvers end at a similar final height, can you conclude they produced the same motion? What else would you check?",
+        "ko": "두 엔진의 마지막 높이가 비슷하면 같은 움직임을 계산했다고 볼 수 있을까요? 무엇을 더 확인해야 할까요?"
+      },
+      "expected_answer": {
+        "en": "No. The guide notes that a similar final height can come with different horizontal positions, so compare the other axes over the whole 240-step (2 s at 120 Hz) window.",
+        "ko": "아닙니다. 가이드는 마지막 높이가 비슷해도 다른 축의 위치는 다를 수 있다고 말합니다. 120Hz로 240스텝, 곧 2초 구간 전체에서 다른 축도 비교해야 합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Running both scripts in one Python environment; each needs its own engine environment.",
+          "Comparing only the last frame's Z value."
+        ],
+        "ko": [
+          "두 스크립트를 한 Python 환경에서 돌린다. 각 엔진의 환경에서 따로 실행해야 한다.",
+          "마지막 프레임의 Z 값만 비교한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Height is only one of three axes.",
+          "ko": "높이는 세 축 가운데 하나일 뿐입니다."
+        },
+        {
+          "en": "Both scripts write position arrays over time, not just a final value.",
+          "ko": "두 스크립트는 마지막 값만이 아니라 시간에 따른 위치 배열을 저장합니다."
+        },
+        {
+          "en": "The run covers 240 steps at 120 Hz. Plot or diff the horizontal positions across that window as well as Z.",
+          "ko": "실행 구간은 120Hz로 240스텝입니다. Z뿐 아니라 수평 위치도 그 구간 전체에서 비교하세요."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": {
+        "en": "Check friction and restitution against the recording",
+        "ko": "마찰과 반발을 실행 기록과 비교하기"
+      },
+      "goal": {
+        "en": "Compare your capture.json and physics samples with recorded.json.",
+        "ko": "직접 만든 capture.json과 물리 샘플을 recorded.json과 비교한다."
+      },
+      "anchor": "check-the-result",
+      "commands": [],
+      "check_question": {
+        "en": "Which measurement would you read to judge friction, and which for restitution?",
+        "ko": "마찰을 판단할 때는 어떤 값을, 반발계수를 판단할 때는 어떤 값을 읽어야 할까요?"
+      },
+      "expected_answer": {
+        "en": "Friction: distance traveled before stopping. Restitution: peak center height after the first contact.",
+        "ko": "마찰은 멈출 때까지 이동한 거리, 반발계수는 첫 접촉 뒤 중심이 가장 높이 올라간 높이를 봅니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Reading final height for friction, which barely changes between friction values.",
+          "Treating the recorded values as exact targets instead of a reference for direction and size of the effect."
+        ],
+        "ko": [
+          "마찰 실험에서 최종 높이를 읽는다. 마찰을 바꿔도 높이는 거의 변하지 않는다.",
+          "기록된 값을 정확히 맞춰야 할 목표로 여긴다. 효과의 방향과 크기를 보는 참고값이다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Friction acts along the surface; restitution acts when the body bounces.",
+          "ko": "마찰은 접촉면을 따라, 반발은 물체가 튀어 오를 때 작용합니다."
+        },
+        {
+          "en": "So one effect shows up as horizontal travel and the other as height after impact.",
+          "ko": "그래서 하나는 수평 이동 거리로, 다른 하나는 충돌 뒤 높이로 나타납니다."
+        },
+        {
+          "en": "In the recording, travel fell from 57.0 to 25.5 to 11.4 cm as friction increased, and the first rebound rose as restitution increased.",
+          "ko": "실행 기록에서 마찰을 키우자 이동 거리가 57.0cm, 25.5cm, 11.4cm로 줄었고 반발계수를 키우자 첫 반동이 높아졌습니다."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "A probe seems to stop in midair above a table. What is the most likely cause in this lab?",
+        "ko": "탐침이 상판 위 공중에서 멈춘 것처럼 보입니다. 이 실습에서 가장 그럴듯한 원인은 무엇인가요?"
+      },
+      "answer": {
+        "en": "The table's collider is offset above the visible mesh.",
+        "ko": "상판 충돌체가 보이는 메시보다 위로 어긋나 있습니다."
+      },
+      "explanation": {
+        "en": "The collider table in How it works shows that raising the collider 12 cm moves the stop point from about 0.80 m to about 0.92 m while the mesh stays put.",
+        "ko": "동작 원리의 충돌체 표를 보면 메시는 그대로 두고 충돌체만 12cm 올렸을 때 멈추는 높이가 약 0.80m에서 약 0.92m로 바뀝니다."
+      }
+    },
+    {
+      "q": {
+        "en": "Why might you use a simple box collider, and what do you need to check when you do?",
+        "ko": "단순한 상자 충돌체를 쓰는 이유는 무엇이고 쓸 때 무엇을 확인해야 하나요?"
+      },
+      "answer": {
+        "en": "It reduces computation; check that its position and size match the object closely enough for the task.",
+        "ko": "계산이 가벼워집니다. 다만 위치와 크기가 작업에 충분할 만큼 실제 물체와 맞는지 확인해야 합니다."
+      },
+      "explanation": {
+        "en": "Stated in the first How it works section on visible versus contact geometry.",
+        "ko": "동작 원리 첫 절, 보이는 모양과 닿는 모양을 설명한 부분에 나옵니다."
+      }
+    },
+    {
+      "q": {
+        "en": "The PhysX/Newton comparison runs 240 steps at 120 Hz. How many simulated seconds is that?",
+        "ko": "PhysX/Newton 비교는 120Hz로 240스텝을 진행합니다. 시뮬레이션 시간으로 몇 초인가요?"
+      },
+      "answer": {
+        "en": "Two seconds.",
+        "ko": "2초입니다."
+      },
+      "explanation": {
+        "en": "240 steps ÷ 120 steps per second = 2 s, as the guide states in How it works.",
+        "ko": "240스텝 ÷ 초당 120스텝 = 2초입니다. 가이드의 동작 원리에 나옵니다."
+      },
+      "choices": {
+        "en": [
+          "One second.",
+          "Two seconds.",
+          "Four seconds."
+        ],
+        "ko": [
+          "1초입니다.",
+          "2초입니다.",
+          "4초입니다."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "id": "robot-motion",
+  "version": 1,
+  "lab": "robot-motion",
+  "title": {
+    "en": "Robot motion and generated demonstrations",
+    "ko": "로봇 경로 계획과 시연 생성"
+  },
+  "domain": "robotics",
+  "level": "intermediate",
+  "guide": "lab:robot-motion",
+  "related_refs": [
+    "guide:curobo",
+    "guide:autodata",
+    "guide:mimicgen",
+    "guide:isaac-sim",
+    "lab:gr00t-placement",
+    "lab:microduck",
+    "onboarding:isaac-sim-tools"
+  ],
+  "objectives": {
+    "en": [
+      "Explain how cuRobo turns a goal pose for the tool into a collision-free path for every joint.",
+      "Read baseline_q, obstacle_q and the tool position arrays in motion.npz, and the obstacle check in result.json.",
+      "Predict how adding an obstacle changes a path that has the same start and goal.",
+      "Tell path planning apart from demonstration generation with AutoData and MimicGen."
+    ],
+    "ko": [
+      "cuRobo가 팔 끝의 목표 자세를 모든 관절의 충돌 없는 경로로 바꾸는 과정을 설명한다.",
+      "motion.npz의 baseline_q, obstacle_q와 팔 끝 위치 배열, result.json의 장애물 판정을 읽는다.",
+      "출발점과 목표가 같을 때 장애물을 추가하면 경로가 어떻게 바뀔지 예상한다.",
+      "경로 계획과 AutoData·MimicGen의 시연 생성을 구분한다."
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "isaac-sim",
+      "check": {
+        "en": "Can you open a USD file in Isaac Sim with File → Open and switch the viewport to FilmCamera?",
+        "ko": "Isaac Sim에서 File → Open으로 USD 파일을 열고 뷰포트를 FilmCamera로 바꿀 수 있나요?"
+      },
+      "why": {
+        "en": "Steps 1 and 3 replay saved paths in the Isaac Sim GUI.",
+        "ko": "1단계와 3단계는 저장된 경로를 Isaac Sim 창에서 재생합니다."
+      },
+      "if_missing": {
+        "en": "Read the onboarding page on Isaac Sim tools first. Without a GUI you can still read the recorded numbers in recorded.json.",
+        "ko": "Isaac Sim 도구를 다룬 온보딩 문서를 먼저 보세요. 창을 띄울 수 없어도 recorded.json에 남은 수치는 읽을 수 있습니다."
+      },
+      "ref": "onboarding:isaac-sim-tools"
+    },
+    {
+      "id": "curobo-env",
+      "check": {
+        "en": "For step 2: do you have an RTX machine with cuRobo V2 at 71ce172 in its own Python environment?",
+        "ko": "2단계를 하려면 RTX 머신에 cuRobo V2 `71ce172` 환경을 따로 준비했나요?"
+      },
+      "why": {
+        "en": "The CLI calls the cuRobo Python you pass with --python to compute new paths.",
+        "ko": "실습 CLI는 --python으로 넘긴 cuRobo Python을 불러 새 경로를 계산합니다."
+      },
+      "if_missing": {
+        "en": "Do step 1 only. The path scene replays saved paths and does not need the planner installed.",
+        "ko": "1단계만 해 보세요. 경로 장면은 저장된 경로를 재생하므로 플래너를 설치하지 않아도 열립니다."
+      }
+    },
+    {
+      "id": "autodata-env",
+      "check": {
+        "en": "For step 4 (optional): have you set up AutoData at revision 4a3d1f3 with its Isaac Lab submodules and the annotated Franka HDF5?",
+        "ko": "4단계(선택)를 하려면 AutoData `4a3d1f3`과 Isaac Lab 서브모듈, 동작 구간을 표시한 Franka HDF5를 준비했나요?"
+      },
+      "why": {
+        "en": "The AutoData script needs both the AutoData folder and the annotated demonstration file.",
+        "ko": "AutoData 스크립트는 AutoData 폴더와 동작 구간을 표시한 시연 파일을 모두 받아야 합니다."
+      },
+      "if_missing": {
+        "en": "Open the AutoData replay scene, autodata-stack.usda, to look at the generated demonstrations.",
+        "ko": "AutoData 재생 장면 autodata-stack.usda를 열어 생성된 시연을 먼저 살펴보세요."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": {
+        "en": "View two paths in Isaac Sim",
+        "ko": "Isaac Sim에서 이미 만든 두 경로 보기"
+      },
+      "goal": {
+        "en": "Open curobo-clearance.usda, choose FilmCamera, press Play and find the path that goes around the box.",
+        "ko": "curobo-clearance.usda를 열고 FilmCamera를 고른 뒤 Play를 눌러 상자를 비켜 가는 경로를 찾는다."
+      },
+      "anchor": "1-view-two-paths-in-isaac-sim",
+      "commands": [],
+      "check_question": {
+        "en": "Both paths start and end at the same place. Before you press Play, which one do you expect to be longer, and why?",
+        "ko": "두 경로는 출발점과 도착점이 같습니다. Play를 누르기 전에 어느 쪽이 더 길지 예상해 보세요. 왜 그렇게 생각하나요?"
+      },
+      "expected_answer": {
+        "en": "The path planned with the box is longer because the arm has to go around it to reach the same goal. In the recorded run it has 26 waypoints against 24 for the baseline.",
+        "ko": "상자를 반영한 경로가 더 깁니다. 같은 목표에 닿으려면 팔이 상자를 돌아가야 하기 때문입니다. 실행 기록에서 기준 경로는 경유점 24개, 우회 경로는 26개입니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Watching from the default camera instead of FilmCamera and missing the detour.",
+          "Assuming cuRobo must be installed for this step; the scene only replays saved paths.",
+          "Reading the motion as a live robot policy instead of a replay of planned paths."
+        ],
+        "ko": [
+          "FilmCamera로 바꾸지 않고 기본 카메라로 보다가 우회하는 모습을 놓친다.",
+          "이 단계에도 cuRobo를 설치해야 한다고 여긴다. 장면은 저장된 경로만 재생한다.",
+          "화면의 움직임을 로봇 정책의 실시간 실행으로 오해한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Think about what the planner must do when something sits on the straight route.",
+          "ko": "곧게 가는 길 위에 무언가 놓여 있으면 플래너가 무엇을 해야 할지 떠올려 보세요."
+        },
+        {
+          "en": "The goal did not change; only the obstacle was added. Look at which path bends away from the box.",
+          "ko": "목표는 그대로이고 장애물만 더해졌습니다. 어느 경로가 상자를 피해 휘어지는지 보세요."
+        },
+        {
+          "en": "The obstacle path goes around the box and needs more waypoints: 26 instead of 24.",
+          "ko": "장애물 경로는 상자를 돌아가므로 경유점이 더 필요합니다. 24개가 아니라 26개입니다."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": {
+        "en": "Compute new paths in a terminal",
+        "ko": "터미널에서 새 경로 계산하기"
+      },
+      "goal": {
+        "en": "Run the curobo-replan task through the lab CLI and get motion.npz and result.json in a new output folder.",
+        "ko": "실습 CLI로 curobo-replan을 실행해 새 결과 폴더에 motion.npz와 result.json을 얻는다."
+      },
+      "anchor": "2-compute-new-paths-in-a-terminal",
+      "commands": [
+        "python3 labs/cli.py --json doctor curobo-replan --python /path/to/curobo-env/bin/python",
+        "python3 labs/cli.py --json run curobo-replan \\\n  --python /path/to/curobo-env/bin/python --output ./runs/curobo-001",
+        "python3 labs/cli.py --json verify ./runs/curobo-001"
+      ],
+      "check_question": {
+        "en": "result.json has a field called replanned_tool_enters_obstacle. What exactly does it check, and what does it leave to the planner?",
+        "ko": "result.json에는 replanned_tool_enters_obstacle 필드가 있습니다. 이 값은 정확히 무엇을 검사하고 무엇은 플래너에게 맡길까요?"
+      },
+      "expected_answer": {
+        "en": "It checks sampled tool positions from the new path against the new box. Collision of the whole arm is checked separately by the planner using the arm's collision geometry.",
+        "ko": "새 경로에서 뽑은 팔 끝 위치 표본이 새 상자 안에 들어가는지 검사합니다. 팔 전체의 충돌은 플래너가 팔의 충돌 형상으로 따로 판정합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Leaving /path/to/curobo-env/bin/python as typed instead of pointing it at your cuRobo environment.",
+          "Reusing an existing output folder, so the commands and measurements no longer belong to one attempt.",
+          "Running the CLI from outside the repository, so labs/cli.py is not found.",
+          "Taking a passing doctor check as proof the run will work. doctor only checks source files, Python modules, nvidia-smi and the display and recorder tools, and exits with status 1 if one is missing; it does not start a simulator, download models or check GPU memory."
+        ],
+        "ko": [
+          "/path/to/curobo-env/bin/python을 내 cuRobo 환경 경로로 바꾸지 않고 그대로 실행한다.",
+          "이미 쓴 결과 폴더를 다시 지정해 명령과 측정값이 한 시도에 묶이지 않는다.",
+          "레포 밖에서 실행해 labs/cli.py를 찾지 못한다.",
+          "doctor가 통과했으니 실행도 될 거라고 여긴다. doctor는 소스 파일, Python 모듈, nvidia-smi, 화면·녹화 도구만 확인하고 빠진 것이 있으면 종료 코드 1로 끝난다. 시뮬레이터를 띄우거나 모델을 받지 않고 GPU 메모리도 확인하지 않는다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Look at the guide's table of outputs and the last row in particular.",
+          "ko": "가이드의 출력 표에서 마지막 행을 보세요."
+        },
+        {
+          "en": "The check uses tool positions only. Ask yourself what part of the arm that leaves out.",
+          "ko": "이 판정은 팔 끝 위치만 씁니다. 그러면 팔의 어느 부분이 빠지는지 생각해 보세요."
+        },
+        {
+          "en": "It tests sampled tool positions against the box; the planner separately checks the arm's collision geometry.",
+          "ko": "팔 끝 위치 표본을 상자와 비교합니다. 팔의 충돌 형상은 플래너가 따로 검사합니다."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": {
+        "en": "View the newly calculated paths",
+        "ko": "방금 계산한 경로를 장면으로 보기"
+      },
+      "goal": {
+        "en": "Turn the new path arrays into curobo-replan.usda and compare the baseline path on the left with the obstacle path on the right.",
+        "ko": "새 경로 배열로 curobo-replan.usda를 만들고 왼쪽 기준 경로와 오른쪽 장애물 경로를 비교한다."
+      },
+      "anchor": "3-view-the-newly-calculated-paths",
+      "commands": [
+        "python labs/robot-motion/make_scene.py ./runs/curobo-001 ./runs/curobo-scene-001",
+        "python labs/physics/capture_gui.py ./runs/curobo-scene-001 ./runs/curobo-gui-001 \\\n  /path/to/ffmpeg --plan ./runs/curobo-scene-001/takes.json --viz kit"
+      ],
+      "check_question": {
+        "en": "The review scene shows spheres moving along the path. What are those spheres, and why is this scene not a robot policy running?",
+        "ko": "검토 장면에서는 구들이 경로를 따라 움직입니다. 이 구들은 무엇이고 왜 이 장면을 로봇 정책의 실행으로 볼 수 없을까요?"
+      },
+      "expected_answer": {
+        "en": "They are cuRobo's collision representation of the arm. The scene replays their saved positions on the timeline, so it shows calculated collision shapes, not decisions made by a live policy.",
+        "ko": "cuRobo가 팔의 충돌을 검사할 때 쓰는 형상입니다. 장면은 저장된 위치를 타임라인에서 재생할 뿐이므로 정책이 그때그때 내린 판단이 아니라 계산된 충돌 형상을 보여 줍니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Running make_scene.py in a Python environment without NumPy, Pillow and usd-core.",
+          "Trying the capture command without an X11 desktop or outside the Isaac Lab environment.",
+          "Leaving /path/to/ffmpeg unchanged in the capture command."
+        ],
+        "ko": [
+          "NumPy·Pillow·usd-core가 없는 Python에서 make_scene.py를 실행한다.",
+          "X11 데스크톱이 아니거나 Isaac Lab 환경 밖에서 녹화 명령을 실행한다.",
+          "녹화 명령의 /path/to/ffmpeg를 실제 경로로 바꾸지 않는다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "A planner needs a simple shape to test the arm against obstacles.",
+          "ko": "플래너가 팔과 장애물의 충돌을 검사하려면 단순한 형상이 필요합니다."
+        },
+        {
+          "en": "The guide calls the spheres cuRobo's collision representation of the arm and says their saved positions are replayed.",
+          "ko": "가이드는 이 구를 cuRobo가 쓰는 팔의 충돌 형상이라고 부르고 저장된 위치를 재생한다고 설명합니다."
+        },
+        {
+          "en": "Spheres = arm collision shapes. Left = baseline path, right = path planned with the red obstacle. Nothing is decided live.",
+          "ko": "구는 팔의 충돌 형상입니다. 왼쪽은 기준 경로, 오른쪽은 빨간 장애물을 반영한 경로이며 실시간으로 결정되는 것은 없습니다."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": {
+        "en": "Generate demonstrations with AutoData if needed",
+        "ko": "새 시연 데이터가 필요하면 AutoData 실행하기"
+      },
+      "goal": {
+        "en": "Generate new Franka demonstrations with AutoData and audit the resulting HDF5, or open the AutoData replay scene instead.",
+        "ko": "AutoData로 Franka 시연을 새로 만들고 결과 HDF5를 검사한다. 환경이 없으면 AutoData 재생 장면을 연다."
+      },
+      "anchor": "4-generate-demonstrations-with-autodata-if-needed",
+      "commands": [
+        "AUTODATA_DIR=\"$HOME/AutoData\"",
+        "DEMO_FILE=\"$HOME/dataset_franka_annotated.hdf5\"",
+        "bash labs/robot-motion/autodata.sh \"$AUTODATA_DIR\" \"$DEMO_FILE\" ./runs/autodata",
+        "python labs/robot-motion/audit.py ./runs/autodata/franka-generated.hdf5 ./runs/autodata-audit"
+      ],
+      "check_question": {
+        "en": "MimicGen reuses segments of a successful demonstration. Why does the simulation still check every attempt before saving it?",
+        "ko": "MimicGen은 성공한 시연의 구간을 재사용합니다. 그런데도 시뮬레이션이 저장 전에 모든 시도를 검사하는 이유는 무엇일까요?"
+      },
+      "expected_answer": {
+        "en": "The reused segments are adapted to a changed object arrangement, and an adapted attempt can still fail. Only successful attempts are kept: in the recording, 3 of 6 attempts succeeded, and all 3 succeeded again on replay.",
+        "ko": "재사용한 구간을 바뀐 물체 배치에 맞춰 고친 것이라 실패할 수 있기 때문입니다. 성공한 시도만 남깁니다. 기록에서는 6번 시도해 3번 성공했고 그 3개는 다시 재생해도 모두 성공했습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Running the block without replacing the AUTODATA_DIR and DEMO_FILE paths in the first two lines.",
+          "Using a different AutoData revision or skipping the Isaac Lab submodules.",
+          "Reading first_success_frame as the length of the demonstration instead of the first frame that meets the success criteria."
+        ],
+        "ko": [
+          "첫 두 줄의 AUTODATA_DIR와 DEMO_FILE을 내 경로로 바꾸지 않고 실행한다.",
+          "다른 AutoData 리비전을 쓰거나 Isaac Lab 서브모듈을 받지 않는다.",
+          "first_success_frame을 시연의 길이로 읽는다. 이 값은 성공 조건을 처음 만족한 프레임이다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Think about what changes between the original demonstration and a generated one.",
+          "ko": "원래 시연과 생성한 시연 사이에 무엇이 바뀌는지 생각해 보세요."
+        },
+        {
+          "en": "The object arrangement changes, so the adapted motion may miss. num_attempts and num_success count those outcomes.",
+          "ko": "물체 배치가 바뀌므로 고친 동작이 빗나갈 수 있습니다. num_attempts와 num_success가 그 결과를 셉니다."
+        },
+        {
+          "en": "Recorded: num_attempts 6, num_success 3. demo_0 first meets the success criteria at frame 243.",
+          "ko": "기록은 num_attempts 6, num_success 3입니다. demo_0은 243번째 프레임에서 처음 성공 조건을 만족합니다."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "After replanning around the new obstacle, the waypoint count went from 24 to 26. What stayed the same?",
+        "ko": "새 장애물을 피해 경로를 다시 계산하자 경유점이 24개에서 26개로 늘었습니다. 무엇이 그대로였나요?"
+      },
+      "answer": {
+        "en": "The start and end positions.",
+        "ko": "출발 위치와 도착 위치입니다."
+      },
+      "explanation": {
+        "en": "Check the result says the arm went around the obstacle while the start and end positions stayed the same.",
+        "ko": "결과 확인 절에서 팔이 장애물을 돌아가는 동안에도 출발점과 도착점은 같았다고 설명합니다."
+      }
+    },
+    {
+      "q": {
+        "en": "In motion.npz, what does one row of baseline_q hold?",
+        "ko": "motion.npz에서 baseline_q의 한 행에는 무엇이 들어 있나요?"
+      },
+      "answer": {
+        "en": "One waypoint: the joint values in the robot model's order.",
+        "ko": "경유점 하나, 곧 로봇 모델 순서로 나열한 관절 값입니다."
+      },
+      "explanation": {
+        "en": "The output table in How it works says each row is a waypoint and the columns are joint values in the robot model's order.",
+        "ko": "동작 원리의 출력 표에 각 행은 경유점 하나이고 열은 로봇 모델 순서의 관절 값이라고 나옵니다."
+      },
+      "choices": {
+        "en": [
+          "One waypoint: the joint values in the robot model's order.",
+          "The tool position [x, y, z] at one waypoint.",
+          "The collision result for one link."
+        ],
+        "ko": [
+          "경유점 하나, 곧 로봇 모델 순서로 나열한 관절 값입니다.",
+          "한 경유점에서의 팔 끝 위치 [x, y, z]입니다.",
+          "링크 하나의 충돌 판정 결과입니다."
+        ]
+      }
+    },
+    {
+      "q": {
+        "en": "AutoData recorded num_attempts: 6 and num_success: 3. How many generated demonstrations succeeded again on replay?",
+        "ko": "AutoData 기록은 num_attempts: 6, num_success: 3입니다. 생성한 시연 가운데 다시 재생했을 때도 성공한 것은 몇 개인가요?"
+      },
+      "answer": {
+        "en": "Three.",
+        "ko": "3개입니다."
+      },
+      "explanation": {
+        "en": "Check the result says three of the six attempts succeeded and all three succeeded again on replay.",
+        "ko": "결과 확인 절에 여섯 번 시도해 세 번 성공했고 그 세 시연은 다시 재생해도 모두 성공했다고 나옵니다."
+      },
+      "choices": {
+        "en": [
+          "Three.",
+          "Six.",
+          "One."
+        ],
+        "ko": [
+          "3개입니다.",
+          "6개입니다.",
+          "1개입니다."
+        ]
+      }
+    }
+  ]
+}

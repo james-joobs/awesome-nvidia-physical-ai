@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import GuideCommands from './GuideCommands.astro';
 import Icon from './Icon.astro';
+import AskLauncher from './ask/AskLauncher.astro';
 import LessonLanding from './LessonLanding.astro';
 import LessonPreview from './LessonPreview.astro';
 import LessonTheory from './LessonTheory.astro';
@@ -95,6 +96,7 @@ const steps = [
       )}
       <a class="plain-link" href="#code">{labels.code} <Icon name="down" size={16} /></a>
       <a class="plain-link" href={repositoryFile(path)}>{labels.github} <Icon name="external" size={16} /></a>
+      <AskLauncher locale={locale} title={title} lab={id} />
     </Fragment>
     <LessonPreview slot="preview" image={showcaseMedia(`${heroClip.media?.[locale] ?? heroClip.id}.jpg`)} alt={entry.title} caption={topicLabels.recording}
       href="#example-run" label={exampleLabel} />

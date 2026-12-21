@@ -1,0 +1,267 @@
+{
+  "id": "scene-to-data",
+  "version": 1,
+  "lab": "scene-to-data",
+  "title": {
+    "en": "From a CAD workbench to sensor data",
+    "ko": "CAD 작업대에서 센서 데이터까지"
+  },
+  "domain": "world-models",
+  "level": "beginner",
+  "guide": "lab:scene-to-data",
+  "related_refs": [
+    "guide:replicator",
+    "guide:openusd",
+    "guide:isaac-sim",
+    "lab:workbench-capstone",
+    "lab:replicator-outputs",
+    "workflow:workbench-cad-to-isaac-sim"
+  ],
+  "objectives": {
+    "en": [
+      "Turn a labeled pixel and its depth into a 3D point using the USD camera's focal length, sensor width and pose.",
+      "Select only the pixels labeled part, with finite positive depth, to build the cube point cloud.",
+      "Explain why relative motion is measured against frame 0 instead of reading the cube center directly.",
+      "Replay four saved RGB-D frames on a CPU and read estimated_relative_x_m."
+    ],
+    "ko": [
+      "라벨이 붙은 픽셀과 깊이를 USD 카메라의 초점거리·센서 폭·자세로 3D 점으로 바꾼다.",
+      "part 라벨이면서 깊이가 유한한 양수인 픽셀만 골라 큐브 점군을 만든다.",
+      "큐브 중심을 바로 읽지 않고 프레임 0과의 차이로 이동량을 재는 이유를 설명한다.",
+      "저장된 RGB-D 프레임 네 개를 GPU 없이 재생하고 estimated_relative_x_m을 읽는다."
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "python312",
+      "check": {
+        "en": "Does `python3.12 --version` work in a terminal on your computer?",
+        "ko": "내 컴퓨터 터미널에서 `python3.12 --version`이 실행되나요?"
+      },
+      "why": {
+        "en": "Step 1 creates the virtual environment with python3.12.",
+        "ko": "1단계에서 python3.12로 가상환경을 만듭니다."
+      },
+      "if_missing": {
+        "en": "Install Python 3.12 first. No GPU is needed, because this lab reads saved captures.",
+        "ko": "Python 3.12부터 설치하세요. 저장된 카메라 데이터를 읽는 실습이라 GPU는 필요 없습니다."
+      }
+    },
+    {
+      "id": "repo-root",
+      "check": {
+        "en": "Is your terminal inside this repository's folder?",
+        "ko": "터미널이 이 레포 폴더 안에 있나요?"
+      },
+      "why": {
+        "en": "The requirements file and checker are referenced with relative labs/scene-to-data paths.",
+        "ko": "의존성 파일과 검사 코드를 labs/scene-to-data 상대 경로로 부릅니다."
+      },
+      "if_missing": {
+        "en": "cd into the repository root before running any command.",
+        "ko": "명령을 실행하기 전에 레포 루트로 이동하세요."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": {
+        "en": "Prepare Python for the point cloud",
+        "ko": "점군을 계산할 Python 준비하기"
+      },
+      "goal": {
+        "en": "Create and activate .venv-workbench and install the checker's requirements.",
+        "ko": ".venv-workbench를 만들어 활성화하고 검사 코드의 의존성을 설치한다."
+      },
+      "anchor": "1-prepare-python-for-the-point-cloud",
+      "commands": [
+        "python3.12 -m venv .venv-workbench",
+        "source .venv-workbench/bin/activate",
+        "python -m pip install -r labs/scene-to-data/requirements-check.txt"
+      ],
+      "check_question": {
+        "en": "Why does the guide create a separate virtual environment instead of installing into your usual Python?",
+        "ko": "가이드는 평소 쓰는 Python에 바로 설치하지 않고 가상환경을 따로 만듭니다. 왜 그럴까요?"
+      },
+      "expected_answer": {
+        "en": "A separate environment keeps these libraries apart from other Python projects, so versions do not clash.",
+        "ko": "가상환경을 따로 두면 이 라이브러리가 다른 Python 프로젝트의 패키지와 섞이지 않아 버전 충돌이 없습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Opening a new terminal later and forgetting to run source .venv-workbench/bin/activate again.",
+          "Running pip install from outside the repository, so requirements-check.txt is not found."
+        ],
+        "ko": [
+          "나중에 새 터미널을 열고 source .venv-workbench/bin/activate를 다시 실행하지 않는다.",
+          "레포 밖에서 pip install을 실행해 requirements-check.txt를 찾지 못한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Think about what happens when two projects need different versions of the same library.",
+          "ko": "두 프로젝트가 같은 라이브러리의 다른 버전을 원하면 어떻게 될지 떠올려 보세요."
+        },
+        {
+          "en": "A virtual environment has its own installed packages.",
+          "ko": "가상환경은 설치된 패키지를 따로 관리합니다."
+        },
+        {
+          "en": "The guide says the separate environment keeps these libraries apart from other Python projects.",
+          "ko": "가이드는 가상환경을 따로 만들면 다른 Python 프로젝트의 패키지와 섞이지 않는다고 설명합니다."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": {
+        "en": "Read four saved camera frames",
+        "ko": "카메라 데이터 네 세트를 읽기"
+      },
+      "goal": {
+        "en": "Run the checker on the bundled captures and open check/frame-00.png and check/point-cloud/result.json under runs/workbench-replay.",
+        "ko": "동봉한 카메라 데이터로 검사 코드를 실행하고 runs/workbench-replay 아래의 check/frame-00.png와 check/point-cloud/result.json을 연다."
+      },
+      "anchor": "2-read-four-saved-camera-frames",
+      "commands": [
+        "python labs/scene-to-data/check_workbench.py runs/workbench-replay --recorded"
+      ],
+      "check_question": {
+        "en": "In the first frame, pixel (u=613, v=231) has a valid depth of about 3.164 m. What else must be true before it goes into the cube point cloud?",
+        "ko": "첫 프레임의 픽셀 (u=613, v=231)은 깊이가 약 3.164m로 정상입니다. 이 픽셀이 큐브 점군에 들어가려면 무엇이 더 맞아야 할까요?"
+      },
+      "expected_answer": {
+        "en": "Its semantic ID must map to part in that frame's JSON. Here the ID is 2 and the JSON maps 2 to part, so it is kept. A background or workbench pixel is excluded even with valid depth.",
+        "ko": "그 픽셀의 라벨 번호가 같은 프레임 JSON에서 part여야 합니다. 이 픽셀은 번호가 2이고 JSON에서 2가 part이므로 포함됩니다. 배경이나 작업대 라벨이면 깊이가 정상이어도 빠집니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Dropping --recorded, so the checker does not use the bundled USD and camera captures.",
+          "Running in a terminal where .venv-workbench is not active.",
+          "Keeping every pixel with valid depth instead of filtering by the part label."
+        ],
+        "ko": [
+          "--recorded를 빼먹어 검사 코드가 동봉한 USD와 카메라 데이터를 쓰지 않는다.",
+          ".venv-workbench를 켜지 않은 터미널에서 실행한다.",
+          "part 라벨로 거르지 않고 깊이가 정상인 픽셀을 모두 남긴다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Depth says how far a surface is, but not which object it belongs to.",
+          "ko": "깊이는 표면까지의 거리를 알려 줄 뿐, 그 표면이 어느 물체인지는 알려 주지 않습니다."
+        },
+        {
+          "en": "Look up the pixel's semantic ID in the label JSON for the same frame.",
+          "ko": "같은 프레임의 라벨 JSON에서 그 픽셀의 번호를 찾아보세요."
+        },
+        {
+          "en": "The ID is 2, and 2 maps to part, so the pixel joins the cube cloud. Background and workbench pixels are left out.",
+          "ko": "번호는 2이고 2는 part이므로 큐브 점군에 들어갑니다. 배경과 작업대 픽셀은 빠집니다."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": {
+        "en": "Read relative motion from the point clouds",
+        "ko": "점군에서 상대 이동량 읽기"
+      },
+      "goal": {
+        "en": "Compare estimated_relative_x_m with the authored displacement and explain what the error means.",
+        "ko": "estimated_relative_x_m을 장면에 지정한 이동량과 비교하고 오차가 무엇을 뜻하는지 설명한다."
+      },
+      "anchor": "check-the-result",
+      "commands": [],
+      "check_question": {
+        "en": "Why does the checker subtract frame 0's median X instead of reporting the cube center in each frame?",
+        "ko": "검사 코드는 왜 프레임마다 큐브 중심을 보고하지 않고 프레임 0의 X 중앙값을 뺄까요?"
+      },
+      "expected_answer": {
+        "en": "Each cloud only holds the visible surface, and the center of those visible points can be offset from the cube's physical center. Subtracting frame 0 cancels that offset and leaves relative motion of the surface.",
+        "ko": "점군에는 보이는 표면만 담기므로 그 점들의 중심은 큐브의 실제 중심과 어긋날 수 있습니다. 프레임 0의 값을 빼면 그 어긋남이 상쇄되고 표면의 상대 이동만 남습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Reading estimated_relative_x_m as the absolute cube-center position.",
+          "Treating the minus sign as an error; it means world X decreased."
+        ],
+        "ko": [
+          "estimated_relative_x_m을 큐브 중심의 절대 위치로 읽는다.",
+          "음수 부호를 오류로 여긴다. 월드 X가 줄었다는 뜻이다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "A camera sees only part of a cube.",
+          "ko": "카메라는 큐브의 일부만 봅니다."
+        },
+        {
+          "en": "If the visible points are offset from the true center by the same amount in every frame, what does subtracting the first frame remove?",
+          "ko": "보이는 점들이 매 프레임 실제 중심에서 같은 만큼 어긋나 있다면, 첫 프레임 값을 빼면 무엇이 사라질까요?"
+        },
+        {
+          "en": "In frame 1 the estimate is about -0.300 m against an authored -0.305 m, a difference of about 5.27 mm. Over the four clouds the maximum error was about 5.3 mm.",
+          "ko": "프레임 1의 추정값은 약 -0.300m, 지정값은 -0.305m로 차이는 약 5.27mm입니다. 점군 네 개에서 최대 오차는 약 5.3mm였습니다."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Which two USD camera values determine the direction a pixel points in?",
+        "ko": "픽셀이 가리키는 방향은 USD 카메라의 어떤 두 값으로 정해지나요?"
+      },
+      "answer": {
+        "en": "The focal length and the sensor width.",
+        "ko": "초점거리와 센서 폭입니다."
+      },
+      "explanation": {
+        "en": "Move a pixel into the 3D scene says the focal length and sensor width set the direction, and depth places the surface along it. The script assumes a centered camera and square pixels.",
+        "ko": "픽셀 하나를 장면 속 점으로 옮기는 절에서 초점거리와 센서 폭으로 방향을 정하고 깊이로 그 방향 위의 표면 위치를 구한다고 설명합니다. 코드는 이미지 중심이 광축과 같고 픽셀이 정사각형이라고 가정합니다."
+      },
+      "choices": {
+        "en": [
+          "The focal length and the sensor width.",
+          "The depth and the semantic ID.",
+          "The image width and the frame number."
+        ],
+        "ko": [
+          "초점거리와 센서 폭입니다.",
+          "깊이와 라벨 번호입니다.",
+          "이미지 너비와 프레임 번호입니다."
+        ]
+      }
+    },
+    {
+      "q": {
+        "en": "A pixel has valid depth but is labeled workbench. Does it go into the cube point cloud?",
+        "ko": "어떤 픽셀의 깊이는 정상인데 라벨이 작업대입니다. 이 픽셀은 큐브 점군에 들어가나요?"
+      },
+      "answer": {
+        "en": "No. Only pixels whose ID maps to part are kept.",
+        "ko": "아닙니다. 번호가 part에 해당하는 픽셀만 남깁니다."
+      },
+      "explanation": {
+        "en": "Move a pixel into the 3D scene states that background or workbench pixels are excluded even when they have valid depth.",
+        "ko": "픽셀 하나를 장면 속 점으로 옮기는 절에 배경이나 작업대 픽셀은 깊이가 있어도 큐브 점군에 넣지 않는다고 나옵니다."
+      }
+    },
+    {
+      "q": {
+        "en": "What tabletop size did make_step.py confirm when it reopened the STEP file?",
+        "ko": "make_step.py가 STEP 파일을 다시 읽어 확인한 상판 크기는 얼마인가요?"
+      },
+      "answer": {
+        "en": "1,200 × 600 × 40 mm.",
+        "ko": "1,200 × 600 × 40mm입니다."
+      },
+      "explanation": {
+        "en": "Check the result says make_step.py reopened the STEP file and found 1,200 × 600 × 40 mm, and the replay checker confirms the same size in the USD scene. In the recorded run the cube center stopped at 0.8615 m.",
+        "ko": "결과 확인 절에 따르면 make_step.py가 CAD를 만들 때 STEP을 다시 읽어 1,200 × 600 × 40mm를 확인했고 재생 검사 코드도 USD 장면에서 같은 크기를 확인합니다. 기록된 실행에서 큐브 중심은 0.8615m에서 멈췄습니다."
+      }
+    }
+  ]
+}
