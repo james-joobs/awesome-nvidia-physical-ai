@@ -1,4 +1,5 @@
 ---
+import HomeChat from './ask/HomeChat.astro';
 import LabExplorer from './LabExplorer.astro';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
@@ -29,23 +30,23 @@ const materials = [
 ];
 const showcase = pageUrl(locale, 'showcase');
 const askLinks = [
-  { key: 'ask', route: 'ask', icon: 'search' },
   { key: 'experts', route: 'experts', icon: 'robot' },
   { key: 'tutor', route: 'tutor', icon: 'workbench' },
 ];
 ---
 <Base locale={locale} description={home.description}>
+  <HomeChat locale={locale} />
   <LabExplorer locale={locale} />
-  <section class="shell landing-section ask-entry" id="ask" aria-labelledby="ask-heading">
+  <section class="shell landing-section ask-entry" id="guides" aria-labelledby="guides-heading">
     <div class="section-head landing-heading">
-      <div><h2 id="ask-heading">{home.askTitle}</h2><p>{home.askIntro}</p></div>
+      <h2 id="guides-heading">{home.guidesTitle}</h2>
     </div>
     <ul class="ask-links resource-list" role="list">
       {askLinks.map(({ key, route, icon }) => (
         <li>
           <a href={pageUrl(locale, route)}>
             <Icon name={icon} size={22} />
-            <span><strong>{home.askCards[key][0]}</strong><span>{home.askCards[key][1]}</span></span>
+            <span><strong>{home.guideCards[key][0]}</strong><span>{home.guideCards[key][1]}</span></span>
             <Icon name="right" size={17} />
           </a>
         </li>
@@ -271,8 +272,7 @@ const askLinks = [
   .resource-list strong + span { display: block; margin-top: 4px; color: var(--muted); font-size: .83rem; line-height: 1.45; }
   .resource-list a > :global(svg) { color: var(--accent); }
 
-  .resource-columns, .reference-links, .falcon-tech { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
-  .ask-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+  .resource-columns, .reference-links, .ask-links, .falcon-tech { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
   .ask-entry { padding-bottom: 0; }
   .resource-group, .reference-links li, .ask-links li, .falcon-tech li { min-width: 0; border: 1px solid var(--edge); border-radius: 10px; background: var(--surface); }
   .resource-group h3 { margin: 0 16px; padding-block: 13px 10px; border-bottom: 1px solid var(--edge); font-size: 1.08rem; }

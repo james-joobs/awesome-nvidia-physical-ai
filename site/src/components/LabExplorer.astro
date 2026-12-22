@@ -51,15 +51,15 @@ const resources = [
   <div class="explorer" id="topics">
     <header>
       <a class="issue" href="#weekly"><span></span>{ko ? '피지컬 AI 위클리' : 'Physical AI Weekly'} · {editionDate(locale, editions[0].date)} <Icon name="down" size={16}/></a>
-      <h1 id="focus-heading">{ko ? '피지컬 AI 실습실' : 'Physical AI Labs'}</h1>
+      <h2 id="focus-heading">{ko ? '피지컬 AI 실습실' : 'Physical AI Labs'}</h2>
       <p>{ko ? '로봇이 큐브를 그릇에 넣었는지 판정하고, 카메라로 찍은 도로를 3D로 둘러보세요. 브라우저에서 설치 없이 시작한 뒤 공개된 코드와 데이터로 직접 실험할 수 있습니다.' : 'Did the robot get the cube into the bowl? Check the recording or explore a street in 3D, right in your browser. Use the code and data to run the experiments yourself with NVIDIA tools.'}</p>
+      <label class="search-label" for="lab-search">{ko ? '실습·연구·도구를 이름으로 찾기' : 'Find a lab, paper or tool by name'}</label>
       <form action={search} role="search">
-        <input type="search" name="q" required aria-label={ko ? '통합 검색' : 'Search the site'} placeholder={ko ? '실습, 연구, 도구, 기업 검색' : 'Search labs, research, tools or companies'} />
+        <input id="lab-search" type="search" name="q" required placeholder={ko ? '실습, 연구, 도구, 기업 검색' : 'Search labs, research, tools or companies'} />
         <button aria-label={ko ? '검색' : 'Search'}><Icon name="search" size={23}/></button>
       </form>
       <div class="terms">{['Reality View', 'Isaac Sim', 'Bosch'].map(term => <a href={search + '?q=' + encodeURIComponent(term)}>{term}</a>)}</div>
       <div class="hero-links">
-        <a class="plain-link" href={pageUrl(locale, 'ask')}>{ko ? '질문하기 · 출처가 달린 답변 받기' : 'Ask a question · Get answers with sources'} <Icon name="right" size={16}/></a>
         <a class="plain-link" href="#frankfurt-3d">{ko ? 'Reality View · 실시간 3D로 도로 4곳 둘러보기' : 'Reality View · Explore four roads in real-time 3D'} <Icon name="down" size={16}/></a>
         <a data-continue-path class="plain-link" hidden></a>
       </div>
@@ -70,8 +70,8 @@ const resources = [
       </nav>
       {demos.map(({clip, slug, question, action, lab, code, field}, i) => (
         <article hidden={i !== 0} data-demo={slug}>
-          <ShowcaseVideo locale={locale} clip={clip} title={clip[locale].title} eager={i === 0}/>
-          <h2>{question}</h2>
+          <ShowcaseVideo locale={locale} clip={clip} title={clip[locale].title} />
+          <h3>{question}</h3>
           <div class="actions">
             <a class="button button-primary" href={lab.startsWith('#') ? lab : lessonUrl(locale, lab)}>{action}<Icon name="right" size={17}/></a>
             <a class="plain-link" href={lessonUrl(locale, code)}>{ko ? '코드 보기' : 'View code'}</a>
@@ -131,9 +131,10 @@ const resources = [
   .issue, .terms a, .fields a, .resources a { display:inline-flex; align-items:center; gap:8px; text-decoration:none; min-height:44px; font-weight:620; font-size:.86rem; }
   .issue { color:var(--accent); }
   .issue span { width:9px; height:9px; background:var(--brand-green); border-radius:50%; }
-  h1 { font-size:clamp(2.4rem,4.18vw,3.95rem); letter-spacing:-.055em; line-height:1.12; margin:10px 0 18px; }
+  h2 { font-size:clamp(1.9rem,3.35vw,2.83rem); letter-spacing:-.047em; line-height:1.15; margin:8px 0 14px; }
   p { color:var(--muted); font-size:clamp(1rem,1.32vw,1.16rem); line-height:1.65; word-break:keep-all; }
-  form { margin-top:26px; display:flex; border:1px solid var(--field-edge); border-radius:8px; background:var(--bg); }
+  .search-label { display:block; margin-top:22px; font-size:.86rem; font-weight:620; }
+  form { margin-top:8px; display:flex; border:1px solid var(--field-edge); border-radius:8px; background:var(--bg); }
   form:focus-within { outline:2px solid var(--accent); }
   input, button { color:inherit; background:transparent; border:none; font:inherit; }
   input { padding:12px 0 12px 16px; min-width:0; flex:1; outline:none; }
@@ -146,7 +147,7 @@ const resources = [
   .fields a { justify-content:center; border-bottom:2px solid var(--edge); color:var(--muted); }
   .fields :is([aria-current],[aria-pressed=true]) { color:var(--text); border-color:var(--brand-green); background:var(--accent-tint); }
   article :global(.video-frame) { border-radius:10px; }
-  h2 { font-size:clamp(1.03rem,1.44vw,1.24rem); letter-spacing:-.025em; margin:15px 0 10px; }
+  h3 { font-size:clamp(1.03rem,1.44vw,1.24rem); letter-spacing:-.025em; margin:15px 0 10px; }
   .actions .plain-link { min-height:44px; }
   .resources { border-top:1px solid var(--edge); padding:10px 0; justify-content:space-between; }
   .resources :global(svg) { color:var(--accent); }
@@ -154,9 +155,9 @@ const resources = [
   @media(max-width:1080px){ .fields :global(svg){display:none} .explorer{gap:4%} }
   @media(max-width:850px){
     .explorer { grid-template-columns:minmax(0,1fr); gap:10px; padding:12px 0 18px; }
-    h1 { margin:0 0 8px; font-size:clamp(2rem,7.8vw,2.7rem); }
+    h2 { margin:0 0 8px; }
     p { font-size:.94rem; line-height:1.5; }
-    form { margin-top:14px; }
+    .search-label { margin-top:14px; }
     .fields a, .actions a, .resources a { font-size:.81rem; }
     .fields { margin-bottom:8px; }
     .actions { gap:0 14px; }
