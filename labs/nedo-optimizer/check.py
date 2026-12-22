@@ -29,6 +29,9 @@ def main():
     assert sphere["steps"] == sphere["planned_steps"] == 1800 and sphere["failure"] is None
     assert np.sum(contacts["per_frame"], axis=0).tolist() == contacts["total"] and contacts["frames"] == 181
     assert contacts["total"][0] > 0 and contacts["total"][1:] == [0, 0, 0]
+    again = sphere["second_run"]
+    assert again["steps"] == 1800 and again["failure"] is None
+    assert again["contacts"]["total"][0] > 0 and again["contacts"]["total"][1:] == [0, 0, 0]
     assert record["weights"]["license"] == record["solver"]["license"] == "Apache-2.0"
 
     sys.path.insert(0, str(HERE))

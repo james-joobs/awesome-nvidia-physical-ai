@@ -269,8 +269,8 @@
       "anchor": "what-does-no-penetration-mean-for-cloth",
       "commands": [],
       "check_question": {
-        "en": "There are no crossings between sheets, yet 8,120 within single sheets. Did the solver fail its own check?",
-        "ko": "천 사이에는 뚫림이 없는데 한 장 안에서는 8,120건이 나왔습니다. 솔버의 자체 검사가 실패한 걸까요?"
+        "en": "There are no crossings between sheets, yet the first run has 8,120 within single sheets. Did the solver fail its own check?",
+        "ko": "첫 실행에서 천 사이에는 뚫림이 없었는데 한 장 안에서는 8,120건이 나왔습니다. 솔버의 자체 검사가 실패한 걸까요?"
       },
       "expected_answer": {
         "en": "No. All 8,120 are between direct neighbors in tight folds, which the solver leaves out of its contact check because they always touch. Whether that matters depends on your use, so state which pairs were tested.",

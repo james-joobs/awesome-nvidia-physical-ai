@@ -13,7 +13,7 @@
 | `limits.py` | Stops a run at 8 GB of system memory. | |
 | `check.py` | Checks `recorded.json` against the saved beam positions. | NumPy |
 
-`recorded.json` holds the versions, the residual curves, the contact count of every frame and the errors of every beam run. Compute times come from one run per setting.
+`recorded.json` holds the versions, the residual curves, the contact count of every frame and the errors of every beam run. The cloth was run twice and timed four times. Each beam setting was timed once.
 
 ## Credits
 

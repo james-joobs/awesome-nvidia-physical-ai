@@ -100,16 +100,20 @@ A second beam, whose bands differ 100 to 1 in density, was easy: 0.02 mm after o
 
 ### What does "no penetration" mean for cloth?
 
-The five sheets ran for all 1,800 steps at 15 iterations. In half of the steps, the residual fell to about 3% of its starting value or less. In 9 steps it ended higher than it began. One simulated second took 0.72 s on the RTX 5090 in a single timed run.
+We ran the scene twice, and the five sheets completed all 1,800 steps at 15 iterations both times. In half of the steps, the residual fell to about 3% of its starting value or less in the first run and to about 4% in the second. It ended higher than it began in 9 and 8 steps. One simulated second took 0.70 to 0.72 s on the RTX 5090 in four timed runs.
 
-We then tested every edge against every nearby triangle in 181 saved frames:
+Your folds will not match ours exactly. The first step of our two runs was almost identical, but tiny differences grew as the cloth folded. After six seconds, the same point was 55 mm away on average. GPU programs that add numbers in parallel often behave this way.
 
-| Where an edge crosses a triangle | Crossings in 181 frames |
-| --- | ---: |
-| Between two sheets | 0 |
-| Between the cloth and the ball or floor | 0 |
-| Within one sheet, between parts that are not neighbors | 0 |
-| Within one sheet, between direct neighbors in a tight fold | 8,120, at most 118 in one frame |
+We then tested every edge against every nearby triangle in the 181 saved frames of each run:
+
+| Where an edge crosses a triangle | First run | Second run |
+| --- | ---: | ---: |
+| Between two sheets | 0 | 0 |
+| Between the cloth and the ball or floor | 0 | 0 |
+| Within one sheet, between parts that are not neighbors | 0 | 0 |
+| Within one sheet, between direct neighbors in a tight fold | 8,120 | 12,533 |
+
+Each number is the sum over all frames. A single frame had at most 118 crossings in the first run and 139 in the second.
 
 The solver leaves direct neighbors out of its contact check, because they always touch. Very tight folds can therefore cross themselves by one triangle. When someone reports zero penetration, ask which pairs were tested.
 
