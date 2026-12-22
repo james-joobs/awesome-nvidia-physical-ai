@@ -1,0 +1,8 @@
+# Python 3.12 or newer. laptop.py, reference.py and count.py need only these.
+numpy==2.5.3
+scipy==1.18.1
+torch==2.14.1
+# measure.py also needs these, on Linux with an NVIDIA GPU.
+PyYAML==6.0.3; sys_platform == 'linux'
+trimesh==5.1.1; sys_platform == 'linux'
+warp-lang==1.18.0; sys_platform == 'linux'

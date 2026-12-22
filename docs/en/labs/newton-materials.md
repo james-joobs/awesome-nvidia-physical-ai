@@ -62,4 +62,4 @@ We launched Isaac Sim `6.1.0.0` through Isaac Lab to record the GUI. [GUI setup]
 
 Look at how cloth stretches, folds and settles, then compare the cable stiffness settings. Run `verify` to check the animated points and saved files. Open `capture.json` for details of the GUI recording.
 
-[Run details](../../../labs/newton-materials/recorded.json) · [Physics and contact experiments](physics.md) · [Newton principles](../newton.md)
+[Run details](../../../labs/newton-materials/recorded.json) · [Physics and contact experiments](physics.md) · [Try a learned solver](nedo-optimizer.md) · [Newton principles](../newton.md)

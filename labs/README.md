@@ -36,6 +36,7 @@ cd awesome-nvidia-physical-ai
 | [Robot motion](../docs/en/labs/robot-motion.md) | cuRobo, AutoData, MimicGen, Isaac Lab, Newton, GR00T | Compare the two Franka path replays. |
 | [Physics](../docs/en/labs/physics.md) | Isaac Sim, PhysX, OpenUSD, SimReady, Newton | Open the collider-offset scene and press Play. |
 | [Newton materials](../docs/en/labs/newton-materials.md) | Newton, Warp, OpenUSD, Isaac Sim | Compute cloth and cable states, then open the review scene in the GUI. |
+| [Learned optimizer](../docs/en/labs/nedo-optimizer.md) | NeDO, Warp, PyTorch, CUDA | Run a small learned solver on a beam on your own computer and compare it with the exact answer. |
 | [World and driving models](../docs/en/labs/world-driving.md) | Cosmos3-Edge, Alpamayo2-Edge, Isaac Sim | Generate video and inspect 64 predicted vehicle poses with your own input images. |
 | [CAD to sensor data](../docs/en/labs/scene-to-data.md) | CadQuery, OpenUSD, Isaac Sim, PhysX, Replicator | Measure cube displacement from the included camera data. |
 | [Desk experiments](../docs/en/labs/everyday-robots.md) | Isaac Sim, PhysX, OpenUSD, OpenCV | Replay the alarm, drawer, cleanup or cart. |

@@ -16,6 +16,7 @@ export const labNeeds = {
   'everyday-robots': { start: 'pythonFfmpeg', needs: ['RTX GPU', 'Isaac Sim'] },
   'gr00t-placement': { start: 'browser', needs: ['Linux', 'RTX GPU', 'Isaac Lab-Arena'] },
   microduck: { start: 'record', needs: ['RTX GPU', 'Isaac Lab'] },
+  'nedo-optimizer': { cpu: ['Python 3.12'] },
   'newton-materials': { start: 'record', needs: ['Linux', 'NVIDIA GPU', 'Newton', 'Isaac Sim'] },
   'nurec-rgb-reality': { start: 'browser', tested: rtx5090 },
   'pandaset-nurec': { start: 'record', tested: rtx5090 },

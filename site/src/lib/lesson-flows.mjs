@@ -149,6 +149,18 @@ export const lessonFlows = {
       ['각 결과 확인', 'MP4 61프레임 · 미래 자세 64개', '영상과 저장된 텐서를 검사합니다. Isaac Sim 속 차량은 예측 경로를 재생합니다.'],
     ],
   },
+  'nedo-optimizer': {
+    en: [
+      ['Compute the leftover force', 'guessed positions → 3 numbers per point', 'Physics formulas give the force on every point. No network is involved here.'],
+      ['Let the network suggest a move', 'force + previous force + previous move → next move', 'The same 113,574 parameters are used for cloth and for the beam.'],
+      ['Repeat, then compare', '5–400 iterations → distance to the exact answer', 'More iterations reduce the error. Newton’s method provides the answer to compare with.'],
+    ],
+    ko: [
+      ['남은 힘 계산하기', '어림잡은 위치 → 점마다 숫자 3개', '점에 걸리는 힘은 물리 공식으로 구합니다. 여기에는 신경망을 쓰지 않습니다.'],
+      ['신경망이 이동량 제안하기', '힘 + 직전 힘 + 직전 이동량 → 다음 이동량', '천에도 막대에도 똑같은 파라미터 113,574개를 씁니다.'],
+      ['반복하고 비교하기', '5~400회 반복 → 정확한 답과의 거리', '반복할수록 오차가 줄어듭니다. 비교할 답은 뉴턴법으로 구합니다.'],
+    ],
+  },
   'newton-materials': {
     en: [
       ['Connected geometry', 'mesh vertices + material + fixed points', 'A grid describes cloth. Cable bodies have stiffness and joints.'],

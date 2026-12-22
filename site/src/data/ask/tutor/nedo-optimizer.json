@@ -1,0 +1,373 @@
+{
+  "id": "nedo-optimizer",
+  "version": 1,
+  "lab": "nedo-optimizer",
+  "title": {
+    "en": "Solve cloth and soft bodies with a learned optimizer",
+    "ko": "학습된 최적화기로 천과 말랑한 물체 풀어 보기"
+  },
+  "domain": "simulation",
+  "level": "intermediate",
+  "guide": "lab:nedo-optimizer",
+  "related_refs": [
+    "guide:newton",
+    "guide:nvidia-warp",
+    "lab:newton-materials",
+    "lab:physics"
+  ],
+  "objectives": {
+    "en": [
+      "Explain what the residual of a time step measures and why a solver needs iterations.",
+      "Say what the NeDO network reads and returns, and which part of the work stays with the physics formulas.",
+      "Run the beam with 5, 10, 15 and 30 iterations and read its distance to Newton's answer.",
+      "Show by changing one setting that the stiffness ratio makes the beam hard.",
+      "Ask which pairs were tested when a result claims zero penetration."
+    ],
+    "ko": [
+      "한 스텝의 잔차가 무엇을 재는지, 솔버가 왜 여러 번 반복하는지 설명한다.",
+      "NeDO 신경망이 무엇을 읽고 무엇을 내놓는지, 어떤 계산은 물리 공식이 맡는지 말한다.",
+      "막대를 5, 10, 15, 30회 반복으로 실행하고 뉴턴법의 답과 떨어진 거리를 읽는다.",
+      "설정 하나만 바꿔 강성 비율 때문에 막대가 어렵다는 것을 보인다.",
+      "뚫림이 없다는 결과를 보면 어떤 쌍을 검사했는지 묻는다."
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "python",
+      "check": {
+        "en": "Do you have Python 3.12 or newer and a terminal open in this repository? On Windows, use WSL.",
+        "ko": "Python 3.12 이상이 있고 이 저장소 폴더에서 터미널을 열었나요? Windows에서는 WSL을 쓰세요."
+      },
+      "why": {
+        "en": "The beam runs on an ordinary computer with NumPy, SciPy and PyTorch.",
+        "ko": "막대는 NumPy, SciPy, PyTorch만 있으면 일반 컴퓨터에서 실행됩니다."
+      },
+      "if_missing": {
+        "en": "Read the result tables and recorded.json first. They hold every number used in the questions.",
+        "ko": "결과 표와 recorded.json부터 읽으세요. 질문에 나오는 값이 모두 들어 있습니다."
+      }
+    },
+    {
+      "id": "nvidia-gpu",
+      "check": {
+        "en": "For the optional cloth scene, do you have Linux with an NVIDIA GPU?",
+        "ko": "선택 과정인 천 장면을 실행할 Linux와 NVIDIA GPU가 있나요?"
+      },
+      "why": {
+        "en": "The full solver code runs on CUDA.",
+        "ko": "전체 솔버 코드는 CUDA에서 실행됩니다."
+      },
+      "if_missing": {
+        "en": "Skip step s4 and read the recorded cloth results in step s5. The other steps need no GPU.",
+        "ko": "s4 단계는 건너뛰고 s5 단계에서 기록된 천 결과를 읽으세요. 나머지는 GPU가 필요 없습니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": {
+        "en": "Predict the error",
+        "ko": "오차 예상하기"
+      },
+      "goal": {
+        "en": "Say what an iteration does and guess how far the beam is from the exact answer after 15 iterations per step.",
+        "ko": "반복이 무엇을 하는지 말하고, 스텝마다 15회 반복한 막대가 정확한 답에서 얼마나 떨어질지 예상한다."
+      },
+      "anchor": "predict-first",
+      "commands": [],
+      "check_question": {
+        "en": "What does the network read in each iteration, and what does it return?",
+        "ko": "신경망은 반복할 때마다 무엇을 읽고 무엇을 내놓나요?"
+      },
+      "expected_answer": {
+        "en": "For every point it reads the current force, the previous force and the previous move, nine numbers in all. It returns the next move, three numbers per point. The force itself comes from physics formulas.",
+        "ko": "점마다 현재 힘, 직전 힘, 직전 이동량까지 숫자 9개를 읽고 다음 이동량인 숫자 3개를 내놓습니다. 힘은 물리 공식으로 계산합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Thinking the network predicts the whole motion in one go.",
+          "Thinking the network was trained on beams."
+        ],
+        "ko": [
+          "신경망이 움직임 전체를 한 번에 예측한다고 여긴다.",
+          "신경망이 막대로 학습했다고 여긴다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Look at the first two rows of the data table.",
+          "ko": "데이터 표의 처음 두 행을 보세요."
+        },
+        {
+          "en": "Three quantities with three axes each go in.",
+          "ko": "축이 세 개인 값 세 가지가 들어갑니다."
+        },
+        {
+          "en": "In: current force, previous force, previous move. Out: next move.",
+          "ko": "입력은 현재 힘, 직전 힘, 직전 이동량이고 출력은 다음 이동량입니다."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": {
+        "en": "Run the beam with four iteration counts",
+        "ko": "반복 횟수 네 가지로 막대 실행하기"
+      },
+      "goal": {
+        "en": "Install the packages, check the weights and compare 5, 10, 15 and 30 iterations with Newton's method.",
+        "ko": "패키지를 설치하고 가중치를 확인한 뒤 5, 10, 15, 30회 반복을 뉴턴법과 비교한다."
+      },
+      "anchor": "try-the-beam-on-your-own-computer",
+      "commands": [
+        "python3 -m venv .venv-nedo",
+        ".venv-nedo/bin/python -m pip install -r labs/nedo-optimizer/requirements.txt",
+        ".venv-nedo/bin/python labs/nedo-optimizer/prepare.py runs/nedo --weights-only",
+        ".venv-nedo/bin/python labs/nedo-optimizer/laptop.py --weights runs/nedo/nedo_clean_v1.pt \\\n  --scene beam-stiffness-ratio --iterations 5 10 15 30"
+      ],
+      "check_question": {
+        "en": "What is error_mm_at_end at 15 and at 30 iterations? Is the solver moving toward the right answer?",
+        "ko": "15회와 30회의 error_mm_at_end는 얼마인가요? 솔버가 정답 쪽으로 가고 있나요?"
+      },
+      "expected_answer": {
+        "en": "About 44 mm at 15 iterations and about 6 mm at 30. Yes: the distance keeps shrinking, and at 100 iterations it is 0.2 mm in the recorded GPU run.",
+        "ko": "15회에서 약 44mm, 30회에서 약 6mm입니다. 거리가 계속 줄어 기록된 GPU 실행에서는 100회에 0.2mm가 됩니다. 정답 쪽으로 가고 있습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Reading largest_error_mm, the worst moment, as the error at the end.",
+          "Using Python older than 3.12, which the pinned NumPy does not support."
+        ],
+        "ko": [
+          "가장 크게 벌어진 값인 largest_error_mm을 마지막 오차로 읽는다.",
+          "고정한 NumPy 버전이 지원하지 않는 3.12 미만의 Python을 쓴다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Each printed line is one run.",
+          "ko": "출력 한 줄이 실행 한 번입니다."
+        },
+        {
+          "en": "Compare the same field in the lines for 15 and 30.",
+          "ko": "15회와 30회 줄에서 같은 항목을 비교하세요."
+        },
+        {
+          "en": "44.3 mm becomes 6.3 mm when you double the iterations.",
+          "ko": "반복을 두 배로 늘리면 44.3mm가 6.3mm로 줄어듭니다."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": {
+        "en": "Change only the stiffness ratio",
+        "ko": "강성 비율만 바꾸기"
+      },
+      "goal": {
+        "en": "Run stiffness ratios of 1 and 10 and find what makes the beam hard.",
+        "ko": "강성 비율을 1배와 10배로 실행하고 막대가 어려운 이유를 찾는다."
+      },
+      "anchor": "find-out-what-makes-the-beam-hard",
+      "commands": [
+        ".venv-nedo/bin/python labs/nedo-optimizer/laptop.py --weights runs/nedo/nedo_clean_v1.pt --contrast 1 --iterations 5 15 30",
+        ".venv-nedo/bin/python labs/nedo-optimizer/laptop.py --weights runs/nedo/nedo_clean_v1.pt --contrast 10 --iterations 5 15 30"
+      ],
+      "check_question": {
+        "en": "Same weights, same mesh, 15 iterations. How do ratios of 1, 10 and 100 compare, and what follows from it?",
+        "ko": "가중치와 메시, 반복 횟수 15회가 모두 같습니다. 비율 1, 10, 100의 결과는 어떻게 다르고 무엇을 알 수 있나요?"
+      },
+      "expected_answer": {
+        "en": "About 0.00, 0.03 and 44 mm. The network handles a solid beam well when the material is uniform. The large stiffness contrast is what needs more iterations.",
+        "ko": "약 0.00mm, 0.03mm, 44mm입니다. 재료가 고르면 속이 찬 막대도 잘 풉니다. 강성 차이가 클 때 반복이 더 필요합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Concluding that the network cannot handle solid bodies at all.",
+          "Changing the iteration count and the ratio at the same time."
+        ],
+        "ko": [
+          "신경망이 속이 찬 물체를 아예 풀지 못한다고 결론짓는다.",
+          "반복 횟수와 비율을 한꺼번에 바꾼다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Only one setting changes between the runs.",
+          "ko": "실행마다 바뀌는 설정은 하나뿐입니다."
+        },
+        {
+          "en": "Compare the 15-iteration lines across the three ratios.",
+          "ko": "세 비율에서 15회 줄끼리 비교하세요."
+        },
+        {
+          "en": "The mesh is the same every time, so the difference comes from the stiffness ratio.",
+          "ko": "메시는 늘 같으므로 차이는 강성 비율에서 나옵니다."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": {
+        "en": "Optional: run the cloth on a GPU",
+        "ko": "선택: GPU로 천 실행하기"
+      },
+      "goal": {
+        "en": "Compute five cloth sheets on a turning ball and count where the cloth passes through itself.",
+        "ko": "돌아가는 공 위의 천 다섯 장을 계산하고 천이 스스로를 뚫은 곳을 센다."
+      },
+      "anchor": "run-the-cloth-scene-on-an-nvidia-gpu",
+      "commands": [
+        ".venv-nedo/bin/python labs/nedo-optimizer/prepare.py runs/nedo",
+        ".venv-nedo/bin/python labs/nedo-optimizer/measure.py --work runs/nedo --scene sphere --iterations 15 --output runs/nedo-sphere",
+        ".venv-nedo/bin/python labs/nedo-optimizer/count.py runs/nedo-sphere --every 3"
+      ],
+      "check_question": {
+        "en": "Why does the lab download community weights instead of the authors' checkpoint?",
+        "ko": "이 실습은 왜 저자들의 체크포인트 대신 커뮤니티 가중치를 내려받나요?"
+      },
+      "expected_answer": {
+        "en": "The authors ask that their weights and example data be used for research only. The community model nedo-clean-v1 is published under Apache-2.0, and its behavior can differ from the authors' model.",
+        "ko": "저자들은 가중치와 예제 데이터를 연구용으로만 써 달라고 안내합니다. 커뮤니티 모델 nedo-clean-v1은 Apache-2.0으로 공개되었고, 저자들의 모델과 결과가 다를 수 있습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Assuming the weights share the license of the code.",
+          "Reusing an output folder; measure.py asks for a new one."
+        ],
+        "ko": [
+          "가중치의 라이선스가 코드와 같다고 여긴다.",
+          "출력 폴더를 다시 쓴다. measure.py에는 새 폴더가 필요하다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Code and weights can have different terms.",
+          "ko": "코드와 가중치는 조건이 다를 수 있습니다."
+        },
+        {
+          "en": "Read the section Which weights can you use?",
+          "ko": "어떤 가중치를 써도 되는지 설명한 절을 읽어 보세요."
+        },
+        {
+          "en": "Code: Apache-2.0. Authors' weights: research only. Community weights: Apache-2.0.",
+          "ko": "코드는 Apache-2.0, 저자들의 가중치는 연구용, 커뮤니티 가중치는 Apache-2.0입니다."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": {
+        "en": "Judge the cloth result",
+        "ko": "천 결과 판단하기"
+      },
+      "goal": {
+        "en": "Read the contact table and say what zero penetration does and does not cover.",
+        "ko": "접촉 표를 읽고 뚫림이 없다는 말이 어디까지를 뜻하는지 말한다."
+      },
+      "anchor": "what-does-no-penetration-mean-for-cloth",
+      "commands": [],
+      "check_question": {
+        "en": "There are no crossings between sheets, yet the first run has 8,120 within single sheets. Did the solver fail its own check?",
+        "ko": "첫 실행에서 천 사이에는 뚫림이 없었는데 한 장 안에서는 8,120건이 나왔습니다. 솔버의 자체 검사가 실패한 걸까요?"
+      },
+      "expected_answer": {
+        "en": "No. All 8,120 are between direct neighbors in tight folds, which the solver leaves out of its contact check because they always touch. Whether that matters depends on your use, so state which pairs were tested.",
+        "ko": "아닙니다. 8,120건은 모두 바짝 접힌 자리의 바로 옆 삼각형끼리 생겼습니다. 이들은 늘 맞닿아 있어 솔버가 접촉 검사에서 뺍니다. 문제가 되는지는 용도에 따라 다르므로 어떤 쌍을 검사했는지 함께 밝혀야 합니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Reporting zero penetration without saying which pairs were tested.",
+          "Reading 8,120 as the count of one frame; it is the sum over 181 frames."
+        ],
+        "ko": [
+          "어떤 쌍을 검사했는지 밝히지 않고 뚫림이 없다고 보고한다.",
+          "8,120건을 한 프레임의 값으로 읽는다. 181프레임을 모두 더한 값이다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Look at which row of the table is not zero.",
+          "ko": "표에서 0이 아닌 행을 찾아보세요."
+        },
+        {
+          "en": "Triangles that share an edge always touch.",
+          "ko": "모서리를 공유하는 삼각형은 늘 맞닿아 있습니다."
+        },
+        {
+          "en": "The solver skips direct neighbors on purpose, and only those cross.",
+          "ko": "솔버는 바로 옆 삼각형을 일부러 건너뛰며, 뚫림은 그 사이에서만 생겼습니다."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "What is the residual of a time step?",
+        "ko": "한 스텝의 잔차란 무엇인가요?"
+      },
+      "answer": {
+        "en": "The force left over at the current positions. It is zero at the exact solution.",
+        "ko": "현재 위치에서 균형이 맞지 않고 남은 힘입니다. 정확한 답에서는 0입니다."
+      },
+      "explanation": {
+        "en": "The first section describes the residual as the leftover force after inertia, gravity, stretching and contact are added up.",
+        "ko": "첫 절에서 관성, 중력, 늘어나는 힘, 접촉을 모두 더하고 남은 힘을 잔차라고 설명합니다."
+      },
+      "choices": {
+        "en": [
+          "The time one step takes.",
+          "The force left over at the current positions. It is zero at the exact solution.",
+          "The number of cloth intersections."
+        ],
+        "ko": [
+          "한 스텝을 계산하는 데 걸린 시간입니다.",
+          "현재 위치에서 균형이 맞지 않고 남은 힘입니다. 정확한 답에서는 0입니다.",
+          "천이 서로 뚫은 횟수입니다."
+        ]
+      }
+    },
+    {
+      "q": {
+        "en": "At 100 iterations per step, how far is the 100 to 1 beam from the exact answer after two seconds?",
+        "ko": "강성이 100배 차이 나는 막대를 스텝마다 100회 반복하면 2초 뒤 정확한 답과 얼마나 떨어져 있나요?"
+      },
+      "answer": {
+        "en": "0.2 mm on average.",
+        "ko": "평균 0.2mm입니다."
+      },
+      "explanation": {
+        "en": "The beam table lists 0.2 mm at 100 iterations and 44.3 mm at 15.",
+        "ko": "막대 표에 100회는 0.2mm, 15회는 44.3mm로 나옵니다."
+      },
+      "choices": {
+        "en": [
+          "44.3 mm on average.",
+          "6.4 mm on average.",
+          "0.2 mm on average."
+        ],
+        "ko": [
+          "평균 44.3mm입니다.",
+          "평균 6.4mm입니다.",
+          "평균 0.2mm입니다."
+        ]
+      }
+    },
+    {
+      "q": {
+        "en": "Which license did the publisher give the weights used in this lab?",
+        "ko": "이 실습에서 쓰는 가중치는 어떤 라이선스로 공개되었나요?"
+      },
+      "answer": {
+        "en": "Apache-2.0.",
+        "ko": "Apache-2.0입니다."
+      },
+      "explanation": {
+        "en": "nedo-clean-v1 is a community model under Apache-2.0. The authors' own weights are for research only.",
+        "ko": "nedo-clean-v1은 Apache-2.0 커뮤니티 모델입니다. 저자들의 가중치는 연구용입니다."
+      }
+    }
+  ]
+}

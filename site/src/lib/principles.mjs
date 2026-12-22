@@ -36,12 +36,13 @@ const tracks = [
     ko: { description: '장면을 열고 큐브를 떨어뜨리는 원리부터 읽으세요. 접촉, 물리 엔진의 계산 결과, GPU 입자 시뮬레이션으로 이어집니다.' },
     read: [
       'tools/isaac-sim', 'workflows/isaac-sim-first-cube', 'tools/nvidia-physx', 'tools/simready',
-      'labs/physics', 'tools/newton', 'labs/newton-materials', 'tools/nvidia-warp', 'labs/warp-particles',
+      'labs/physics', 'tools/newton', 'labs/newton-materials', 'labs/nedo-optimizer', 'tools/nvidia-warp', 'labs/warp-particles',
     ],
     practice: [
       lab('workflows/isaac-sim-first-cube#open-the-scene', 'Drop a cube with and without a collider', '충돌체를 켜고 끄며 큐브 떨어뜨리기'),
       lab('labs/physics#run', 'Compare colliders, friction, and bounce', '충돌체·마찰·반발 비교하기'),
       lab('labs/newton-materials#run', 'Simulate cloth and cables in Newton', 'Newton으로 천과 케이블 계산하기'),
+      lab('labs/nedo-optimizer#run', 'Solve a beam with a learned optimizer', '학습된 최적화기로 막대 풀어 보기'),
     ],
   },
   {
@@ -127,6 +128,7 @@ const labByPage = new Map([
     'tools/nvidia-physx', 'tools/simready', 'labs/physics'],
   [lab('labs/newton-materials#run', 'Simulate cloth and cables in Newton', 'Newton으로 천과 케이블 계산하기'),
     'tools/newton', 'labs/newton-materials'],
+  [lab('labs/nedo-optimizer#run', 'Solve a beam with a learned optimizer', '학습된 최적화기로 막대 풀어 보기'), 'labs/nedo-optimizer'],
   [lab('labs/warp-particles#run', 'Run the Warp particle experiment', 'Warp 입자 실험 실행하기'),
     'tools/nvidia-warp', 'labs/warp-particles'],
   [lab('workflows/workbench-cad-to-isaac-sim#convert-to-usd', 'Convert the CAD workbench to USD', '작업대 CAD를 USD로 변환하기'),
