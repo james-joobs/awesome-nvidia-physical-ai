@@ -11,7 +11,7 @@ import { applyTutorAction, completeLabLessons, placeScope, readTutor, saveTutor,
  *   ask: (q: string) => void }} opts  labUrl: '' when the lab is the page beside the panel
  */
 export function createCoach(box, { flow, courses, labels, locale, labUrl, ask }) {
-  const say = (value) => value?.[locale] ?? '';
+  const say = (value) => (value?.[locale] ?? '').replaceAll('`', '');
   const ids = flow.steps.map((step) => step.id);
   const plan = { prereqs: flow.prerequisites.length, steps: ids, quiz: flow.quiz.length };
   const store = (() => { try { localStorage.getItem('x'); return localStorage; } catch { return null; } })();
@@ -142,7 +142,7 @@ export function createCoach(box, { flow, courses, labels, locale, labUrl, ask })
       segment.classList.toggle('now', !quiz && ids[i] === state.current);
     });
     const tab = (text, current, done, onClick) => el('li', {}, (() => {
-      const node = button(text, { class: 'coach-step', 'aria-current': current ? 'step' : null, 'data-done': done }, onClick);
+      const node = button(text, { class: 'ask-btn coach-step', 'aria-current': current ? 'step' : null, 'data-done': done }, onClick);
       if (done) node.append(el('span', { class: 'sr-only', text: ` (${labels.stepDone})` }));
       return node;
     })());

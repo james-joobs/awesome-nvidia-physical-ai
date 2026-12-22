@@ -84,10 +84,10 @@ const panel = {
   .coach > summary::-webkit-details-marker { display: none; }
   .coach-now { display: grid; gap: 5px; min-width: 0; }
   .coach-place { font-weight: 640; }
-  .coach-bar { display: flex; gap: 3px; }
-  .coach-bar i { width: 22px; height: 4px; border-radius: 2px; background: var(--field-edge); opacity: .55; }
-  .coach-bar .done { background: var(--brand-green); opacity: 1; }
-  .coach-bar .now { outline: 1.5px solid var(--accent); outline-offset: 1px; }
+  .coach-bar { display: flex; align-items: center; gap: 3px; }
+  .coach-bar i { width: 22px; height: 4px; border-radius: 2px; background: var(--field-edge); }
+  .coach-bar .done { background: var(--brand-green); }
+  .coach-bar .now { height: 7px; background: var(--accent); }
   .coach-more { flex: none; color: var(--accent); font-weight: 620; }
   .coach-more::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-inline-start: 8px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; }
   .coach[open] .coach-more::after { rotate: -135deg; translate: 0 2px; }

@@ -14,7 +14,12 @@ function holdPlace(anchor, change, scroller = window) {
   const before = anchor?.getBoundingClientRect().top;
   root.style.overflowAnchor = 'none';
   change();
-  if (anchor) scroller.scrollBy(0, anchor.getBoundingClientRect().top - before);
+  if (anchor) {
+    scroller.scrollBy(0, anchor.getBoundingClientRect().top - before);
+    // At the very top there is nothing to scroll back: a little room above does the same.
+    const short = before - anchor.getBoundingClientRect().top;
+    if (scroller === window && short > .5) document.querySelector('main').style.paddingTop = `${short}px`;
+  }
   root.style.overflowAnchor = '';
 }
 
@@ -92,7 +97,7 @@ export async function createPanel(dialog, { config, mode, pill, tab, data }) {
     option('ask', labels.partnerSite),
     ...data.tutors.filter((item) => item.id === lab).map((item) => option(`tutor:${item.id}`, tutorName(item))),
     el('optgroup', { label: labels.expertsNav }, ...data.guides.map((guide) => option(`expert:${guide.id}`, guide.name))),
-    el('optgroup', { label: labels.partnerOther }, ...others.map((item) => option(`tutor:${item.id}`, item.title))),
+    el('optgroup', { label: labels.partnerOther }, ...others.map((item) => option(`tutor:${item.id}`, tutorName(item)))),
   );
   picker.addEventListener('change', () => { become(parsePartner(picker.value)); });
 
@@ -225,6 +230,7 @@ export async function createPanel(dialog, { config, mode, pill, tab, data }) {
     const take = () => {
       if (dialog.open) dialog.close();
       delete root.dataset.chatPanel;
+      document.querySelector('main').style.paddingTop = '';
       release();
     };
     if (place0 && (!beside.matches || Math.abs(scrollY - place0[1]) < 2)) {
