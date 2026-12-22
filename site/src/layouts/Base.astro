@@ -17,7 +17,7 @@ import { showcaseCopy } from '../lib/showcase.mjs';
 import { topicForPage } from '../lib/topics.mjs';
 import { weeklyCopy, weeklyRoute } from '../lib/weekly.mjs';
 
-const { locale, page = '', title, description, socialImage = heroImage, canonical = page } = Astro.props;
+const { locale, page = '', title, description, socialImage, canonical = page } = Astro.props;
 // The Ask page is the conversation itself; every other page has the panel.
 const hasChat = page !== 'ask';
 const labels = copy[locale];
@@ -45,7 +45,7 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
     <meta property="og:site_name" content={brand} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={absolute(socialImage)} />
+    <meta property="og:image" content={absolute(socialImage || heroImage)} />
     <meta property="og:type" content="website" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" />

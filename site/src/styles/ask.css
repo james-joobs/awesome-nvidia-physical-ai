@@ -219,8 +219,8 @@ a.ask-src-title:hover { color: var(--accent); }
 }
 .ask-disclaimer { margin-top: 14px; padding: 10px 14px; border-inline-start: 2px solid var(--brand-green); background: var(--accent-tint); font-size: .875rem; line-height: 1.6; max-width: 80ch; }
 .ask-experts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
-@media (max-width: 960px) { .ask-experts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .ask-experts { grid-template-columns: minmax(0, 1fr); } }
+@container page (max-width: 960px) { .ask-experts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container page (max-width: 560px) { .ask-experts { grid-template-columns: minmax(0, 1fr); } }
 .ask-expert {
   display: grid; gap: 6px; height: 100%; padding: 16px; border: 1px solid var(--edge); border-radius: 8px;
   background: var(--bg); color: inherit; text-decoration: none;

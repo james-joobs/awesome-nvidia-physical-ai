@@ -11,7 +11,7 @@
     "sync:ask": "node scripts/sync-ask-content.mjs",
     "sync:inquiry": "node scripts/sync-inquiry.mjs",
     "build": "astro build",
-    "postbuild": "node scripts/check-links.mjs",
+    "postbuild": "node scripts/add-csp.mjs && node scripts/check-links.mjs",
     "preview": "astro preview",
     "test": "node --test"
   },

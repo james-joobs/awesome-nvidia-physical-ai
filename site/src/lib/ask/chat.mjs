@@ -468,7 +468,7 @@ export function mountChat(root, opts) {
 
   /** Shows (or replaces) the assistant's opening message at the top of the thread. */
   function greet(text) {
-    const value = String(text || '').trim();
+    const value = String(text || '').replaceAll('`', '').trim();
     if (!value) { greetingNode?.remove(); greetingNode = null; return; }
     const node = el('li', { class: 'ask-turn ask-greeting' },
       el('div', { class: 'ask-answer' }, el('p', { class: 'ask-greeting-by', text: labels.tutorSays || labels.answer }), el('p', { text: value })));

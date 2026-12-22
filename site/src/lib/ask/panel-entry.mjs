@@ -44,10 +44,12 @@ function keepClear(pill) {
   };
   let lastY = scrollY;
   let timer = 0;
+  let arriving = true; // jumping to an #anchor or a restored position is not reading down
+  setTimeout(() => { arriving = false; lastY = scrollY; }, 800);
   addEventListener('scroll', () => {
     clearTimeout(timer);
     timer = setTimeout(settle, 120);
-    if (Math.abs(scrollY - lastY) < 8) return;
+    if (arriving || Math.abs(scrollY - lastY) < 8) return;
     pill.toggleAttribute('data-away', scrollY > lastY);
     lastY = scrollY;
   }, { passive: true });

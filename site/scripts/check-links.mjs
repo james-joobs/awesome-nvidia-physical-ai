@@ -40,12 +40,29 @@ export function brokenLinks(root, base) {
   return broken;
 }
 
+/** Share pictures (og:image) that lead nowhere: missing, "null" or "undefined", or a local file that was not built. */
+export function brokenShareImages(root, base, origin) {
+  const broken = [];
+  for (const page of readdirSync(root, { recursive: true }).filter((file) => file.endsWith('.html'))) {
+    const tag = readFileSync(join(root, page), 'utf8').match(/<meta property="og:image"[^>]*>/)?.[0];
+    const raw = tag && decode(attribute(tag, 'content') ?? '');
+    let url = null;
+    try { url = new URL(raw); } catch { /* reported below */ }
+    const local = url?.origin === origin;
+    const file = local && url.pathname.startsWith(base) ? join(root, decodeURIComponent(url.pathname.slice(base.length))) : '';
+    if (!url || /\/(null|undefined)?$/.test(url.pathname) || (local && !(file && existsSync(file)))) broken.push(`${page} → og:image ${raw || 'missing'}`);
+  }
+  return broken;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { default: config } = await import('../astro.config.mjs');
-  const broken = brokenLinks(fileURLToPath(new URL('../dist/', import.meta.url)), `${config.base.replace(/\/$/, '')}/`);
+  const dist = fileURLToPath(new URL('../dist/', import.meta.url));
+  const base = `${config.base.replace(/\/$/, '')}/`;
+  const broken = [...brokenLinks(dist, base), ...brokenShareImages(dist, base, new URL(config.site).origin)];
   if (broken.length) {
-    console.error(`${broken.length} broken internal links:\n${[...new Set(broken)].slice(0, 60).join('\n')}`);
+    console.error(`${broken.length} broken links or share pictures:\n${[...new Set(broken)].slice(0, 60).join('\n')}`);
     process.exit(1);
   }
-  console.log('Internal links: all resolve.');
+  console.log('Internal links and share pictures: all resolve.');
 }
