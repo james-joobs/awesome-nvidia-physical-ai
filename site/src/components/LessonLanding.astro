@@ -2,11 +2,12 @@
 import { copy } from '../lib/catalog.mjs';
 import Icon from './Icon.astro';
 
-const { locale, title, description, steps, theme = 'lime', reference = false, toolGuide = false, preparation } = Astro.props;
+const { locale, title, description, steps = [], page, theme = 'lime', reference = false, toolGuide = false, preparation } = Astro.props;
 const ko = locale === 'ko';
 const panelTitle = reference ? copy[locale].onThisPage : ko ? '실습 순서' : 'Follow along';
 ---
-<div class:list={['lesson-landing', { reference }, theme]}>
+<div class:list={['lesson-landing', { reference }, theme]} data-lesson-page={page}>
+  <slot name="position" />
   <header class="lesson-hero">
     <div class:list={['shell lesson-hero-inner', { 'with-preview': Astro.slots.has('preview') }]}>
       <div class="lesson-heading">
@@ -20,8 +21,8 @@ const panelTitle = reference ? copy[locale].onThisPage : ko ? '실습 순서' : 
     </div>
   </header>
   <slot name="navigation" />
-  <div class="shell lesson-layout">
-    <aside class="lesson-panel" aria-labelledby="lesson-panel-title">
+  <div class:list={['shell lesson-layout', { single: !steps.length }]}>
+    {steps.length > 0 && <aside class="lesson-panel" aria-labelledby="lesson-panel-title">
       <h2 id="lesson-panel-title">{panelTitle}</h2>
       <button class="lesson-panel-toggle" type="button" aria-expanded="false" aria-controls="lesson-steps" hidden>
         {panelTitle}<Icon name="chevron" size={16} />
@@ -34,10 +35,12 @@ const panelTitle = reference ? copy[locale].onThisPage : ko ? '실습 순서' : 
           ))}
         </ol>
       </nav>
-    </aside>
+      <slot name="help" />
+    </aside>}
     <article class="guide-content" data-tool-guide={toolGuide ? '' : undefined}><slot /></article>
   </div>
   {Astro.slots.has('related') && <div class="shell lesson-related"><slot name="related" /></div>}
+  <slot name="ending" />
 </div>
 
 <script>
@@ -63,6 +66,9 @@ const panelTitle = reference ? copy[locale].onThisPage : ko ? '실습 순서' : 
 <style>
   .lesson-hero { border-bottom: 1px solid var(--edge); }
   .lesson-hero-inner { display: grid; gap: clamp(16px, 4vw, 54px); align-items: center; padding-block: clamp(28px, 4vw, 55px) 30px; }
+  .lesson-layout.single { grid-template-columns: minmax(0, 60rem); }
+  .lesson-panel :global(.ask-step) { margin-top: 14px; padding-top: 6px; border-top: 1px solid var(--edge); }
+  .lesson-panel :global(.ask-step span) { flex-basis: 100%; padding-top: 6px; }
   .lesson-hero-inner.with-preview { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
   .lesson-heading { min-width: 0; }
   .lesson-breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 15px; }
@@ -99,7 +105,7 @@ const panelTitle = reference ? copy[locale].onThisPage : ko ? '실습 순서' : 
   .reference .lesson-panel ol { padding: 0; list-style: none; }
   .lesson-related { padding-bottom: 38px; }
   :lang(ko) :is(.lesson-intro, .lesson-preparation, .lesson-panel li) { word-break: keep-all; overflow-wrap: anywhere; }
-  @media (max-width: 780px) {
+  @container page (max-width: 780px) {
     .lesson-hero-inner.with-preview, .lesson-layout { grid-template-columns: 1fr; }
     .lesson-layout { padding-top: 15px; gap: 17px; }
     .lesson-panel, .lesson-layout .guide-content { position: static; grid-area: auto; max-height: none; overflow: visible; }
@@ -113,6 +119,8 @@ const panelTitle = reference ? copy[locale].onThisPage : ko ? '실습 순서' : 
     .lesson-panel-toggle[aria-expanded="true"] :global(svg) { rotate: 180deg; }
     .lesson-panel-toggle[aria-expanded="false"]:not([hidden]) ~ nav { display: none; }
     .lesson-panel nav { margin-bottom: 10px; }
+    .lesson-panel :global(.ask-step) { margin-top: 0; padding-top: 0; }
+    .lesson-panel :global(.ask-step span) { flex-basis: auto; padding: 0; }
     .lesson-panel ol a { min-height: 44px; }
   }
 </style>

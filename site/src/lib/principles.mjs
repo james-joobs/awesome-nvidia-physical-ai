@@ -47,7 +47,7 @@ const tracks = [
   {
     id: 'synthetic-data',
     en: { description: 'Build and capture a CAD scene first. Follow with RGB-D reconstruction, then explore advanced capture or reconstruction from photos.' },
-    ko: { description: 'CAD 파일을 시뮬레이션 장면으로 바꿔 촬영하는 법을 익히세요. 깊이 데이터로 점군을 만든 뒤 심화 촬영이나 사진으로 3D 공간을 복원하는 실습을 고르세요.' },
+    ko: { description: 'CAD 파일을 시뮬레이션 장면으로 바꿔 촬영하는 법을 익히세요. 깊이 데이터로 점군을 만든 뒤에는 심화 촬영 실습과 사진으로 3D 공간을 복원하는 실습 중에서 고르세요.' },
     read: [
       'tools/openusd', 'workflows/workbench-cad-to-isaac-sim', 'tools/replicator', 'labs/workbench-capstone',
       'labs/scene-to-data', 'labs/replicator-outputs', 'tools/fvdb-reality-capture',
@@ -92,7 +92,7 @@ const tracks = [
       lab('labs/human-4d-gaussian#explore', 'Compare human motion and Gaussian rendering', '인체 동작과 Gaussian 렌더링 비교하기'),
       lab('labs/spatial-reconstruction#run', 'Reconstruct and explore a 3D Gaussian scene', '3D Gaussian 장면을 복원하고 직접 둘러보기'),
       lab('labs/worldgen-dynamic-navigation#run', 'Stop and replan around moving obstacles', '움직이는 장애물에 정지·재계획으로 대응하기'),
-      lab('labs/worldgen-navigation#run', 'Navigate from measured ranges', '센서 측정으로 장애물 우회하기'),
+      lab('labs/worldgen-navigation#run', 'Navigate using range sensor measurements', '센서 측정으로 장애물 우회하기'),
       lab('labs/worldgen-isaac#run', 'Drive a robot inside a generated world', '생성한 공간에서 로봇 주행시키기'),
       lab('labs/worldgen-scenes#run', 'Generate a 3D world from text or an image', '글·이미지로 3D 공간 생성하기'),
       lab('labs/scene-generation#run', 'Generate and render a furnished house', '가구가 있는 집을 생성하고 렌더링하기'),
@@ -138,7 +138,7 @@ const labByPage = new Map([
   [lab('labs/spatial-reconstruction#run', 'Reconstruct and explore a 3D Gaussian scene', '3D Gaussian 장면을 복원하고 직접 둘러보기'),
     'tools/fvdb-reality-capture', 'tools/spatial-worlds', 'labs/spatial-reconstruction'],
   [lab('labs/worldgen-dynamic-navigation#run', 'Stop and replan around moving obstacles', '움직이는 장애물에 정지·재계획으로 대응하기'), 'labs/worldgen-dynamic-navigation'],
-  [lab('labs/worldgen-navigation#run', 'Navigate from measured ranges', '센서 측정으로 장애물 우회하기'), 'labs/worldgen-navigation'],
+  [lab('labs/worldgen-navigation#run', 'Navigate using range sensor measurements', '센서 측정으로 장애물 우회하기'), 'labs/worldgen-navigation'],
   [lab('labs/worldgen-isaac#run', 'Calibrate the room and run live robot physics', '공간 크기를 맞추고 로봇 물리 실행하기'), 'labs/worldgen-isaac'],
   [lab('labs/worldgen-scenes#run', 'Generate a 3D world from text or an image', '글·이미지로 3D 공간 생성하기'), 'labs/worldgen-scenes'],
   [lab('labs/scene-generation#run', 'Generate a furnished house', '가구가 있는 집 생성하기'), 'labs/scene-generation'],

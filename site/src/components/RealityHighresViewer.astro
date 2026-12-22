@@ -240,9 +240,9 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-hq-viewer]')) {
   [data-featured] .views {padding-bottom:4px}
   [data-featured] .credit {padding-top:0}
   [data-featured] .start {inset:auto auto 14px 14px}
-  @media(max-width:480px){[data-featured] .routes span{display:none}}
+  @container page (max-width:480px){[data-featured] .routes span{display:none}}
   [hidden] { display: none !important; }
-  @media (max-width: 610px) {
+  @container page (max-width: 610px) {
     .routes button { flex-basis: 100%; }
     [data-featured] .views {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
     [data-featured] .views > div:first-of-type {display:contents}

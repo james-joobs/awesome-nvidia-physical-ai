@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
 import AskChat from './AskChat.astro';
+import AskNav from './AskNav.astro';
 import '../../styles/ask.css';
 import { lessonUrl } from '../../lib/learning.mjs';
 import { pageUrl } from '../../lib/catalog.mjs';
@@ -16,10 +17,13 @@ const names = Object.fromEntries(experts.map((e) => [e.id, { name: e.name }]));
 ---
 <Base locale={locale} page="experts" title={t.expertsTitle} description={t.expertsIntro}>
   <div class="shell ask-page" data-ask-page data-ask-config={JSON.stringify(config)} data-labels={JSON.stringify(t)} data-experts={JSON.stringify(names)}>
-    <h1>{t.expertsTitle}</h1>
-    <p class="ask-lede">{t.expertsIntro}</p>
-    <p class="ask-disclaimer">{disclaimer[locale]}</p>
-    <ul class="ask-experts" aria-label={t.expertsTitle}>
+    <AskNav locale={locale} current="experts" />
+    <div class="guides-intro">
+      <h1>{t.expertsTitle}</h1>
+      <p class="ask-lede">{t.expertsIntro}</p>
+      <p class="ask-disclaimer">{disclaimer[locale]}</p>
+    </div>
+    <ul class="ask-experts" aria-label={t.changeGuide}>
       {experts.map((e) => (
         <li>
           <a class="ask-expert" href={`${pageUrl(locale, 'experts')}?expert=${e.id}#guide-${e.id}`} data-expert={e.id} data-keep-mock>
@@ -33,29 +37,32 @@ const names = Object.fromEntries(experts.map((e) => [e.id, { name: e.name }]));
 
     {experts.map((e) => (
       <section class="ask-profile" id={`guide-${e.id}`} data-profile={e.id} aria-labelledby={`guide-${e.id}-title`} tabindex="-1">
-        <div class="ask-profile-grid">
-          <div>
-            <h2 id={`guide-${e.id}-title`}>{e.name[locale]} <span class="ask-badge">{t.aiGuide}</span></h2>
-            <p class="ask-profile-about">{e.about[locale]}</p>
-            <h3 class="ask-panel-title" style="margin-top: 20px; font-size: 1rem">{t.starters}</h3>
-            <ul class="ask-starters">
-              {e.starters[locale].map((q) => <li><button type="button" class="ask-chip" data-starter={q}>{q}</button></li>)}
-            </ul>
-          </div>
-          <div class="ask-facts">
-            <h3>{t.expertFocus}</h3>
-            <ul>{e.focus.map((f) => <li>{f[locale]}</li>)}</ul>
-            <h3>{t.expertPages}</h3>
-            <ul>{e.pages.map((p) => <li><a href={lessonUrl(locale, p.path)}>{p.title[locale]}</a></li>)}</ul>
-          </div>
-        </div>
+        <h2 id={`guide-${e.id}-title`}>{e.name[locale]} <span class="ask-badge">{t.aiGuide}</span></h2>
+        <p class="ask-profile-about">{e.about[locale]}</p>
+        <details class="ask-details ask-facts">
+          <summary>{t.expertPages}</summary>
+          <p>{t.expertFocus}: {e.focus.map((f) => f[locale]).join(' · ')}</p>
+          <ul>{e.pages.map((p) => <li><a href={lessonUrl(locale, p.path)}>{p.title[locale]}</a></li>)}</ul>
+        </details>
       </section>
     ))}
 
-    <section class="ask-tutor-chat" data-guide-chat aria-labelledby="guide-chat-title" hidden>
-      <h2 id="guide-chat-title" class="ask-panel-title" data-chat-title></h2>
-      <p>{disclaimer[locale]}</p>
-      <AskChat locale={locale} id="guide-input" placeholder={t.expertPlaceholder} />
+    <section class="guide-chat" data-guide-chat aria-labelledby="guide-chat-title" hidden>
+      <h2 id="guide-chat-title" class="sr-only" data-chat-title></h2>
+      <AskChat locale={locale} id="guide-input" placeholder={t.expertPlaceholder} sticky>
+        <div slot="composer-end" class="ask-toolbar" data-tools hidden>
+          <button type="button" class="ask-action" data-new-chat>{t.newChat}</button>
+        </div>
+      </AskChat>
+      {experts.map((e) => (
+        <div data-starters={e.id} hidden>
+          <h3 class="ask-sources-title">{t.starters}</h3>
+          <ul class="ask-starters">
+            {e.starters[locale].map((q) => <li><button type="button" class="ask-chip" data-starter={q}>{q}</button></li>)}
+          </ul>
+        </div>
+      ))}
+      <p class="guide-note">{disclaimer[locale]}</p>
     </section>
   </div>
 </Base>
@@ -63,11 +70,30 @@ const names = Object.fromEntries(experts.map((e) => [e.id, { name: e.name }]));
 <style>
   .ask-profile { display: none; }
   .ask-profile:target, .ask-profile.is-active { display: block; }
+  .guide-chat { margin-top: 18px; max-width: 860px; }
+  .guide-chat [data-starters] { margin-top: 16px; }
+  .guide-note { margin-top: 18px; color: var(--muted); font-size: .8125rem; line-height: 1.55; max-width: 76ch; }
+  :lang(ko) .guide-note { word-break: keep-all; }
+  /* Once a guide is chosen, the cards shrink to a row of names so its chat fits on the first screen. */
+  [data-picked] .guides-intro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  [data-picked] .ask-experts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  [data-picked] .ask-expert { display: flex; align-items: center; min-height: 40px; padding: 6px 12px; border-radius: 999px; }
+  [data-picked] .ask-expert strong { font-size: .84rem; font-weight: 600; }
+  [data-picked] .ask-expert[aria-current="true"] { background: var(--accent-tint); box-shadow: none; color: var(--accent); }
+  [data-picked] :is(.ask-expert-head, .ask-expert-tagline) { display: none; }
+  [data-picked] .ask-profile { margin-top: 16px; padding-top: 16px; }
+  @media (max-width: 760px) {
+    [data-picked] .ask-experts { flex-wrap: nowrap; margin-inline: -18px; padding: 4px 18px 8px; overflow-x: auto; }
+    [data-picked] .ask-experts li { flex: none; }
+    .ask-profile h2 { font-size: 1.3rem; }
+  }
+  @media (max-width: 355px) { [data-picked] .ask-experts { margin-inline: -14px; padding-inline: 14px; } }
 </style>
 
 <script>
   import { bootChat, keepMockLinks } from '../../lib/ask/boot.mjs';
   import { fill } from '../../lib/ask/copy.mjs';
+  import { createResume } from '../../lib/ask/resume.mjs';
 
   const page = document.querySelector<HTMLElement>('[data-ask-page]')!;
   const labels = JSON.parse(page.dataset.labels!);
@@ -76,23 +102,39 @@ const names = Object.fromEntries(experts.map((e) => [e.id, { name: e.name }]));
   const chatBox = page.querySelector<HTMLElement>('[data-guide-chat]')!;
   const params = new URLSearchParams(location.search);
   const known = (id: string | null) => (id && names[id] ? id : null);
+  const thread = chatBox.querySelector<HTMLElement>('[data-thread]')!;
+  const tools = chatBox.querySelector<HTMLElement>('[data-tools]')!;
+  const resume = createResume();
   let current = known(params.get('expert')) ?? known(location.hash.replace('#guide-', ''));
+
+  // Starter questions show until the conversation begins.
+  const sync = () => {
+    const active = thread.childElementCount > 0;
+    tools.hidden = !active;
+    for (const box of page.querySelectorAll<HTMLElement>('[data-starters]')) box.hidden = active || box.dataset.starters !== current;
+  };
+  new MutationObserver(sync).observe(thread, { childList: true });
 
   (async () => {
     const { mode, chat } = await bootChat(page, {
       labels, mode: 'expert', target: current,
       extras: { experts: new Map(Object.entries(names)) },
+      scroll: 'start',
+      onSaved: (convo: { id: string }) => resume.remember(convo.id),
     });
     keepMockLinks(page, mode);
 
     const select = (id: string, { focus = true, push = true } = {}) => {
       current = id;
+      page.setAttribute('data-picked', '');
       for (const p of page.querySelectorAll<HTMLElement>('[data-profile]')) p.classList.toggle('is-active', p.dataset.profile === id);
       for (const a of page.querySelectorAll<HTMLElement>('[data-expert]')) a.setAttribute('aria-current', String(a.dataset.expert === id));
       chatBox.hidden = false;
       page.querySelector('[data-chat-title]')!.textContent = fill(labels.chatWith, { name: names[id].name[locale] });
       chat?.retarget(id);
+      sync();
       if (push) {
+        resume.forget();
         const url = new URL(location.href);
         url.search = '';
         url.searchParams.set('expert', id);
@@ -100,7 +142,12 @@ const names = Object.fromEntries(experts.map((e) => [e.id, { name: e.name }]));
         url.hash = `guide-${id}`;
         history.replaceState(history.state, '', url);
       }
-      if (focus) page.querySelector<HTMLElement>(`#guide-${id}`)!.focus();
+      if (focus) {
+        // The names, this guide's profile and its message box then share one screen.
+        page.scrollIntoView({ block: 'start' });
+        page.querySelector<HTMLElement>(`#guide-${id}`)!.focus({ preventScroll: true });
+        page.querySelector(`[data-expert="${id}"]`)!.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
     };
 
     page.addEventListener('click', (event) => {
@@ -112,14 +159,26 @@ const names = Object.fromEntries(experts.map((e) => [e.id, { name: e.name }]));
         return;
       }
       const starter = target.closest<HTMLButtonElement>('[data-starter]');
-      if (starter && chat && !chat.busy) chat.ask(starter.dataset.starter!);
+      if (starter && chat && !chat.busy) {
+        chat.ask(starter.dataset.starter!);
+        thread.focus({ preventScroll: true });
+      }
+    });
+
+    thread.tabIndex = -1;
+    page.querySelector('[data-new-chat]')!.addEventListener('click', () => {
+      chat?.reset();
+      resume.forget();
+      page.scrollIntoView({ block: 'start' });
+      page.querySelector<HTMLElement>(`#guide-${current}`)!.focus({ preventScroll: true });
     });
 
     if (current) {
       select(current, { focus: false, push: false });
       if (chat) {
         const saved = params.get('c') ? chat.convos.get(params.get('c')!) : null;
-        if (params.get('thread')) chat.open({ threadId: params.get('thread')! });
+        if (await resume.open(chat, (convo: { target: string }) => convo.target === current)) { /* came back to it */ }
+        else if (params.get('thread')) chat.open({ threadId: params.get('thread')! });
         else if (params.get('a')) chat.open({ answerId: params.get('a')! });
         else if (saved && saved.target === current) chat.open({ saved });
         else if (params.get('q')) chat.composer.fill(params.get('q')!, { focus: false });

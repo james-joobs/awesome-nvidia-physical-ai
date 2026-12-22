@@ -1,0 +1,15 @@
+---
+// Moves between the three ways to ask: the whole site, one AI guide, or the lab tutor.
+import Icon from '../Icon.astro';
+import { pageUrl } from '../../lib/catalog.mjs';
+import { askCopy } from '../../lib/ask/copy.mjs';
+
+const { locale, current, exact = true } = Astro.props;
+const t = askCopy[locale];
+const items = [['ask', 'chat', t.nav], ['experts', 'robot', t.expertsNav], ['tutor', 'workbench', t.tutorTitle]];
+---
+<nav class="ask-nav-bar" aria-label={t.waysToAsk}>
+  {items.map(([route, icon, label]) => (
+    <a href={pageUrl(locale, route)} aria-current={route !== current ? undefined : exact ? 'page' : 'location'} data-keep-mock><Icon name={icon} size={17} />{label}</a>
+  ))}
+</nav>

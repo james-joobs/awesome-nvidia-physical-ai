@@ -1,0 +1,135 @@
+---
+// The end of every lab: mark it done, then go on. Labs in a learning path lead to the next step
+// (or back to the path after the last one); other labs lead to a related lab in the same field.
+import Icon from './Icon.astro';
+import AskStep from './ask/AskStep.astro';
+import { fill } from '../lib/ask/copy.mjs';
+import { pageUrl } from '../lib/catalog.mjs';
+import { labNeed } from '../lib/lab-needs.mjs';
+import { labCopy } from '../lib/labs.mjs';
+import { courseRoute, courses, learningCopy, lessonUrl } from '../lib/learning.mjs';
+
+const { locale, title, page, lab, positions, topic } = Astro.props;
+const t = labCopy[locale].ending;
+const { modes } = learningCopy[locale];
+const pathUrl = (course) => pageUrl(locale, courseRoute(course.slug));
+const labs = (topic?.entries ?? []).filter((entry) => /^(labs|workflows)\//.test(entry.page));
+const related = labs[(labs.findIndex((entry) => entry.page === page) + 1) % labs.length];
+const relatedNeed = related && labNeed(locale, related.page.replace('labs/', ''));
+---
+<section class="ending" id="next-lab">
+  <div class="shell">
+    {positions.map(({ key, course, advanced, steps = [], next }, index) => {
+      const following = courses[(courses.indexOf(course) + 1) % courses.length];
+      return (
+        <div class:list={['ending-grid', { single: advanced }]} data-path-ending={key} data-slug={course.slug} data-routes={JSON.stringify(steps.map((s) => s.route))}
+          data-all={JSON.stringify(course.lessons.map((s) => s.route))} hidden={index > 0}>
+          {!advanced && (
+            <fieldset data-done hidden>
+              <legend>{steps.length > 1 ? t.doneMany : t.done}</legend>
+              {steps.map((step) => <label><input type="checkbox" value={step.route} /><span>{step[locale][0]} <small>{modes[step.mode]}</small></span></label>)}
+              <p data-saved>{t.saved}</p>
+            </fieldset>
+          )}
+          <div class="next">
+            {next ? <>
+              <p class="kicker">{t.next}</p>
+              <h2>{next[locale][0]}</h2>
+              <p>{next[locale][1]}</p>
+              <p class="need">{modes[next.mode]}</p>
+              <a class="button button-primary" href={lessonUrl(locale, next.route)}>{t.open}<Icon name="right" size={17} /></a>
+            </> : <>
+              <p class="kicker"><span data-last>{advanced ? t.advanced : t.last}</span>{!advanced && <span data-complete hidden>{t.complete}</span>}</p>
+              <h2>{fill(t.backTitle, { path: course[locale].title })}</h2>
+              <a class="button button-primary" href={pathUrl(course)}>{t.openPath}<Icon name="right" size={17} /></a>
+              <a class="plain-link" href={pathUrl(following)}>{fill(t.nextPath, { path: following[locale].title })}<Icon name="right" size={16} /></a>
+            </>}
+          </div>
+        </div>
+      );
+    })}
+    {!positions.length && related && (
+      <div class="ending-grid single">
+        <div class="next">
+          <p class="kicker">{t.related}</p>
+          <h2>{related[locale].title}</h2>
+          <p>{related[locale].description}</p>
+          {relatedNeed && <p class="need">{relatedNeed}</p>}
+          <a class="button button-primary" href={pageUrl(locale, related.page)}>{t.openRelated}<Icon name="right" size={17} /></a>
+        </div>
+      </div>
+    )}
+    <AskStep locale={locale} title={title} page={page} lab={lab} />
+  </div>
+</section>
+
+<script>
+  import { currentPosition } from '../lib/learning-position.mjs';
+  import { readProgress, saveProgress } from '../lib/progress.mjs';
+
+  const endings = Array.from(document.querySelectorAll<HTMLElement>('[data-path-ending]'));
+  if (endings.length) {
+    const list = endings.map((node) => ({ node, slug: node.dataset.slug!, routes: JSON.parse(node.dataset.routes!) as string[], all: JSON.parse(node.dataset.all!) as string[] }));
+    const done = (slug: string): string[] => {
+      try { return readProgress(localStorage, slug, list.find((p) => p.slug === slug)!.all); } catch { return []; }
+    };
+    let slug = '';
+    try { slug = sessionStorage.getItem('physical-ai:current-path') ?? ''; } catch { /* storage blocked */ }
+    const base = document.querySelector<HTMLElement>('[data-lesson-page]')!.dataset.lessonPage;
+    const show = () => {
+      const current = currentPosition(list, { slug, route: base + location.hash, done }) as typeof list[number];
+      for (const { node } of list) node.hidden = node !== current.node;
+      for (const line of document.querySelectorAll<HTMLElement>('[data-path-position]')) line.hidden = line.dataset.pathPosition !== current.node.dataset.pathEnding;
+    };
+    const paint = () => {
+      for (const { node, slug, all } of list) {
+        const marked = done(slug);
+        for (const box of node.querySelectorAll('input')) box.checked = marked.includes(box.value);
+        const finished = marked.length === all.length;
+        node.querySelector('[data-complete]')?.toggleAttribute('hidden', !finished);
+        node.querySelector('[data-last]')?.toggleAttribute('hidden', finished && Boolean(node.querySelector('[data-complete]')));
+      }
+    };
+    for (const { node, slug, all } of list) {
+      node.querySelector('[data-done]')?.removeAttribute('hidden');
+      node.addEventListener('change', (event) => {
+        const box = event.target as HTMLInputElement;
+        const marked = done(slug);
+        try {
+          saveProgress(localStorage, slug, all.filter((route) => (route === box.value ? box.checked : marked.includes(route))));
+        } catch {
+          node.querySelector('[data-saved]')!.textContent = document.documentElement.lang === 'ko' ? '진행 상황을 저장하지 못했습니다.' : 'Could not save progress.';
+        }
+        paint();
+      });
+    }
+    show();
+    paint();
+    window.addEventListener('pageshow', paint);
+    window.addEventListener('storage', paint);
+  }
+</script>
+
+<style>
+  .ending { border-top: 1px solid var(--edge); background: var(--surface); }
+  .ending > .shell { padding-block: clamp(24px, 3.4vw, 44px); }
+  .ending-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px clamp(28px, 5vw, 72px); align-items: start; }
+  .ending-grid.single { grid-template-columns: minmax(0, 46rem); }
+  .ending-grid[hidden], [data-done][hidden], .kicker [hidden] { display: none; }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  legend { padding: 0; font-size: 1.15rem; font-weight: 680; }
+  label { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding-block: 10px; border-bottom: 1px solid var(--edge); font-size: .95rem; line-height: 1.5; cursor: pointer; }
+  legend + label { margin-top: 8px; }
+  input { flex: none; width: 19px; height: 19px; margin: 2px 0 0; accent-color: var(--accent); }
+  small, fieldset p { color: var(--muted); font-size: .8rem; }
+  fieldset p { margin-top: 10px; }
+  .kicker { color: var(--accent); font-size: .84rem; font-weight: 650; }
+  h2 { margin-block: 4px 6px; font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.3; letter-spacing: -.02em; }
+  .next p:not(.kicker, .need) { max-width: 62ch; color: var(--muted); line-height: 1.6; }
+  .need { margin-top: 8px; font-size: .84rem; font-weight: 600; }
+  .next .button { margin: 14px 20px 0 0; }
+  .next .plain-link { min-height: 44px; }
+  .ending :global(.ask-step) { margin-top: 22px; padding-top: 10px; border-top: 1px solid var(--edge); }
+  :lang(ko) :is(h2, p, label) { word-break: keep-all; }
+  @container page (max-width: 760px) { .ending-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

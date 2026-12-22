@@ -7,7 +7,7 @@ import { createBackend } from './client.mjs';
  * @param {{ labels: object, mode: 'ask'|'expert'|'tutor', target?: string|null, extras?: object,
  *   request?: () => object, onSaved?: (c: object) => void,
  *   scope?: () => string, greeting?: () => string, onTutor?: (event: object) => void,
- *   scroll?: string, sharePath?: string, help?: object }} opts  (see mountChat)
+ *   scroll?: string, scroller?: HTMLElement, sharePath?: string, help?: object }} opts  (see mountChat)
  */
 export async function bootChat(page, opts) {
   const config = JSON.parse(page.dataset.askConfig);
@@ -26,7 +26,7 @@ export async function bootChat(page, opts) {
     backend, mode: opts.mode, target: opts.target ?? null, locale: config.locale, labels: opts.labels,
     base: config.base, siteUrl: config.siteUrl, mock: mode === 'mock', request: opts.request, onSaved: opts.onSaved,
     scope: opts.scope, greeting: opts.greeting, onTutor: opts.onTutor,
-    scroll: opts.scroll, sharePath: opts.sharePath, help: opts.help,
+    scroll: opts.scroll, scroller: opts.scroller, sharePath: opts.sharePath, help: opts.help,
   });
   return { mode, chat, config, backend };
 }

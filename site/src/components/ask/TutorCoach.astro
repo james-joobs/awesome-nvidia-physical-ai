@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
 import AskChat from './AskChat.astro';
+import AskNav from './AskNav.astro';
 import '../../styles/ask.css';
 import { pageUrl } from '../../lib/catalog.mjs';
 import { askCopy, fill } from '../../lib/ask/copy.mjs';
@@ -16,6 +17,7 @@ const tutorData = { id: flow.id, steps: flow.steps.map((s) => s.id), courses: la
 ---
 <Base locale={locale} page={`tutor/${flow.id}`} title={`${t.tutorTitle} · ${flow.title[locale]}`} description={flow.objectives[locale][0] ?? t.tutorIntro}>
   <div class="shell ask-page" data-ask-page data-ask-config={JSON.stringify(config)} data-labels={JSON.stringify(t)} data-tutor={JSON.stringify(tutorData)}>
+    <AskNav locale={locale} current="tutor" exact={false} />
     <p><a class="breadcrumb" href={pageUrl(locale, 'tutor')} data-keep-mock>{t.tutorTitle}</a></p>
     <h1>{flow.title[locale]}</h1>
     <div class="ask-meta">
@@ -121,7 +123,7 @@ const tutorData = { id: flow.id, steps: flow.steps.map((s) => s.id), courses: la
           <h2 id="tutor-chat-title" class="ask-panel-title">{t.tutorChat}</h2>
           <p>{t.tutorChatHint}</p>
           <p class="ask-place" data-place aria-live="polite"></p>
-          <AskChat locale={locale} id="tutor-input" placeholder={t.tutorPlaceholder} />
+          <AskChat locale={locale} id="tutor-input" placeholder={t.tutorPlaceholder} cards={false} />
         </section>
       </div>
     </div>

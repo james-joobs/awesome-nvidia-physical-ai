@@ -1,31 +1,51 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
+import AskNav from './AskNav.astro';
 import '../../styles/ask.css';
 import { pageUrl } from '../../lib/catalog.mjs';
 import { askCopy, fill } from '../../lib/ask/copy.mjs';
 import { tutorFlows } from '../../lib/ask/content.mjs';
+import { labNeed } from '../../lib/lab-needs.mjs';
+import { topicForPage, topics } from '../../lib/topics.mjs';
 
 const { locale } = Astro.props;
 const t = askCopy[locale];
+const levels = ['beginner', 'intermediate', 'advanced'];
+const fields = topics.map((topic) => ({
+  topic,
+  flows: tutorFlows.filter((flow) => topicForPage(`labs/${flow.id}`)?.slug === topic.slug)
+    .sort((a, b) => levels.indexOf(a.level) - levels.indexOf(b.level)),
+})).filter(({ flows }) => flows.length);
 ---
 <Base locale={locale} page="tutor" title={t.tutorTitle} description={t.tutorIntro}>
   <div class="shell ask-page" data-tutor-index data-labels={JSON.stringify({ tutorContinue: t.tutorContinue, stepDone: t.stepDone })}>
+    <AskNav locale={locale} current="tutor" />
     <h1>{t.tutorTitle}</h1>
     <p class="ask-lede">{t.tutorIntro}</p>
-    <ul class="ask-tutor-list">
-      {tutorFlows.map((flow) => (
-        <li>
-          <a href={pageUrl(locale, `tutor/${flow.id}`)} data-lab={flow.id} data-steps={JSON.stringify(flow.steps.map((s) => s.id))} data-keep-mock>
-            <strong>{flow.title[locale]}</strong>
-            <span data-progress><Icon name="right" size={18} /></span>
-            <small>
-              {[flow.level && t.level[flow.level], flow.minutes && fill(t.minutes, { n: flow.minutes }), `${flow.steps.length} ${t.steps.toLowerCase()}`].filter(Boolean).join(' · ')}
-            </small>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <section data-unfinished hidden aria-labelledby="tutor-unfinished">
+      <h2 id="tutor-unfinished">{t.tutorUnfinished}</h2>
+      <ul class="ask-tutor-list"></ul>
+    </section>
+    {fields.map(({ topic, flows }) => (
+      <section aria-labelledby={`tutor-${topic.slug}`}>
+        <h2 id={`tutor-${topic.slug}`}><Icon name={topic.icon} size={19} />{topic[locale].title}</h2>
+        <ul class="ask-tutor-list">
+          {flows.map((flow) => (
+            <li>
+              <a href={pageUrl(locale, `tutor/${flow.id}`)} data-lab={flow.id} data-steps={JSON.stringify(flow.steps.map((s) => s.id))} data-keep-mock>
+                <strong>{flow.title[locale]}</strong>
+                <span data-progress><Icon name="right" size={18} /></span>
+                <small>
+                  <span class:list={['level', flow.level]}>{t.level[flow.level]}</span>
+                  {[labNeed(locale, flow.id), flow.minutes && fill(t.minutes, { n: flow.minutes }), locale === 'ko' ? `${flow.steps.length}단계` : `${flow.steps.length} steps`].filter(Boolean).join(' · ')}
+                </small>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
 </Base>
 
@@ -35,17 +55,34 @@ const t = askCopy[locale];
 
   const root = document.querySelector<HTMLElement>('[data-tutor-index]')!;
   const labels = JSON.parse(root.dataset.labels!);
+  const unfinished = root.querySelector<HTMLElement>('[data-unfinished]')!;
   const mock = new URLSearchParams(location.search).get('mock') === '1';
+  if (mock) for (const link of root.querySelectorAll<HTMLAnchorElement>('.ask-nav-bar a')) link.search = '?mock=1';
   for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-lab]')) {
     if (mock) link.search = '?mock=1';
     try {
       const steps: string[] = JSON.parse(link.dataset.steps!);
       const { done } = readTutor(localStorage, link.dataset.lab!, steps);
       if (done.length) {
+        const item = link.closest('li')!;
         link.querySelector('[data-progress]')!.textContent = done.length === steps.length
           ? labels.stepDone
           : fill(labels.tutorContinue, { done: done.length, total: steps.length });
+        if (done.length < steps.length) {
+          unfinished.querySelector('ul')!.append(item);
+          unfinished.hidden = false;
+        }
       }
     } catch { /* storage blocked */ }
   }
 </script>
+
+<style>
+  section { margin-top: 30px; }
+  h2 { display: flex; align-items: center; gap: 9px; font-size: 1.15rem; letter-spacing: -.01em; }
+  h2 :global(svg) { color: var(--accent); }
+  .ask-page section .ask-tutor-list { margin-top: 10px; }
+  .level { margin-inline-end: 8px; color: var(--accent); font-weight: 650; }
+  .level.intermediate { color: var(--info); }
+  .level.advanced { color: var(--warning); }
+</style>

@@ -10,6 +10,7 @@
     "dev": "astro dev",
     "sync:ask": "node scripts/sync-ask-content.mjs",
     "build": "astro build",
+    "postbuild": "node scripts/check-links.mjs",
     "preview": "astro preview",
     "test": "node --test"
   },

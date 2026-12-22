@@ -1,0 +1,33 @@
+---
+// One slim line above a lab's title: which learning path it belongs to and which step it is.
+import Icon from './Icon.astro';
+import { fill } from '../lib/ask/copy.mjs';
+import { pageUrl } from '../lib/catalog.mjs';
+import { labCopy } from '../lib/labs.mjs';
+import { courseRoute } from '../lib/learning.mjs';
+
+const { locale, positions } = Astro.props;
+const t = labCopy[locale].ending;
+---
+{positions.map(({ key, course, advanced, first, last }, index) => {
+  const total = course.lessons.length;
+  return (
+    <p class="shell path-line" data-path-position={key} hidden={index > 0}>
+      <a href={pageUrl(locale, courseRoute(course.slug))}><Icon name="layers" size={16} />{t.path}: {course[locale].title}</a>
+      <span class="step">
+        {advanced ? t.advanced : fill(first === last ? t.step : t.steps, { n: first + 1, a: first + 1, b: last + 1, total })}
+      </span>
+      {!advanced && <span class="bar" aria-hidden="true">{course.lessons.map((_, i) => <i class:list={{ on: i >= first && i <= last }}></i>)}</span>}
+    </p>
+  );
+})}
+<style>
+  .path-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; min-height: 44px; font-size: .84rem; }
+  .path-line[hidden] { display: none; }
+  a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; color: var(--accent); font-weight: 620; text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .step { color: var(--muted); }
+  .bar { display: flex; gap: 3px; }
+  .bar i { width: 18px; height: 4px; border-radius: 2px; background: var(--edge); }
+  .bar .on { background: var(--brand-green); }
+</style>

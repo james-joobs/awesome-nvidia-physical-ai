@@ -82,7 +82,7 @@ const long = summary(episodes(longRun));
     <summary>{locale === 'ko' ? '다른 설정에서 나온 결과' : 'Compare with the other recording'}</summary>
     <p>{labels.compare(short, long)}</p>
   </details>
-  <a class="button button-primary compare-next" href="#example-run">
+  <a class="plain-link compare-next" href="#example-run">
     {labels.next} <Icon name="right" size={16} />
   </a>
 </section>
@@ -123,5 +123,5 @@ const long = summary(episodes(longRun));
   details { margin-top: 12px; font-size: .9rem; }
   summary { width: fit-content; padding-block: 6px; cursor: pointer; }
   details p { margin-top: 6px; }
-  .compare-next { margin-top: 12px; }
+  .compare-next { min-height: 44px; margin-top: 12px; }
 </style>

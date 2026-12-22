@@ -28,7 +28,7 @@ export function siteSearchEntries(locale) {
     },
     {
       kind: 'lab', title: ko ? '360° 도로 주행 · 카메라 6대' : '360° drive · Six cameras',
-      description: ko ? '같은 순간의 고해상도 원본과 시간축 보정 전후의 화면을 비교합니다.' : 'Turn around and compare temporal refinement with the full-resolution panorama.',
+      description: ko ? '같은 순간의 고해상도 원본과 시간축 보정 전후의 화면을 비교합니다.' : 'Look around the drive and compare the views before and after temporal correction with the full-resolution panorama.',
       search: 'KITScenes 360 Reality View RGB MeanFlow panorama 파노라마 시간축 보정',
       url: lessonUrl(locale, 'labs/nurec-rgb-reality#ring'),
     },

@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { homeStarters, once, rememberConvo, rememberedConvo, STARTER_IDS } from '../src/lib/ask/home-chat.mjs';
+import { homeStarters, STARTER_IDS } from '../src/lib/ask/home-chat.mjs';
+import { once } from '../src/lib/ask/panel-entry.mjs';
+import { rememberConvo, rememberedConvo, rememberScroll } from '../src/lib/ask/resume.mjs';
 import { ApiError } from '../src/lib/ask/api.mjs';
 import { errorNote, shareUrl } from '../src/lib/ask/chat.mjs';
 import { askCopy, chatLabels } from '../src/lib/ask/copy.mjs';
-import { publicUsecases } from '../src/lib/ask/public-content.mjs';
+import { publicUsecases, updateQuestion } from '../src/lib/ask/public-content.mjs';
 import { homeCopy } from '../src/lib/home.mjs';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -69,4 +71,30 @@ test('server errors point to the labs; a rejected question does not', () => {
     assert.equal(errorNote(new ApiError('bad_request'), labels, help).children.length, 1);
     assert.equal(errorNote(new ApiError('network'), labels).children.length, 1);
   } finally { delete globalThis.document; }
+});
+
+test('every weekly update on the home page has a question, reviewed when there is one', () => {
+  assert.match(updateQuestion(usecases, 'Dex-DAgger', 'ko'), /Dex-DAgger/);
+  assert.equal(updateQuestion(usecases, 'Something Unlisted', 'en'), null);
+  for (const locale of ['en', 'ko']) {
+    assert.match(homeCopy[locale].askUpdateQuestion, /\{title\}/);
+    assert.deepEqual(Object.keys(homeCopy[locale].pathQuestions), Object.keys(homeCopy[locale].pathModes));
+  }
+});
+
+test('the reading position is dropped with the conversation', () => {
+  const state = rememberScroll(rememberConvo({ demo: 'x' }, 'c1'), 812.6);
+  assert.deepEqual(state, { demo: 'x', askConvo: 'c1', askScroll: 813 });
+  assert.deepEqual(rememberConvo(state, 'c1'), { demo: 'x', askConvo: 'c1' });
+  assert.deepEqual(rememberConvo(state, null), { demo: 'x' });
+});
+
+test('the ids other pages link to are still on the home page', () => {
+  const home = ['Home', 'LabExplorer', 'FrankfurtHome', 'RealityHighresViewer', 'WeeklyEdition', 'RepoTour', 'ask/HomeChat']
+    .map((name) => read(`../src/components/${name}.astro`)).join('\n');
+  for (const id of ['ask', 'guides', 'focus-areas', 'topics', 'workflows', 'weekly', 'onboarding', 'ecosystem', 'repo-tour', 'falcon-eyes']) {
+    assert.equal(home.split(` id="${id}"`).length - 1, 1, id);
+  }
+  assert.match(home, /id: 'models'/);
+  assert.match(home, /frankfurt-3d/);
 });

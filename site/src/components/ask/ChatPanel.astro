@@ -1,0 +1,95 @@
+---
+// The conversation beside the page. Goes in the layout's "panel" slot, outside <main>, so the
+// page never grows with the conversation. Below 1100px it is a full-screen sheet.
+// src/lib/ask/panel-entry.mjs opens it; panel.mjs and the chat load on first use.
+import Icon from '../Icon.astro';
+import AskChat from './AskChat.astro';
+import '../../styles/ask.css';
+import { pageUrl } from '../../lib/catalog.mjs';
+import { homeCopy } from '../../lib/home.mjs';
+import { apiBase, publicSiteUrl } from '../../lib/ask/content.mjs';
+import { askCopy, chatLabels } from '../../lib/ask/copy.mjs';
+
+const { locale, labs = pageUrl(locale, 'topics') } = Astro.props;
+const t = askCopy[locale];
+const config = { apiBase, base: import.meta.env.BASE_URL, siteUrl: publicSiteUrl(Astro.site), locale };
+const panel = { askPath: pageUrl(locale, 'ask'), help: { href: labs, label: homeCopy[locale].chat.labs }, labels: chatLabels(locale) };
+---
+<dialog class="chat-panel" id="chat-panel" aria-labelledby="chat-panel-title" tabindex="-1" data-chat-panel
+  data-ask-config={JSON.stringify(config)} data-panel={JSON.stringify(panel)}>
+  <header>
+    <h2 id="chat-panel-title">{t.panelTitle}</h2>
+    <button type="button" class="ask-action" data-new-chat>{t.newChat}</button>
+    <button type="button" class="ask-action wide" data-wide aria-pressed="false"><Icon name="widen" size={16} />{t.panelWide}</button>
+    <button type="button" class="close" data-close aria-label={t.panelClose}><Icon name="close" size={20} /></button>
+  </header>
+  <AskChat locale={locale} id="panel-input" placeholder={t.continuePlaceholder}>
+    <a slot="composer-end" class="ask-action" data-open-ask hidden href={pageUrl(locale, 'ask')}>{t.openInAsk}</a>
+  </AskChat>
+</dialog>
+<div class="chat-resume" data-chat-resume hidden>
+  <button type="button" aria-haspopup="dialog" aria-controls="chat-panel"><Icon name="chat" size={17} />{t.panelResume}</button>
+</div>
+
+<script>
+  import { panelEntry } from '../../lib/ask/panel-entry.mjs';
+  panelEntry();
+</script>
+
+<style is:global>
+  :root { --chat-width: 460px; }
+  :root[data-chat-wide] { --chat-width: min(780px, 60vw); }
+  .chat-panel {
+    position: fixed; inset: var(--chat-top, 0px) 0 0 auto; z-index: 5; width: var(--chat-width); max-width: none; height: auto; max-height: none;
+    margin: 0; padding: 0; border: 0; border-inline-start: 1px solid var(--edge); background: var(--bg); color: var(--text); outline: none;
+  }
+  .chat-panel[open] { display: flex; flex-direction: column; }
+  .chat-panel > header { flex: none; display: flex; align-items: center; gap: 0 16px; padding: 4px 8px 4px 20px; border-bottom: 1px solid var(--edge); }
+  .chat-panel > header h2 { margin-inline-end: auto; font-size: 1rem; }
+  .chat-panel .ask-action { min-height: 44px; text-decoration: none; }
+  .chat-panel .wide[aria-pressed="true"] { color: var(--accent); }
+  .chat-panel .wide[aria-pressed="true"] svg { rotate: 180deg; }
+  .chat-panel .close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--text); cursor: pointer; }
+  .chat-panel .close:hover { background: var(--surface-hover); }
+  .chat-panel .ask-chat { flex: 1; display: flex; flex-direction: column; gap: 0; min-height: 0; }
+  .chat-panel .ask-thread { flex: 1; min-height: 0; align-content: start; padding: 18px 20px 20px; overflow: hidden auto; overscroll-behavior: contain; outline: none; container: thread / size; }
+  .chat-panel .ask-thread:empty { display: grid; }
+  /* Room under a new question, so it can sit at the top while the answer arrives. */
+  .chat-panel .ask-turn:last-child { min-height: calc(100cqh + 2px); align-content: start; }
+  .chat-panel .ask-question { max-width: 92%; }
+  .chat-panel .ask-banner { margin: 12px 20px 0; }
+  .chat-panel .ask-composer { flex: none; gap: 0; padding: 12px 20px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--edge); }
+  .chat-panel .ask-hint { display: none; }
+  .chat-panel [data-open-ask] { justify-self: start; }
+  .chat-panel [hidden] { display: none; }
+
+  @media (min-width: 1100px) {
+    :root[data-chat-panel="open"] :is(main, .site-footer) { margin-inline-end: var(--chat-width); }
+    @media (prefers-reduced-motion: no-preference) { .chat-panel[open] { animation: chat-in .16s ease-out; } }
+  }
+  @keyframes chat-in { from { translate: 24px 0; opacity: 0; } }
+  @media (max-width: 1099.98px) {
+    :root[data-chat-panel="open"] { overflow: hidden; scrollbar-gutter: stable; }
+    /* --sheet-*: the area above the on-screen keyboard, from visualViewport. */
+    .chat-panel { inset: var(--sheet-top, 0px) 0 auto; width: 100%; height: var(--sheet-height, 100dvh); border: 0; padding-top: env(safe-area-inset-top); }
+    .chat-panel .wide { display: none; }
+    .chat-panel .ask-thread, .chat-panel > header, .chat-panel .ask-composer { padding-inline: max(18px, 50vw - 380px); }
+    .chat-panel > header { padding-inline-end: max(6px, 50vw - 392px); }
+  }
+
+  /* A tab in the page margin; on narrow screens a button that rests above the footer. */
+  .chat-resume button { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--edge); background: var(--bg); color: var(--text); font: inherit; font-size: .84rem; font-weight: 650; cursor: pointer; box-shadow: 0 4px 16px var(--shadow); }
+  .chat-resume button:hover { border-color: var(--accent); color: var(--accent); }
+  .chat-resume svg { color: var(--accent); }
+  .chat-resume[hidden] { display: none; }
+  @media (min-width: 1001px) {
+    .chat-resume button { position: fixed; z-index: 4; inset: 38vh 0 auto auto; width: 36px; padding: 14px 0; writing-mode: vertical-rl; justify-content: center; border-inline-end: 0; border-radius: 8px 0 0 8px; }
+  }
+  @media (max-width: 1000px) {
+    .chat-resume { position: sticky; bottom: 0; z-index: 4; height: 0; }
+    .chat-resume button { position: absolute; bottom: calc(14px + var(--lift, 0px) + env(safe-area-inset-bottom)); inset-inline-end: 14px; min-height: 44px; padding: 0 16px; border-radius: 999px; }
+    @media (prefers-reduced-motion: no-preference) { .chat-resume button { transition: translate .18s, visibility .18s; } }
+    /* Scrolling down to read moves it out of the way; scrolling up brings it back. */
+    .chat-resume[data-away] button { translate: 0 140%; visibility: hidden; }
+  }
+</style>

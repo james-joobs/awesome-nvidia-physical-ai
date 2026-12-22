@@ -1,37 +1,32 @@
 ---
-// The home page's first screen: a working Ask chat. The markup is complete at build time;
-// src/lib/ask/home-chat.mjs loads the chat code after the page has rendered or on first use.
+// The home page's first screen: a message box and first questions. Answers open in ChatPanel.astro,
+// so this section and everything below it keep their place (data-hold-height: also while the panel narrows the page).
 import Icon from '../Icon.astro';
 import AskChat from './AskChat.astro';
 import '../../styles/ask.css';
 import { pageUrl } from '../../lib/catalog.mjs';
 import { homeCopy } from '../../lib/home.mjs';
 import { cleanBase } from '../../lib/ask/config.mjs';
-import { apiBase, publicSiteUrl, usecases } from '../../lib/ask/content.mjs';
-import { askCopy, chatLabels } from '../../lib/ask/copy.mjs';
+import { apiBase, usecases } from '../../lib/ask/content.mjs';
+import { askCopy } from '../../lib/ask/copy.mjs';
 import { homeStarters } from '../../lib/ask/home-chat.mjs';
 
 const { locale } = Astro.props;
 const t = askCopy[locale];
 const home = homeCopy[locale].chat;
 const labs = '#focus-areas';
-const config = { apiBase, base: import.meta.env.BASE_URL, siteUrl: publicSiteUrl(Astro.site), locale };
-const page = { askPath: pageUrl(locale, 'ask'), help: { href: labs, label: home.labs }, labels: chatLabels(locale) };
+const page = { askPath: pageUrl(locale, 'ask'), help: { href: labs, label: home.labs }, labels: { network: t.errors.network, retry: t.retry, continuePlaceholder: t.continuePlaceholder, continueHint: t.continueHint } };
 const live = Boolean(cleanBase(apiBase, { local: true }));
 ---
-<section class="shell home-chat" id="ask" aria-labelledby="ask-heading" data-home-chat
-  data-ask-config={JSON.stringify(config)} data-home={JSON.stringify(page)}>
-  <header>
+<section class="shell home-chat" id="ask" aria-labelledby="ask-heading" data-home-chat data-hold-height
+  data-home={JSON.stringify(page)}>
+  <header data-hold-height>
     <h1 id="ask-heading" tabindex="-1">{home.title}</h1>
     <p>{home.intro}</p>
   </header>
   <AskChat locale={locale} id="home-ask-input" placeholder={home.placeholder}
-    initial={live ? 'live' : 'off'} offBody={home.offBody} noscript={home.noscript}>
+    cards={false} initial={live ? 'live' : 'off'} offBody={home.offBody} noscript={home.noscript}>
     <a slot="off-actions" class="button button-primary" href={labs}>{home.labs} <Icon name="down" size={16} /></a>
-    <div slot="composer-end" class="home-chat-tools" data-tools hidden>
-      <button type="button" class="ask-action" data-new-chat>{t.newChat}</button>
-      <a class="ask-action" data-open-ask hidden href={pageUrl(locale, 'ask')}>{home.openInAsk}</a>
-    </div>
   </AskChat>
   <noscript><style is:inline>.home-chat-starters { display: none; }</style></noscript>
   <div class="home-chat-starters" data-starters hidden={!live}>
@@ -54,34 +49,32 @@ const live = Boolean(cleanBase(apiBase, { local: true }));
   header p { max-width: 62ch; margin: 14px auto 0; color: var(--muted); font-size: clamp(.96rem, 1.3vw, 1.08rem); line-height: 1.65; text-wrap: pretty; }
   :lang(ko) header p { word-break: keep-all; }
 
-  /* Block layout, so the composer can stick to the bottom of the window while an answer is read. */
-  .home-chat :global(.ask-chat) { display: block; margin-top: clamp(20px, 2.6vw, 32px); }
-  .home-chat :global(.ask-thread) { outline: none; }
-  .home-chat :global(.ask-turn) { scroll-margin-top: 20px; }
-  .home-chat :global(:is(.ask-thread a, .ask-thread button, .ask-thread summary, .ask-src)) { scroll-margin-block: 20px 150px; }
+  .home-chat :global(.ask-chat) { margin-top: clamp(20px, 2.6vw, 32px); }
   .home-chat :global(.ask-box) { padding: 12px 12px 12px 18px; border-radius: 12px; box-shadow: 0 6px 24px var(--shadow); }
   .home-chat :global(.ask-box:focus-within) { box-shadow: 0 0 0 1px var(--accent), 0 6px 24px var(--shadow); }
-  .home-chat :global(.ask-box textarea) { padding-block: 9px; font-size: 1.0625rem; }
+  .home-chat :global(.ask-box textarea) { height: 44px; font-size: 1.0625rem; overflow-y: auto; }
+  .home-chat :global(.ask-composer) { position: relative; }
+  .home-chat :global(.ask-error) { position: absolute; z-index: 1; inset: calc(100% - 20px) 0 auto; background: var(--bg); }
   .home-chat :global(.ask-send) { border-radius: 8px; }
   .home-chat :global(.ask-off) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; padding: 22px 24px 18px; border-radius: 12px; }
   .home-chat :global(.ask-off[hidden]) { display: none; }
   .home-chat :global(.ask-off > :is(h2, p)) { flex-basis: 100%; max-width: none; }
   .home-chat :global(.ask-off a) { margin-top: 14px; }
-  .home-chat[data-active] :global(.ask-composer) {
-    position: sticky; bottom: 0; z-index: 2; margin-top: 24px; padding-block: 12px 10px;
-    border-top: 1px solid var(--edge); background: var(--bg);
-  }
-  .home-chat[data-active] :global(.ask-box) { box-shadow: none; }
-  .home-chat[data-active] :global(.ask-hint) { display: none; }
-  .home-chat-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; }
-  .home-chat-tools[hidden], .home-chat-tools [hidden] { display: none; }
-  .home-chat-tools a { text-decoration: none; }
 
   /* A little wider than the message box, so two questions fit on a row. */
   .home-chat-starters { position: relative; left: 50%; width: min(1000px, calc(100vw - 96px)); margin-top: 22px; translate: -50%; }
   h2 { color: var(--muted); font-size: .8125rem; font-weight: 650; text-align: center; }
   ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
   :lang(ko) li { word-break: keep-all; }
+  /* Beside the chat panel: narrower, at the same height. */
+  @media (min-width: 1100px) {
+    :global([data-chat-panel="open"]) h1 { font-size: min(3.5rem, 4.6vw, 7.4cqw); white-space: nowrap; }
+    :global([data-chat-panel="open"]) header p { font-size: min(1.08rem, 2.1cqw); margin-top: 10px; }
+    :global([data-chat-panel="open"]) .home-chat-starters { left: 0; width: auto; translate: none; }
+    :global([data-chat-panel="open"]) ul { display: grid; grid-template-columns: 1fr 1fr; }
+    :global([data-chat-panel="open"]) li { min-width: 0; }
+    :global([data-chat-panel="open"]) li :global(.ask-chip) { display: block; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  }
   @media (max-width: 760px) {
     .home-chat { padding-block: 26px 28px; }
     .home-chat :global(.ask-box) { padding: 8px 8px 8px 14px; }

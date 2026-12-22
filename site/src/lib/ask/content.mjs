@@ -4,6 +4,9 @@ import expertsRaw from '../../data/ask/experts.json';
 import mockAnswers from '../../data/ask/mock-answers.json';
 import { labs } from '../labs.mjs';
 import { courses } from '../learning.mjs';
+import { workflows } from '../catalog.mjs';
+import { showcaseMedia } from '../showcase.mjs';
+import { topics } from '../topics.mjs';
 import { publicExperts, publicTutor, publicUsecases } from './public-content.mjs';
 
 const tutorFiles = import.meta.glob('../../data/ask/tutor/*.json', { eager: true, import: 'default' });
@@ -24,6 +27,19 @@ export function labCourses(labId) {
     const routes = [...course.lessons.map((lesson) => lesson.route)];
     return { slug: course.slug, routes, lab: routes.filter((route) => route.split('#')[0] === `labs/${labId}`) };
   }).filter((entry) => entry.lab.length);
+}
+
+/** What the cards under an answer show for a lab or walkthrough: title, thumbnail, and whether it has a tutor. */
+export function nextPages(locale) {
+  const pages = {};
+  for (const { slug, [locale]: entry } of workflows) pages[`workflows/${slug}`] = { title: entry.title };
+  for (const { page, image, clip, credit, [locale]: entry } of topics.flatMap((topic) => topic.entries)) {
+    if (!/^(labs|workflows)\//.test(page)) continue;
+    // Pictures from other projects stay where their credit line is shown.
+    pages[page] = { title: entry.title, image: credit ? undefined : clip ? showcaseMedia(`${clip.media?.[locale] ?? clip.id}.jpg`) : image };
+  }
+  for (const [id, flow] of tutorById) pages[`labs/${id}`] = { ...pages[`labs/${id}`], title: flow.title[locale], tutor: true };
+  return pages;
 }
 
 /** The public site root (e.g. https://example.github.io/repo/) used to rewrite source URLs. */

@@ -4,8 +4,9 @@
 import { ApiError, stripTutorTag } from './api.mjs';
 import { createConvos, newConvoId } from './convos.mjs';
 import { fill } from './copy.mjs';
+import { wireEnter } from './enter.mjs';
 import { renderMarkdown } from './markdown.mjs';
-import { normalizeSources, splitCited } from './sources.mjs';
+import { nextSteps, normalizeSources, splitCited } from './sources.mjs';
 
 const MAX = 500;
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -15,6 +16,7 @@ const ICONS = {
   external: 'M7 17 17 7M7 7h10v10',
   play: 'M8 5v14l11-7z',
   copy: 'M9 9h10v10H9zM5 15V5h10',
+  page: 'M6 3h8l4 4v14H6zM14 3v5h4m-9 5h6m-6 4h6',
   share: 'M8 12h8M12 8l4 4-4 4M4 5v14h16',
 };
 
@@ -39,15 +41,13 @@ export function el(tag, attrs = {}, ...children) {
   return node;
 }
 
-/** Enter sends; Shift+Enter, and Enter that ends an IME composition (Korean), do not. */
+/** Message box: grows with the text, and its button becomes Stop while an answer is written. */
 export function wireComposer(form, { onSend, onStop, labels }) {
   const ta = form.querySelector('textarea');
   const btn = form.querySelector('button[type="submit"], button[data-send]');
   const btnText = btn.querySelector('.sr-only');
   const btnIcon = btn.querySelector('[data-icon]');
   let busy = false;
-  let composing = false;
-  let lastCompositionEnd = 0;
 
   const grow = () => {
     ta.style.height = 'auto';
@@ -69,15 +69,8 @@ export function wireComposer(form, { onSend, onStop, labels }) {
   form.addEventListener('submit', (e) => { e.preventDefault(); send(); });
   btn.addEventListener('click', (e) => { if (busy) { e.preventDefault(); onStop(); } });
   ta.addEventListener('input', grow);
-  ta.addEventListener('compositionstart', () => { composing = true; });
-  ta.addEventListener('compositionend', () => { composing = false; lastCompositionEnd = performance.now(); });
-  ta.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && busy) { e.preventDefault(); onStop(); return; }
-    if (e.key !== 'Enter' || e.shiftKey || e.altKey || e.metaKey || e.ctrlKey) return;
-    if (e.isComposing || composing || e.keyCode === 229 || performance.now() - lastCompositionEnd < 30) return;
-    e.preventDefault();
-    send();
-  });
+  ta.addEventListener('keydown', (e) => { if (e.key === 'Escape' && busy) { e.preventDefault(); onStop(); } });
+  wireEnter(ta, send);
   paint();
   return {
     textarea: ta,
@@ -118,17 +111,19 @@ export function errorNote(err, labels, help = null) {
 }
 
 /**
- * @param {HTMLElement} root  element with [data-thread], [data-live] and form[data-composer]
+ * @param {HTMLElement} root  element with [data-thread], [data-live] and form[data-composer]; its
+ *   data-pages JSON (see nextPages in content.mjs) names the pages the cards under an answer can show
  * @param {{ backend: object, mode: 'ask'|'expert'|'tutor', target?: string|null, locale: 'en'|'ko',
  *   base: string, siteUrl: string, labels: object, mock?: boolean,
  *   request?: () => object, onSaved?: (convo: object) => void,
  *   scope?: () => string, greeting?: () => string, onTutor?: (event: object) => void,
- *   scroll?: 'nearest'|'start', sharePath?: string, help?: { href: string, label: string } }} opts
+ *   scroll?: 'nearest'|'start', scroller?: HTMLElement, sharePath?: string, help?: { href: string, label: string } }} opts
  *   scope: tutor only; the learner's place, so `history` sends only answers of the same
  *     prerequisite, step or quiz question (that is how the server climbs the hint ladder).
  *   greeting: a first assistant message shown in an empty conversation (the tutor's opening).
  *   onTutor: called with the `tutor` control event after a tutor answer has finished.
  *   scroll: where a new question lands in the viewport ('start' leaves room for the answer below it).
+ *   scroller: the element that scrolls the thread, when it is not the page; the page then never moves.
  *   sharePath: page that opens share links, when it is not this one.
  *   help: link shown with server errors.
  */
@@ -150,6 +145,7 @@ export function mountChat(root, opts) {
   };
   const clean = (text) => (mode === 'tutor' ? stripTutorTag(text) : text);
   let greetingNode = null;
+  const pages = JSON.parse(root.dataset.pages || '{}');
   const ctx = { locale, base: opts.base, siteUrl: opts.siteUrl };
 
   const composer = wireComposer(root.querySelector('form[data-composer]'), {
@@ -158,37 +154,60 @@ export function mountChat(root, opts) {
     onStop: () => controller?.abort(),
   });
 
-  /** Cited sources stay in view; the ones only retrieved fold away under a summary. */
+  /** Labs and guides the answer cites, as places to go now. The tutor page is already inside a lab. */
+  function renderNext(sources, text) {
+    const steps = mode === 'tutor' ? [] : nextSteps(sources, text, { ...ctx, pages });
+    if (!steps.length) return null;
+    const link = (href) => (opts.mock ? `${href}?mock=1` : href);
+    return el('section', { class: 'ask-next', 'aria-label': labels.nextTitle },
+      el('h3', { class: 'ask-sources-title', text: labels.nextTitle }),
+      el('ul', {}, ...steps.map((step) => el('li', {},
+        el('span', { class: 'ask-next-thumb', 'aria-hidden': 'true' },
+          step.image ? el('img', { src: step.image, alt: '', loading: 'lazy', decoding: 'async' }) : icon('page', 22)),
+        el('div', { class: 'ask-next-copy' }, el('span', { class: 'ask-tag', text: step.label }), el('strong', { text: step.title })),
+        el('div', { class: 'ask-next-actions' },
+          el('a', { class: 'ask-btn', href: link(step.href), 'aria-label': `${step.kind === 'lab' ? labels.openLab : labels.openGuide}: ${step.title}` },
+            step.kind === 'lab' ? labels.openLab : labels.openGuide),
+          step.tutor ? el('a', { class: 'plain-link', href: link(step.tutor), 'aria-label': `${labels.tutorStart}: ${step.title}`, text: labels.tutorStart }) : null)))));
+  }
+
+  /** Cited sources as a short list; the excerpts, and sources the answer did not use, open together. */
   function renderSources(turnId, list, text) {
     if (!list.length) return null;
     const { cited, rest } = splitCited(list, text);
     const section = el('section', { class: 'ask-sources', 'aria-label': labels.sources },
       el('h3', { class: 'ask-sources-title', text: labels.sources }));
-    if (cited.length) section.append(el('ol', {}, ...sourceItems(turnId, cited)));
-    if (rest.length) {
+    if (cited.length) section.append(el('ol', { class: 'ask-source-list' }, ...cited.map((src) => sourceRow(turnId, src))));
+    const excerpts = cited.filter((src) => src.snippet);
+    if (excerpts.length || rest.length) {
       section.append(el('details', { class: 'ask-details ask-sources-more' },
-        el('summary', { text: fill(cited.length ? labels.moreSources : labels.retrievedSources, { n: rest.length }) }),
-        el('ol', {}, ...sourceItems(turnId, rest))));
+        el('summary', { text: labels.sourceDetails }),
+        excerpts.length ? el('ol', { class: 'ask-excerpts' }, ...excerpts.map((src) => el('li', {}, ...sourceDetail(src)))) : null,
+        rest.length ? el('p', { class: 'ask-sources-title', text: labels.moreSources }) : null,
+        rest.length ? el('ol', { class: 'ask-source-list' }, ...rest.map((src) => sourceRow(turnId, src))) : null));
     }
     return section;
   }
 
-  function sourceItems(turnId, list) {
-    return list.map((src) => {
-      const meta = el('p', { class: 'ask-src-meta' }, el('span', { class: 'ask-tag', text: src.label }));
-      if (src.provenance) meta.append(el('span', { class: `ask-prov ask-prov-${src.provenance}`, text: labels.provenance[src.provenance] }));
-      if (src.date) meta.append(el('time', { datetime: src.date, text: src.date }));
-      const title = src.video && opts.mock
-        ? el('span', { class: 'ask-src-title', text: src.title })
-        : el('a', { class: 'ask-src-title', href: src.href, ...(src.external ? { rel: 'noopener noreferrer', target: '_blank' } : {}) },
-          src.title, src.external ? icon('external', 14) : null);
-      const body = el('div', { class: 'ask-src-body' }, meta, title);
-      if (src.section) body.append(el('p', { class: 'ask-src-section', text: src.section }));
-      if (src.snippet) body.append(el('p', { class: 'ask-src-snippet', text: src.snippet }));
-      if (src.video) body.append(videoControl(src));
-      return el('li', { class: 'ask-src', id: `src-${turnId}-${src.n}`, tabindex: '-1' },
-        el('span', { class: 'ask-src-n', 'aria-hidden': 'true', text: String(src.n) }), body);
-    });
+  const numberTag = (src) => el('span', { class: 'ask-src-n', 'aria-hidden': 'true', text: String(src.n) });
+
+  function sourceRow(turnId, src) {
+    const title = src.video && opts.mock
+      ? el('span', { class: 'ask-src-title', text: src.title })
+      : el('a', { class: 'ask-src-title', href: src.href, ...(src.external ? { rel: 'noopener noreferrer', target: '_blank' } : {}) },
+        src.title, src.external ? icon('external', 14) : null);
+    const body = el('div', { class: 'ask-src-body' }, title, el('p', { class: 'ask-src-meta' },
+      el('span', { class: 'ask-tag', text: src.label }), src.date ? el('time', { datetime: src.date, text: src.date }) : null));
+    if (src.video) body.append(videoControl(src));
+    return el('li', { class: 'ask-src', id: `src-${turnId}-${src.n}`, tabindex: '-1' }, numberTag(src), body);
+  }
+
+  function sourceDetail(src) {
+    return [numberTag(src), el('div', { class: 'ask-src-body' },
+      el('p', { class: 'ask-src-meta' },
+        el('span', { class: 'ask-src-section', text: src.section || src.title }),
+        src.provenance ? el('span', { class: `ask-prov ask-prov-${src.provenance}`, text: labels.provenance[src.provenance] }) : null),
+      el('p', { class: 'ask-src-snippet', text: src.snippet }))];
   }
 
   function videoControl(src) {
@@ -210,6 +229,16 @@ export function mountChat(root, opts) {
     return wrap;
   }
 
+  function bringIntoView(node, block, behavior = 'auto') {
+    const box = opts.scroller;
+    if (!box) { node.scrollIntoView({ block, behavior }); return; }
+    const gap = 16;
+    const above = node.getBoundingClientRect().top - box.getBoundingClientRect().top - gap;
+    const below = node.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom + gap;
+    const by = block === 'start' || above < 0 ? above : Math.max(0, Math.min(below, above));
+    box.scrollBy({ top: by, behavior });
+  }
+
   function makeCiter(turnId, known) {
     return (n) => {
       if (!known.has(n)) return null;
@@ -218,7 +247,7 @@ export function mountChat(root, opts) {
         const node = document.getElementById(`src-${turnId}-${n}`);
         if (!node) return;
         e.preventDefault();
-        node.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        bringIntoView(node, 'nearest', matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
         node.focus({ preventScroll: true });
       });
       return a;
@@ -245,6 +274,8 @@ export function mountChat(root, opts) {
     shell.status.remove();
     if (fallback && labels.fallback?.[mode]) shell.answer.append(el('p', { class: 'ask-note ask-note-quiet', text: labels.fallback[mode] }));
     if (quality && labels.quality[quality]) shell.answer.append(el('p', { class: 'ask-note', text: labels.quality[quality] }));
+    const nextNode = quality === 'no_evidence' ? null : renderNext(sources, text);
+    if (nextNode) shell.answer.append(nextNode);
     const srcNode = renderSources(shell.turnId, sources, text);
     if (srcNode) shell.answer.append(srcNode);
     if (followups?.length) {
@@ -301,7 +332,7 @@ export function mountChat(root, opts) {
     shell.answer.setAttribute('aria-busy', 'true');
     shell.status.textContent = labels.searching;
     announce(labels.searching);
-    shell.li.scrollIntoView({ block: opts.scroll ?? 'nearest' });
+    bringIntoView(shell.li, opts.scroll ?? 'nearest');
 
     let text = '';
     let sources = [];

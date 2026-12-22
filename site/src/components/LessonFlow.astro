@@ -44,7 +44,7 @@ const labels = ko ? ['입력', '처리', '출력'] : ['Input', 'Process', 'Outpu
   .step-arrow { position: absolute; left: calc(100% + 2px); top: calc(50% - 8px); display: flex; color: var(--muted); }
   .flow-loop { margin-top: 10px; display: flex; align-items: baseline; gap: 8px; }
   .flow-loop span { color: var(--accent); font-size: 1.05rem; }
-  @media (max-width: 1000px) and (min-width: 761px), (max-width: 625px) {
+  @container page ((max-width: 1000px) and (min-width: 761px)) or (max-width: 625px) {
     .flow-sequence { grid-template-columns: 1fr; gap: 20px; }
     .step-arrow { left: 14px; top: calc(100% + 2px); transform: rotate(90deg); }
   }

@@ -1,19 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
-import AskLauncher from './ask/AskLauncher.astro';
+import AskStep from './ask/AskStep.astro';
+import ChatPanel from './ask/ChatPanel.astro';
+import LabEnding from './LabEnding.astro';
+import PathLine from './PathLine.astro';
 import RealityHighresViewer from './RealityHighresViewer.astro';
 import FrankfurtFrames from './FrankfurtFrames.astro';
 import LessonLanding from './LessonLanding.astro';
 import LessonPreview from './LessonPreview.astro';
 import LessonTheory from './LessonTheory.astro';
 import { cubeScene } from '../lib/assets.mjs';
-import { catalogSearchUrl, copy, modelGuide, pageUrl, repositoryFile, workflows } from '../lib/catalog.mjs';
-import { courseRoute, frankfurtGuide, onboardingGuides, workbenchRoute } from '../lib/learning.mjs';
+import { catalogSearchUrl, copy, modelGuide, pageUrl, repositoryFile } from '../lib/catalog.mjs';
+import { frankfurtGuide, onboardingGuides, pathPositions, workbenchRoute } from '../lib/learning.mjs';
 import { lessonFlows } from '../lib/lesson-flows.mjs';
 import { renderGuide, renderModelList } from '../lib/markdown.mjs';
 import { principlesCopy, principlesRoute } from '../lib/principles.mjs';
-import { topicForPage, topicsCopy } from '../lib/topics.mjs';
+import { topicForPage, topics, topicsCopy } from '../lib/topics.mjs';
 
 const { locale, page, guide, sourcePath, parent } = Astro.props;
 const labels = copy[locale];
@@ -33,6 +36,8 @@ const media = topic?.entries.find((item) => item.page === page);
 const isReference = Boolean(guide.source) || isModels;
 const topicLabels = topicsCopy[locale];
 const ko = locale === 'ko';
+const isLab = /^(labs|workflows)\//.test(page);
+const positions = isLab ? pathPositions(page).sort((a, b) => (b.course.slug === topic?.course) - (a.course.slug === topic?.course)) : [];
 const frankfurt = page === frankfurtGuide.page;
 const caption = media?.credit ? topicLabels.officialMedia : topicLabels.capturedMedia;
 const start = guide.flow ? headings[0] : headings.find(({ id }) => id !== 'implementation');
@@ -47,12 +52,13 @@ const preparation = isWorkbench
     : 'Use Python 3.12 to check the saved data. For a new capture, use an RTX GPU and Isaac Sim 6.2.')
   : guide.slug === 'alpasim-closed-loop'
     ? (ko ? '공식 예제를 실행하려면 Linux, NVIDIA GPU, Docker와 NuRec 접근 권한이 필요합니다.'
-      : 'Official example. Requires Linux, an NVIDIA GPU, Docker, and NuRec access.')
+      : 'This official example requires Linux, an NVIDIA GPU, Docker, and NuRec access.')
     : entry.preparation;
 ---
 <Base locale={locale} page={page} title={entry.title} description={entry.description}>
   <LessonLanding locale={locale} title={entry.title} description={entry.description}
-    theme={guide.theme ?? topic?.theme} steps={steps} reference={isReference} toolGuide={isTool} preparation={preparation}>
+    theme={guide.theme ?? topic?.theme} steps={steps} reference={isReference} toolGuide={isTool} preparation={preparation} page={page}>
+    {isLab && <PathLine slot="position" locale={locale} positions={positions} />}
     <Fragment slot="breadcrumbs">
       {isTool && <>
         <a class="breadcrumb" href={pageUrl(locale, principlesRoute)}>{principlesCopy[locale].nav}</a>
@@ -61,7 +67,6 @@ const preparation = isWorkbench
       {isSetup ? <a class="breadcrumb" href={`${pageUrl(locale)}#onboarding`}>{labels.setup}</a>
         : topic ? <a class="breadcrumb" href={pageUrl(locale, `topics/${topic.slug}`)}>{topic[locale].title}</a>
         : <a class="breadcrumb" href={`${pageUrl(locale)}#${parent}`}>{labels[parent]}</a>}
-      {isWorkbench && <a class="breadcrumb" href={pageUrl(locale, courseRoute('simulation-data'))}>{labels.workflows}</a>}
     </Fragment>
     <Fragment slot="actions">
       {isCube ? (
@@ -75,20 +80,15 @@ const preparation = isWorkbench
           {startLabel} <Icon name="down" size={16} />
         </a>
       )}
-      <a class="plain-link" href={repositoryFile(sourcePath)}>{labels.source} <Icon name="external" size={17} /></a>
-      <AskLauncher locale={locale} title={entry.title} />
       {frankfurt && <a class="plain-link" href="#inspect-data">{ko ? '코드로 따라 하기' : 'Follow the code'} <Icon name="down" size={16} /></a>}
-      {isWorkbench && (
-        <a class="plain-link" href={catalogSearchUrl(locale, 'Replicator')}>
-          {ko ? '카탈로그에서 Replicator 보기' : 'Replicator in the catalog'} <Icon name="right" size={17} />
-        </a>
-      )}
       {isCube && (
         <a class="plain-link" href={repositoryFile(`docs/${locale}/isaac-sim.md`)}>
           {labels.isaacSimGuide} <Icon name="external" size={17} />
         </a>
       )}
     </Fragment>
+    <AskStep slot="help" locale={locale} title={entry.title} page={page} step={isLab || isSetup} />
+    {isLab && <LabEnding slot="ending" locale={locale} title={entry.title} page={page} positions={positions} topic={topic ?? topics.find(({ slug }) => slug === 'synthetic-data')} />}
     {frankfurt && <div slot="preview"><RealityHighresViewer locale={locale} compact /></div>}
     {media && !frankfurt && <LessonPreview slot="preview" image={media.image} alt={media[locale].alt} fit={media.fit}
       caption={caption} href={media.credit?.url} label={media.credit?.label} external />}
@@ -121,17 +121,12 @@ const preparation = isWorkbench
         <Fragment set:html={models} />
       </section>
     )}
-    {guide.slug && (
-      <nav slot="related" class="related-workflows" aria-label={labels.otherWorkflows}>
-        <h2>{labels.otherWorkflows}</h2>
-        {workflows.filter(({ slug }) => slug !== guide.slug).map((workflow) =>
-          <a class="plain-link" href={pageUrl(locale, `workflows/${workflow.slug}`)}>
-            {workflow[locale].title} <Icon name="right" size={17} />
-          </a>
-        )}
-      </nav>
-    )}
+    <p class="guide-source">
+      <a class="plain-link" href={repositoryFile(sourcePath)}>{labels.source} <Icon name="external" size={16} /></a>
+      {isWorkbench && <a class="plain-link" href={catalogSearchUrl(locale, 'Replicator')}>{ko ? 'Replicator 도구 찾기' : 'Find Replicator tools'} <Icon name="right" size={16} /></a>}
+    </p>
   </LessonLanding>
+  <ChatPanel slot="panel" locale={locale} />
 </Base>
 
 <script>
@@ -153,6 +148,8 @@ const preparation = isWorkbench
 </script>
 
 <style>
+  .guide-source { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 28px; }
+  .guide-source a { min-height: 44px; }
   .guide-views a { min-width: 0; overflow-wrap: anywhere; }
   .setup-steps > :global(h2), .model-list > h2 { padding-bottom: 9px; border-bottom: 1px solid var(--edge); }
   .model-list { container: model-comparison / inline-size; --model-name-width: clamp(7rem, 19vw, 9rem); }
@@ -170,7 +167,7 @@ const preparation = isWorkbench
     .model-table-hint { display: none; }
   }
   :lang(ko) :is(.guide-views a, .model-table-hint) { word-break: keep-all; overflow-wrap: anywhere; }
-  @media (max-width: 570px) {
+  @container page (max-width: 570px) {
     .guide-views a { font-size: .875rem; }
     .tool-views:has(> a:nth-child(4)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }

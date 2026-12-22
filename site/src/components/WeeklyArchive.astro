@@ -8,10 +8,10 @@ import { editionDate, editionRoute, editions, weeklyCopy, weeklyRoute } from '..
 const { locale } = Astro.props;
 const labels = weeklyCopy[locale];
 ---
-<Base locale={locale} page={weeklyRoute} title={labels.archive} description={labels.archiveIntro}>
+<Base locale={locale} page={weeklyRoute} title={labels.title} description={labels.archiveIntro}>
   <section class="shell archive">
     <header>
-      <h1>{labels.archive}</h1>
+      <h1>{labels.title}</h1>
       <p>{labels.archiveIntro}</p>
     </header>
     <ul class="edition-list" role="list">

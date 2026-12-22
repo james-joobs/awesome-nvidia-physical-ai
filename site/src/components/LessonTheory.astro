@@ -7,7 +7,8 @@ const { locale, page, flow, theory, showPixels = false, flowAfter = false } = As
 ---
 <div class="lesson-theory">
   <div class="prose" set:html={theory.lead} />
-  <PrincipleNavigation locale={locale} page={page} />
+  {/* Labs already say where they sit in a learning path; a second order would compete with it. */}
+  {!/^(labs|workflows)\//.test(page) && <PrincipleNavigation locale={locale} page={page} />}
   <slot />
   {!flowAfter && <LessonFlow locale={locale} flow={flow} />}
   <div class="prose" set:html={theory.body} />
