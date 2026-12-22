@@ -10,12 +10,12 @@
 // or a clean relative path is dropped, so a bad source cannot inject a link.
 
 import { addresses } from '../addresses.mjs';
-export const SOURCE_TYPES = ['guide', 'lab', 'workflow', 'onboarding', 'catalog', 'weekly', 'research', 'industry', 'video'];
+export const SOURCE_TYPES = ['guide', 'lab', 'workflow', 'onboarding', 'catalog', 'weekly', 'research', 'industry', 'video', 'web'];
 export const PROVENANCE = ['checked', 'official', 'unreviewed'];
 
 export const typeLabels = {
-  en: { guide: 'Guide', lab: 'Lab', workflow: 'Walkthrough', onboarding: 'Setup', catalog: 'Tool', weekly: 'Weekly', research: 'Research', industry: 'Industry case', video: 'Video' },
-  ko: { guide: '가이드', lab: '실습', workflow: '따라 하기', onboarding: '환경 설정', catalog: '도구', weekly: '위클리', research: '연구', industry: '산업 사례', video: '영상' },
+  en: { guide: 'Guide', lab: 'Lab', workflow: 'Walkthrough', onboarding: 'Setup', catalog: 'Tool', weekly: 'Weekly', research: 'Research', industry: 'Industry case', video: 'Video', web: 'Outside page' },
+  ko: { guide: '가이드', lab: '실습', workflow: '따라 하기', onboarding: '환경 설정', catalog: '도구', weekly: '위클리', research: '연구', industry: '산업 사례', video: '영상', web: '외부 자료' },
 };
 
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -32,6 +32,28 @@ export function safeHttpsUrl(raw) {
   } catch {
     return '';
   }
+}
+
+/** One line without control characters or marks that hide or reorder text; for text from other sites. */
+export const oneLine = (raw, max) => str(String(raw ?? '')
+  .replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ')
+  .replace(/[\u061c\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, ''), max);
+
+/**
+ * A page found on the internet for one answer. Always a link away from this site, never rewritten or
+ * embedded. The host shown is the one the link really opens, whatever the server says it is.
+ */
+function webSource(raw, common) {
+  const href = safeHttpsUrl(raw.url);
+  if (!href) return null;
+  const { hostname, port } = new URL(href);
+  if (port || !/\.[a-z][a-z0-9-]*$/.test(hostname)) return null; // no ports, no bare names or IP addresses
+  const day = new Date(`${common.date}T00:00:00Z`);
+  const date = !Number.isNaN(day.getTime()) && day.toISOString().startsWith(common.date) ? common.date : '';
+  return {
+    ...common, title: oneLine(common.title, 200) || hostname, snippet: oneLine(common.snippet, 400), section: '', provenance: '',
+    date, edited: raw.date_kind === 'edited', host: hostname.replace(/^www\./, ''), href, external: true, video: null,
+  };
 }
 
 /** Plain text from a markdown excerpt: no backticks, bold marks, link targets, headings or line continuations. */
@@ -120,6 +142,7 @@ export function normalizeSource(raw, { locale = 'en', base = '/', siteUrl = '' }
   const date = /^\d{4}-\d{2}-\d{2}$/.test(raw.date) ? raw.date : '';
   const common = { n, type, label: labels[type], title: title || labels[type], section, snippet, provenance, date, path: '' };
 
+  if (type === 'web') return webSource(raw, common);
   if (type === 'video') {
     const fromUrl = youtubeFromUrl(raw.url);
     const id = VIDEO_ID.test(str(raw.video_id, 11)) ? str(raw.video_id, 11) : fromUrl?.id;

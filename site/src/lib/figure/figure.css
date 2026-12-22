@@ -16,6 +16,8 @@
 .fig-title strong { font-weight: 680; }
 .fig-body { margin-top: 14px; }
 .fig-caption { max-width: 68ch; margin-top: 14px; color: var(--fig-muted); font-size: .8125rem; line-height: 1.55; }
+.fig.fig .fig-ai { margin-top: 12px; color: var(--fig-muted); font-size: .75rem; line-height: 1.5; }
+.fig-caption + .fig-ai.fig-ai { margin-top: 4px; }
 .fig-cites { white-space: nowrap; margin-inline-start: 4px; }
 .fig-name strong { font-weight: 640; }
 .fig.fig .fig-note { margin-top: 2px; color: var(--fig-muted); font-size: .8125rem; line-height: 1.5; }

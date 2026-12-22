@@ -9,7 +9,8 @@ import { fill } from './copy.mjs';
 import { wireEnter } from './enter.mjs';
 import { forEmail, wantsPerson } from './inquiry-wanted.mjs';
 import { renderMarkdown } from './markdown.mjs';
-import { nextSteps, normalizeSources, splitCited } from './sources.mjs';
+import { nextSteps, normalizeSources, oneLine, splitCited } from './sources.mjs';
+import { allowWeb, webAllowed, webFeature } from './web-search.mjs';
 
 const figures = globalThis.FalconFigure;
 const MAX = 500;
@@ -156,9 +157,10 @@ export function mountChat(root, opts) {
 
   const announce = (text) => { live.textContent = ''; setTimeout(() => { live.textContent = text; }, 30); };
   const scopeNow = () => (opts.scope ? opts.scope() : null);
+  // Answers from the internet are not stored, so the server cannot build on them: after one, a question starts afresh.
   const history = () => {
     const scope = scopeNow();
-    return convo.turns.filter((t) => t.a && (scope === null || t.scope === scope)).map((t) => t.a).slice(-2);
+    return convo.turns.slice(convo.turns.findLastIndex((t) => t.web) + 1).filter((t) => t.a && (scope === null || t.scope === scope)).map((t) => t.a).slice(-2);
   };
   const clean = (text) => (mode === 'tutor' ? stripTutorTag(text) : text);
   let greetingNode = null;
@@ -170,6 +172,18 @@ export function mountChat(root, opts) {
     onSend: (q) => { if (opts.hold?.()) return false; ask(q); return true; }, // held: the text stays in the box
     onStop: () => controller?.abort(),
   });
+
+  // The switch for internet search: there only if the server can search, and never for a tutor.
+  const webSwitch = root.querySelector('[data-web-switch]');
+  let webOn = webAllowed();
+  let webOffered = false;
+  const paintWeb = () => { if (webSwitch) webSwitch.hidden = !webOffered || mode === 'tutor'; };
+  if (webSwitch) {
+    const input = webSwitch.querySelector('input');
+    input.checked = webOn;
+    input.addEventListener('change', () => { webOn = input.checked; allowWeb(webOn); });
+    webFeature(backend).then((on) => { webOffered = on; paintWeb(); });
+  }
 
   /** Labs and guides the answer cites, as places to go now. The tutor page is already inside a lab. */
   function renderNext(sources, text) {
@@ -191,7 +205,10 @@ export function mountChat(root, opts) {
   /** Cited sources as a short list; the excerpts, and sources the answer did not use, open together. */
   function renderSources(turnId, list, text) {
     if (!list.length) return null;
-    const { cited, rest } = splitCited(list, text);
+    const split = splitCited(list, text);
+    const cited = split.cited.filter((src) => src.type !== 'web'); // these have their own list (renderWeb)
+    const rest = split.rest.filter((src) => src.type !== 'web');
+    if (!cited.length && !rest.length) return null;
     const section = el('section', { class: 'ask-sources', 'aria-label': labels.sources },
       el('h3', { class: 'ask-sources-title', text: labels.sources }));
     if (cited.length) section.append(el('ol', { class: 'ask-source-list' }, ...cited.map((src) => sourceRow(turnId, src))));
@@ -206,15 +223,28 @@ export function mountChat(root, opts) {
     return section;
   }
 
+  /** Pages from the internet that the answer cites, apart from our own sources and marked as unchecked. */
+  function renderWeb(turnId, list, text, query) {
+    const { cited } = splitCited(list.filter((src) => src.type === 'web'), text);
+    if (!cited.length) return null;
+    const words = oneLine(query, 100);
+    return el('section', { class: 'ask-sources ask-web-sources', 'aria-label': labels.webSources },
+      el('h3', { class: 'ask-sources-title', text: labels.webSources }),
+      el('p', { class: 'ask-web-note' }, el('strong', { text: labels.webUnchecked }), words ? ` ${fill(labels.webWords, { words })}` : ''),
+      el('ol', { class: 'ask-source-list' }, ...cited.map((src) => sourceRow(turnId, src))));
+  }
+
   const numberTag = (src) => el('span', { class: 'ask-src-n', 'aria-hidden': 'true', text: String(src.n) });
 
   function sourceRow(turnId, src) {
     const title = src.video && opts.mock
       ? el('span', { class: 'ask-src-title', text: src.title })
-      : el('a', { class: 'ask-src-title', href: src.href, ...(src.external ? { rel: 'noopener noreferrer', target: '_blank' } : {}) },
-        src.title, src.external ? linkMark(src.href) : null);
+      : el('a', { class: 'ask-src-title', href: src.href, ...(src.external ? { rel: src.type === 'web' ? 'noopener noreferrer nofollow' : 'noopener noreferrer', target: '_blank' } : {}) },
+        src.title, src.type === 'web' ? icon('external', 14) : src.external ? linkMark(src.href) : null);
     const body = el('div', { class: 'ask-src-body' }, title, el('p', { class: 'ask-src-meta' },
-      el('span', { class: 'ask-tag', text: src.label }), src.date ? el('time', { datetime: src.date, text: src.date }) : null));
+      el('span', { class: 'ask-tag', text: src.type === 'web' ? src.host : src.label }),
+      src.date ? el('time', { datetime: src.date, text: src.edited ? fill(labels.webEdited, { date: src.date }) : src.date }) : null));
+    if (src.type === 'web' && src.snippet) body.append(el('p', { class: 'ask-src-snippet', text: src.snippet }));
     if (src.video) body.append(videoControl(src));
     return el('li', { class: 'ask-src', id: `src-${turnId}-${src.n}`, tabindex: '-1' }, numberTag(src), body);
   }
@@ -313,7 +343,7 @@ export function mountChat(root, opts) {
     return el('div', { class: 'ask-inquiry' }, el('p', { text: reason }), button);
   }
 
-  function finishTurn(shell, { q = '', text, visuals = [], sources, followups, quality, answerId, fallback = false }) {
+  function finishTurn(shell, { q = '', text, visuals = [], sources, followups, quality, answerId, fallback = false, web = null }) {
     if (text) fillBody(shell, text, sources, visuals);
     shell.status.remove();
     if (fallback && labels.fallback?.[mode]) shell.answer.append(el('p', { class: 'ask-note ask-note-quiet', text: labels.fallback[mode] }));
@@ -329,6 +359,8 @@ export function mountChat(root, opts) {
     if (nextNode) shell.answer.append(nextNode);
     const srcNode = renderSources(shell.turnId, sources, cited);
     if (srcNode) shell.answer.append(srcNode);
+    const webNode = renderWeb(shell.turnId, sources, cited, web?.query);
+    if (webNode) shell.answer.append(webNode);
     if (followups?.length) {
       const list = el('ul', {}, ...followups.map((q) => {
         const b = el('button', { type: 'button', class: 'ask-chip', text: q });
@@ -338,6 +370,7 @@ export function mountChat(root, opts) {
       shell.answer.append(el('div', { class: 'ask-follow' }, el('p', { text: labels.followups }), list));
     }
     if (inquiry && !offerFirst) shell.answer.append(inquiry);
+    if (web && text) shell.answer.append(el('p', { class: 'ask-afresh', text: labels.webAfresh })); // shown under the last answer only (ask.css)
     const actions = el('div', { class: 'ask-actions' });
     if (text) {
       const copyBtn = el('button', { type: 'button', class: 'ask-action' }, icon('copy', 15), labels.copyAnswer);
@@ -397,6 +430,7 @@ export function mountChat(root, opts) {
     let quality = '';
     let answerId = null;
     let fallback = false;
+    let web = null;
     let tutorEvent = null;
     let frame = 0;
     const paint = () => {
@@ -404,8 +438,17 @@ export function mountChat(root, opts) {
       fillBody(shell, clean(text), sources, visuals);
     };
     const handlers = {
-      onStatus: (stage) => { if (labels[stage]) shell.status.textContent = labels[stage]; },
-      onMeta: (meta) => { fallback = meta?.fallback === true; },
+      onStatus: (stage, detail) => {
+        const words = stage === 'web_searching' ? oneLine(detail?.query, 100) : '';
+        const line = words ? fill(labels.webSearching, { words }) : Object.hasOwn(labels, stage) ? labels[stage] : '';
+        if (typeof line !== 'string' || !line) return;
+        shell.status.textContent = line;
+        if (words) announce(line);
+      },
+      onMeta: (meta) => {
+        fallback = meta?.fallback === true;
+        if (meta?.web?.status === 'ok') web = { query: oneLine(meta.web.query, 100) };
+      },
       onTutor: (event) => { tutorEvent = event; },
       onSources: (list) => { turn.sources = list; sources = normalizeSources(list, ctx); },
       onDelta: (t) => {
@@ -422,9 +465,13 @@ export function mountChat(root, opts) {
       },
       onQuality: ({ quality: qv }) => { quality = qv; },
       onFollowups: (list) => { followups = list; },
-      onDone: (done) => { answerId = typeof done.answer_id === 'string' ? done.answer_id : null; },
+      onDone: (done) => {
+        if (done.not_stored === 'web') web ??= { query: '' };
+        else if (done.answer_id) web = null; // stored: nothing from the internet is in it
+        answerId = typeof done.answer_id === 'string' ? done.answer_id : null;
+      },
     };
-    const request = { q, history: history(), ...(opts.request ? opts.request() : {}), ...extra };
+    const request = { q, history: history(), ...(webOn || mode === 'tutor' ? {} : { web: false }), ...(opts.request ? opts.request() : {}), ...extra };
     try {
       if (mode === 'expert') await backend.expertAsk(target, request, handlers, running.signal);
       else if (mode === 'tutor') await backend.tutorAsk(target, request, handlers, running.signal);
@@ -432,8 +479,8 @@ export function mountChat(root, opts) {
       if (frame) cancelAnimationFrame(frame);
       turn.a = answerId;
       text = clean(text);
-      Object.assign(turn, { text, visuals, followups, quality, state: 'done' });
-      finishTurn(shell, { q, text, visuals, sources, followups, quality, answerId, fallback });
+      Object.assign(turn, { text, visuals, followups, quality, web, state: 'done' });
+      finishTurn(shell, { q, text, visuals, sources, followups, quality, answerId, fallback, web });
       announce(labels.answerReady);
       if (mode === 'tutor' && opts.onTutor) opts.onTutor(tutorEvent || { action: 'wait', valid: false, correct: null });
       const saved = convos.save(talk);
@@ -492,7 +539,7 @@ export function mountChat(root, opts) {
     convo = { ...convo, ...talk };
     for (const turn of talk.turns) {
       const shell = turnShell(turn.q);
-      finishTurn(shell, { q: turn.q, text: turn.text, visuals: turn.visuals, sources: normalizeSources(turn.sources, ctx), followups: turn.followups, quality: turn.quality, answerId: turn.a });
+      finishTurn(shell, { q: turn.q, text: turn.text, visuals: turn.visuals, sources: normalizeSources(turn.sources, ctx), followups: turn.followups, quality: turn.quality, answerId: turn.a, web: turn.web });
       if (turn.state === 'done') continue;
       const note = el('div', { class: 'ask-error', role: 'status' }, el('p', { text: turn.state === 'stopped' ? labels.stopped : labels.interrupted }));
       const retry = el('button', { type: 'button', class: 'ask-chip', text: labels.retry });
@@ -568,7 +615,7 @@ export function mountChat(root, opts) {
    */
   function conversation() {
     const done = convo.turns.filter((turn) => turn.text);
-    const open = convo.turns.filter((turn) => !turn.a && ['done', 'failed'].includes(turn.state));
+    const open = convo.turns.filter((turn) => !turn.a && !turn.web && ['done', 'failed'].includes(turn.state));
     return {
       history: mode === 'tutor' ? [] : done.filter((turn) => turn.a).map((turn) => ({ answer_id: turn.a })),
       unanswered: mode === 'tutor' ? undefined : open.slice(-5).map((turn) => forEmail({ q: turn.q }, labels.inquiryCodeLeftOut).q).filter(Boolean),
@@ -580,6 +627,7 @@ export function mountChat(root, opts) {
   function retarget(next, nextMode = mode) {
     target = next;
     mode = nextMode;
+    paintWeb();
     reset();
   }
 

@@ -79,10 +79,11 @@ const LANGS = ['en', 'ko'];
 /**
  * Builds the JSON body shared by the ask endpoints. Without a lang filter the server
  * prefers chunks in the question's language; empty filters are left out. Expert and
- * tutor endpoints ignore filters. Tutor asks add where the learner is:
+ * tutor endpoints ignore filters.
+ * web: false asks the server not to search the internet for this question. Tutor asks add where the learner is:
  * phase (prereq | step | quiz | done), step (step id) and index (prerequisite or quiz number).
  */
-export function askPayload({ q, history, filters = {}, phase = null, step = null, index = null }) {
+export function askPayload({ q, history, filters = {}, phase = null, step = null, index = null, web = true }) {
   const payload = { q: String(q).slice(0, 500), owner_key: ownerKey() };
   const domain = apiDomain(filters.domain);
   if (domain) payload.domain = domain;
@@ -90,6 +91,7 @@ export function askPayload({ q, history, filters = {}, phase = null, step = null
   const clean = typeList(filters.source_type).slice(0, 8);
   if (clean.length) payload.source_type = clean;
   if (Array.isArray(history) && history.length) payload.history = history.slice(-2).map((answer_id) => ({ answer_id }));
+  if (web === false) payload.web = false;
   if (PHASES.includes(phase)) payload.phase = phase;
   if (typeof step === 'string' && STEP.test(step) && phase !== 'prereq' && phase !== 'quiz') payload.step = step;
   if (Number.isInteger(index) && index >= 0 && index < 50 && (phase === 'prereq' || phase === 'quiz')) payload.index = index;
@@ -158,6 +160,7 @@ export function createApi(base) {
     expertAsk: (id, req, handlers, signal) => stream(`/api/experts/${segment(id)}/ask`, askPayload(req), handlers, signal),
     tutorAsk: (labId, req, handlers, signal) => stream(`/api/tutor/${segment(labId)}/ask`, askPayload(req), handlers, signal),
     search: (params, signal) => getJSON(`/api/search?${searchQuery(params)}`, signal),
+    meta: (signal) => getJSON('/api/meta', signal),
     tutorLabs: (signal) => getJSON('/api/tutor/labs', signal),
     answer: (id, signal) => getJSON(`/api/answers/${segment(id)}`, signal),
     thread: (id, signal) => getJSON(`/api/threads/${segment(id)}`, signal),
@@ -176,13 +179,13 @@ export function createApi(base) {
 /** Dispatches SSE frames to handlers. Shared by the live client and the mock. */
 export async function consumeAsk(stream, handlers) {
   let finished = false;
-  const call = (name, value) => { if (typeof handlers[name] === 'function') handlers[name](value); };
+  const call = (name, ...values) => { if (typeof handlers[name] === 'function') handlers[name](...values); };
   await readSSE(stream, (event, data) => {
     let payload;
     try { payload = data ? JSON.parse(data) : {}; } catch { return; }
     if (!payload || typeof payload !== 'object') return;
     switch (event) {
-      case 'status': if (typeof payload.stage === 'string') call('onStatus', payload.stage); break;
+      case 'status': if (typeof payload.stage === 'string') call('onStatus', payload.stage, payload); break;
       case 'meta': call('onMeta', payload); break;
       case 'sources': call('onSources', Array.isArray(payload.sources) ? payload.sources : []); break;
       case 'delta':

@@ -5,6 +5,7 @@
 import Icon from '../Icon.astro';
 import AskChat from './AskChat.astro';
 import InquiryLink from './InquiryLink.astro';
+import WebSwitch from './WebSwitch.astro';
 import '../../styles/ask.css';
 import { pageUrl } from '../../lib/catalog.mjs';
 import { homeCopy } from '../../lib/home.mjs';
@@ -37,6 +38,7 @@ const panel = {
   <div class="chat-intro" data-intro></div>
   <AskChat locale={locale} id="panel-input" placeholder={t.continuePlaceholder} cards={false}>
     <div slot="composer-end" class="chat-links">
+      <WebSwitch locale={locale} />
       <a class="ask-action" data-open-ask data-full-page href={pageUrl(locale, 'ask')}>{t.openInAsk}</a>
       <InquiryLink locale={locale} />
     </div>

@@ -29,6 +29,7 @@ export function cleanTalk(raw) {
     sources: Array.isArray(t.sources) ? t.sources.slice(0, 20) : [],
     // Figures are checked where they are drawn (figure.js); here only their size is.
     visuals: Array.isArray(t.visuals) && JSON.stringify(t.visuals).length <= 12000 ? t.visuals.slice(0, 2) : [],
+    web: t.web && typeof t.web === 'object' ? { query: str(t.web.query, 100) } : null,
     followups: strings(t.followups, 3, 300),
     quality: str(t.quality, 20),
     state: STATES.includes(t.state) ? t.state : 'done',

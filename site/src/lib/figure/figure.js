@@ -22,8 +22,8 @@
 // only, length and count limits, text nodes only. There is no way to pass markup, links or colours.
 (function (scope) {
   var TEXT = {
-    en: { enlarge: "Enlarge", copy: "Copy as text", copied: "Copied", close: "Close", from: "From {name}", to: "To {name}", back: "Back to {name}", loop: "Repeat from {name}", loopStart: "Repeat from the start" },
-    ko: { enlarge: "크게 보기", copy: "텍스트로 복사", copied: "복사했습니다", close: "닫기", from: "{name}에서", to: "{name}{ro}", back: "{name}{ro} 되돌아감", loop: "{name}부터 반복", loopStart: "처음부터 반복" },
+    en: { enlarge: "Enlarge", copy: "Copy as text", copied: "Copied", close: "Close", from: "From {name}", to: "To {name}", back: "Back to {name}", loop: "Repeat from {name}", loopStart: "Repeat from the start", ai: "Drawn by AI. Check it against the sources." },
+    ko: { enlarge: "크게 보기", copy: "텍스트로 복사", copied: "복사했습니다", close: "닫기", from: "{name}에서", to: "{name}{ro}", back: "{name}{ro} 되돌아감", loop: "{name}부터 반복", loopStart: "처음부터 반복", ai: "AI가 그린 그림입니다. 출처와 함께 확인하세요." },
   };
   var MAX_FIGURES = 1; // per answer
   var KEYS = {
@@ -191,6 +191,7 @@
       figure.rows.forEach(function (row) { out.push(row.label + ": " + amount(row.value, figure.unit, lang) + marks(row.cite)); });
     }
     if (figure.caption) out.push(figure.caption);
+    out.push("(" + t.ai + ")");
     return out.join("\n");
   }
 
@@ -485,6 +486,7 @@
     var root = el("figure", "fig fig-is-" + figure.type, [title, el("div", "fig-body", drawn.node)]);
     root.setAttribute("aria-labelledby", id);
     if (figure.caption) root.append(el("figcaption", "fig-caption", figure.caption));
+    root.append(el("p", "fig-ai", t.ai));
     if (options.actions !== false) {
       var said = el("span", "fig-said");
       said.setAttribute("role", "status");

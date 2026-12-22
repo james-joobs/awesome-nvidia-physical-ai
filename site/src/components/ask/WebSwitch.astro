@@ -1,0 +1,7 @@
+---
+// Turns internet search off for this device. Hidden until the server says that it can search (web-search.mjs).
+import { askCopy } from '../../lib/ask/copy.mjs';
+
+const { locale } = Astro.props;
+---
+<label class="ask-web" data-web-switch hidden><input type="checkbox" role="switch" checked />{askCopy[locale].webSwitch}</label>

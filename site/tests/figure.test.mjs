@@ -80,10 +80,10 @@ test('Korean labels take the right particle', () => {
 });
 
 test('figures are copied as text, at their place in the answer', () => {
-  assert.equal(toText(parse(flow), 'ko'), 'Training loop\n1. Isaac Sim: Simulates. [1]\n   → Policy: observations\n2. Policy\nIsaac Sim부터 반복\nSimplified.');
+  assert.equal(toText(parse(flow), 'ko'), 'Training loop\n1. Isaac Sim: Simulates. [1]\n   → Policy: observations\n2. Policy\nIsaac Sim부터 반복\nSimplified.\n(AI가 그린 그림입니다. 출처와 함께 확인하세요.)');
   assert.match(toText(parse(compare), 'en'), /Runs on \[2\]\n {3}PhysX: Isaac Sim\n {3}Newton: Warp/);
   assert.match(toText(parse(bars), 'en'), /Bicubic: 36\.76 dB \[4\]\nMeanFlow: 1,234\.5 dB/);
-  assert.equal(withText('First.\n\nLast.', [{ at: 8, ...steps }], 'en'), 'First.\n\nOrder\n1. Open\n2. Play: Press it.\n3. Check\n\nLast.');
+  assert.equal(withText('First.\n\nLast.', [{ at: 8, ...steps }], 'en'), 'First.\n\nOrder\n1. Open\n2. Play: Press it.\n3. Check\n(Drawn by AI. Check it against the sources.)\n\nLast.');
   assert.equal(withText('As before.', undefined, 'en'), 'As before.');
   assert.equal(list([{ at: 0, type: 'x' }, { at: 0, ...steps }, { at: 1, ...flow }], 'abc').length, 1);
 });
