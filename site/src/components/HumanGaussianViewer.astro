@@ -10,7 +10,9 @@ const modelPosterUrl=Astro.props.modelPosterUrl??((controlSample||youtubeSource)
 <section class="human-gaussian" id={id} data-human-gaussian data-locale={locale} data-manifest={manifestUrl} set:html={humanGaussianMarkup(locale,{manifestUrl,reference,controlSample,youtubeSource,sourcePosterUrl,modelPosterUrl})} />
 <script>
 import {humanGaussianCopy} from '../lib/human-gaussian-markup.mjs';
+import {wireYouTube} from '../lib/youtube.mjs';
 for(const root of document.querySelectorAll<HTMLElement>('[data-human-gaussian]')){
+ wireYouTube(root);
  let active:any;let loading=false;
  const load=root.querySelector<HTMLButtonElement>('[data-hg-load]')!;
  const copy=humanGaussianCopy[root.dataset.locale==='ko'?'ko':'en'];

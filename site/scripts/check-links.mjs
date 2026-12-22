@@ -87,9 +87,14 @@ export function mixedAddresses(root, { address, canonical }, known = addresses) 
   return wrong;
 }
 
+/** Pages that would load a YouTube player before the visitor presses play (src/lib/youtube.mjs). */
+export const eagerPlayers = (root) => readdirSync(root, { recursive: true }).filter((file) => file.endsWith('.html'))
+  .filter((file) => /<iframe\b[^>]*youtu|<(?:img|source|link)\b[^>]*(?:ytimg\.com|youtube)/i.test(readFileSync(join(root, file), 'utf8')))
+  .map((file) => `${file} → loads YouTube before a click`);
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { base, origin } = site;
-  const broken = [...brokenLinks(distDir, base), ...brokenShareImages(distDir, base, origin), ...mixedAddresses(distDir, site)];
+  const broken = [...brokenLinks(distDir, base), ...brokenShareImages(distDir, base, origin), ...mixedAddresses(distDir, site), ...eagerPlayers(distDir)];
   if (broken.length) {
     console.error(`${broken.length} broken links or share pictures:\n${[...new Set(broken)].slice(0, 60).join('\n')}`);
     process.exit(1);

@@ -112,6 +112,9 @@
 @media (prefers-reduced-motion: no-preference) { .ask-web input::before { transition: left .15s; } }
 @media (forced-colors: active) { .ask-web input::before { background: ButtonText; } .ask-web input:checked { background: Highlight; } }
 
+.ask-video-note { display: block; margin-top: 4px; color: var(--muted); font-size: .75rem; }
+.ask-by { color: var(--muted); font-size: .75rem; font-weight: 650; line-height: 1.4; }
+.ask-shared { padding: 8px 12px; border: 1px solid var(--edge); border-radius: 8px; background: var(--surface); color: var(--muted); font-size: .8125rem; line-height: 1.55; }
 .ask-notice { color: var(--muted); font-size: .75rem; line-height: 1.55; }
 .ask-notice a { color: inherit; text-underline-offset: 3px; }
 .ask-notice a:hover { color: var(--accent); }

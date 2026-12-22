@@ -10,6 +10,7 @@ import { wireEnter } from './enter.mjs';
 import { forEmail, wantsPerson } from './inquiry-wanted.mjs';
 import { renderMarkdown } from './markdown.mjs';
 import { nextSteps, normalizeSources, oneLine, ownLinks, splitCited } from './sources.mjs';
+import { youtubeFrame, youtubeNote } from '../youtube.mjs';
 import { allowWeb, webAllowed, webFeature } from './web-search.mjs';
 
 const figures = globalThis.FalconFigure;
@@ -262,19 +263,16 @@ export function mountChat(root, opts) {
   function videoControl(src) {
     if (opts.mock) return el('p', { class: 'ask-src-note', text: labels.sampleVideo });
     const wrap = el('div', { class: 'ask-video' });
+    const note = el('small', { class: 'ask-video-note', text: youtubeNote(locale) });
     const play = el('button', { type: 'button', class: 'ask-chip ask-play' }, icon('play', 14), fill(labels.play, { t: src.video.time }));
     play.addEventListener('click', () => {
-      const frame = el('iframe', {
-        src: src.video.embed, title: src.title, loading: 'lazy',
-        allow: 'autoplay; encrypted-media; picture-in-picture', allowfullscreen: true,
-        referrerpolicy: 'strict-origin-when-cross-origin',
-      });
+      const frame = youtubeFrame(src.video.embed, src.title);
       const close = el('button', { type: 'button', class: 'ask-chip', text: labels.closeVideo });
-      close.addEventListener('click', () => { wrap.replaceChildren(play); play.focus(); });
+      close.addEventListener('click', () => { wrap.replaceChildren(play, note); play.focus(); });
       wrap.replaceChildren(el('div', { class: 'ask-video-frame' }, frame), close);
       close.focus();
     });
-    wrap.append(play);
+    wrap.append(play, note);
     return wrap;
   }
 
@@ -309,7 +307,7 @@ export function mountChat(root, opts) {
     const body = el('div', { class: 'ask-answer-body' });
     const status = el('p', { class: 'ask-status' });
     const answer = el('div', { class: 'ask-answer', 'aria-labelledby': `${turnId}-a` },
-      el('h3', { class: 'sr-only', id: `${turnId}-a`, text: labels.answer }), body, status); // below the text, so nothing moves when it goes
+      el('h3', { class: 'ask-by', id: `${turnId}-a`, text: labels.answer }), body, status); // below the text, so nothing moves when it goes
     const li = el('li', { class: 'ask-turn' },
       el('div', { class: 'ask-question' }, el('span', { class: 'sr-only', text: `${labels.you}: ` }), el('p', { text: q })),
       answer);
@@ -377,7 +375,7 @@ export function mountChat(root, opts) {
     if (text) {
       const copyBtn = el('button', { type: 'button', class: 'ask-action' }, icon('copy', 15), labels.copyAnswer);
       copyBtn.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(own(figures.withText(text, visuals, locale))); announce(labels.copied); } catch { /* clipboard blocked */ }
+        try { await navigator.clipboard.writeText(`${own(figures.withText(text, visuals, locale))}\n\n${labels.copiedFrom}`); announce(labels.copied); } catch { /* clipboard blocked */ }
       });
       actions.append(copyBtn);
     }
@@ -595,6 +593,7 @@ export function mountChat(root, opts) {
         if (failed.length && failed.length === saved.turns.filter((t) => t.a).length) throw failed[0];
       }
       status.remove();
+      if (threadId || answerId) thread.append(el('li', { class: 'ask-shared' }, el('p', { text: labels.sharedNotice })));
       records.forEach(renderRecord);
       const kept = (r) => ({ text: clean(String(r?.answer || '')), visuals: r?.visuals ?? [], sources: r?.sources ?? [], followups: r?.followups ?? [], quality: r?.quality || '', state: 'done' });
       if (saved) convo.turns = saved.turns.map((turn, i) => ({ ...turn, ...kept(records[i]) }));
