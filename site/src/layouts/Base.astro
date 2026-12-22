@@ -139,7 +139,7 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
       <div class="shell footer-inner">
         <div class="footer-about">
           <span lang="en">{brand}</span>
-          <p>{labels.community}</p>
+          <p>{company.nvidia}</p>
         </div>
         <div class="footer-links">
           <a href={`${pageUrl(locale)}#onboarding`}>{labels.setup}</a>
@@ -154,8 +154,9 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
         </div>
         <section class="footer-company" data-compact={site.company ? undefined : ''} aria-label={company.about}>
           <p class="footer-company-name"><strong>{company.name}</strong> {site.company ? undefined : <span>{falconEyes.footer[locale]}</span>}</p>
-          <address>{company.facts.map((fact) => <span>{fact}</span>)}<a href={`mailto:${company.email}`}>{company.email}</a></address>
-          <nav aria-label={company.about}><a href={falconEyes.home[locale]}>{company.home}</a>{company.policies.map(([name, href], i) => <a href={href} class:list={{ main: i === 0 }}>{name}</a>)}</nav>
+          <address>{company.facts.map(({ label, value, href }) => <span>{label} {href ? <a href={href}>{value}</a> : <b>{value}</b>}</span>)}</address>
+          <nav aria-label={company.about}><a href={falconEyes.home[locale]}>{company.home}</a>{company.links.map(({ label, href, emphasis }) => <a href={href} class:list={{ main: emphasis }}>{label}</a>)}</nav>
+          <p>{company.copyright}</p>
         </section>
       </div>
     </footer>

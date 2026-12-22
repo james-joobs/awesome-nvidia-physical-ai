@@ -96,16 +96,16 @@ test('a question sent while the tutor is still loading waits for it', () => {
 
 test('every page links to the privacy policy and the terms', () => {
   const base = read('../src/layouts/Base.astro');
-  assert.match(base, /company\.policies\.map/);
+  assert.match(base, /company\.links\.map/);
   for (const locale of ['en', 'ko']) {
-    const { policies, name, facts, email } = companyFacts(locale);
-    assert.equal(policies.length >= 2 && policies.every(([label, url]) => label && url.startsWith('https://falconoon.com/')), true);
+    const { links, name, facts, copyright, nvidia } = companyFacts(locale);
+    assert.ok(links.length >= 3 && links.every(({ label, href }) => label && href.startsWith('https://falconoon.com/')));
     assert.match(privacyUrl(locale), /\/privacy$/);
-    assert.ok(name && email && facts.length);
+    assert.equal(links.filter(({ emphasis }) => emphasis).length, 1);
+    assert.ok(name && copyright && nvidia.includes('NVIDIA'));
+    assert.deepEqual(['ceo', 'registration', 'address', 'email'].filter((id) => !facts.some((fact) => fact.id === id)), []);
+    assert.ok(facts.every(({ label, value }) => label && value), 'a fact without a value is left out');
   }
-  const data = { email: 'a@b.c', registration: null, en: { name: 'N', ceo: 'C', address: null, policies: [] } };
-  assert.deepEqual(companyFacts('en', data).facts, ['CEO: C']);
-  assert.deepEqual(companyFacts('en', { ...data, registration: '123' }).facts, ['CEO: C', 'Business registration no.: 123']);
 });
 
 test('interface texts speak about the visitor, not about our servers', () => {

@@ -1,8 +1,8 @@
 // The draft's text with the lines that must say the visitor came from this learning site.
 // Everything else is the company site's text (scripts/sync-inquiry.mjs).
-import company from '../data/company.json' with { type: 'json' };
+import { companyEmail } from './company.mjs';
 
-export const inquiryAddress = company.email;
+export const inquiryAddress = companyEmail;
 
 const here = {
   en: {

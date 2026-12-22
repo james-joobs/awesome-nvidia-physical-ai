@@ -283,7 +283,9 @@ html[lang="ko"] :is(h1, h2, h3) { word-break: keep-all; }
 .footer-company-name strong { color: var(--text); font-weight: 650; }
 .footer-company address, .footer-company nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-style: normal; }
 .footer-company nav { gap: 0 20px; }
-.footer-company address > * { display: inline-flex; align-items: center; min-height: 24px; }
+.footer-company address > * { min-height: 24px; }
+.footer-company address :is(b, a) { margin-inline-start: 3px; color: var(--text); font-weight: 500; }
+.footer-company address a { display: inline-block; min-height: 24px; }
 .footer-company nav a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: none; }
 .footer-company nav .main { color: var(--text); font-weight: 650; }
 .footer-company[data-compact] { padding-top: 10px; font-size: .75rem; line-height: 1.6; }
