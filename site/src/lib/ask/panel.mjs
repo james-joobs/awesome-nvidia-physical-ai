@@ -141,7 +141,10 @@ export async function createPanel(dialog, { config, mode, pill, tab, data }) {
 
   let latest = 0;
   /** Changes the partner; an answer still being written to the old one is kept as interrupted. */
-  async function become(next) {
+  async function become(wanted) {
+    // A tab may remember a guide or tutor that this version of the site does not have.
+    const list = { tutor: data.tutors, expert: data.guides }[wanted.mode];
+    const next = !list || list.some(({ id }) => id === wanted.target) ? wanted : { mode: 'ask', target: null };
     if (partner && partnerKey(next) === partnerKey(partner)) return;
     const turn = ++latest;
     let made = null;
