@@ -297,6 +297,22 @@ main { container: page / inline-size; }
   .main-nav { gap: 14px; }
 }
 
+/* With the company name in the header there is less room: the links stay, their extras go first. */
+@media (min-width: 901px) and (max-width: 1240px) {
+  .header-inner:has(.brand-company) { gap: 14px; }
+  .brand-company ~ .main-nav { gap: 14px; }
+  .brand-company ~ .site-search-link span, .brand-company ~ .header-actions .header-github { display: none; }
+}
+@media (min-width: 901px) and (max-width: 1060px) {
+  .header-inner:has(.brand-company) { gap: 10px; }
+  .brand:has(+ .brand-company) { gap: 7px; font-size: .9rem; }
+  .brand-company ~ .main-nav { gap: 11px; }
+  .brand-company ~ .main-nav a { font-size: .82rem; }
+}
+@media (min-width: 901px) and (max-width: 950px), (max-width: 440px) {
+  .brand:has(+ .brand-company) .brand-mark { display: none; }
+}
+
 @media (max-width: 900px) {
   /* One row: name, search, menu. The rest unfolds below it. */
   .header-inner { flex-wrap: wrap; justify-content: flex-start; gap: 0 4px; min-height: 60px; padding-block: 8px; }
@@ -329,6 +345,11 @@ main { container: page / inline-size; }
 @media (max-width: 440px) {
   .brand { line-height: 1.15; }
   .brand strong { display: block; }
+  .brand-company { margin-inline-start: 2px; padding-inline-start: 8px; font-size: .78rem; }
+}
+@media (max-width: 380px) {
+  .brand:has(+ .brand-company) { font-size: .8rem; }
+  .brand-company { margin-inline-start: 0; padding-inline-start: 6px; font-size: .72rem; }
 }
 @media (max-width: 355px) {
   .shell { width: calc(100% - 28px); }

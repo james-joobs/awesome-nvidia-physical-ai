@@ -18,3 +18,21 @@ Open the local URL printed by Astro and append `/awesome-nvidia-physical-ai/` fo
 - At a narrow viewport, check the stacked learning paths and scroll the model table horizontally to reach the license and source columns.
 
 The site reads workflow guides from `docs/` and the model table from `CATALOG.md` and `CATALOG.ko.md` and bundles the existing diagrams and lesson asset. Update paired section IDs in `src/lib/catalog.mjs` if the top-level sections of a guide change. The static output in `site/dist/` is configured for a GitHub Pages project site. The catalog search reads the same Markdown tables. Keep the English and Korean rows in matching order and update the field labels in `src/lib/catalog-filters.mjs` when renaming a section. The deploy workflow publishes from `main` and runs again after the weekly commit-date refresh succeeds.
+
+## Two public addresses
+
+The same commit is served at two addresses. Neither redirects to the other.
+
+| | GitHub Pages | Falcon Eyes |
+| --- | --- | --- |
+| Address | `https://james-joobs.github.io/awesome-nvidia-physical-ai/` | `https://learn.falconoon.com/` |
+| Command | `npm run build` | `npm run build:learn` |
+| Output | `dist/` | `dist-learn/`, plus `firebase.json` |
+
+Settings, read from the environment by `address.mjs`:
+
+- `SITE_ADDRESS`: where the build is served. The default is GitHub Pages. `build:learn` sets it.
+- `SITE_CANONICAL`: the address search engines should list. The default is GitHub Pages. Give both builds the same value. Canonical links, `hreflang`, `og:url` and the sitemap all follow it, so the other copy tells search engines to list this one. Switch it to `https://learn.falconoon.com/` only after that address is live.
+- `PUBLIC_ASK_API_BASE`: the answer server, which must accept requests from both origins.
+
+`build:learn` writes `firebase.json` with the response headers. Both it and `dist-learn/` stay out of Git, and the GitHub Pages workflow uses neither. The build stops if a page links to the other address, or if its search tags disagree.
