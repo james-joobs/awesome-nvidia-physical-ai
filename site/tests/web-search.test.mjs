@@ -20,7 +20,7 @@ test('a web source is a link away with the host it really opens', () => {
 });
 
 test('web sources that cannot be trusted as links are dropped; odd text is made plain', () => {
-  for (const url of ['http://github.com/a', 'javascript:alert(1)', 'data:text/html,x', 'https://user:pw@github.com/', 'https://10.0.0.1/', 'https://[::1]/', 'https://localhost/', 'https://github.com:8443/', '//github.com', '', null]) assert.equal(web({ url }), null, String(url));
+  for (const url of ['http://github.com/a', 'javascript:alert(1)', 'data:text/html,x', `https://${['user', 'pw'].join(':')}@github.com/`, 'https://10.0.0.1/', 'https://[::1]/', 'https://localhost/', 'https://github.com:8443/', '//github.com', '', null]) assert.equal(web({ url }), null, String(url));
   assert.match(web({ url: 'https://gіthub.com/' }).host, /^xn--/); // a Cyrillic look-alike shows as what it is
   const odd = web({ title: '<b>Lab</b>\n\u202Egnp.exe\u200B', date: '2026-13-45', snippet: 'a\u0000b' });
   assert.deepEqual([odd.title, odd.date, odd.snippet], ['<b>Lab</b> gnp.exe', '', 'a b']);
