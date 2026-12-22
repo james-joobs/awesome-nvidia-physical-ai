@@ -90,6 +90,10 @@
 .ask-note { padding: 8px 12px; border-inline-start: 2px solid var(--warning); background: var(--surface); color: var(--text); font-size: .875rem; line-height: 1.55; }
 .ask-error { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; border: 1px solid var(--edge); border-inline-start: 3px solid var(--warning); border-radius: 6px; font-size: .9rem; line-height: 1.5; }
 
+/* Figures (lib/figure/figure.css) in this site's colours */
+.fig, .fig-dialog { --fig-text: var(--text); --fig-muted: var(--muted); --fig-line: var(--edge); --fig-frame: var(--surface); --fig-box: var(--bg); --fig-accent: var(--accent); }
+.ask-answer-body > .fig { margin-block: 18px; }
+
 /* Labs and guides to open after an answer */
 .ask-next ul { display: grid; margin: 8px 0 0; padding: 0; list-style: none; border: 1px solid var(--edge); border-radius: 10px; background: var(--surface); }
 .ask-next li { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; padding: 10px 14px 10px 10px; }
