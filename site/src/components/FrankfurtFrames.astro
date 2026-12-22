@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import surround from '../../public/showcase/reality-kitscenes/tram/road/surround.json';
 import { showcaseMedia } from '../lib/showcase.mjs';
 
@@ -31,7 +32,7 @@ const snapshots = surround.frames.map(({ time, rgb }) => ({ time, rgb }));
   </div>
   <p class="caption">KITScenes Multimodal · {ko ? '촬영 해상도' : 'Original'} 3504 × 2272 · {ko ? '미리보기' : 'Preview'} 768 × 498</p>
   <p class="next-step"><a class="plain-link" href="#inspect-data">{ko ? 'Python으로 트램의 이동 확인하기' : 'Track the tram with Python'} →</a></p>
-  <p class="sources"><a href="https://huggingface.co/datasets/Voxel51/kitscenes-multimodal/tree/e6cdac8eb56b2a8ee329cd31b16800cda53ef3e0">{ko ? '원본 데이터셋' : 'Source dataset'}</a> · <a href={showcaseMedia('reality-kitscenes/ATTRIBUTION.txt')}>{ko ? '출처와 이용 조건' : 'Credits and terms'}</a></p>
+  <p class="sources"><a href="https://huggingface.co/datasets/Voxel51/kitscenes-multimodal/tree/e6cdac8eb56b2a8ee329cd31b16800cda53ef3e0">{ko ? '원본 데이터셋' : 'Source dataset'} <Icon name="huggingface" size={16} /></a> · <a href={showcaseMedia('reality-kitscenes/ATTRIBUTION.txt')}>{ko ? '출처와 이용 조건' : 'Credits and terms'}</a></p>
 </div>
 <script>
   for (const study of document.querySelectorAll<HTMLElement>('[data-rgb-study]')) {

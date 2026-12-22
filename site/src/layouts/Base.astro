@@ -127,7 +127,7 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
             })}
           </nav>
           <ThemeSelect locale={locale} />
-          <a class="header-github" href={repository} lang="en">GitHub <Icon name="external" size={16} /></a>
+          <a class="header-github" href={repository} lang="en"><Icon name="github" size={16} />GitHub</a>
         </div>
       </div>
     </header>
@@ -148,8 +148,8 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
           <a href={pageUrl(locale, industryRoute)}>{industryCopy[locale].title}</a>
           <a href={`${pageUrl(locale)}#ecosystem`}>{labels.ecosystem}</a>
           <a href={`${pageUrl(locale)}#models`}>{labels.models}</a>
-          <a href={repositoryFile(catalogs[locale].file)}>{labels.catalog} <Icon name="external" size={16} /></a>
-          <a href={repositoryFile('NOTICE.md')}>{labels.license} <Icon name="external" size={16} /></a>
+          <a href={repositoryFile(catalogs[locale].file)}>{labels.catalog} <Icon name="github" size={16} /></a>
+          <a href={repositoryFile('NOTICE.md')}>{labels.license} <Icon name="github" size={16} /></a>
         </div>
       </div>
     </footer>

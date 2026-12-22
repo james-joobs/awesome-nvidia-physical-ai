@@ -4,6 +4,7 @@ import Icon from '../Icon.astro';
 import AskChat from './AskChat.astro';
 import AskNav from './AskNav.astro';
 import InquiryLink from './InquiryLink.astro';
+import WebSwitch from './WebSwitch.astro';
 import '../../styles/ask.css';
 import { pageUrl } from '../../lib/catalog.mjs';
 import { askCopy } from '../../lib/ask/copy.mjs';
@@ -35,6 +36,7 @@ const pageLabels = { ...t, domainLabels, typeLabels: typeLabels[locale] };
     <div class="ask-layout">
       <div>
         <AskChat locale={locale} sticky>
+          <Fragment slot="composer-end"><WebSwitch locale={locale} /></Fragment>
           <p slot="composer-end" data-back hidden><a class="plain-link"><Icon name="left" size={16} />{t.backToLab}</a></p>
         </AskChat>
         <section class="ask-explore" aria-labelledby="ask-explore-title" data-explore>

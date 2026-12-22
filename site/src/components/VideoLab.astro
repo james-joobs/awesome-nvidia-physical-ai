@@ -121,15 +121,15 @@ const steps = [
     </details>
     <details class="lab-disclosure lab-code" id="code">
       <summary id="code-title"><span>{labels.code}</span><Icon name="chevron" size={17}/></summary>
-      {lab.codePreview && <p><a class="plain-link" href={repositoryFile(`labs/${id}`)}>{ko ? "단계별 실행기·학습 코드·검사 도구 전체 보기" : "Browse all stage adapters, training code and validation tools"}<Icon name="external" size={16} /></a></p>}
+      {lab.codePreview && <p><a class="plain-link" href={repositoryFile(`labs/${id}`)}>{ko ? "단계별 실행기·학습 코드·검사 도구 전체 보기" : "Browse all stage adapters, training code and validation tools"}<Icon name="github" size={16} /></a></p>}
       {code.map(({ name, path, source }) => (
         <details>
           <summary><code>{name}</code><Icon name="chevron" size={16} /></summary>
-          <a class="plain-link" href={repositoryFile(path)}>{labels.github}<Icon name="external" size={16} /></a>
+          <a class="plain-link" href={repositoryFile(path)}>{labels.github}<Icon name="github" size={16} /></a>
           <Fragment set:html={renderCodeBlock(source, path.split('.').at(-1), locale)} />
         </details>
       ))}
-      <p><a class="plain-link" href={repositoryFile(path)}>{ko ? 'GitHub에서 이 실습의 원문 보기' : 'Read this lab on GitHub'}<Icon name="external" size={16} /></a></p>
+      <p><a class="plain-link" href={repositoryFile(path)}>{ko ? 'GitHub에서 이 실습의 원문 보기' : 'Read this lab on GitHub'}<Icon name="github" size={16} /></a></p>
     </details>
   </LessonLanding>
 </Base>

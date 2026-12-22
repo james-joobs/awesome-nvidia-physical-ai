@@ -356,3 +356,15 @@ main { container: page / inline-size; }
   .brand { font-size: .82rem; }
   .languages > * { min-width: 32px; padding-inline: 3px; }
 }
+
+/* Official logos beside links to GitHub and Hugging Face, unchanged files (assets/brands/README.md) */
+.logo, .catalog-links a:first-of-type:is([href^="https://github.com/"], [href^="https://huggingface.co/"])::before {
+  display: inline-block; flex: none; width: var(--logo, 16px); height: var(--logo, 16px); vertical-align: -.18em;
+  background: var(--logo-file) center / contain no-repeat;
+}
+.catalog-links a:first-of-type:is([href^="https://github.com/"], [href^="https://huggingface.co/"])::before { content: ""; margin-inline-end: 5px; }
+:root { --github: url("../assets/brands/github-invertocat.svg"); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --github: url("../assets/brands/github-invertocat-white.svg"); } }
+:root[data-theme="dark"] { --github: url("../assets/brands/github-invertocat-white.svg"); }
+.logo-github, .catalog-links a[href^="https://github.com/"] { --logo-file: var(--github); }
+.logo-huggingface, .catalog-links a[href^="https://huggingface.co/"] { --logo-file: url("../assets/brands/huggingface-logo.svg"); }

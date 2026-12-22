@@ -17,6 +17,11 @@
 // and call FalconInquiry.open({ topic, note, blank, intake, unanswered }). The last two
 // replace what conversation() returns. An opened draft sends "falcon:inquiry-open".
 //
+// The buttons carry neutral icons drawn below, in the colour of the text. Gmail and Outlook
+// have no logo: both companies ask for permission first (docs/BRAND_ASSETS.md). Once it is
+// there, data-logo-gmail="…" and data-logo-outlook="…" on the script tag, each the address
+// of the official file, put the logo in place of the icon. If the file fails, the icon stays.
+//
 // Nothing is emailed from here: the visitor copies the draft or opens it in a mail
 // program. Text from the server goes into textareas only, the recipient comes from
 // the script tag, and the draft is kept in memory only.
@@ -60,6 +65,34 @@
     });
     (children || []).forEach(function (child) { node.append(child); });
     return node;
+  }
+
+  // From Lucide v0.468.0 (https://lucide.dev), ISC License, copyright Lucide Contributors.
+  // Parts are held by Cole Bemis 2013-2022 as part of Feather (MIT).
+  var ICONS = {
+    copy: ["M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2Z", "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"],
+    mail: ["M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z", "m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"],
+    share: ["M15 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0", "M3 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0", "M15 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0", "m8.59 13.51 6.83 3.98", "m15.41 6.51-6.82 3.98"],
+    tab: ["M7 7h10v10", "M7 17 17 7"],
+  };
+
+  // Decoration beside a text label, so hidden from screen readers.
+  function icon(name, logo) {
+    var space = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(space, "svg");
+    svg.setAttribute("class", "iq-icon");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    ICONS[name].forEach(function (d) {
+      var path = document.createElementNS(space, "path");
+      path.setAttribute("d", d);
+      svg.append(path);
+    });
+    if (!logo) return svg;
+    var image = el("img", { className: "iq-icon", alt: "", width: 20, height: 20 });
+    image.onerror = function () { image.replaceWith(svg); };
+    image.src = logo;
+    return image;
   }
 
   /* ---- The draft as text ---- */
@@ -353,8 +386,9 @@
       node.addEventListener("input", function () { draft.edited = true; refresh(); });
       return [el("label", { htmlFor: node.id, text: say(key === "chat" ? "chatLabel" : key) }), node];
     };
-    var action = function (key, label, extra) {
-      ui[key] = el("a", Object.assign({ className: "iq-button", text: label, href: "#", onclick: openLink }, extra));
+    var way = function (name, label, logo) { return [icon(name, logo), el("span", { text: label })]; };
+    var action = function (key, name, label, extra, logo) {
+      ui[key] = el("a", Object.assign({ className: "iq-button", href: "#", onclick: openLink }, extra), way(name, label, logo));
       return el("li", {}, [ui[key]]);
     };
     var web = { target: "_blank", rel: "noopener noreferrer" };
@@ -376,19 +410,19 @@
     ui.blanks = el("div", { className: "iq-blanks" }, [el("p", { id: id + "blanks" }, [el("strong", { text: say("blanks") }), " " + say("blanksHint")]), ui.blankList]);
     ui.blankList.setAttribute("aria-labelledby", id + "blanks");
 
-    ui.copyDraft = el("button", { type: "button", className: "iq-button", text: say("copy"), onclick: function () { copy(everything(), "copied"); } });
-    var ways = [el("li", {}, [ui.copyDraft]), action("mailto", say("mailApp"))];
+    ui.copyDraft = el("button", { type: "button", className: "iq-button", onclick: function () { copy(everything(), "copied"); } }, way("copy", say("copy")));
+    var ways = [el("li", {}, [ui.copyDraft]), action("mailto", "mail", say("mailApp"))];
     if (phone) ways.reverse(); // on a phone the mail app is the shortest way
     ways[0].firstChild.classList.add("is-main");
     if (phone && navigator.share) {
-      ways.push(el("li", {}, [el("button", { type: "button", className: "iq-button", text: say("share"), onclick: function () {
+      ways.push(el("li", {}, [el("button", { type: "button", className: "iq-button", onclick: function () {
         navigator.share({ title: message().subject, text: everything() }).catch(function (error) {
           if (error.name !== "AbortError") tell(say("shareFailed"));
         });
-      } })]));
+      } }, way("share", say("share")))]));
     }
     // Gmail and Outlook ignore a prepared message in a phone browser.
-    if (!phone) ways.push(action("gmail", say("gmail"), web), action("outlook", say("outlook"), web));
+    if (!phone) ways.push(action("gmail", "tab", say("gmail"), web, config.logoGmail), action("outlook", "tab", say("outlook"), web, config.logoOutlook));
 
     ui.long = el("p", { className: "iq-small" });
     ui.manualNote = el("p");

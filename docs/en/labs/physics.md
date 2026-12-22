@@ -41,4 +41,4 @@ To compare the two solvers numerically, run the [PhysX](../../../labs/physics/ru
 
 ## Check the result
 
-The final heights of the SimReady probes differed by 14 cm. With the collider aligned, the bottom of the test object stopped at about 0.80 m. Raising the collider moved that point to about 0.92 m. Disabling it let the object drop to 0 m. As friction increased, travel fell from 57.0 to 25.5 to 11.4 cm. Increasing restitution raised the first rebound. Compare your `capture.json` and per-take physics samples with the [recorded measurements](../../../labs/physics/recorded.json).
+In Isaac Sim, a ball dropped onto a crate without a collider and one dropped onto a crate with a collider came to rest 14 cm apart. With the tabletop collider aligned, the bottom of the test object stopped at about 0.80 m. Raising the collider moved that point to about 0.92 m. Disabling it let the object drop to 0 m. As friction increased, travel fell from 57.0 to 25.5 to 11.4 cm. Increasing restitution raised the first rebound. Compare your `capture.json` and per-take physics samples with the [recorded measurements](../../../labs/physics/recorded.json).

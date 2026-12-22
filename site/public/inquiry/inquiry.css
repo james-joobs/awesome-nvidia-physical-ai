@@ -235,9 +235,30 @@
   gap: 10px;
 }
 
+/* Icons share one column on the left; the label stays in the middle of the button. */
 .iq-ways .iq-button {
   box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 20px;
+  gap: 8px;
   width: 100%;
+}
+
+.iq-icon {
+  width: 20px;
+  height: 20px;
+}
+
+svg.iq-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+img.iq-icon {
+  object-fit: contain;
 }
 
 .iq-status {
