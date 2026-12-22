@@ -1,4 +1,5 @@
 import MarkdownIt from 'markdown-it';
+import { ownAddress } from '../../address.mjs';
 import { cubeScene } from './assets.mjs';
 import { copy, modelGuide, pageUrl, catalogs, repositoryFile, workflows } from './catalog.mjs';
 import { clips, grids, labMediaFiles, showcaseMedia } from './showcase.mjs';
@@ -35,7 +36,7 @@ markdown.renderer.rules.fence = (tokens, index, _options, env) => {
 };
 
 function resolveLink(link, sourcePath) {
-  if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(link)) return link;
+  if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(link)) return ownAddress(link);
 
   const target = new URL(link, `https://repository.invalid/${sourcePath}`);
   const file = decodeURIComponent(target.pathname.slice(1));
@@ -146,7 +147,7 @@ export function renderGuide(locale, sourcePath, sectionIds, theoryId) {
 
   const env = { locale, sourcePath, tableLabel: copy[locale].referenceTable, sectionLinks: new Map() };
   // The lesson hero renders the repository's credited cover separately.
-  const content = source.replace(/^(# [^\n]+\n\n[^\n]+\n\n)<p align="center">[\s\S]*?<\/p>\n\n/, '$1');
+  const content = ownAddress(source).replace(/^(# [^\n]+\n\n[^\n]+\n\n)<p align="center">[\s\S]*?<\/p>\n\n/, '$1');
   const tokens = markdown.parse(content, env);
   let title;
 

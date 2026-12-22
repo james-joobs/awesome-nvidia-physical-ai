@@ -10,6 +10,7 @@ export default {
       const root = fileURLToPath(dir);
       const pages = (await readdir(root, {recursive:true})).filter(path => /(^|\/)index\.html$/.test(path));
       const urls = new Set();
+      // Canonical links decide the address, so both builds list the same URLs.
       for (const path of pages) {
         const html = await readFile(join(root, path), 'utf8');
         const url = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];

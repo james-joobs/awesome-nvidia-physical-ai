@@ -1,4 +1,5 @@
 ---
+import AskPrompt from './ask/AskPrompt.astro';
 import HomeChat from './ask/HomeChat.astro';
 import LabExplorer from './LabExplorer.astro';
 import Base from '../layouts/Base.astro';
@@ -9,7 +10,6 @@ import WeeklyEdition from './WeeklyEdition.astro';
 import { maps } from '../lib/assets.mjs';
 import { copy, modelGuide, pageUrl, repositoryFile } from '../lib/catalog.mjs';
 import { falconEyes, homeCopy } from '../lib/home.mjs';
-import { industryCopy, industryRoute } from '../lib/industry.mjs';
 import { courses, courseRoute, learningCopy, lessonUrl, onboardingGuides, workbenchRecordingRoute } from '../lib/learning.mjs';
 import { principlesCopy, principlesRoute } from '../lib/principles.mjs';
 import { topicForPage } from '../lib/topics.mjs';
@@ -24,50 +24,30 @@ const theoryUrl = pageUrl(locale, principlesRoute);
 const map = maps[locale];
 
 const labIndex = locale === 'ko' ? 'labs/README.ko.md' : 'labs/README.md';
-const materials = [
-  { title: home.codeTitle, description: home.codeDescription, icon: 'file', url: repositoryFile(labIndex), linkIcon: 'external' },
-  { title: home.dataTitle, description: home.dataDescription, icon: 'database', url: lessonUrl(locale, workbenchRecordingRoute), linkIcon: 'right' },
+const groups = [
+  { heading: home.setupHeading, items: onboardingGuides.map((guide, index) => (
+    { title: guide[locale].title, description: home.setupNotes[index], icon: index === 0 ? 'terminal' : 'cube', url: pageUrl(locale, guide.page) }
+  )) },
+  { heading: home.materialsHeading, items: [
+    { title: home.codeTitle, description: home.codeDescription, icon: 'file', url: repositoryFile(labIndex), linkIcon: 'external' },
+    { title: home.dataTitle, description: home.dataDescription, icon: 'database', url: lessonUrl(locale, workbenchRecordingRoute) },
+  ] },
+  { heading: home.toolsHeading, items: [
+    { title: labels.browseCatalog, description: home.catalogDescription, icon: 'search', url: pageUrl(locale, 'catalog') },
+    { id: 'models', title: labels.modelsHeading, description: home.modelDescription, icon: 'robot', url: pageUrl(locale, modelGuide.route) + '#comparison-table' },
+  ] },
 ];
-const showcase = pageUrl(locale, 'showcase');
-const askLinks = [
-  { key: 'experts', route: 'experts', icon: 'robot' },
-  { key: 'tutor', route: 'tutor', icon: 'workbench' },
-];
+const mentorUrl = `${pageUrl(locale, 'experts')}?expert=learning-mentor#guide-learning-mentor`;
 ---
 <Base locale={locale} description={home.description}>
   <HomeChat locale={locale} />
   <LabExplorer locale={locale} />
-  <section class="shell landing-section ask-entry" id="guides" aria-labelledby="guides-heading">
-    <div class="section-head landing-heading">
-      <h2 id="guides-heading">{home.guidesTitle}</h2>
-    </div>
-    <ul class="ask-links resource-list" role="list">
-      {askLinks.map(({ key, route, icon }) => (
-        <li>
-          <a href={pageUrl(locale, route)}>
-            <Icon name={icon} size={22} />
-            <span><strong>{home.guideCards[key][0]}</strong><span>{home.guideCards[key][1]}</span></span>
-            <Icon name="right" size={17} />
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-  <FrankfurtHome locale={locale} />
-  <WeeklyEdition locale={locale} edition={editions[0]} home />
 
-  <section class="shell landing-section" id="workflows" aria-labelledby="workflows-heading">
-    <div class="section-head landing-heading">
+  <section class="shell home-section" id="workflows" aria-labelledby="workflows-heading">
+    <header class="home-head">
       <div><h2 id="workflows-heading">{home.pathsTitle}</h2><p>{home.pathsIntro}</p></div>
       <a href={theoryUrl} class="plain-link">{principles.nav}<Icon name="right" size={17} /></a>
-    </div>
-    <nav class="more-labs" aria-label={home.focusTitle}>
-      <a class="plain-link" href={pageUrl(locale, 'topics')}>{home.focusAction}</a>
-      <a class="plain-link" href={showcase + '#four-domain-grid'}>{learning.galleryLink}</a>
-      <a class="plain-link" href={pageUrl(locale, industryRoute)}>{industryCopy[locale].title}</a>
-      <a class="plain-link" href={pageUrl(locale, 'tour')}>{home.siteTour}</a>
-      <a class="plain-link" href={pageUrl(locale, 'topics/synthetic-data')}>{home.focusMore}</a>
-    </nav>
+    </header>
     <div class="path-grid">
       {courses.map((course) => {
         const route = courseRoute(course.slug);
@@ -85,77 +65,59 @@ const askLinks = [
               <p class="path-mode">{home.pathModes[course.slug]}</p>
               <h3><a href={url}>{entry.title}</a></h3>
               <p>{entry.description}</p>
-              <dl><dt>{learning.result}</dt><dd>{entry.result}</dd></dl>
+            </div>
+            <div class="path-actions">
               <a class="plain-link resume" hidden href={url}></a>
-              <a class="path-action" href={url} aria-label={learning.openPath + ' · ' + entry.title}>{learning.openPath}<Icon name="right" size={18} /></a>
+              <a class="plain-link" href={url} aria-label={learning.openPath + ' · ' + entry.title}>{learning.openPath}<Icon name="right" size={16} /></a>
+              <AskPrompt locale={locale} q={home.pathQuestions[course.slug]} label={home.askPath} />
             </div>
           </article>
         );
       })}
+      <article class="path-card mentor-card" id="guides" aria-labelledby="guides-heading">
+        <div class="path-copy">
+          <h3 id="guides-heading">{home.mentorTitle}</h3>
+          <p>{home.mentorText}</p>
+          <a class="button button-primary" href={mentorUrl}>{home.mentorAction}<Icon name="right" size={17} /></a>
+        </div>
+        <div class="path-actions">
+          <a class="plain-link" href={pageUrl(locale, 'experts')}><Icon name="robot" size={18} />{home.guideLinks.experts}</a>
+          <a class="plain-link" href={pageUrl(locale, 'tutor')}><Icon name="workbench" size={18} />{home.guideLinks.tutor}</a>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section class="shell landing-section" id="onboarding" aria-labelledby="onboarding-heading">
-    <div class="section-head landing-heading">
-      <div><h2 id="onboarding-heading">{home.prepareTitle}</h2><p>{home.prepareIntro}</p></div>
-    </div>
-    <div class="resource-columns">
-      <div class="resource-group">
-        <h3>{home.setupHeading}</h3>
-        <ul class="resource-list" role="list">
-          {onboardingGuides.map((guide, index) => (
-            <li>
-              <a href={pageUrl(locale, guide.page)}>
-                <Icon name={index === 0 ? 'terminal' : 'cube'} size={22} />
-                <span><strong>{guide[locale].title}</strong><span>{guide[locale].description}</span></span>
-                <Icon name="right" size={17} />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div class="resource-group">
-        <h3>{home.materialsHeading}</h3>
-        <ul class="resource-list" role="list">
-          {materials.map((item) => (
-            <li>
-              <a href={item.url}>
-                <Icon name={item.icon} size={22} />
-                <span><strong>{item.title}</strong><span>{item.description}</span></span>
-                <Icon name={item.linkIcon} size={17} />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
+  <FrankfurtHome locale={locale} />
+  <WeeklyEdition locale={locale} edition={editions[0]} home />
 
-  <section class="landing-band reference-band" id="ecosystem" aria-labelledby="ecosystem-heading">
-    <div class="shell landing-section reference-inner">
-      <div class="section-head landing-heading">
-        <div><h2 id="ecosystem-heading">{home.referenceTitle}</h2><p>{home.referenceIntro}</p></div>
+  <section class="home-section home-minor" id="onboarding" aria-labelledby="onboarding-heading">
+    <div class="shell">
+      <header class="home-head">
+        <h2 id="onboarding-heading">{home.prepareTitle}</h2>
+        <a class="plain-link" href={pageUrl(locale, 'tour')}>{home.siteTour}<Icon name="right" size={16} /></a>
+      </header>
+      <div class="resource-columns">
+        {groups.map(({ heading, items }) => (
+          <div>
+            <h3>{heading}</h3>
+            <ul class="resource-list" role="list">
+              {items.map((item) => (
+                <li id={item.id}>
+                  <a href={item.url}>
+                    <Icon name={item.icon} size={20} />
+                    <span><strong>{item.title}</strong><span>{item.description}</span></span>
+                    <Icon name={item.linkIcon ?? 'right'} size={16} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-
-      <ul class="reference-links resource-list" role="list">
-        <li>
-          <a href={pageUrl(locale, 'catalog')}>
-            <Icon name="search" size={22} />
-            <span><strong>{labels.browseCatalog}</strong><span>{home.catalogDescription}</span></span>
-            <Icon name="right" size={17} />
-          </a>
-        </li>
-        <li id="models">
-          <a href={pageUrl(locale, modelGuide.route) + '#comparison-table'}>
-            <Icon name="robot" size={22} />
-            <span><strong>{labels.modelsHeading}</strong><span>{home.modelDescription}</span></span>
-            <Icon name="right" size={17} />
-          </a>
-        </li>
-      </ul>
-      <details class="map-preview">
-        <summary><Icon name="layers" size={22} />{labels.ecosystem}<Icon name="chevron" size={18} /></summary>
-        <div>
+      <details class="fold" id="ecosystem">
+        <summary><Icon name="layers" size={20} />{labels.ecosystem}<Icon name="chevron" size={18} /></summary>
+        <div class="map">
           <p>{labels.ecosystemDescription}</p>
           <a class="plain-link" href={map.wide}>{labels.openMap}<Icon name="external" size={16} /></a>
           <picture>
@@ -164,16 +126,15 @@ const askLinks = [
           </picture>
         </div>
       </details>
+      <RepoTour locale={locale} />
     </div>
-    <RepoTour locale={locale} />
   </section>
 
-  <section class="shell landing-section" id="falcon-eyes" aria-labelledby="falcon-eyes-heading">
-    <div class="section-head landing-heading">
+  <section class="shell home-section home-minor" id="falcon-eyes" aria-labelledby="falcon-eyes-heading">
+    <header class="home-head">
       <div><h2 id="falcon-eyes-heading">{home.falconTitle}</h2><p>{home.falconIntro}</p></div>
       <a href={falconEyes.home[locale]} class="plain-link">{home.falconAction}<Icon name="external" size={16} /></a>
-    </div>
-    <h3 class="falcon-tech-heading">{home.falconTechHeading}</h3>
+    </header>
     <ul class="falcon-tech resource-list" role="list">
       {falconEyes.technologies.map(({ key, name, icon, url }) => (
         <li>
@@ -201,12 +162,12 @@ const askLinks = [
         const index = routes.findIndex((route:string) => !done.includes(route));
         const ko = document.documentElement.lang === 'ko';
         link.hash = index < 0 ? 'lesson-list-title' : 'lesson-' + (index + 1);
-        link.textContent = (index < 0 ? (ko ? '완료' : 'Completed') : (ko ? '이어서 학습하기' : 'Resume')) + ' · ' + done.length + '/' + routes.length;
+        link.textContent = (index < 0 ? (ko ? '완료' : 'Completed') : (ko ? '이어서 하기' : 'Resume')) + ' · ' + done.length + '/' + routes.length;
         link.hidden = !done.length;
         if (done.length && index >= 0 && shortcut.hidden) {
           shortcut.hidden = false;
           shortcut.href = link.href;
-          shortcut.textContent = (ko ? '이어서 학습하기' : 'Resume') + ' · ' + card.querySelector('h3')!.textContent;
+          shortcut.textContent = (ko ? '이어서 하기' : 'Resume') + ' · ' + card.querySelector('h3')!.textContent;
         }
       } catch { link.hidden = true; }
     }
@@ -228,83 +189,68 @@ const askLinks = [
     if (observer) observer.observe(img.parentElement!);
     else reveal(img);
   }
-  const map = document.querySelector<HTMLDetailsElement>('.map-preview');
-  const showLinkedMap = () => {
-    if (map && window.location.hash === '#ecosystem') map.open = true;
+  // Links to the map or the tool walkthrough open the panel they point at.
+  const openLinked = () => {
+    const panel = document.getElementById(location.hash.slice(1))?.closest('details.fold');
+    if (panel instanceof HTMLDetailsElement) panel.open = true;
   };
-  showLinkedMap();
-  window.addEventListener('hashchange', showLinkedMap);
+  openLinked();
+  window.addEventListener('hashchange', openLinked);
 </script>
 
 <style>
-  .more-labs { display: flex; flex-wrap: wrap; gap: 0 20px; margin-bottom: 14px; }
-  .more-labs a { min-height: 44px; }
-  .landing-section { padding-block: clamp(36px, 5vw, 70px); }
-  .landing-heading { margin-bottom: clamp(20px, 3vw, 30px); }
-  .landing-heading h2 { font-size: clamp(1.75rem, 3.35vw, 2.83rem); }
-  .landing-heading p { max-width: 76ch; margin-top: 8px; }
-  .landing-band { background: var(--surface); border-block: 1px solid var(--edge); }
-
-  .path-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 22px); }
-  .path-card { display: flex; flex-direction: column; min-width: 0; overflow: clip; border: 1px solid var(--edge); border-radius: 12px; background: var(--surface); }
-  .path-card:is(:hover, :focus-within) { border-color: var(--route-color); }
+  .path-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+  .path-card { display: flex; flex-direction: column; min-width: 0; overflow: clip; border: 1px solid var(--edge); border-radius: 10px; background: var(--bg); }
+  .path-card:is(:hover, :focus-within) { border-color: var(--route-color, var(--accent)); }
   .resume[hidden], .path-cover img[hidden] { display:none; }
-  .resume { min-height:44px; }
-  .path-cover { aspect-ratio:2/1; overflow:hidden; border-bottom: 1px solid var(--edge); background: var(--media-bg); }
-  .path-cover img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
-  .path-copy { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 17px 4px; }
-  .path-copy > p { color: var(--muted); font-size: .91rem; line-height: 1.52; }
-  .path-copy .path-mode { color: var(--route-color); font-size: .77rem; font-weight: 650; }
-  .path-copy h3 { font-size: clamp(1.18rem, 2.1vw, 1.5rem); line-height: 1.22; text-wrap: pretty; }
+  .path-cover { aspect-ratio: 2.3/1; overflow:hidden; border-bottom: 1px solid var(--edge); background: var(--media-bg); }
+  .path-cover img { width: 100%; height: 100%; object-fit: cover; }
+  .path-copy { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 14px 16px 6px; }
+  .path-copy > p { color: var(--muted); font-size: .89rem; line-height: 1.52; }
+  .path-copy .path-mode { color: var(--route-color); font-size: .75rem; font-weight: 650; }
+  .path-copy h3 { font-size: 1.15rem; line-height: 1.3; letter-spacing: -.015em; text-wrap: pretty; }
   .path-copy h3 a { text-decoration: none; }
   .path-copy h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .path-copy dl { margin: auto 0 0; padding-block: 8px 7px; font-size: .82rem; line-height: 1.45; }
-  .path-copy dt { color: var(--muted); margin-bottom: 2px; }
-  .path-copy dd { margin: 0; }
-  .path-action { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-height: 44px; border-top: 1px solid var(--edge); color: var(--route-color); font-size: .87rem; font-weight: 650; text-decoration: none; }
-  .path-action:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .path-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-inline: 16px; }
+  .path-actions .plain-link { min-height: 44px; color: var(--route-color, var(--accent)); font-size: .85rem; }
+  .mentor-card { background: var(--accent-tint); }
+  .mentor-card .path-copy { justify-content: center; gap: 12px; padding: 20px 22px; }
+  .mentor-card h3 { font-size: 1.35rem; }
+  .mentor-card .path-actions { margin-inline: 22px; border-top: 1px solid var(--edge); padding-block: 4px; }
 
   .resource-list { margin: 0; padding: 0; list-style: none; }
-  .resource-list a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 10px; min-height: 58px; text-decoration: none; }
-  .resource-list a:hover { background: var(--surface-hover); }
+  .resource-list a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 12px; padding: 11px 4px; min-height: 58px; text-decoration: none; }
+  .resource-list a:hover strong { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   .resource-list a > span { min-width: 0; }
-  .resource-list strong { display: block; line-height: 1.36; }
-  .resource-list strong + span { display: block; margin-top: 4px; color: var(--muted); font-size: .83rem; line-height: 1.45; }
+  .resource-list strong { display: block; font-size: .94rem; line-height: 1.36; }
+  .resource-list strong + span { display: block; margin-top: 3px; color: var(--muted); font-size: .82rem; line-height: 1.5; }
   .resource-list a > :global(svg) { color: var(--accent); }
 
-  .resource-columns, .reference-links, .ask-links, .falcon-tech { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
-  .ask-entry { padding-bottom: 0; }
-  .resource-group, .reference-links li, .ask-links li, .falcon-tech li { min-width: 0; border: 1px solid var(--edge); border-radius: 10px; background: var(--surface); }
-  .resource-group h3 { margin: 0 16px; padding-block: 13px 10px; border-bottom: 1px solid var(--edge); font-size: 1.08rem; }
-  .resource-group .resource-list { padding: 4px 6px 6px; }
-  .resource-group .resource-list li + li { border-top: 1px solid var(--edge); }
-  .reference-inner { padding-bottom: 25px; }
-  .reference-links a, .ask-links a, .falcon-tech a { height: 100%; padding: 13px 16px; border-radius: inherit; }
-  .falcon-tech-heading { margin-bottom: 12px; font-size: 1.08rem; }
-  .native-badge { display: inline-block; margin-bottom: 7px; padding: 2px 9px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 999px; background: var(--accent-tint); color: var(--accent); font-size: .75rem; font-weight: 650; line-height: 1.5; }
-  .map-preview { margin-top: 12px; border: 1px solid var(--edge); border-radius: 10px; background: var(--surface); }
-  .map-preview summary { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 9px 16px; cursor: pointer; list-style: none; font-weight: 650; }
-  .map-preview summary:hover, .map-preview summary :global(svg) { color: var(--accent); }
-  .map-preview summary::-webkit-details-marker { display: none; }
-  .map-preview summary :global(svg:last-child) { margin-inline-start: auto; }
-  .map-preview[open] summary :global(svg:last-child) { rotate: 180deg; }
-  .map-preview > div { padding: 0 16px 16px; }
-  .map-preview p { color: var(--muted); line-height: 1.55; }
-  .map-preview img { margin-inline: auto; max-height: 720px; object-fit: contain; }
-  :lang(ko) :is(.landing-heading p, .path-copy, .resource-list, .map-preview p) {
-    word-break: keep-all; overflow-wrap: anywhere;
-  }
+  .resource-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(20px, 3vw, 40px); margin-bottom: 18px; }
+  .resource-columns h3 { padding-bottom: 8px; border-bottom: 1px solid var(--edge); color: var(--muted); font-size: .84rem; font-weight: 650; }
+  .resource-columns li + li { border-top: 1px solid var(--edge); }
+  #onboarding { border-bottom: 1px solid var(--edge); }
+  #onboarding :global(.fold) { background: var(--surface); }
+  .map p { color: var(--muted); line-height: 1.55; }
+  .map img { margin-inline: auto; max-height: 720px; object-fit: contain; }
 
-  @media (max-width: 980px) {
-  }
-  @media (max-width: 870px) {
-    .path-cover, .path-cover img { aspect-ratio: 16 / 9; }
-    .path-copy { padding-inline: 12px; }
-    .resource-columns, .reference-links, .ask-links, .falcon-tech { gap: 9px; }
-  }
-  @media (max-width: 715px) {
-    .path-grid, .resource-columns, .reference-links, .ask-links, .falcon-tech { grid-template-columns: 1fr; }
-    .path-copy { padding-inline: 14px; }
-    .map-preview img { max-height: none; }
+  .falcon-tech { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .falcon-tech li { min-width: 0; border: 1px solid var(--edge); border-radius: 10px; background: var(--surface); }
+  .falcon-tech a { height: 100%; padding: 13px 16px; }
+  .native-badge { display: inline-block; margin-bottom: 7px; padding: 2px 9px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 999px; background: var(--accent-tint); color: var(--accent); font-size: .75rem; font-weight: 650; line-height: 1.5; }
+  :lang(ko) :is(.path-copy, .resource-list, .map p) { word-break: keep-all; overflow-wrap: anywhere; }
+
+  @container page (max-width: 980px) { .path-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @container page (max-width: 760px) { .resource-columns, .falcon-tech { grid-template-columns: minmax(0, 1fr); } }
+  @container page (max-width: 640px) {
+    .path-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    /* Picture beside the text, so five paths stay easy to scan on a phone. */
+    .path-card:not(.mentor-card) { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: start; padding: 10px 10px 0; }
+    .path-cover { aspect-ratio: 1; border: 0; border-radius: 6px; }
+    .path-card:not(.mentor-card) .path-copy { padding: 0 2px 0 12px; }
+    .path-copy h3 { font-size: 1.05rem; }
+    .path-copy > p { font-size: .84rem; }
+    .path-card:not(.mentor-card) .path-actions { grid-column: 1 / -1; margin-inline: 2px; }
+    .map img { max-height: none; }
   }
 </style>

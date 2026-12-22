@@ -1,39 +1,44 @@
 ---
+// Header menu: the five fields with their first labs. Tools sit in one quiet row below.
 import Icon from './Icon.astro';
-import { catalogSearchUrl, pageUrl } from '../lib/catalog.mjs';
+import { pageUrl } from '../lib/catalog.mjs';
 import { industryCopy, industryRoute } from '../lib/industry.mjs';
+import { principlesCopy, principlesRoute } from '../lib/principles.mjs';
+import { showcaseCopy } from '../lib/showcase.mjs';
 import { topics, topicsCopy } from '../lib/topics.mjs';
 
 const { locale, page, activeTopic } = Astro.props;
 const labels = topicsCopy[locale];
+const labsOf = (topic) => topic.entries.filter((entry) => /^(labs|workflows)\//.test(entry.page)).slice(0, 4);
+const more = [
+  { page: 'topics', label: labels.browse },
+  { page: 'showcase', label: showcaseCopy[locale].nav },
+  { page: industryRoute, label: industryCopy[locale].title },
+  { page: principlesRoute, label: principlesCopy[locale].nav },
+];
 ---
 <details class="topic-menu">
-  <summary class:list={[{ 'topic-active': page === 'topics' || activeTopic || page.startsWith(industryRoute) }]}>
-    <Icon name="menu" size={16} /><span>{labels.nav}</span><Icon name="chevron" size={14} />
+  <summary class:list={[{ 'topic-active': page === 'topics' || activeTopic }]}>
+    <span>{labels.nav}</span><Icon name="chevron" size={14} />
   </summary>
   <div class="topic-dropdown">
     <div class="shell topic-menu-content">
-      <div class="topic-quicklinks">
-        <a class="topic-all" href={pageUrl(locale, 'topics')} aria-current={page === 'topics' ? 'page' : undefined}>
-          {labels.browse}<Icon name="right" size={17} />
-        </a>
-        <a class="topic-all" href={pageUrl(locale, industryRoute)} aria-current={page === industryRoute ? 'page' : undefined}>
-          {industryCopy[locale].title}<Icon name="right" size={17} />
-        </a>
-      </div>
       <ul class="topic-columns">
         {topics.map((topic) => (
           <li>
             <a class:list={['topic-title', topic.theme]} href={pageUrl(locale, `topics/${topic.slug}`)}
               aria-current={page === `topics/${topic.slug}` ? 'page' : undefined}>
-              <Icon name={topic.icon} size={18} /><span>{topic[locale].title}</span><Icon name="right" size={15} />
+              <Icon name={topic.icon} size={18} /><span>{topic[locale].title}</span>
             </a>
-            <ul class="topic-stacks">
-              {topic.stacks.map((stack) => <li><a href={catalogSearchUrl(locale, stack)}>{stack}</a></li>)}
+            <ul class="topic-labs">
+              {labsOf(topic).map((entry) => <li><a href={pageUrl(locale, entry.page)} aria-current={page === entry.page ? 'page' : undefined}>{entry[locale].title}</a></li>)}
             </ul>
           </li>
         ))}
       </ul>
+      <p class="topic-more">
+        {more.map((item) => <a href={pageUrl(locale, item.page)} aria-current={page === item.page ? 'page' : undefined}>{item.label}<Icon name="right" size={15} /></a>)}
+      </p>
     </div>
   </div>
 </details>
@@ -57,33 +62,36 @@ const labels = topicsCopy[locale];
 
 <style>
   summary {
-    display: flex; align-items: center; gap: 6px; min-height: 40px; padding-inline: 10px;
-    border: 1px solid var(--edge); border-radius: 6px; background: var(--surface);
-    font-size: .875rem; font-weight: 650; cursor: pointer; list-style: none; white-space: nowrap;
+    display: flex; align-items: center; gap: 5px; min-height: 44px; color: var(--muted);
+    font-size: .875rem; cursor: pointer; list-style: none; white-space: nowrap;
   }
   summary::-webkit-details-marker { display: none; }
-  summary:hover, summary.topic-active, details[open] > summary { color: var(--accent); border-color: var(--accent); }
-  details[open] > summary svg:last-child { rotate: 180deg; }
+  summary:hover, summary.topic-active, details[open] > summary { color: var(--accent); }
+  summary.topic-active { box-shadow: inset 0 -2px var(--brand-green); }
+  details[open] > summary :global(svg:last-child) { rotate: 180deg; }
   .topic-dropdown {
-    position: absolute; z-index: 6; inset: 100% 0 auto; max-height: min(72dvh, 38rem);
+    position: absolute; z-index: 6; inset: 100% 0 auto; max-height: min(76dvh, 40rem);
     overflow: auto; overscroll-behavior: contain;
     background: var(--bg); border-bottom: 1px solid var(--edge); box-shadow: 0 14px 28px var(--shadow);
   }
-  .topic-menu-content { padding-block: 12px 22px; }
-  .topic-quicklinks { display: flex; flex-wrap: wrap; gap: 0 20px; }
-  .topic-dropdown .topic-all { color: var(--accent); font-weight: 680; gap: 8px; }
-  .topic-columns, .topic-stacks { list-style: none; margin: 0; padding: 0; }
-  .topic-columns { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 18px; }
-  .topic-columns > li { min-width: 0; border-top: 1px solid var(--edge); padding-top: 5px; }
-  .topic-dropdown .topic-title { display: flex; min-height: 48px; gap: 7px; color: var(--text); font-weight: 690; line-height: 1.3; white-space: normal; }
-  .topic-title span { flex: 1; }
-  .topic-title svg { flex: none; color: var(--route-color); }
-  .topic-dropdown .topic-stacks a { min-height: 38px; white-space: normal; }
+  .topic-menu-content { padding-block: 18px 12px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .topic-columns { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 24px; }
+  .topic-dropdown a { display: flex; align-items: center; text-decoration: none; white-space: normal; }
+  .topic-dropdown .topic-title { gap: 8px; min-height: 44px; color: var(--text); font-size: .92rem; font-weight: 680; line-height: 1.3; }
+  .topic-title :global(svg) { flex: none; color: var(--route-color); }
+  .topic-labs a { min-height: 40px; padding-block: 5px; color: var(--muted); font-size: .84rem; line-height: 1.45; }
+  .topic-dropdown a:is(:hover, [aria-current]) { color: var(--accent); }
+  .topic-more { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 12px 0 0; padding-top: 4px; border-top: 1px solid var(--edge); }
+  .topic-more a { gap: 5px; min-height: 44px; color: var(--accent); font-size: .86rem; font-weight: 620; }
+  :lang(ko) .topic-dropdown a { word-break: keep-all; }
   @media (max-width: 1100px) { .topic-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 650px) {
-    .topic-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .topic-dropdown .topic-stacks a { min-height: 44px; }
-    summary { min-height: 44px; font-size: .825rem; padding-inline: 6px; gap: 4px; }
-    summary svg:first-child { display: none; }
+  @media (max-width: 900px) {
+    /* Inside the opened site menu the fields unfold in place. */
+    summary { justify-content: space-between; font-size: 1rem; }
+    .topic-dropdown { position: static; max-height: none; border: 0; box-shadow: none; }
+    .topic-menu-content { width: auto; padding: 0 0 8px; }
+    .topic-columns { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .topic-labs { padding-inline-start: 26px; }
   }
 </style>

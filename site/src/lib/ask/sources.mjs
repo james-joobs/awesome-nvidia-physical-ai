@@ -9,12 +9,13 @@
 // YouTube `video_id` and `start` seconds. Anything that is not a plain https URL
 // or a clean relative path is dropped, so a bad source cannot inject a link.
 
+import { addresses } from '../addresses.mjs';
 export const SOURCE_TYPES = ['guide', 'lab', 'workflow', 'onboarding', 'catalog', 'weekly', 'research', 'industry', 'video'];
 export const PROVENANCE = ['checked', 'official', 'unreviewed'];
 
 export const typeLabels = {
-  en: { guide: 'Guide', lab: 'Lab', workflow: 'Walkthrough', onboarding: 'Setup', catalog: 'Catalog', weekly: 'Weekly', research: 'Research', industry: 'Industry case', video: 'Video' },
-  ko: { guide: '가이드', lab: '실습', workflow: '따라 하기', onboarding: '환경 설정', catalog: '카탈로그', weekly: '주간 소식', research: '연구', industry: '산업 사례', video: '영상' },
+  en: { guide: 'Guide', lab: 'Lab', workflow: 'Walkthrough', onboarding: 'Setup', catalog: 'Tool', weekly: 'Weekly', research: 'Research', industry: 'Industry case', video: 'Video' },
+  ko: { guide: '가이드', lab: '실습', workflow: '따라 하기', onboarding: '환경 설정', catalog: '도구', weekly: '위클리', research: '연구', industry: '산업 사례', video: '영상' },
 };
 
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -31,6 +32,18 @@ export function safeHttpsUrl(raw) {
   } catch {
     return '';
   }
+}
+
+/** Plain text from a markdown excerpt: no backticks, bold marks, link targets, headings or line continuations. */
+export function plainText(raw) {
+  return String(raw ?? '')
+    .replace(/!?\[([^\]\n]*)\]\((?:[^()\s]|\([^()\s]*\))*\)/g, '$1')
+    .replace(/`+/g, '')
+    .replace(/\*\*([^*\n]+)\*\*/g, '$1')
+    .replace(/^\s{0,3}#{1,6}\s+/gm, '')
+    .replace(/\s\\(?=\s|$)/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 /** "labs/physics", "/ko/labs/physics/" → "labs/physics"; anything odd → "". */
@@ -83,12 +96,15 @@ export function sitePath(raw, siteUrl) {
   return path ? [path, url.hash.slice(1), cleanQuery(url)] : null;
 }
 
+/** A page of this build in the reader's language. */
+const pageHref = (path, { locale = 'en', base = '/' }) => `${base.replace(/\/?$/, '/')}${locale === 'ko' ? 'ko/' : ''}${path}/`;
+
 /**
  * @param {object} raw     Source object from the API or mock
  * @param {{ locale: 'en'|'ko', base: string, siteUrl?: string }} ctx
  *   base = this build's BASE_URL ("/awesome-nvidia-physical-ai/"); siteUrl = the public site root
  * @returns {null | { n:number, type:string, label:string, title:string, section:string, snippet:string,
- *   href:string, external:boolean, provenance:string, date:string,
+ *   path:string, href:string, external:boolean, provenance:string, date:string,
  *   video: null | { id:string, start:number, time:string, embed:string } }}
  */
 export function normalizeSource(raw, { locale = 'en', base = '/', siteUrl = '' } = {}) {
@@ -97,12 +113,12 @@ export function normalizeSource(raw, { locale = 'en', base = '/', siteUrl = '' }
   if (!Number.isInteger(n) || n < 1 || n > 99) return null;
   const type = SOURCE_TYPES.includes(raw.source_type) ? raw.source_type : 'guide';
   const labels = typeLabels[locale === 'ko' ? 'ko' : 'en'];
-  const title = str(raw.title, 200);
-  const snippet = str(raw.snippet, 400);
-  const section = str(raw.section, 160);
+  const title = plainText(str(raw.title, 200));
+  const snippet = plainText(str(raw.snippet, 400));
+  const section = plainText(str(raw.section, 160));
   const provenance = PROVENANCE.includes(raw.provenance) ? raw.provenance : '';
   const date = /^\d{4}-\d{2}-\d{2}$/.test(raw.date) ? raw.date : '';
-  const common = { n, type, label: labels[type], title: title || labels[type], section, snippet, provenance, date };
+  const common = { n, type, label: labels[type], title: title || labels[type], section, snippet, provenance, date, path: '' };
 
   if (type === 'video') {
     const fromUrl = youtubeFromUrl(raw.url);
@@ -119,20 +135,20 @@ export function normalizeSource(raw, { locale = 'en', base = '/', siteUrl = '' }
     };
   }
 
-  const onSite = sitePath(raw.url, siteUrl);
+  // The answer server names pages by one of the two public addresses; open them where the reader is.
+  const onSite = [siteUrl, ...addresses].map((root) => sitePath(raw.url, root)).find(Boolean);
   const path = onSite ? onSite[0] : cleanPath(raw.path);
   const anchor = (onSite?.[1] || str(raw.anchor, 81)).replace(/^#/, '');
   let href = '';
   let external = false;
   if (path) {
-    const root = base.endsWith('/') ? base : `${base}/`;
-    href = `${root}${locale === 'ko' ? 'ko/' : ''}${path}/${onSite?.[2] || ''}` + (ANCHOR.test(anchor) ? `#${anchor}` : '');
+    href = `${pageHref(path, { locale, base })}${onSite?.[2] || ''}` + (ANCHOR.test(anchor) ? `#${anchor}` : '');
   } else {
     href = safeHttpsUrl(raw.url);
     external = Boolean(href);
   }
   if (!href) return null;
-  return { ...common, href, external, video: null };
+  return { ...common, path, href, external, video: null };
 }
 
 /** The source numbers an answer cites as [n] or [n, m]. */
@@ -148,6 +164,33 @@ export function citedNumbers(text) {
 export function splitCited(sources, text) {
   const used = citedNumbers(text);
   return { cited: sources.filter((s) => used.has(s.n)), rest: sources.filter((s) => !used.has(s.n)) };
+}
+
+// Source types a reader can go and do or read next.
+const NEXT_TYPES = ['lab', 'workflow', 'guide', 'onboarding'];
+
+/**
+ * Pages to open after an answer: the labs and guides it cites, in the order it cites them, once per page.
+ * @param {Record<string, { title?: string, image?: string, tutor?: boolean }>} pages  what the site knows about its pages, by path
+ */
+export function nextSteps(sources, text, { pages = {}, locale = 'en', base = '/' } = {}, max = 3) {
+  const byNumber = new Map(sources.map((s) => [s.n, s]));
+  const steps = new Map();
+  for (const n of citedNumbers(text)) {
+    const src = byNumber.get(n);
+    if (!src?.path || !NEXT_TYPES.includes(src.type) || steps.has(src.path)) continue;
+    const page = pages[src.path];
+    steps.set(src.path, {
+      kind: src.type === 'lab' ? 'lab' : 'guide',
+      label: src.label,
+      title: page?.title || src.title,
+      image: page?.image || '',
+      href: pageHref(src.path, { locale, base }),
+      tutor: page?.tutor ? pageHref(src.path.replace(/^labs\//, 'tutor/'), { locale, base }) : '',
+    });
+    if (steps.size === max) break;
+  }
+  return [...steps.values()];
 }
 
 /** Normalizes a list, keeps the first source for each n. */

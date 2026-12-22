@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import ShowcaseVideo from './ShowcaseVideo.astro';
 import ToolTags from './ToolTags.astro';
+import AskPrompt from './ask/AskPrompt.astro';
+import { fill } from '../lib/ask/copy.mjs';
 import { catalogSearchUrl, pageUrl } from '../lib/catalog.mjs';
 import { courseRoute, learningCopy } from '../lib/learning.mjs';
 import { topics, topicsCopy } from '../lib/topics.mjs';
@@ -13,10 +15,7 @@ const group = topic ? [topic] : topics;
 const route = topic ? `topics/${topic.slug}` : 'topics';
 const heading = topic?.[locale].title ?? labels.browse;
 const description = topic?.[locale].description ?? labels.intro;
-const topicLinks = [
-  { page: 'topics', title: labels.all },
-  ...topics.map((item) => ({ page: `topics/${item.slug}`, title: item[locale].title })),
-];
+const topicLinks = topics.map((item) => ({ page: `topics/${item.slug}`, slug: item.slug, title: item[locale].title }));
 ---
 <Base locale={locale} page={route} title={heading} description={description}>
   <header class="shell gallery-header">
@@ -27,18 +26,18 @@ const topicLinks = [
   </header>
   <div class="hub-band">
     <nav class="shell hub-views topic-switcher" aria-label={labels.topicNav}>
-      {topicLinks.map(({ page, title }) => <a href={pageUrl(locale, page)} aria-current={page === route ? 'page' : undefined}>{title}</a>)}
+      {topicLinks.map(({ page, slug, title }) => <a data-topic-link={slug} href={pageUrl(locale, page)} aria-current={page === route ? 'page' : undefined}>{title}</a>)}
     </nav>
     <details class="shell topic-picker">
-      <summary><span>{labels.topicNav}</span><strong>{topic ? heading : labels.all}</strong><Icon name="chevron" size={16} /></summary>
+      <summary><span>{labels.topicNav}</span><strong data-current-field>{topic ? heading : labels.all}</strong><Icon name="chevron" size={16} /></summary>
       <nav aria-label={labels.topicNav}>
-        {topicLinks.map(({ page, title }) => <a href={pageUrl(locale, page)} aria-current={page === route ? 'page' : undefined}>{title}</a>)}
+        {topicLinks.map(({ page, slug, title }) => <a data-topic-link={slug} href={pageUrl(locale, page)} aria-current={page === route ? 'page' : undefined}>{title}</a>)}
       </nav>
     </details>
   </div>
-  <div class="shell topic-gallery">
+  <div class="shell topic-gallery" data-all-fields={topic ? undefined : ''}>
     {group.map((section) => (
-      <section class="topic-group" aria-labelledby={`gallery-${section.slug}`}>
+      <section class="topic-group" data-topic={section.slug} aria-labelledby={`gallery-${section.slug}`}>
         <h2 id={`gallery-${section.slug}`}>
           {topic ? labels.examples
             : <a href={pageUrl(locale, `topics/${section.slug}`)}>{section[locale].title}<Icon name="right" size={20} /></a>}
@@ -75,8 +74,9 @@ const topicLinks = [
         {section.resources?.map(([target, en, ko]) => (
           <a class="plain-link extra-guide" href={pageUrl(locale, target)}>{locale === 'ko' ? ko : en}<Icon name="right" size={18} /></a>
         ))}
-        <div class="topic-theory">
-          {topic ? <h2>{labels.principles}</h2> : <h3>{labels.principles}</h3>}
+        <p><AskPrompt locale={locale} q={fill(labels.askQuestion, { title: section[locale].title })} label={labels.ask} /></p>
+        <details class="fold topic-theory">
+          <summary><Icon name="layers" size={20} />{labels.principles}<span class="count">{section.guides.length}</span><Icon name="chevron" size={18} /></summary>
           <ul role="list">
             {section.guides.map((guide) => (
               <li><a class="hub-entry" href={pageUrl(locale, guide.page)}>
@@ -85,17 +85,47 @@ const topicLinks = [
               </a></li>
             ))}
           </ul>
-        </div>
-        {topic && (
-          <nav class="topic-links" aria-label={labels.tools}>
-            <h2>{labels.tools}</h2>
-            <div>{section.stacks.map((stack) => <a class="plain-link" href={catalogSearchUrl(locale, stack)}>{stack}<Icon name="right" size={15} /></a>)}</div>
-          </nav>
-        )}
+          <p class="topic-links">{labels.tools}: {section.stacks.map((stack) => <a href={catalogSearchUrl(locale, stack)}>{stack}</a>)}</p>
+        </details>
       </section>
     ))}
   </div>
 </Base>
+
+<script>
+  // The all-fields page shows one field at a time. Without this script every field is listed,
+  // and each tab opens that field's own page.
+  const gallery = document.querySelector<HTMLElement>('[data-all-fields]');
+  if (gallery) {
+    const sections = Array.from(gallery.querySelectorAll<HTMLElement>('[data-topic]'));
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-topic-link]'));
+    const picker = document.querySelector<HTMLDetailsElement>('.topic-picker')!;
+    const show = (slug: string) => {
+      const active = sections.find((section) => section.dataset.topic === slug) ?? sections[0];
+      for (const section of sections) section.hidden = section !== active;
+      for (const link of links) {
+        if (link.dataset.topicLink === active.dataset.topic) {
+          link.setAttribute('aria-current', 'true');
+          picker.querySelector('[data-current-field]')!.textContent = link.textContent;
+        } else link.removeAttribute('aria-current');
+      }
+    };
+    const fromHash = () => {
+      const target = location.hash && document.getElementById(location.hash.slice(1));
+      show((target && target.closest<HTMLElement>('[data-topic]')?.dataset.topic) || '');
+      if (target) target.scrollIntoView();
+    };
+    for (const link of links) link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.replaceState(history.state, '', `#gallery-${link.dataset.topicLink}`);
+      picker.open = false;
+      show(link.dataset.topicLink!);
+    });
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+  }
+</script>
 
 <style>
   .gallery-header { padding-block: clamp(28px, 4vw, 55px) 26px; }
@@ -108,8 +138,14 @@ const topicLinks = [
   .topic-group > h2 { margin-bottom: 20px; padding-bottom: 9px; border-bottom: 1px solid var(--edge); font-size: 1.45rem; line-height: 1.25; }
   .topic-group > h2 a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
   .topic-group > h2 a :global(svg), .topic-group > h2 a:hover { color: var(--accent); }
+  .example-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 1040px) { .example-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 575px) { .example-grid { grid-template-columns: minmax(0, 1fr); } }
+  .example-card { border-radius: 10px; overflow: clip; box-shadow: none; }
   .example-grid.single-example { grid-template-columns: minmax(0, 64rem); }
   .example-media { border-bottom: 1px solid var(--edge); min-width: 0; }
+  /* Portrait recordings keep the row even; the picture is letterboxed inside. */
+  .example-media :global(.video-frame) { aspect-ratio: 16 / 9 !important; }
   .example-image { display: block; aspect-ratio: 16 / 9; background: var(--media-bg); }
   .example-image:focus-visible { outline-offset: -4px; }
   .example-image img { width: 100%; height: 100%; object-fit: cover; }
@@ -125,13 +161,15 @@ const topicLinks = [
   .credit { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: .78rem; text-underline-offset: 3px; }
   .credit :global(svg) { flex: none; }
   .extra-guide { min-height: 44px; margin-top: 8px; }
-  .topic-theory, .topic-links { margin-top: 28px; }
-  .topic-theory :is(h2, h3), .topic-links h2 { margin-bottom: 10px; font-size: 1.25rem; }
+  .topic-group[hidden] { display: none; }
+  .topic-gallery[data-all-fields]:has(.topic-group[hidden]) .topic-group { margin-top: 0; padding-top: 0; border-top: 0; }
+  .topic-theory { margin-top: 22px; background: var(--surface); }
+  .count { color: var(--muted); font-size: .84rem; font-weight: 500; }
   .topic-theory ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0; padding: 0; border-top: 1px solid var(--edge); list-style: none; }
   .topic-theory li { min-width: 0; border-bottom: 1px solid var(--edge); }
-  .topic-links { padding-top: 20px; border-top: 1px solid var(--edge); }
-  .topic-links div { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-  .topic-links a { min-height: 44px; }
+  .topic-links { color: var(--muted); font-size: .86rem; line-height: 1.6; }
+  .topic-links a { display: inline-block; padding-block: 7px; margin-inline-start: 12px; color: var(--accent); font-weight: 600; text-decoration: none; }
+  .topic-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
   :lang(ko) :is(.gallery-header p, .example-description) { word-break: keep-all; }
   @media (min-width: 761px) {
     .single-example .example-card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }

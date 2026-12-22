@@ -1,8 +1,12 @@
 ---
+import { site } from '../../address.mjs';
+import { githubAddress } from '../lib/addresses.mjs';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import LessonLanding from './LessonLanding.astro';
 import LessonPreview from './LessonPreview.astro';
+import AskPrompt from './ask/AskPrompt.astro';
+import { homeCopy } from '../lib/home.mjs';
 import { pageUrl, repositoryFile } from '../lib/catalog.mjs';
 import { courses, courseRoute, learningCopy, lessonUrl } from '../lib/learning.mjs';
 import { topicForPage, topicsCopy } from '../lib/topics.mjs';
@@ -16,11 +20,10 @@ const route = courseRoute(course.slug);
 const topic = topicForPage(route);
 const media = topic.entries[0];
 const topicLabels = topicsCopy[locale];
-const steps = course.lessons.map((lesson, index) => ({ id: `lesson-${index + 1}`, label: lesson[locale][0] }));
-if (advanced) steps.push({ id: 'advanced-lab', label: labels.advanced });
+const following = courses[(courses.indexOf(course) + 1) % courses.length];
 ---
 <Base locale={locale} page={route} title={title} description={description}>
-  <LessonLanding locale={locale} title={title} description={description} steps={steps} theme={course.theme}>
+  <LessonLanding locale={locale} title={title} description={description} theme={course.theme}>
     <Fragment slot="breadcrumbs">
       <a class="breadcrumb" href={`${pageUrl(locale)}#workflows`}>{labels.paths}</a>
       <a class="breadcrumb" href={pageUrl(locale, `topics/${topic.slug}`)}>{topic[locale].title}</a>
@@ -33,10 +36,11 @@ if (advanced) steps.push({ id: 'advanced-lab', label: labels.advanced });
       {scope && <p class="path-scope">{scope}</p>}
     </Fragment>
     <Fragment slot="actions">
-        <a class="button button-primary" href={lessonUrl(locale, course.lessons[0].route)}>
-          {course.lessons[0][locale][0]} <Icon name="right" size={16} />
+        <a class="button button-primary" data-start data-next-label={labels.continueAt}
+          data-finished={pageUrl(locale, courseRoute(following.slug))} data-finished-label={labels.nextPath + following[locale].title} href={lessonUrl(locale, course.lessons[0].route)}>
+          <span>{labels.startAt}{course.lessons[0][locale][0]}</span> <Icon name="right" size={16} />
         </a>
-        <a class="plain-link" href={repositoryFile(labIndex)}>{labels.code} <Icon name="external" size={16} /></a>
+        <AskPrompt locale={locale} q={homeCopy[locale].pathQuestions[course.slug]} label={homeCopy[locale].askPath} />
     </Fragment>
     <LessonPreview slot="preview" image={media.image} alt={media[locale].alt ?? media[locale].title}
       caption={topicLabels[media.credit ? 'officialMedia' : media.clip ? 'recording' : 'capturedMedia']}
@@ -55,8 +59,11 @@ if (advanced) steps.push({ id: 'advanced-lab', label: labels.advanced });
       <div class="tracking" hidden>
         <progress max={course.lessons.length} value="0" aria-labelledby="lesson-list-title"></progress>
         <span role="status"></span>
-        <small>{locale === 'ko' ? '이 브라우저에 저장됩니다.' : 'Saved in this browser.'}</small>
-        <a class="plain-link" data-next>{locale === 'ko' ? '다음 실습으로' : 'Next unfinished lesson'} <Icon name="right" size={16}/></a>
+        {site.company
+          // Browsers keep saved progress per address, so nothing from the GitHub address shows here.
+          ? <small>{locale === 'ko' ? '이 브라우저에 저장되며 이 주소에서만 볼 수 있습니다. ' : 'Saved in this browser, for this address only. '}
+              <a href={`${githubAddress}${pageUrl(locale, courseRoute(course.slug)).slice(1)}`} data-other-address>{locale === 'ko' ? 'GitHub 주소에 저장된 진도 보기' : 'See your progress at the GitHub address'}</a></small>
+          : <small>{locale === 'ko' ? '이 브라우저에 저장됩니다.' : 'Saved in this browser.'}</small>}
       </div>
       <ol class="lesson-list">
         {course.lessons.map((lesson, index) => {
@@ -86,6 +93,7 @@ if (advanced) steps.push({ id: 'advanced-lab', label: labels.advanced });
         <p>{advanced[1]}</p>
       </aside>
     )}
+    <p><a class="plain-link" href={repositoryFile(labIndex)}>{labels.code} <Icon name="external" size={16} /></a></p>
   </LessonLanding>
 </Base>
 
@@ -94,6 +102,11 @@ if (advanced) steps.push({ id: 'advanced-lab', label: labels.advanced });
   const section = document.querySelector<HTMLElement>('[data-course]')!;
   const slug = section.dataset.course!;
   const tracking = section.querySelector<HTMLElement>('.tracking')!;
+  const start = document.querySelector<HTMLAnchorElement>('[data-start]')!;
+  const startLabel = start.querySelector('span')!;
+  const firstLabel = startLabel.textContent!.slice(0, -section.querySelector('.lesson strong')!.textContent!.length);
+  // A lab can belong to two paths; its page follows the one opened last.
+  try { sessionStorage.setItem('physical-ai:current-path', slug); } catch { /* storage blocked */ }
   const boxes = Array.from(section.querySelectorAll<HTMLInputElement>('input'));
   const refresh = () => {
     try {
@@ -101,10 +114,16 @@ if (advanced) steps.push({ id: 'advanced-lab', label: labels.advanced });
       boxes.forEach(box => { box.checked = done.includes(box.value); });
       tracking.querySelector('progress')!.value = done.length;
       tracking.querySelector('[role=status]')!.textContent = done.length + ' / ' + boxes.length;
-      const next = tracking.querySelector<HTMLAnchorElement>('[data-next]')!;
-      const pending = boxes.find(box => !box.checked);
-      next.hidden = !pending;
-      if (pending) next.href = pending.closest('li')!.querySelector('a')!.href;
+      // The main button always opens the first step that is not done, or the next path after the last one.
+      const pending = boxes.find(box => !box.checked)?.closest('li');
+      if (!pending) {
+        start.href = start.dataset.finished!;
+        startLabel.textContent = start.dataset.finishedLabel!;
+      } else {
+        start.href = pending.querySelector('a')!.href;
+        startLabel.textContent = (done.length ? start.dataset.nextLabel! : firstLabel) + pending.querySelector('strong')!.textContent;
+      }
+      for (const item of section.querySelectorAll('.lesson-list li')) item.toggleAttribute('data-current', item === pending);
       tracking.hidden = false;
     } catch { tracking.hidden = true; }
     boxes.forEach(box => { box.parentElement!.hidden = tracking.hidden; });
@@ -112,7 +131,7 @@ if (advanced) steps.push({ id: 'advanced-lab', label: labels.advanced });
   section.addEventListener('change', () => {
     try { saveProgress(localStorage, slug, boxes.filter(box => box.checked).map(box => box.value)); }
     catch {
-      tracking.querySelector('small')!.textContent = document.documentElement.lang === 'ko' ? '저장할 수 없습니다.' : 'Could not save progress.';
+      tracking.querySelector('small')!.textContent = document.documentElement.lang === 'ko' ? '진행 상황을 저장하지 못했습니다.' : 'Could not save progress.';
     }
     refresh();
   });
@@ -124,8 +143,6 @@ if (advanced) steps.push({ id: 'advanced-lab', label: labels.advanced });
   .tracking:not([hidden]), .lesson-list label:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-height:44px; font-size:.9rem; }
   .tracking { padding-block:10px; color:var(--muted); }
   .tracking progress, .lesson-list input { accent-color:var(--accent); }
-  .tracking a { margin-left:auto; min-height:44px; }
-  .tracking a[hidden] { display:none; }
   .lesson-list input { width:18px; height:18px; margin:0; }
   .lesson-list label { width:fit-content; cursor:pointer; }
 
@@ -139,6 +156,8 @@ if (advanced) steps.push({ id: 'advanced-lab', label: labels.advanced });
   .path-switcher a { min-width: 0; overflow-wrap: anywhere; }
   .lesson-list { margin: 0; padding-inline-start: 1.65rem; }
   .lesson-list li { min-width: 0; padding-inline-start: 3px; border-bottom: 1px solid var(--edge); }
+  .lesson-list li[data-current] { background: linear-gradient(90deg, var(--accent-tint), transparent); }
+  .lesson-list li { position: relative; }
   .lesson-list li::marker { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
   .lesson-name { min-width: 0; }
   .lesson-mode { display: inline-block; margin-top: 7px; padding: 2px 8px; border: 1px solid var(--field-edge); border-radius: 999px; color: var(--muted); font-size: .73rem; line-height: 1.4; }
@@ -149,6 +168,7 @@ if (advanced) steps.push({ id: 'advanced-lab', label: labels.advanced });
   :lang(ko) :is(.lesson-name, .path-facts dd, .path-scope, .advanced-lab, .path-switcher a) { word-break: keep-all; overflow-wrap: anywhere; }
   @media (max-width: 570px) {
     .path-facts div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
-    .path-switcher a { font-size: .875rem; }
+    .path-switcher { overflow-x: auto; }
+    .path-switcher a { flex: none; font-size: .875rem; white-space: nowrap; }
   }
 </style>

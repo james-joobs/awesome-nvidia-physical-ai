@@ -1,4 +1,5 @@
 ---
+import { site } from '../../address.mjs';
 import { showcaseMedia } from '../lib/showcase.mjs';
 import { repositoryFile } from '../lib/catalog.mjs';
 const ko = Astro.props.locale === 'ko';
@@ -20,7 +21,8 @@ const t = (a:string,b:string) => ko?a:b;
     <button type="button" data-open>{t('360° 재생','Play 360°')}</button>
     <output hidden></output>
   </div>
-  <video hidden muted playsinline loop preload="none"></video>
+  {/* The company address loads this video from GitHub Pages; without crossorigin the canvas could not draw it. */}
+  <video hidden muted playsinline loop preload="none" crossorigin={site.company ? 'anonymous' : undefined}></video>
   <div data-panel hidden>
     <div class="row">
       <button type="button" data-play data-start={t('재생','Play')} data-stop={t('정지','Pause')}>{t('재생','Play')}</button>

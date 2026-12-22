@@ -9,7 +9,11 @@
   "scripts": {
     "dev": "astro dev",
     "sync:ask": "node scripts/sync-ask-content.mjs",
+    "sync:inquiry": "node scripts/sync-inquiry.mjs",
     "build": "astro build",
+    "postbuild": "node scripts/add-csp.mjs && node scripts/check-links.mjs && node scripts/remote-media.mjs && node scripts/hosting.mjs",
+    "build:learn": "npm run build && SITE_ADDRESS=https://learn.falconoon.com/ npm run build",
+    "check:media": "node scripts/remote-media.mjs --live",
     "preview": "astro preview",
     "test": "node --test"
   },

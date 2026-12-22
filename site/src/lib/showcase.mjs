@@ -21,7 +21,7 @@ export const showcaseCopy = {
     open: 'Open MP4',
     guide: 'Read the guide',
     source: 'Scene and tool credits',
-    editNote: 'Scene order and tools are listed below.',
+    editNote: 'Each scene links to its lab and lists the tools used.',
   },
   ko: {
     nav: '영상',
@@ -38,7 +38,7 @@ export const showcaseCopy = {
     play: '재생',
     open: 'MP4 열기',
     guide: '가이드 보기',
-    source: '씬과 도구 출처',
+    source: '장면과 도구 출처',
     editNote: '각 장면의 순서와 사용 도구를 아래에서 확인할 수 있습니다.',
   },
 };
@@ -102,7 +102,7 @@ export const clips = [
   {
     id: 'worldgen-scenes', duration: '0:20', width: 960, height: 540,
     en: { title: 'Generate and explore a world from text or an image', description: 'Generate a robotics lab, living room and forest trail, then explore them in 3D.' },
-    ko: { title: '글과 이미지로 만든 3D 공간 둘러보기', description: '같은 실험실을 출입구와 작업대 쪽에서 보세요. 글로 만든 실험실과 이미지에서 확장한 거실, 생성한 숲길을 브라우저에서 돌려볼 수 있습니다.' },
+    ko: { title: '글과 이미지로 만든 3D 공간 둘러보기', description: '같은 실험실을 출입구와 작업대 쪽에서 보세요. 글로 만든 실험실과 이미지에서 확장한 거실, 생성한 숲길을 브라우저에서 돌려 볼 수 있습니다.' },
   },
   {
     id: 'worldgen-dynamic-navigation', duration: '0:36', width: 960, height: 540,
@@ -225,7 +225,7 @@ export const additionalRecordings = [
   {
     id: 'reality-kitscenes-surround', lab: 'nurec-rgb-reality', duration: '0:28', width: 1280, height: 720,
     en: { title: 'Three Frankfurt routes · Volvo and surround cameras',
-      description: 'Follow the Volvo with its tires on the road, then switch to real RGB tracks from the front and rear cameras.' },
+      description: 'Check that the Volvo’s tires sit on the road, then switch to the real front and rear camera images with tracked objects.' },
     ko: { title: '프랑크푸르트 세 구간 · Volvo와 주변 카메라',
       description: 'Volvo 바퀴가 노면에 닿는 곳을 보세요. 전·후방 RGB로 전환한 뒤, 같은 카메라 안에서 주변 차량의 추적 ID가 이어지는지도 확인할 수 있습니다.' },
   },
@@ -238,27 +238,27 @@ export const additionalRecordings = [
   },
   {
     id: 'reality-road-novel', lab: 'nurec-rgb-reality', duration: '0:16', width: 1280, height: 638,
-    en: { title: 'PandaSet road from new viewpoints', description: 'Orbit the reconstructed road with RGB road reprojection, facades and a separate sky layer.' },
+    en: { title: 'PandaSet road from new viewpoints', description: 'Orbit the reconstructed road and its building facades. The road texture is reprojected from RGB photos, and the sky is a separate layer.' },
     ko: { title: 'PandaSet 도로를 새 시점에서 보기', description: '카메라가 차량 옆으로 이동할 때 차선과 건물 외벽이 어떻게 보이는지 확인하세요. 노면의 질감은 RGB 사진에서 옮겼고 하늘은 별도 층에 담았습니다.' },
   },
   {
     id: 'reality-dense-latent', lab: 'nurec-rgb-reality', duration: '0:39', width: 1080, height: 938,
     dimensions: {en: [1080, 1036], ko: [1080, 938]},
     media: { en: 'reality-dense.en', ko: 'reality-dense.ko' },
-    en: { title: 'Persistent 3DGS, time-local vehicles and joint diffusion', description: 'Compare the earlier sparse mesh with a persistent background, change time, and inspect separately generated left/right views.' },
+    en: { title: '3DGS background, moving vehicles and joint diffusion compared', description: 'Compare the earlier sparse mesh with a 3DGS background that stays in place as time changes. Then inspect the left and right views, which were generated separately.' },
     ko: { title: '3DGS 배경·시간별 차량·공동 디퓨전 비교', description: '시간을 옮겨 차량이 움직일 때 건물과 도로가 얼마나 안정적으로 남는지 보세요. 깊이 메시와 3DGS 배경, 생성한 좌·우 시점을 비교합니다.' },
   },
   {
     id: 'reality-joint-geometry', lab: 'nurec-rgb-reality', duration: '0:21', width: 1440, height: 1080,
     media: { en: 'reality-joint.en', ko: 'reality-joint.ko' },
-    en: { title: 'RGB, depth and cameras: actual 3D comparison', description: 'Switch DA3, Aether and NuRec views, scrub time, and locate an RGB pixel in 3D.' },
-    ko: { title: 'RGB·깊이·카메라: 실제 3D 조작 비교', description: '같은 시간에서 DA3·Aether·NuRec을 바꿔 보세요. 화면에서 고른 RGB 픽셀이 3D 장면의 어디에 표시되는지 확인합니다.' },
+    en: { title: 'RGB, depth and camera views compared in 3D', description: 'Switch between the DA3, Aether and NuRec views, move through time, and locate an RGB pixel in 3D.' },
+    ko: { title: 'RGB·깊이·카메라: 실제 3D 조작 비교', description: '같은 시각에서 DA3·Aether·NuRec을 바꿔 보세요. 화면에서 고른 RGB 픽셀이 3D 장면의 어디에 표시되는지 확인합니다.' },
   },
   {
     id: 'reality-aether-generation', lab: 'nurec-rgb-reality', duration: '0:05', width: 1440, height: 550,
     media: { en: 'reality-aether-generation.en', ko: 'reality-aether-generation.ko' },
-    en: { title: 'Observed RGB versus Aether-generated RGB', description: 'Compare observed RGB with Aether-generated frames from an image and a camera path.' },
-    ko: { title: '관측 RGB와 Aether 생성 RGB 비교', description: '왼쪽과 오른쪽에서 같은 도로 경계가 어떻게 이어지는지 보세요. 원본 RGB와 이미지 한 장 및 카메라 경로를 넣어 생성한 Aether 영상입니다.' },
+    en: { title: 'Observed RGB versus Aether-generated RGB', description: 'Compare observed RGB with frames Aether generated from one image and a camera path.' },
+    ko: { title: '관측 RGB와 Aether 생성 RGB 비교', description: '왼쪽과 오른쪽에서 같은 도로 경계가 어떻게 이어지는지 보세요. 원본 RGB 영상, 그리고 이미지 한 장과 카메라 경로로 Aether가 생성한 영상입니다.' },
   },
   {
     id: 'human-rigged-3dgs', lab: 'human-4d-gaussian', duration: '0:32', width: 1280, height: 680,
@@ -269,43 +269,43 @@ export const additionalRecordings = [
   {
     id: 'nurec-browser-preview', lab: 'nurec-rgb-reality', duration: '0:30', width: 1920, height: 1080,
     media: { en: 'nurec-browser-preview.en', ko: 'nurec-browser-preview.ko' },
-    en: { title: 'Smooth browser 3D preview, then GPU refinement', description: 'Move through the browser preview, then inspect GPU refinement after the camera stops.' },
+    en: { title: 'Smooth browser 3D preview, then GPU refinement', description: 'Move through the browser preview, then see the GPU-refined view appear when the camera stops.' },
     ko: { title: '부드러운 브라우저 3D 미리보기, 멈추면 GPU 보정', description: '마우스를 움직이는 동안 미리보기가 따라오고, 멈추면 GPU 보정 화면이 나타납니다. 두 화면이 바뀌는 순간을 보세요.' },
   },
   {
     id: 'nurec-adaptive-quality', lab: 'nurec-rgb-reality', duration: '0:08', width: 1920, height: 1080,
     media: { en: 'nurec-adaptive-quality.en', ko: 'nurec-adaptive-quality.ko' },
-    en: { title: 'Preview quality and stationary HQ: different references', description: 'Compare fast preview and refined output at the same camera position.' },
+    en: { title: 'Fast preview and high-quality still view, compared against different references', description: 'Compare the fast preview and the refined output at the same camera position.' },
     ko: { title: '미리보기 화질과 정지 후 고화질: 다른 기준으로 비교하기', description: '카메라가 멈춘 위치를 기준으로 도로와 건물 윤곽을 맞춰 보세요. 빠른 미리보기에서 GPU 보정으로 바뀔 때 어떤 부분이 달라지는지 볼 수 있습니다.' },
   },
   {
     id: 'nurec-exact-speed', lab: 'nurec-rgb-reality', duration: '0:30', width: 1920, height: 1080,
     media: { en: 'nurec-speed-live.en', ko: 'nurec-speed-live.ko' },
-    en: { title: 'Exact-pixel optimization', description: 'Compare the original decoder with exact-pixel optimization.' },
-    ko: { title: '같은 픽셀로 줄인 디코딩 계산', description: '같은 시점에 대해 디코더의 계산을 줄였습니다. 최적화 전후의 처리 속도를 비교하고 출력 RGB 픽셀이 일치하는지 확인합니다.' },
+    en: { title: 'Faster decoding with identical pixels', description: 'Compare the speed of the original and optimized decoders, and check that their RGB pixels match.' },
+    ko: { title: '출력 픽셀은 그대로 두고 줄인 디코딩 계산', description: '같은 시점에서 디코더의 계산량을 줄였습니다. 최적화 전후의 처리 속도를 비교하고 출력 RGB 픽셀이 일치하는지 확인합니다.' },
   },
   {
     id: 'nurec-speed-quality', lab: 'nurec-rgb-reality', duration: '0:08', width: 1920, height: 1080,
     media: { en: 'nurec-speed-quality.en', ko: 'nurec-speed-quality.ko' },
-    en: { title: 'Same raw pixels, less decoding: matched quality crops', description: 'Inspect matching image regions before and after decoding optimization.' },
-    ko: { title: '같은 RGB 픽셀로 줄인 계산: 화질 확대 비교', description: '디코딩 최적화 전후의 같은 이미지 영역을 확대해 살펴봅니다.' },
+    en: { title: 'Same pixels, less decoding: enlarged crops', description: 'Compare the same image regions before and after the decoder was optimized.' },
+    ko: { title: 'RGB 픽셀은 그대로 두고 줄인 디코딩 계산: 화질 확대 비교', description: '디코딩 최적화 전후의 같은 이미지 영역을 확대해 살펴봅니다.' },
   },
   {
     id: 'nurec-temporal-initial', lab: 'nurec-rgb-reality', duration: '0:27', width: 1280, height: 888,
     media: { en: 'nurec-temporal-live.en', ko: 'nurec-temporal-live.ko' },
     en: { title: 'Mouse-controlled temporal enhancement', description: 'Explore the first mouse-controlled Harmonizer demo.' },
-    ko: { title: '보존한 첫 시간축 GPU 뷰어', description: '마우스로 시점을 바꾸는 Harmonizer 데모를 살펴봅니다.' },
+    ko: { title: '마우스로 조작하는 시간축 보정', description: '마우스로 시점을 바꾸는 Harmonizer 데모를 살펴봅니다.' },
   },
   {
     id: 'nurec-temporal', lab: 'nurec-rgb-reality', duration: '0:24', width: 1280, height: 640,
     media: { en: 'nurec-temporal.en', ko: 'nurec-temporal.ko' },
-    en: { title: 'Matched native / independent / temporal comparison', description: 'Compare native NuRec renders with frame-by-frame and temporal Harmonizer enhancement.' },
+    en: { title: 'NuRec render, frame-by-frame and temporal enhancement compared', description: 'Compare original NuRec renders with two Harmonizer results: one enhanced frame by frame, the other also using earlier frames.' },
     ko: { title: '같은 시점의 원본·프레임별·시간축 보정 비교', description: '카메라가 움직일 때 차선과 외벽의 질감이 프레임 사이에 얼마나 이어지는지 보세요. NuRec 원본, 한 장씩 보정한 영상, 앞 프레임을 참고한 영상을 함께 재생합니다.' },
   },
   {
     id: 'nurec-overview', lab: 'nurec-rgb-reality', duration: '0:35', width: 1280, height: 720,
     media: { en: 'nurec-overview.en', ko: 'nurec-overview.ko' },
-    en: { title: 'Reconstruction, recognition and prediction', description: 'Explore the NuRec road with RGB recognition and Alpamayo paths.' },
+    en: { title: 'Reconstruction, recognition and prediction', description: 'Explore the NuRec road with objects recognized in the RGB images and the paths Alpamayo predicts.' },
     ko: { title: '복원·인식·예측 연결', description: 'NuRec 도로에서 RGB 객체 인식과 Alpamayo 경로를 살펴봅니다.' },
   },
   {
@@ -317,7 +317,7 @@ export const additionalRecordings = [
   {
     id: 'nurec-guided-interaction', lab: 'nurec-rgb-reality', duration: '0:14', width: 1280, height: 720,
     media: { en: 'nurec-guided-interaction.en', ko: 'nurec-guided-interaction.ko' },
-    en: { title: 'Explore the depth-guided scene', description: 'Switch reconstruction models, orbit the road and replay the path.' },
+    en: { title: 'Explore the depth-guided scene', description: 'Switch between reconstruction models, orbit the road and replay the path.' },
     ko: { title: '깊이 기반 장면 직접 조작하기', description: '복원 모델을 바꾸고 도로를 회전하며 경로를 재생합니다.' },
   },
   {
@@ -329,37 +329,37 @@ export const additionalRecordings = [
   {
     id: 'nurec-interactive', lab: 'nurec-rgb-reality', duration: '0:27', width: 1280, height: 720,
     media: { en: 'nurec-rgb-reality.en', ko: 'nurec-rgb-reality.ko' },
-    en: { title: 'Actual mouse interaction with the NuRec-trained preview', description: 'Source-RGB detections, 3D contacts and actual Alpamayo predictions. Toggle the overlays, change cameras and rotate the same Gaussian scene.' },
+    en: { title: 'Exploring the NuRec-trained preview with a mouse', description: 'See objects detected in the original RGB, their 3D contact points and the path Alpamayo predicted. The recording turns the overlays on and off, changes cameras and rotates the same Gaussian scene.' },
     ko: { title: 'NuRec 학습 장면을 실제 마우스로 조작한 영상', description: '원본 RGB 인식, 3D 접점과 Alpamayo 실제 예측을 확인합니다. 표시를 껐다 켜고 카메라를 바꾸며 같은 Gaussian 장면을 회전합니다.' },
   },
   {
     id: 'nurec-harmonizer', lab: 'nurec-rgb-reality', duration: '0:08', width: 1280, height: 720,
     media: { en: 'nurec-harmonizer.en', ko: 'nurec-harmonizer.ko' },
-    en: { title: 'Native NuRec renders and Harmonizer at the same 48 poses', description: 'Compare a NuRec render with its Harmonizer-enhanced view.' },
+    en: { title: 'NuRec renders before and after Harmonizer at the same 48 poses', description: 'Compare a NuRec render with its Harmonizer-enhanced view.' },
     ko: { title: '같은 시점 48곳의 NuRec 원본·Harmonizer 보정 비교', description: 'NuRec 원본과 Harmonizer 보정 화면을 나란히 비교합니다.' },
   },
   {
     id: 'rgb-reality-view-orbit', lab: 'rgb-reality-view', duration: '0:27', width: 1280, height: 720,
     media: { en: 'rgb-reality-view.en', ko: 'rgb-reality-view.ko' },
-    en: { title: 'Original RGB reconstruction: mouse orbit and driver view', description: 'The same 400k-Gaussian scene before adding object perception. Actual mouse rotation, pan, zoom and camera-path replay.' },
+    en: { title: 'Original RGB reconstruction: mouse orbit and driver view', description: 'The same 400k-Gaussian scene before we added object perception. A mouse rotates, pans and zooms the view, and the recording also replays the camera path.' },
     ko: { title: '인식 표시를 추가하기 전의 RGB 복원 영상', description: '같은 Gaussian 40만 개 장면에서 실제 마우스로 회전·이동·확대하고 카메라 경로를 재생한 원래 영상입니다.' },
   },
   {
     id: 'reality-view-nurec', lab: 'reality-view', duration: '0:08', width: 1280, height: 720,
     tags: ['NuRec 26.04', 'gsplat'],
-    en: { title: 'NuRec novel-camera sweep', description: 'Forty held-out camera poses, 1 m higher than capture. This is the neural render before enhancement.' },
+    en: { title: 'NuRec from new camera positions', description: 'Forty held-out camera poses, 1 m higher than the capture. This is the neural render before enhancement.' },
     ko: { title: 'NuRec 새 시점만 보기', description: '촬영할 때보다 1m 높은 카메라 40곳의 결과입니다. 보정을 적용하기 전의 신경 렌더링입니다.' },
   },
   {
     id: 'reality-view-harmonizer', lab: 'reality-view', duration: '0:08', width: 1280, height: 720,
     tags: ['Harmonizer', 'NVIDIA Cosmos', 'Non-temporal'],
-    en: { title: 'Harmonizer on the same camera sweep', description: 'The released non-temporal checkpoint processes each frame independently. Built on NVIDIA Cosmos.' },
+    en: { title: 'Harmonizer at the same camera positions', description: 'The released non-temporal checkpoint processes each frame independently. Built on NVIDIA Cosmos.' },
     ko: { title: '같은 시점에 Harmonizer 적용', description: '같은 카메라 위치에서 노면과 물체의 색이 어떻게 바뀌는지 보세요. NVIDIA Cosmos 기반 Harmonizer 공개 체크포인트로 프레임을 한 장씩 보정했습니다.' },
   },
   {
     id: 'reality-view-alpamayo', lab: 'reality-view', duration: '0:08', width: 1280, height: 720,
     tags: ['Alpamayo 2 Edge', 'Predicted trajectory'],
-    en: { title: 'The actual 64-pose prediction', description: 'One Alpamayo output projected onto the display camera and BEV. No controls or new decisions are applied.' },
+    en: { title: 'The 64 poses Alpamayo predicted', description: 'One Alpamayo output, projected onto the display camera view and a bird’s-eye view. It does not control the car or trigger new decisions.' },
     ko: { title: '실제로 출력한 미래 자세 64개', description: '한 번 예측한 64개 위치와 방향을 전방 카메라와 위에서 내려다본 화면에 표시합니다. 두 화면에서 같은 경로가 어떻게 보이는지 확인하세요.' },
   },
   {
@@ -369,40 +369,40 @@ export const additionalRecordings = [
   },
   {
     id: 'worldgen-dynamic-navigation-cart', lab: 'worldgen-dynamic-navigation', duration: '0:28', width: 960, height: 540,
-    en: { title: 'A moving box enters the first detour', description: 'A box enters the route; the robot brakes and plans a detour.' },
+    en: { title: 'A moving box enters the first detour', description: 'A box enters the route, so the robot brakes and plans a detour.' },
     ko: { title: '주행하던 우회로에 상자가 들어오면', description: '주행 경로에 상자가 들어오면 로봇이 제동하고 우회합니다.' },
   },
   {
     id: 'worldgen-dynamic-navigation-static', lab: 'worldgen-dynamic-navigation', duration: '0:19', width: 960, height: 540,
-    en: { title: 'Previous controller: the physical gate opens, but map memory remains', description: 'Compare how the previous controller reacts when the gate reopens.' },
+    en: { title: 'Previous controller: the gate opens, but the map still shows it closed', description: 'Compare how the previous controller reacts when the gate reopens.' },
     ko: { title: '이전 방식: 벽이 물러나도 지도에는 관측이 남습니다', description: '차단벽이 다시 열렸을 때 이전 제어기의 반응을 비교합니다.' },
   },
 
   {
     id: 'worldgen-navigation-lower', lab: 'worldgen-navigation', duration: '0:16', width: 960, height: 540,
-    en: { title: 'Lower passage blocked: the robot chooses the upper side', description: 'The controller receives only ranges, ego pose and a goal. The cyan line is recomputed online; it is not a supplied waypoint list.' },
+    en: { title: 'Lower passage blocked: the robot chooses the upper side', description: 'The controller receives only range measurements, the robot’s pose and a goal. It recomputes the cyan route as the robot drives, with no waypoint list supplied.' },
     ko: { title: '아래쪽 통로가 막히면 위쪽으로', description: '제어기에는 거리·현재 위치·목적지만 전달합니다. 청록색 경로는 실행 중 다시 계산하며, 미리 입력한 경유점 목록이 아닙니다.' },
   },
   {
     id: 'worldgen-navigation-upper', lab: 'worldgen-navigation', duration: '0:16', width: 960, height: 540,
-    en: { title: 'Upper passage blocked: the choice changes', description: 'Move the added box to the opposite side without changing the planner. The measured route changes with the scan.' },
+    en: { title: 'Upper passage blocked: the choice changes', description: 'The added box moves to the opposite side and the planner stays the same. The robot’s measured route changes with the scan.' },
     ko: { title: '위쪽을 막으면 선택이 바뀝니다', description: '계획기는 그대로 두고 추가 상자만 반대편으로 옮겼습니다. 센서 관측에 따라 실제 이동 경로가 달라집니다.' },
   },
   {
     id: 'worldgen-navigation-center', lab: 'worldgen-navigation', duration: '0:16', width: 960, height: 540,
-    en: { title: 'One box, no supplied detour', description: 'The original central obstacle is detected from range hits. The planner builds its first route from an empty obstacle map.' },
+    en: { title: 'One box, no supplied detour', description: 'The robot detects the original central obstacle from range measurements. The planner builds its first route from an empty obstacle map.' },
     ko: { title: '상자 하나부터 경유점 없이', description: '원래의 중앙 상자를 거리 측정으로 감지합니다. 비어 있는 장애물 지도에서 첫 우회 경로를 계산합니다.' },
   },
   {
     id: 'worldgen-navigation-fixed', lab: 'worldgen-navigation', duration: '0:21', width: 960, height: 540,
-    en: { title: 'The fixed-route baseline in the changed layout', description: 'The previous waypoint list is unchanged and ignores range data. Live contacts stop the robot at the added box; the goal is not reached.' },
+    en: { title: 'The fixed-route baseline in the changed layout', description: 'The robot follows the previous waypoint list and ignores range data. It hits the added box, stops there and does not reach the goal.' },
     ko: { title: '바뀐 배치에서 기존 경유점을 그대로 실행', description: '앞선 경유점 목록을 수정하지 않고 거리 데이터도 제어에 쓰지 않습니다. 추가 상자에 실제로 막혀 목적지에 도착하지 못합니다.' },
   },
 
   {
     id: 'worldgen-isaac-blocked', lab: 'worldgen-isaac', duration: '0:11', width: 960, height: 540,
     tags: ['Isaac Sim 6.2', 'PhysX', 'WorldGen'],
-    en: { title: 'A forward command does not pass through a collider', description: 'The same physical robot receives equal wheel-speed targets and stops against the crate. Contact events and measured poses are saved.' },
+    en: { title: 'A forward command does not pass through a collider', description: 'The same robot receives equal speed targets for both wheels and stops against the crate. The lab saves the contact events and measured poses.' },
     ko: { title: '전진 명령을 줘도 충돌체는 통과하지 않습니다', description: '같은 로봇의 두 바퀴에 같은 속도를 줍니다. 상자 앞에서 멈추는 실제 접촉과 몸체 위치를 기록했습니다.' },
   },
   {
@@ -414,7 +414,7 @@ export const additionalRecordings = [
   {
     id: 'worldgen-isaac-probes', lab: 'worldgen-isaac', duration: '0:03', width: 960, height: 540,
     tags: ['Isaac Sim 6.2', 'PhysX', 'Collision check'],
-    en: { title: 'Check contact before you drive', description: 'Four 10 cm cubes drop onto the explicit floor. Compare their saved heights with the no-collider and generated-mesh tests in the lab.' },
+    en: { title: 'Check contact before you drive', description: 'Four 10 cm cubes drop onto the floor collider. Compare their saved heights with the no-collider and generated-mesh tests in the lab.' },
     ko: { title: '주행 전에 바닥 접촉 확인하기', description: '10cm 큐브 네 개를 바닥 충돌체에 떨어뜨립니다. 실습 기록에서 충돌체가 없는 경우와 추정 메시를 쓴 경우의 높이도 비교합니다.' },
   },
   ...[
@@ -434,7 +434,7 @@ export const additionalRecordings = [
   ].map(([id, en, ko]) => ({
     id: `carla-${id}`, lab: 'carla-ego', duration: '0:16', width: 768, height: 432,
     tags: ['CARLA 0.9.16', 'Ego RGB', 'Traffic Manager'],
-    en: { title: en, description: 'Drive through this environment with a CARLA ego RGB camera.' },
+    en: { title: en, description: 'See this environment through the RGB camera on a CARLA car.' },
     ko: { title: ko, description: 'CARLA 차량의 RGB 카메라로 이 도로 환경을 둘러봅니다.' },
   })),
   ...[

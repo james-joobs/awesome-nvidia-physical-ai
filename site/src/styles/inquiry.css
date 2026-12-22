@@ -1,0 +1,26 @@
+/* The email draft (public/inquiry/inquiry.css) in this site's colours, light and dark. That file
+   loads later, on first use, so these selectors are one step stronger. */
+html .iq-dialog {
+  --iq-ink: var(--text);
+  --iq-muted: var(--muted);
+  --iq-line: var(--edge);
+  --iq-field: #7d857d;
+  --iq-soft: var(--surface);
+  --iq-action: var(--accent);
+  --iq-action-hover: var(--accent-hover);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 24px 80px var(--shadow);
+}
+html .iq-dialog::backdrop { background: light-dark(#10141080, #000000b3); }
+html .iq-dialog .iq-head { background: var(--bg); }
+html .iq-dialog :is(input[type="text"], textarea) { background: var(--bg); }
+html .iq-dialog .iq-button, html .iq-dialog .iq-blanks button { border-color: var(--field-edge); border-radius: 7px; background: var(--bg); }
+html .iq-dialog .iq-button:hover, html .iq-dialog .iq-blanks button:hover { border-color: var(--accent); }
+html .iq-dialog .iq-button.is-main { border-color: transparent; background: var(--accent-fill); color: var(--ink); }
+html .iq-dialog .iq-button.is-main:hover { background: var(--accent-fill-hover); }
+html .iq-dialog .iq-status { color: var(--teal); }
+html .iq-dialog .iq-note { border-inline-start: 3px solid var(--warning); background: var(--surface); color: var(--text); }
+html[lang="ko"] .iq-dialog :is(p, label, li) { word-break: keep-all; }
+@media (max-width: 600px) { html .iq-dialog { border: 0; border-radius: 0; padding-bottom: calc(24px + env(safe-area-inset-bottom)); } }

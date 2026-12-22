@@ -1,129 +1,58 @@
 ---
+// The AI guides. Choosing one opens the chat panel with that guide; /experts/?expert=… does it on arrival.
 import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
-import AskChat from './AskChat.astro';
+import AskNav from './AskNav.astro';
 import '../../styles/ask.css';
 import { lessonUrl } from '../../lib/learning.mjs';
 import { pageUrl } from '../../lib/catalog.mjs';
-import { askCopy } from '../../lib/ask/copy.mjs';
-import { apiBase, expertData, publicSiteUrl } from '../../lib/ask/content.mjs';
+import { askCopy, fill } from '../../lib/ask/copy.mjs';
+import { expertData } from '../../lib/ask/content.mjs';
 
 const { locale } = Astro.props;
 const t = askCopy[locale];
 const { experts, disclaimer } = expertData;
-const config = { apiBase, base: import.meta.env.BASE_URL, siteUrl: publicSiteUrl(Astro.site), locale };
-const names = Object.fromEntries(experts.map((e) => [e.id, { name: e.name }]));
 ---
 <Base locale={locale} page="experts" title={t.expertsTitle} description={t.expertsIntro}>
-  <div class="shell ask-page" data-ask-page data-ask-config={JSON.stringify(config)} data-labels={JSON.stringify(t)} data-experts={JSON.stringify(names)}>
+  <div class="shell ask-page">
+    <AskNav locale={locale} current="experts" />
     <h1>{t.expertsTitle}</h1>
     <p class="ask-lede">{t.expertsIntro}</p>
     <p class="ask-disclaimer">{disclaimer[locale]}</p>
+    <div class="ask-off guides-off"><h2>{t.offTitle}</h2><p>{t.offGuides}</p><a class="plain-link" href="?mock=1">{t.offLink} <Icon name="right" size={16} /></a></div>
     <ul class="ask-experts" aria-label={t.expertsTitle}>
       {experts.map((e) => (
-        <li>
-          <a class="ask-expert" href={`${pageUrl(locale, 'experts')}?expert=${e.id}#guide-${e.id}`} data-expert={e.id} data-keep-mock>
-            <span class="ask-expert-head"><Icon name={e.icon} size={22} /><span class="ask-badge">{t.aiGuide}</span></span>
-            <strong>{e.name[locale]}</strong>
-            <span class="ask-expert-tagline">{e.tagline[locale]}</span>
+        <li class="ask-expert" id={`guide-${e.id}`} data-expert={`expert:${e.id}`}>
+          <span class="ask-expert-head"><Icon name={e.icon} size={22} /><span class="ask-badge">{t.aiGuide}</span></span>
+          <h2>{e.name[locale]}</h2>
+          <p class="ask-expert-tagline">{e.about[locale]}</p>
+          <details class="ask-details ask-facts">
+            <summary>{t.expertPages}</summary>
+            <p>{t.expertFocus}: {e.focus.map((f) => f[locale]).join(' · ')}</p>
+            <ul>{e.pages.map((p) => <li><a href={lessonUrl(locale, p.path)}>{p.title[locale]}</a></li>)}</ul>
+          </details>
+          <a class="ask-btn" href={`${pageUrl(locale, 'experts')}?expert=${e.id}#guide-${e.id}`} aria-label={fill(t.chatWith, { name: e.name[locale] })} data-keep-mock>
+            <Icon name="chat" size={16} />{t.talkToGuide}
           </a>
         </li>
       ))}
     </ul>
-
-    {experts.map((e) => (
-      <section class="ask-profile" id={`guide-${e.id}`} data-profile={e.id} aria-labelledby={`guide-${e.id}-title`} tabindex="-1">
-        <div class="ask-profile-grid">
-          <div>
-            <h2 id={`guide-${e.id}-title`}>{e.name[locale]} <span class="ask-badge">{t.aiGuide}</span></h2>
-            <p class="ask-profile-about">{e.about[locale]}</p>
-            <h3 class="ask-panel-title" style="margin-top: 20px; font-size: 1rem">{t.starters}</h3>
-            <ul class="ask-starters">
-              {e.starters[locale].map((q) => <li><button type="button" class="ask-chip" data-starter={q}>{q}</button></li>)}
-            </ul>
-          </div>
-          <div class="ask-facts">
-            <h3>{t.expertFocus}</h3>
-            <ul>{e.focus.map((f) => <li>{f[locale]}</li>)}</ul>
-            <h3>{t.expertPages}</h3>
-            <ul>{e.pages.map((p) => <li><a href={lessonUrl(locale, p.path)}>{p.title[locale]}</a></li>)}</ul>
-          </div>
-        </div>
-      </section>
-    ))}
-
-    <section class="ask-tutor-chat" data-guide-chat aria-labelledby="guide-chat-title" hidden>
-      <h2 id="guide-chat-title" class="ask-panel-title" data-chat-title></h2>
-      <p>{disclaimer[locale]}</p>
-      <AskChat locale={locale} id="guide-input" placeholder={t.expertPlaceholder} />
-    </section>
   </div>
 </Base>
 
-<style>
-  .ask-profile { display: none; }
-  .ask-profile:target, .ask-profile.is-active { display: block; }
-</style>
-
 <script>
-  import { bootChat, keepMockLinks } from '../../lib/ask/boot.mjs';
-  import { fill } from '../../lib/ask/copy.mjs';
-
-  const page = document.querySelector<HTMLElement>('[data-ask-page]')!;
-  const labels = JSON.parse(page.dataset.labels!);
-  const names: Record<string, { name: { en: string; ko: string } }> = JSON.parse(page.dataset.experts!);
-  const locale = document.documentElement.lang === 'ko' ? 'ko' : 'en';
-  const chatBox = page.querySelector<HTMLElement>('[data-guide-chat]')!;
-  const params = new URLSearchParams(location.search);
-  const known = (id: string | null) => (id && names[id] ? id : null);
-  let current = known(params.get('expert')) ?? known(location.hash.replace('#guide-', ''));
-
-  (async () => {
-    const { mode, chat } = await bootChat(page, {
-      labels, mode: 'expert', target: current,
-      extras: { experts: new Map(Object.entries(names)) },
-    });
-    keepMockLinks(page, mode);
-
-    const select = (id: string, { focus = true, push = true } = {}) => {
-      current = id;
-      for (const p of page.querySelectorAll<HTMLElement>('[data-profile]')) p.classList.toggle('is-active', p.dataset.profile === id);
-      for (const a of page.querySelectorAll<HTMLElement>('[data-expert]')) a.setAttribute('aria-current', String(a.dataset.expert === id));
-      chatBox.hidden = false;
-      page.querySelector('[data-chat-title]')!.textContent = fill(labels.chatWith, { name: names[id].name[locale] });
-      chat?.retarget(id);
-      if (push) {
-        const url = new URL(location.href);
-        url.search = '';
-        url.searchParams.set('expert', id);
-        if (mode === 'mock') url.searchParams.set('mock', '1');
-        url.hash = `guide-${id}`;
-        history.replaceState(history.state, '', url);
-      }
-      if (focus) page.querySelector<HTMLElement>(`#guide-${id}`)!.focus();
-    };
-
-    page.addEventListener('click', (event) => {
-      const target = event.target as HTMLElement;
-      const card = target.closest<HTMLAnchorElement>('[data-expert]');
-      if (card && !(event as MouseEvent).metaKey && !(event as MouseEvent).ctrlKey) {
-        event.preventDefault();
-        select(card.dataset.expert!);
-        return;
-      }
-      const starter = target.closest<HTMLButtonElement>('[data-starter]');
-      if (starter && chat && !chat.busy) chat.ask(starter.dataset.starter!);
-    });
-
-    if (current) {
-      select(current, { focus: false, push: false });
-      if (chat) {
-        const saved = params.get('c') ? chat.convos.get(params.get('c')!) : null;
-        if (params.get('thread')) chat.open({ threadId: params.get('thread')! });
-        else if (params.get('a')) chat.open({ answerId: params.get('a')! });
-        else if (saved && saved.target === current) chat.open({ saved });
-        else if (params.get('q')) chat.composer.fill(params.get('q')!, { focus: false });
-      }
-    }
-  })();
+  // Marks the guide the panel is talking to.
+  document.addEventListener('chatpanel', (event) => {
+    const { partner, open } = (event as CustomEvent).detail;
+    for (const card of document.querySelectorAll<HTMLElement>('[data-expert]')) card.toggleAttribute('data-current', open && card.dataset.expert === partner);
+  });
 </script>
+
+<style>
+  .guides-off { margin-top: 18px; }
+  :global(html[data-js]:not([data-chat-off])) .guides-off { display: none; }
+  .ask-expert { align-content: start; scroll-margin-top: 20px; }
+  .ask-expert:is([data-current], :target) { border-color: var(--brand-green); box-shadow: inset 0 3px var(--brand-green); }
+  .ask-expert h2 { font-size: 1.08rem; line-height: 1.35; }
+  .ask-expert .ask-btn { justify-self: start; align-self: end; }
+</style>

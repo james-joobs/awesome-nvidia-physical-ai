@@ -12,13 +12,9 @@ function stepUrl([page, filter]) {
   return filter ? url + '?' + new URLSearchParams(filter) : url;
 }
 ---
-<section id="repo-tour" class="tour-section shell" aria-labelledby="repo-tour-heading">
-  <div class="section-head">
-    <div>
-      <h2 id="repo-tour-heading">{labels.title}</h2>
-      <p>{labels.description}</p>
-    </div>
-  </div>
+<details id="repo-tour" class="fold">
+  <summary><Icon name="workbench" size={20} />{labels.title}<Icon name="chevron" size={18} /></summary>
+  <p class="tour-intro">{labels.description}</p>
   <div class="tour"
     data-repo-tour
     data-play={labels.play}
@@ -61,7 +57,7 @@ function stepUrl([page, filter]) {
     ))}
     <p class="tour-status" data-tour-status aria-live="polite"></p>
   </div>
-</section>
+</details>
 
 <script>
   const stepDuration = 1750;
@@ -147,14 +143,7 @@ function stepUrl([page, filter]) {
 </script>
 
 <style>
-  .tour-section { padding-block: 12px clamp(36px, 5vw, 60px); }
-  .tour-section h2 { font-size: clamp(1.4rem, 2.5vw, 1.9rem); }
-  .tour {
-    padding: 18px;
-    border: 1px solid var(--edge);
-    border-radius: 14px;
-    background: var(--surface);
-  }
+  .tour-intro { color: var(--muted); font-size: .9rem; line-height: 1.55; }
   .tour-controls:not([hidden]) {
     display: flex;
     justify-content: space-between;
@@ -240,7 +229,7 @@ function stepUrl([page, filter]) {
     height: 12px;
     border: 2px solid var(--field-edge);
     border-radius: 50%;
-    background: var(--surface);
+    background: var(--bg);
   }
   [data-state='done'] .tour-stop, [data-state='current'] .tour-stop {
     background: var(--route-color);
@@ -300,8 +289,7 @@ function stepUrl([page, filter]) {
     overflow: hidden;
     clip-path: inset(50%);
   }
-  @media (max-width: 760px) {
-    .tour { padding: 12px; }
+  @container page (max-width: 760px) {
     .tour-controls:not([hidden]) { margin-bottom: 14px; }
     .tour-steps { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .tour-step { padding: 0 0 0 20px; }

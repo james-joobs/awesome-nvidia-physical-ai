@@ -2,7 +2,10 @@
 import Base from '../layouts/Base.astro';
 import GuideCommands from './GuideCommands.astro';
 import Icon from './Icon.astro';
-import AskLauncher from './ask/AskLauncher.astro';
+import AskStep from './ask/AskStep.astro';
+import TutorSteps from './ask/TutorSteps.astro';
+import LabEnding from './LabEnding.astro';
+import PathLine from './PathLine.astro';
 import LessonLanding from './LessonLanding.astro';
 import LessonPreview from './LessonPreview.astro';
 import LessonTheory from './LessonTheory.astro';
@@ -17,16 +20,19 @@ import MeanFlowDemo from './MeanFlowDemo.astro';
 import RealityHighresViewer from './RealityHighresViewer.astro';
 import HumanGaussianViewer from './HumanGaussianViewer.astro';
 import ToolTags from './ToolTags.astro';
-import { catalogSearchUrl, pageUrl, repositoryFile } from '../lib/catalog.mjs';
+import { pageUrl, repositoryFile } from '../lib/catalog.mjs';
 import { renderCodeBlock } from '../lib/code-blocks.mjs';
 import { labCode, labCopy } from '../lib/labs.mjs';
-import { courseRoute, courses, firstExerciseRoute, frankfurtGuide, learningCopy } from '../lib/learning.mjs';
+import { frankfurtGuide, learningCopy, pathPositions } from '../lib/learning.mjs';
+import { askCopy } from '../lib/ask/copy.mjs';
+import { tutorById } from '../lib/ask/content.mjs';
 import { lessonFlows } from '../lib/lesson-flows.mjs';
 import { renderGuide } from '../lib/markdown.mjs';
 import { additionalRecordings, clips, grids, showcaseMedia } from '../lib/showcase.mjs';
 import { topicForPage, topicsCopy } from '../lib/topics.mjs';
 
-const { locale, lab } = Astro.props;
+// tutor: set on /tutor/<lab>/, where the chat panel opens with this lab's tutor.
+const { locale, lab, tutor } = Astro.props;
 const { id, tags, evidence } = lab;
 const labels = labCopy[locale];
 const path = `docs/${locale}/labs/${id}.md`;
@@ -34,10 +40,6 @@ const clip = [...grids, ...clips].find((item) => item.id === id);
 const entry = clip[locale];
 const { title = entry.title, headings, html, theory } = renderGuide(locale, path, ['implementation', 'run', 'verify'], 'implementation');
 const code = labCode(lab).filter(({ name }) => !lab.codePreview || lab.codePreview.includes(name));
-const course = courses.find(({ lessons, advanced }) =>
-  advanced?.route === `labs/${id}` ||
-  lessons.some(({ route }) => route !== firstExerciseRoute && route.split('#')[0] === `labs/${id}`)
-);
 const isPlacement = id === 'gr00t-placement';
 const startLabel = learningCopy[locale].firstExercise;
 const exampleLabel = locale === 'ko' ? '시연 영상' : 'Watch the demo';
@@ -46,6 +48,9 @@ const demoAnchor = id === 'nurec-rgb-reality' ? 'frankfurt-3d' : 'explore';
 const heroClip = id === 'nurec-rgb-reality' ? additionalRecordings.find(r => r.id === 'reality-kitscenes-surround') ?? clip : clip;
 const topic = topicForPage(`labs/${id}`);
 const topicLabels = topicsCopy[locale];
+// The path of this lab's own field comes first; the page script switches if the reader came from another one.
+const positions = pathPositions(`labs/${id}`).sort((a, b) => (b.course.slug === topic.course) - (a.course.slug === topic.course));
+const hasTutor = tutorById.has(id);
 const ko = locale === 'ko';
 const preparation = {
   'nurec-rgb-reality': ko ? 'RGB 사진으로 복원한 도로를 브라우저에서 둘러보고 비교 모드를 바꿔 보세요.' : 'Explore a street reconstructed from RGB photos. Switch modes to compare the views.',
@@ -55,15 +60,15 @@ const preparation = {
   'gr00t-placement': ko ? '브라우저에서 먼저 실습해 보세요. 정책을 직접 실행하려면 RTX GPU가 있는 Linux 컴퓨터가 필요합니다.'
     : 'Start in your browser. To run the policy yourself, use Linux and an RTX GPU.',
   'replicator-outputs': ko ? '심화 실습 · RTX GPU, Isaac Sim 6.1, Isaac Lab 필요.'
-    : 'Advanced lab · RTX GPU, Isaac Sim 6.1, and Isaac Lab.',
+    : 'Advanced lab. Requires an RTX GPU, Isaac Sim 6.1, and Isaac Lab.',
   'scene-to-data': ko ? '예제 데이터로 점군을 만들려면 Python 3.12만 있으면 됩니다.'
-    : 'Reconstruct the bundled point cloud with Python 3.12.',
+    : 'You only need Python 3.12 to reconstruct a point cloud from the example data.',
 }[id];
 const steps = [
   ...(hasViewer ? [{ id: demoAnchor, label: ko ? '3D 데모' : '3D demo' }] : []),
   ...(isPlacement ? [{ id: 'first-exercise', label: startLabel }] : []),
   ...(id === 'nurec-rgb-reality' ? [{ id: 'ring', label: ko ? '360° RGB 주행' : '360° RGB drive' }, { id: 'meanflow', label: ko ? '툰 · MeanFlow 비교' : 'Thun · MeanFlow' }] : []),
-  { id: 'example-run', label: isPlacement ? (ko ? '성공·실패 영상 비교' : 'Compare success and a miss') : exampleLabel },
+  { id: 'example-run', label: isPlacement ? (ko ? '성공·실패 영상 비교' : 'Compare a success and a miss') : exampleLabel },
   ...(id === 'nurec-rgb-reality' ? [
     { id: 'joint-geometry', label: ko ? 'PandaSet 노면 비교' : 'PandaSet road comparison' },
     { id: 'explore', label: ko ? '기존 고화질 3DGS' : 'Previous high-quality 3DGS' },
@@ -73,35 +78,28 @@ const steps = [
   { id: 'code', label: labels.code },
 ];
 ---
-<Base locale={locale} page={`labs/${id}`} title={title} description={entry.description}>
-  <LessonLanding locale={locale} title={title} description={entry.description} theme={topic.theme} steps={steps} preparation={preparation}>
+<Base locale={locale} page={`${tutor ? 'tutor' : 'labs'}/${id}`} canonical={`labs/${id}`} title={tutor ? `${askCopy[locale].tutorTitle} · ${title}` : title} description={tutor?.objectives[locale][0] ?? entry.description}>
+  <LessonLanding locale={locale} title={title} description={entry.description} theme={topic.theme} steps={steps} preparation={preparation} page={`labs/${id}`}>
+    <PathLine slot="position" locale={locale} positions={positions} />
     <Fragment slot="breadcrumbs">
       <a class="breadcrumb" href={pageUrl(locale, `topics/${topic.slug}`)}>{topic[locale].title}</a>
-      {course && <a class="breadcrumb" href={pageUrl(locale, courseRoute(course.slug))}>{course[locale].title}</a>}
+      {tutor && <a class="breadcrumb" href={pageUrl(locale, 'tutor')}>{askCopy[locale].tutorTitle}</a>}
     </Fragment>
     <ToolTags slot="facts" tags={tags} label={labels.tools} />
     <Fragment slot="actions">
       {hasViewer && <a class="button button-primary" href={`#${demoAnchor}`}>{id === 'human-4d-gaussian' ? (ko ? 'RGB·3D 비교 실습' : 'Compare RGB and 3D') : (ko ? '3D 공간 직접 둘러보기' : 'Explore the 3D scene')}</a>}
       {isPlacement && <a class="button button-primary" href="#first-exercise">{startLabel}<Icon name="down" size={16} /></a>}
-      <a class:list={isPlacement ? 'plain-link' : ['button', ['nurec-rgb-reality', 'rgb-reality-view', 'spatial-reconstruction', 'worldgen-scenes', 'human-4d-gaussian'].includes(id) ? 'button-secondary' : 'button-primary']} href="#run">{labels.run}<Icon name="down" size={16} /></a>
-      {id === 'nurec-rgb-reality' && <a class="plain-link" href="#ring">360° RGB <Icon name="down" size={16} /></a>}
-      {id === 'nurec-rgb-reality' && <a class="plain-link" href="#meanflow">{ko ? '스위스 도로 복원 비교' : 'Compare Swiss street views'} <Icon name="down" size={16} /></a>}
-      {id === 'nurec-rgb-reality' && <a class="plain-link" href={pageUrl(locale, frankfurtGuide.page)}>
-        {ko ? '프랑크푸르트 구현 실습' : 'Build the Frankfurt demo'} <Icon name="right" size={16} />
-      </a>}
-      {tags.includes('Replicator') && (
-        <a class="plain-link" href={catalogSearchUrl(locale, 'Replicator')}>
-          {ko ? '카탈로그에서 Replicator 보기' : 'Replicator in the catalog'} <Icon name="right" size={17} />
-        </a>
-      )}
-      <a class="plain-link" href="#code">{labels.code} <Icon name="down" size={16} /></a>
-      <a class="plain-link" href={repositoryFile(path)}>{labels.github} <Icon name="external" size={16} /></a>
-      <AskLauncher locale={locale} title={title} lab={id} />
+      <a class={isPlacement || hasViewer ? 'plain-link' : 'button button-primary'} href="#run">{labels.run}<Icon name="down" size={16} /></a>
+      {hasTutor && <a class="plain-link" href={pageUrl(locale, `tutor/${id}`)}>{askCopy[locale].tutorStart} <Icon name="right" size={16} /></a>}
     </Fragment>
+    <AskStep slot="help" locale={locale} title={title} page={`labs/${id}`} lab={id} step />
+    <LabEnding slot="ending" locale={locale} title={title} page={`labs/${id}`} lab={id} positions={positions} topic={topic} />
     <LessonPreview slot="preview" image={showcaseMedia(`${heroClip.media?.[locale] ?? heroClip.id}.jpg`)} alt={entry.title} caption={topicLabels.recording}
       href="#example-run" label={exampleLabel} />
+    {tutor && <TutorSteps locale={locale} flow={tutor} />}
     {isPlacement && <PlacementExercise locale={locale} />}
     {id === 'nurec-rgb-reality' && <RealityHighresViewer locale={locale} />}
+    {id === 'nurec-rgb-reality' && <p><a class="plain-link" href={pageUrl(locale, frankfurtGuide.page)}>{ko ? '프랑크푸르트 장면을 직접 만드는 실습' : 'Build the Frankfurt scene yourself'} <Icon name="right" size={16} /></a></p>}
     {id === 'nurec-rgb-reality' && <RingReplay locale={locale} />}
     {id === 'nurec-rgb-reality' && <MeanFlowDemo locale={locale} />}
     {id === 'nurec-rgb-reality' && <LabRecordings locale={locale} id={id} clip={clip} evidence={evidence}/>}
@@ -116,7 +114,7 @@ const steps = [
     {id !== 'nurec-rgb-reality' && <LabRecordings locale={locale} id={id} clip={clip} evidence={evidence}/>}
     {isPlacement && <PlacementResults locale={locale} />}
     <details class="lab-disclosure lab-learning" id="learn">
-      <summary><span>{ko?'동작 원리와 실습 가이드':'How it works and hands-on guide'}</span><Icon name="chevron" size={17}/></summary>
+      <summary><span>{ko?'동작 원리와 실습 가이드':'How it works and how to run it'}</span><Icon name="chevron" size={17}/></summary>
       <LessonTheory locale={locale} page={`labs/${id}`} flow={lessonFlows[id]} theory={theory} showPixels={id === 'scene-to-data'} />
       <GuideCommands locale={locale} />
       <div class="prose" set:html={html}/>
@@ -131,6 +129,7 @@ const steps = [
           <Fragment set:html={renderCodeBlock(source, path.split('.').at(-1), locale)} />
         </details>
       ))}
+      <p><a class="plain-link" href={repositoryFile(path)}>{ko ? 'GitHub에서 이 실습의 원문 보기' : 'Read this lab on GitHub'}<Icon name="external" size={16} /></a></p>
     </details>
   </LessonLanding>
 </Base>

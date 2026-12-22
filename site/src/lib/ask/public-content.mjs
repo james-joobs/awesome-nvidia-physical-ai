@@ -45,6 +45,12 @@ export function publicUsecases(raw) {
   return { categories };
 }
 
+/** The reviewed question about a weekly update, if there is one: the "what's new" card that names it. */
+export function updateQuestion(usecases, title, locale) {
+  const cards = usecases.categories.find((c) => c.id === 'whats-new')?.cards ?? [];
+  return cards.find((card) => card.q.en.toLowerCase().includes(title.toLowerCase()))?.q[locale] ?? null;
+}
+
 export function publicExperts(raw) {
   const experts = (Array.isArray(raw?.experts) ? raw.experts : [])
     .filter((e) => e && ID.test(e.id))

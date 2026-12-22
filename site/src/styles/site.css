@@ -57,11 +57,18 @@ html[lang="ko"] :is(h1, h2, h3) { word-break: keep-all; }
   background: var(--accent-tint);
   color: var(--accent);
 }
+.brand-company {
+  display: inline-flex; align-items: center; min-height: 44px; margin-inline-start: -12px; padding-inline-start: 12px;
+  background: linear-gradient(var(--edge), var(--edge)) left / 1px 20px no-repeat;
+  color: var(--muted); font-size: .84rem; font-weight: 620; text-decoration: none; white-space: nowrap;
+}
+.brand-company:hover { color: var(--accent); }
 .main-nav, .header-actions, .languages {
   display: flex;
   align-items: center;
 }
-.main-nav { gap: clamp(16px, 3vw, 38px); }
+.main-nav { gap: clamp(16px, 2.6vw, 34px); margin-inline: auto; }
+.menu-button { display: none; }
 .header-actions { gap: 12px; }
 .main-nav a, .header-github {
   display: inline-flex;
@@ -74,7 +81,8 @@ html[lang="ko"] :is(h1, h2, h3) { word-break: keep-all; }
   white-space: nowrap;
 }
 .main-nav a:hover, .main-nav a[aria-current], .header-github:hover { color: var(--accent); }
-.main-nav .site-search-link { justify-content: center; min-width: 44px; color: var(--accent); }
+.site-search-link { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; min-height: 44px; color: var(--accent); font-size: .875rem; text-decoration: none; white-space: nowrap; }
+.site-search-link:is(:hover, [aria-current]) { text-decoration: underline; text-underline-offset: 4px; }
 .main-nav a[aria-current] { box-shadow: inset 0 -2px var(--brand-green); }
 .languages {
   gap: 2px;
@@ -131,6 +139,23 @@ html[lang="ko"] :is(h1, h2, h3) { word-break: keep-all; }
   letter-spacing: -.047em;
 }
 .section-head p { max-width: 63ch; margin-top: 10px; color: var(--muted); line-height: 1.65; }
+/* Home page sections: one heading size for the main ones, a smaller one for the rest */
+.home-section { padding-block: clamp(28px, 3.6vw, 50px); }
+.home-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 4px 24px; margin-bottom: 16px; }
+.home-head h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2; letter-spacing: -.035em; }
+.home-head p { max-width: 76ch; margin-top: 6px; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+.home-head .plain-link { min-height: 44px; }
+.home-minor .home-head h2 { font-size: clamp(1.2rem, 1.7vw, 1.4rem); letter-spacing: -.02em; }
+:lang(ko) .home-head p { word-break: keep-all; }
+.fold { border: 1px solid var(--edge); border-radius: 10px; background: var(--bg); }
+.fold + .fold { margin-top: 10px; }
+.fold > summary { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 8px 16px; cursor: pointer; list-style: none; font-size: .94rem; font-weight: 650; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary:hover, .fold > summary > svg { color: var(--accent); }
+.fold > summary > svg { flex: none; }
+.fold > summary > svg:last-child { margin-inline-start: auto; }
+.fold[open] > summary > svg:last-child { rotate: 180deg; }
+.fold > :not(summary) { margin: 0 16px 16px; }
 .hub-band { background: var(--surface); border-block: 1px solid var(--edge); }
 .hub-views { display: flex; align-items: stretch; }
 .hub-views a {
@@ -180,9 +205,6 @@ html[lang="ko"] :is(h1, h2, h3) { word-break: keep-all; }
 .mint { --route-color: var(--teal); --route-tint: var(--teal-tint); }
 .blue { --route-color: var(--info); --route-tint: var(--info-tint); }
 .breadcrumb { color: var(--route-color, var(--accent)); font-size: .875rem; font-weight: 620; }
-.related-workflows { padding-top: 24px; border-top: 1px solid var(--edge); }
-.related-workflows h2 { font-size: 1.4rem; }
-.related-workflows a { margin-right: 24px; }
 
 .prose { min-width: 0; color: var(--prose-text); font-size: 1rem; line-height: 1.75; overflow-wrap: anywhere; }
 .prose > * + * { margin-block-start: 16px; }
@@ -263,21 +285,58 @@ html[lang="ko"] :is(h1, h2, h3) { word-break: keep-all; }
   .header-actions { gap: 8px; }
 }
 
+/* Width rules inside the page use this container, so they also hold when the chat panel takes part of the window. */
+main { container: page / inline-size; }
+@container page (max-width: 1000px) { .shell { width: calc(100% - 56px); } }
+@container page (max-width: 760px) { .shell { width: calc(100% - 36px); } }
+@container page (max-width: 355px) { .shell { width: calc(100% - 28px); } }
+
+@media (min-width: 901px) and (max-width: 1140px) {
+  .header-github { display: none; }
+  .brand-company { margin-inline-start: -6px; padding-inline-start: 8px; }
+  .main-nav { gap: 14px; }
+}
+
+/* With the company name in the header there is less room: the links stay, their extras go first. */
+@media (min-width: 901px) and (max-width: 1240px) {
+  .header-inner:has(.brand-company) { gap: 14px; }
+  .brand-company ~ .main-nav { gap: 14px; }
+  .brand-company ~ .site-search-link span, .brand-company ~ .header-actions .header-github { display: none; }
+}
+@media (min-width: 901px) and (max-width: 1060px) {
+  .header-inner:has(.brand-company) { gap: 10px; }
+  .brand:has(+ .brand-company) { gap: 7px; font-size: .9rem; }
+  .brand-company ~ .main-nav { gap: 11px; }
+  .brand-company ~ .main-nav a { font-size: .82rem; }
+}
+@media (min-width: 901px) and (max-width: 950px), (max-width: 440px) {
+  .brand:has(+ .brand-company) .brand-mark { display: none; }
+}
+
 @media (max-width: 900px) {
-  .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding-top: 9px; }
-  .brand { min-height: 44px; }
-  .header-actions { grid-row: 1; grid-column: 2; }
-  .main-nav { grid-column: 1 / -1; flex-wrap: wrap; column-gap: clamp(12px, 4vw, 25px); }
+  /* One row: name, search, menu. The rest unfolds below it. */
+  .header-inner { flex-wrap: wrap; justify-content: flex-start; gap: 0 4px; min-height: 60px; padding-block: 8px; }
+  .brand { margin-inline-end: auto; min-height: 44px; }
+  .brand:has(+ .brand-company) { margin-inline-end: 0; }
+  .brand-company { margin-inline: 6px auto; padding-inline-start: 10px; }
+  .menu-button {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px 0 8px; border: 0;
+    background: none; color: var(--text); font: inherit; font-size: .875rem; font-weight: 620; cursor: pointer;
+  }
+  .main-nav { order: 3; flex: 1 0 100%; display: grid; gap: 0; margin: 8px 0 0; border-top: 1px solid var(--edge); }
+  .main-nav > a { min-height: 48px; color: var(--text); font-size: 1rem; }
+  .main-nav > * + * { border-top: 1px solid var(--edge); }
+  .main-nav a[aria-current] { box-shadow: none; }
+  .header-actions { order: 4; flex: 1 0 100%; padding-block: 8px 4px; border-top: 1px solid var(--edge); }
+  [data-js] .header-inner:not([data-menu-open]) :is(.main-nav, .header-actions) { display: none; }
+  html:not([data-js]) .menu-button { display: none; }
 }
 
 @media (max-width: 760px) {
   .shell { width: calc(100% - 36px); }
   .brand { font-size: .88rem; gap: 7px; }
   .brand-mark { width: 29px; height: 29px; flex: none; }
-  .header-github { display: none; }
-  .main-nav a { font-size: .825rem; }
   .site-search-link span { display: none; }
-  .main-nav { justify-content: space-between; column-gap: 6px; }
   .section { padding-block: 22px 34px; }
   .section-head { margin-bottom: 12px; }
   .section-head p { font-size: .925rem; }
@@ -286,6 +345,11 @@ html[lang="ko"] :is(h1, h2, h3) { word-break: keep-all; }
 @media (max-width: 440px) {
   .brand { line-height: 1.15; }
   .brand strong { display: block; }
+  .brand-company { margin-inline-start: 2px; padding-inline-start: 8px; font-size: .78rem; }
+}
+@media (max-width: 380px) {
+  .brand:has(+ .brand-company) { font-size: .8rem; }
+  .brand-company { margin-inline-start: 0; padding-inline-start: 6px; font-size: .72rem; }
 }
 @media (max-width: 355px) {
   .shell { width: calc(100% - 28px); }

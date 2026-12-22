@@ -1,5 +1,10 @@
 ---
 import Icon from './Icon.astro';
+import AskPrompt from './ask/AskPrompt.astro';
+import { usecases } from '../lib/ask/content.mjs';
+import { fill } from '../lib/ask/copy.mjs';
+import { updateQuestion } from '../lib/ask/public-content.mjs';
+import { homeCopy } from '../lib/home.mjs';
 import { modelGuide, pageUrl } from '../lib/catalog.mjs';
 import { lessonUrl } from '../lib/learning.mjs';
 import { editionDate, editionRoute, weeklyCopy, weeklyRoute } from '../lib/weekly.mjs';
@@ -7,15 +12,16 @@ import { editionDate, editionRoute, weeklyCopy, weeklyRoute } from '../lib/weekl
 const { locale, edition, home = false } = Astro.props;
 const labels = weeklyCopy[locale];
 const filters = Object.entries(labels.kinds).filter(([kind]) => edition.entries.some((entry) => entry.kind === kind));
+const question = (title) => updateQuestion(usecases, title, locale) ?? fill(homeCopy[locale].askUpdateQuestion, { title });
 const icons = { research: 'layers', model: 'robot', dataset: 'database', repo: 'terminal', release: 'file' };
 ---
-<section id="weekly" class="weekly" aria-labelledby="weekly-title" data-weekly-edition>
+<section id="weekly" class:list={['weekly', { home }]} aria-labelledby="weekly-title" data-weekly-edition>
   <div class="shell weekly-inner">
     <header class="weekly-heading">
       <div>
         <p class="issue-label">{home && <>{labels.latest}<span aria-hidden="true"> / </span></>}<time datetime={edition.date}>{editionDate(locale, edition.date)}</time></p>
         {home ? <h2 id="weekly-title">{labels.title}</h2> : <h1 id="weekly-title">{labels.title}</h1>}
-        <p>{home ? (locale === 'ko' ? '매주 금요일에 새로 소개하는 연구와 모델을 살펴보고 관련 실습을 따라 해 보세요.' : 'Catch up on new research and model releases every Friday, then try a related lab.') : labels.intro}</p>
+        <p>{home ? (locale === 'ko' ? '이번 호에서 소개한 새 연구와 모델을 살펴보고 관련 실습을 따라 해 보세요.' : 'Catch up on new research and model releases, then try a related lab.') : labels.intro}</p>
       </div>
       <nav aria-label={labels.nav}>
         {home && <a class="plain-link" href={pageUrl(locale, "topics")}>{labels.browseLabs}<Icon name="right" size={16} /></a>}
@@ -52,6 +58,7 @@ const icons = { research: 'layers', model: 'robot', dataset: 'database', repo: '
             <div class="card-links">
               <a class="plain-link" href={entry.source}>{entry.sourceLabel?.[locale] ?? labels.official}<Icon name="external" size={15} /></a>
               {entry.related && <a class="plain-link related" href={lessonUrl(locale, entry.related)}>{item.related}<Icon name="right" size={15} /></a>}
+              <AskPrompt locale={locale} q={question(entry.title)} label={homeCopy[locale].askUpdate} />
             </div>
             {(item.flow || item.detail || entry.artifacts?.length > 0) && (
               <details>
@@ -134,11 +141,20 @@ const icons = { research: 'layers', model: 'robot', dataset: 'database', repo: '
   details li + li { margin-top: 6px; }
   details a { color: var(--accent); text-underline-offset: 3px; }
   .next-links { margin-top: 10px; }
-  .weekly-heading h2 { font-size:clamp(1.75rem,3.35vw,2.83rem); }
-  @media (min-width: 1100px) { .cards:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4,minmax(0,1fr)); } }
-  @media (max-width: 940px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 570px) {
+  .home .weekly-inner { padding-block: clamp(28px, 3.6vw, 50px) 14px; }
+  .home .weekly-heading { margin-bottom: 14px; }
+  .home .weekly-heading h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2; letter-spacing: -.035em; }
+  .home .card h3 { font-size: 1.15rem; }
+  .home .card-links { border-top: 0; }
+  .card-links :global(.ask-prompt) { display: flex; justify-content: flex-start; border-top: 1px solid var(--edge); }
+  @container page (min-width: 1100px) { .cards:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+  @container page (max-width: 940px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @container page (max-width: 570px) {
     .cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .weekly-heading { gap: 6px; margin-bottom: 10px; }
+    /* On the home page the updates sit side by side and swipe, instead of four screens in a column. */
+    .home .cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82%, 320px); margin-inline: -18px; padding: 2px 18px 10px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 18px; }
+    .home .card { scroll-snap-align: start; }
   }
+  @container page (max-width: 355px) { .home .cards { margin-inline: -14px; padding-inline: 14px; } }
 </style>

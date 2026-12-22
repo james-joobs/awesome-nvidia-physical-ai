@@ -1,0 +1,11 @@
+---
+// A quiet action that asks one specific question. On the home page the chat there answers it
+// (src/lib/ask/home-chat.mjs); anywhere else, or without JavaScript, it opens the Ask page.
+import Icon from '../Icon.astro';
+import { pageUrl } from '../../lib/catalog.mjs';
+
+const { locale, q, label } = Astro.props;
+---
+<a class="ask-prompt" data-ask-prompt={q} href={`${pageUrl(locale, 'ask')}?q=${encodeURIComponent(q)}`}>
+  <Icon name="chat" size={16} /><span>{label}<span class="sr-only">: {q}</span></span>
+</a>

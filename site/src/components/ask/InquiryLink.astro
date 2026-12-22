@@ -1,0 +1,29 @@
+---
+// The one permanent way to a person: opens an email draft, or the mail app without JavaScript.
+import { createHash } from 'node:crypto';
+import css from '../../../public/inquiry/inquiry.css?raw';
+import js from '../../../public/inquiry/inquiry.js?raw';
+import en from '../../data/inquiry/inquiry-en.json';
+import ko from '../../data/inquiry/inquiry-ko.json';
+import '../../styles/inquiry.css';
+import { askCopy } from '../../lib/ask/copy.mjs';
+import { apiBase } from '../../lib/ask/content.mjs';
+import { inquiryAddress, inquiryText } from '../../lib/inquiry-text.mjs';
+
+const { locale } = Astro.props;
+const text = inquiryText(locale, { en, ko }[locale]);
+const root = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}inquiry/`;
+// A new version of a file gets a new address, so browsers never mix an old script with new text.
+const file = (name, content) => `${root}${name}?v=${createHash('sha256').update(content).digest('hex').slice(0, 10)}`;
+const config = {
+  js: file('inquiry.js', js), css: file('inquiry.css', css), text: file(`${locale}.json`, JSON.stringify(text)),
+  lang: locale, to: inquiryAddress, apiBase,
+};
+const mailto = `mailto:${inquiryAddress}?subject=${encodeURIComponent(text.topics.other.subject)}&body=${encodeURIComponent(`${text.format.greeting}\n\n`.replaceAll('\n', '\r\n'))}`;
+---
+<a class="ask-action" href={mailto} data-inquiry-config={JSON.stringify(config)}>{askCopy[locale].inquiryLink}</a>
+
+<script>
+  import { wireInquiry } from '../../lib/ask/inquiry.mjs';
+  wireInquiry();
+</script>

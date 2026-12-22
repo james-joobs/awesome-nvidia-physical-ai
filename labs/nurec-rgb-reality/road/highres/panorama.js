@@ -4,6 +4,7 @@ import * as THREE from 'three';
 // retain the reconstructed sky. Intersect downward rays with the road.
 export function panoramaLayer(scene, url, toggle, sky, first, last) {
   const video = document.createElement('video');
+  video.crossOrigin = 'anonymous'; // the file may come from another address, and WebGL reads it
   video.muted = true;
   video.playsInline = true;
   video.preload = 'auto';

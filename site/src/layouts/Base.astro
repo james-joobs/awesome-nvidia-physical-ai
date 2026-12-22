@@ -4,43 +4,52 @@ import '@fontsource-variable/roboto-mono/wght.css';
 import '../styles/theme.css';
 import '../styles/site.css';
 import Icon from '../components/Icon.astro';
+import ChatPanel from '../components/ask/ChatPanel.astro';
 import ThemeSelect from '../components/ThemeSelect.astro';
 import TopicMenu from '../components/TopicMenu.astro';
+import { canonicalUrl, site } from '../../address.mjs';
 import { askCopy } from '../lib/ask/copy.mjs';
 import { copy, languages, pageUrl, catalogs, repository, repositoryFile } from '../lib/catalog.mjs';
 import { heroImage } from '../lib/assets.mjs';
 import { falconEyes } from '../lib/home.mjs';
 import { industryCopy, industryRoute } from '../lib/industry.mjs';
+import { principlesRoute } from '../lib/principles.mjs';
 import { showcaseCopy } from '../lib/showcase.mjs';
 import { topicForPage } from '../lib/topics.mjs';
 import { weeklyCopy, weeklyRoute } from '../lib/weekly.mjs';
 
-const { locale, page = '', title, description, socialImage = heroImage } = Astro.props;
+const { locale, page = '', title, description, socialImage, canonical = page, notFound = false } = Astro.props;
+// The Ask page is the conversation itself; every other page has the panel.
+const hasChat = page !== 'ask' && !notFound;
 const labels = copy[locale];
 const brand = 'Awesome NVIDIA Physical AI';
 const fullTitle = title ? `${title} · ${brand}` : brand;
 const absolute = (path) => new URL(path, Astro.site);
-const activeTopic = page.startsWith('topics/') || Boolean(topicForPage(page));
+const activePath = page.startsWith('learn/') && page !== principlesRoute;
+const activeTopic = !activePath && (page.startsWith('topics/') || Boolean(topicForPage(page)));
 const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || page.startsWith('tutor/');
 ---
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-has-chat={hasChat ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={`${pageUrl('en')}favicon.svg`} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={absolute(pageUrl(locale, page))} />
-    {languages.map((lang) => <link rel="alternate" hreflang={lang} href={absolute(pageUrl(lang, page))} />)}
-    <link rel="alternate" hreflang="x-default" href={absolute(pageUrl('en', page))} />
-    <link rel="sitemap" href={absolute(pageUrl('en') + 'sitemap.xml')} />
+    {notFound ? <meta name="robots" content="noindex" /> : <>
+      <link rel="canonical" href={canonicalUrl(pageUrl(locale, canonical))} />
+      {languages.map((lang) => <link rel="alternate" hreflang={lang} href={canonicalUrl(pageUrl(lang, canonical))} />)}
+      <link rel="alternate" hreflang="x-default" href={canonicalUrl(pageUrl('en', canonical))} />
+      <meta property="og:url" content={canonicalUrl(pageUrl(locale, canonical))} />
+    </>}
+    <link rel="sitemap" href={canonicalUrl(pageUrl('en') + 'sitemap.xml')} />
     <meta property="og:locale" content={locale === 'ko' ? 'ko_KR' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:site_name" content={brand} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={absolute(socialImage)} />
+    <meta property="og:image" content={absolute(socialImage || heroImage)} />
     <meta property="og:type" content="website" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" />
@@ -48,6 +57,13 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
       (() => {
         const key = 'physical-ai-theme';
         const root = document.documentElement;
+        root.dataset.js = ''; // lets the small-screen menu start closed; without scripts it stays open
+        // The chat panel was open on the page before this one: leave room for it from the first paint.
+        try {
+          const chat = JSON.parse(sessionStorage.getItem('physical-ai:chat') || '{}');
+          if (chat.wide === true) root.dataset.chatWide = '';
+          if (chat.open === true && 'hasChat' in root.dataset && matchMedia('(min-width: 1100px)').matches) root.dataset.chatPanel = 'open';
+        } catch {}
         const device = window.matchMedia('(prefers-color-scheme: dark)');
         const themeColor = document.querySelector('meta[name="theme-color"]');
         const updateColor = () => {
@@ -86,18 +102,22 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
           <span class="brand-mark"><Icon name="cube" size={21} /></span>
           <span>Awesome <strong>NVIDIA Physical AI</strong></span>
         </a>
-        <nav class="main-nav" aria-label={labels.navigation}>
-          <a href={pageUrl(locale, weeklyRoute)} aria-current={page === weeklyRoute ? 'page' : page.startsWith(weeklyRoute + '/') ? 'location' : undefined}>{weeklyCopy[locale].nav}</a>
-          <TopicMenu locale={locale} page={page} activeTopic={activeTopic} />
-          <a href={`${pageUrl(locale)}#workflows`}>{labels.workflows}</a>
-          <a href={pageUrl(locale, 'catalog')} aria-current={page === 'catalog' ? 'page' : undefined}>{labels.browseCatalog}</a>
+        {site.company && <a href={falconEyes.home[locale]} class="brand-company">{falconEyes.brand[locale]}</a>}
+        <nav class="main-nav" id="main-nav" aria-label={labels.navigation}>
           <a href={pageUrl(locale, 'ask')} aria-current={page === 'ask' ? 'page' : activeAsk ? 'location' : undefined}>{askCopy[locale].nav}</a>
-          <a class="site-search-link" href={pageUrl(locale, 'search')} aria-current={page === 'search' ? 'page' : undefined}
-            aria-label={locale === 'ko' ? '통합 검색' : 'Search the site'}>
-            <Icon name="search" size={19} /><span>{locale === 'ko' ? '검색' : 'Search'}</span>
-          </a>
+          <TopicMenu locale={locale} page={page} activeTopic={activeTopic} />
+          <a href={`${pageUrl(locale)}#workflows`} aria-current={activePath ? 'location' : undefined}>{labels.workflows}</a>
+          <a href={pageUrl(locale, weeklyRoute)} aria-current={page === weeklyRoute ? 'page' : page.startsWith(weeklyRoute + '/') ? 'location' : undefined}>{weeklyCopy[locale].nav}</a>
+          <a href={pageUrl(locale, 'catalog')} aria-current={page === 'catalog' ? 'page' : undefined}>{labels.browseCatalog}</a>
         </nav>
-        <div class="header-actions">
+        <a class="site-search-link" href={pageUrl(locale, 'search')} aria-current={page === 'search' ? 'page' : undefined}
+          aria-label={locale === 'ko' ? '통합 검색' : 'Search the site'}>
+          <Icon name="search" size={19} /><span>{locale === 'ko' ? '검색' : 'Search'}</span>
+        </a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav header-actions" data-menu-button>
+          <Icon name="menu" size={19} />{locale === 'ko' ? '메뉴' : 'Menu'}
+        </button>
+        <div class="header-actions" id="header-actions">
           <nav class="languages" aria-label={labels.language}>
             {languages.map((lang) => {
               const name = lang === 'en' ? 'English' : '한국어';
@@ -112,6 +132,7 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
       </div>
     </header>
     <main id="main-content" tabindex="-1"><slot /></main>
+    {hasChat && <ChatPanel locale={locale} page={page} />}
     <footer class="site-footer">
       <div class="shell footer-inner">
         <div class="footer-about">
@@ -133,6 +154,26 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
       </div>
     </footer>
     <script>
+      const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-button]')!;
+      const setMenu = (open: boolean) => {
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.closest('.header-inner')!.toggleAttribute('data-menu-open', open);
+      };
+      menuButton.addEventListener('click', () => {
+        const open = menuButton.getAttribute('aria-expanded') !== 'true';
+        setMenu(open);
+        // The links come before this button in the page, so go to them.
+        if (open) document.querySelector<HTMLAnchorElement>('#main-nav a')!.focus();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || menuButton.getAttribute('aria-expanded') !== 'true' || event.defaultPrevented) return;
+        setMenu(false);
+        menuButton.focus();
+      });
+      // A link to a section of this page leaves the menu open over it.
+      document.querySelector('#main-nav')!.addEventListener('click', (event) => {
+        if ((event.target as HTMLElement).closest('a')) setMenu(false);
+      });
       const switchLink = document.querySelector<HTMLAnchorElement>('[data-language-switch]');
       if (switchLink) {
         const updateLanguageLink = () => {

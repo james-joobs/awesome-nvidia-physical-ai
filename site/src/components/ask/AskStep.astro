@@ -1,0 +1,56 @@
+---
+// Help inside a guide or lab: ask about the step on screen, or open the lab's tutor.
+// The question names the step the reader is at. It opens in the chat panel beside the lab; in a
+// new tab, or without the panel, the Ask page answers it and links back to the step.
+import Icon from '../Icon.astro';
+import { pageUrl } from '../../lib/catalog.mjs';
+import { askCopy, fill } from '../../lib/ask/copy.mjs';
+import { tutorById } from '../../lib/ask/content.mjs';
+
+const { locale, title, page, lab, step = false } = Astro.props;
+const t = askCopy[locale];
+const question = fill(page.startsWith('labs/') ? t.labPrompt : t.launcherPrompt, { title });
+const query = new URLSearchParams({ q: question, from: page });
+---
+<div class="ask-step">
+  <span>{t.launcherTitle}</span>
+  <a href={`${pageUrl(locale, 'ask')}?${query}`} data-ask-step={step ? fill(t.stepPrompt, { title, step: '{step}' }) : undefined} data-from={page} data-ask-prompt={question}>
+    <Icon name="chat" size={16} />{step ? t.askStep : t.onThisPage}
+  </a>
+  {lab && tutorById.has(lab) && <a href={pageUrl(locale, `tutor/${lab}`)}><Icon name="workbench" size={16} />{t.tutorTitle}</a>}
+</div>
+
+<script>
+  // Sections every lab has under a shared name ("Demo video", "Source code"): the answers know
+  // the lab but not these names, so the question stays about the whole lab.
+  const SHARED = new Set(['#example-run', '#run', '#code', '#explore', '#frankfurt-3d', '#ring']);
+  const steps = Array.from(document.querySelectorAll<HTMLAnchorElement>('#lesson-steps a'))
+    .map((link) => ({ label: link.textContent!.trim(), hash: link.hash, target: document.getElementById(decodeURIComponent(link.hash.slice(1))) }));
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-from]')) {
+    let here: typeof steps[number] | undefined;
+    link.addEventListener('click', () => {
+      // The step the reader jumped to, while it is still in view; otherwise the last one scrolled past.
+      const top = ({ target }: typeof steps[number]) => (target?.getClientRects().length ? target.getBoundingClientRect().top : Infinity);
+      here = steps.find((step) => step.hash === location.hash && top(step) > -innerHeight * .3 && top(step) < innerHeight * .6)
+        ?? steps.filter((step) => top(step) < 140).at(-1);
+      if (!here) return;
+      const url = new URL(link.href);
+      if (link.dataset.askStep && !SHARED.has(here.hash)) url.searchParams.set('q', link.dataset.askStep.replace('{step}', here.label));
+      url.searchParams.set('from', link.dataset.from + here.hash);
+      link.href = url.href;
+      link.dataset.askPrompt = url.searchParams.get('q')!;
+    });
+    // Leaving for the Ask page: Back returns to this step too, with the section it sits in open.
+    window.addEventListener('click', (event) => {
+      if (here && !event.defaultPrevented && link.contains(event.target as Node)) history.replaceState(history.state, '', here.hash);
+    });
+  }
+</script>
+
+<style>
+  .ask-step { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; font-size: .86rem; }
+  span { color: var(--muted); }
+  a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; text-decoration: none; }
+  a :global(svg) { color: var(--accent); }
+  a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+</style>

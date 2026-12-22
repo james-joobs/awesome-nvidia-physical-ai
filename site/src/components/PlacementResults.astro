@@ -37,10 +37,10 @@ const commands = examples.map(({ file }) =>
     ? '터미널에서 저장소 폴더로 이동해 아래 두 줄을 실행하세요. GPU는 필요 없습니다. 출력에 placed no가 보이면 표에서 해당 시도의 ‘놓기 단계’가 비어 있는지 확인하세요.'
     : 'Run both commands from the repository folder with Python 3. A trial without a placement event prints “placed no”. This check runs without a GPU.'}</p>
   <Fragment set:html={renderCodeBlock(commands, 'bash', locale)} />
-  <a class="button button-primary" href="#run">{ko ? '다음 · RTX에서 같은 과제 실행하기' : 'Next · Run the same task on RTX'} <Icon name="right" size={16} /></a>
+  <a class="plain-link" href="#run">{ko ? '다음 · RTX에서 같은 과제 실행하기' : 'Next · Run the same task on RTX'} <Icon name="right" size={16} /></a>
 </section>
 <style>
   .placement-results { margin-block: 28px; }
   caption { margin-bottom: 6px; color: var(--muted); text-align: start; }
-  .placement-results .button { margin-top: 8px; }
+  .placement-results .plain-link { min-height: 44px; margin-top: 8px; }
 </style>

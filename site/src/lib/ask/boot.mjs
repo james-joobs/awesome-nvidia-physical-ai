@@ -1,13 +1,14 @@
 // Starts one chat panel (AskChat.astro) on the page.
 import { mountChat } from './chat.mjs';
 import { createBackend } from './client.mjs';
+import { openInquiry } from './inquiry.mjs';
 
 /**
  * @param {HTMLElement} page   element carrying data-ask-config JSON {apiBase, base, siteUrl, locale}
  * @param {{ labels: object, mode: 'ask'|'expert'|'tutor', target?: string|null, extras?: object,
- *   request?: () => object, onSaved?: (c: object) => void,
+ *   request?: () => object, onSaved?: (c: object) => void, onChange?: () => void, pages?: object,
  *   scope?: () => string, greeting?: () => string, onTutor?: (event: object) => void,
- *   scroll?: string, sharePath?: string, help?: object }} opts  (see mountChat)
+ *   scroll?: string, scroller?: HTMLElement, sharePath?: string|(() => string), help?: object }} opts  (see mountChat)
  */
 export async function bootChat(page, opts) {
   const config = JSON.parse(page.dataset.askConfig);
@@ -24,10 +25,12 @@ export async function bootChat(page, opts) {
   if (!backend) return { mode, chat: null, config, backend: null };
   const chat = mountChat(root, {
     backend, mode: opts.mode, target: opts.target ?? null, locale: config.locale, labels: opts.labels,
-    base: config.base, siteUrl: config.siteUrl, mock: mode === 'mock', request: opts.request, onSaved: opts.onSaved,
+    base: config.base, siteUrl: config.siteUrl, mock: mode === 'mock', request: opts.request, onSaved: opts.onSaved, onChange: opts.onChange, pages: opts.pages,
     scope: opts.scope, greeting: opts.greeting, onTutor: opts.onTutor,
-    scroll: opts.scroll, sharePath: opts.sharePath, help: opts.help,
+    scroll: opts.scroll, scroller: opts.scroller, sharePath: opts.sharePath, help: opts.help,
+    onInquiry: () => openInquiry(),
   });
+  window.FalconChat = { conversation: chat.conversation }; // read by the email draft
   return { mode, chat, config, backend };
 }
 

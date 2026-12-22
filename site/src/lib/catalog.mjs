@@ -32,7 +32,7 @@ export const workflows = [
       title: 'Drop your first cube',
       description: 'Run the same scene twice to see how a rigid body and a collider change what happens.',
       result: 'A cube that settles on the floor.',
-      action: 'Open cube lesson',
+      action: 'Open the cube lesson',
     },
     ko: {
       goal: '시뮬레이션 기초 익히기',
@@ -53,7 +53,7 @@ export const workflows = [
       title: 'Workbench CAD to Isaac Sim',
       description: 'Convert a STEP file to OpenUSD and check the tabletop’s dimensions and collision geometry.',
       result: 'A reusable workbench scene with working collisions.',
-      action: 'Open CAD guide',
+      action: 'Open the CAD guide',
     },
     ko: {
       goal: '시뮬레이션 장면 만들기',
@@ -74,7 +74,7 @@ export const workflows = [
       title: 'AlpaSim closed-loop evaluation',
       description: 'Run the baseline policy on one reconstructed driving scene with the NuRec renderer.',
       result: 'A completed rollout with collision and off-road metrics.',
-      action: 'Open AlpaSim guide',
+      action: 'Open the AlpaSim guide',
     },
     ko: {
       goal: '자율주행 정책 평가하기',
@@ -112,8 +112,8 @@ export const copy = {
     setup: 'Setup',
     ecosystem: 'Ecosystem map',
     models: 'Models',
-    browseCatalog: 'Catalog',
-    catalog: 'Full catalog on GitHub',
+    browseCatalog: 'Find tools',
+    catalog: 'Full tool list on GitHub',
     community: 'An independent guide. Not affiliated with or endorsed by NVIDIA.',
     heroTitle: 'Learn NVIDIA',
     heroAccent: 'Physical AI by doing.',
@@ -135,7 +135,6 @@ export const copy = {
     download: 'Download cube-drop.usda',
     isaacSimGuide: 'Isaac Sim tool guide',
     onThisPage: 'On this page',
-    otherWorkflows: 'More workflows',
     license: 'License and credits',
   },
   ko: {
@@ -146,7 +145,7 @@ export const copy = {
     setup: '환경 설정',
     ecosystem: '생태계 지도',
     models: '로봇 모델',
-    browseCatalog: '카탈로그',
+    browseCatalog: '도구 찾기',
     catalog: 'GitHub에서 전체 목록 보기',
     community: '독립 가이드입니다. NVIDIA와 제휴하지 않았고 NVIDIA의 보증도 받지 않았습니다.',
     heroTitle: 'NVIDIA 피지컬 AI,',
@@ -169,7 +168,6 @@ export const copy = {
     download: 'cube-drop.usda 다운로드',
     isaacSimGuide: 'Isaac Sim 가이드',
     onThisPage: '목차',
-    otherWorkflows: '다른 실습',
     license: '라이선스와 출처',
   },
 };

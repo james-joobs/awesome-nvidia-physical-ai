@@ -54,9 +54,9 @@ export const frankfurtGuide = {
       ['Display both on one timeline', 'scene.spz + ground.webp + tracks.json', 'Orbit the 3D road, or switch to the matching RGB observations and track IDs.'],
     ],
     ko: [
-      ['같은 시간의 카메라 영상 읽기', 'RGB 6장 + 카메라별 내부 파라미터 K', '같은 시각에 촬영한 사진을 묶고 카메라 내부 파라미터 K로 각 픽셀에 해당하는 광선의 방향을 구합니다.'],
+      ['같은 시각의 카메라 영상 읽기', 'RGB 6장 + 카메라별 내부 파라미터 K', '같은 시각에 촬영한 사진을 묶고 카메라 내부 파라미터 K로 각 픽셀에 해당하는 광선의 방향을 구합니다.'],
       ['장면 복원과 객체 추적', 'LoMa·COLMAP → 카메라 자세 · RT-DETR → 박스', '여러 사진에서 같은 특징점을 찾아 정적 장면을 복원합니다. 각 카메라 영상에서 프레임을 따라 같은 물체를 추적합니다.'],
-      ['한 타임라인에서 보기', 'scene.spz + ground.webp + tracks.json', '3D 도로를 돌려 보거나, 같은 시간에 촬영한 실사 영상과 추적 ID를 확인합니다.'],
+      ['한 타임라인에서 보기', 'scene.spz + ground.webp + tracks.json', '3D 도로를 돌려 보거나, 같은 시각에 촬영한 실사 영상과 추적 ID를 확인합니다.'],
     ],
   },
   en: {
@@ -68,7 +68,7 @@ export const frankfurtGuide = {
   ko: {
     title: '프랑크푸르트 RGB Reality View 만들기',
     description: '3D 교차로를 돌려 보다가 같은 시각에 찍힌 전방 사진에서 초록색 트램을 찾으세요. Python으로 트램의 추적 ID와 위치를 확인한 뒤 RTX GPU 한 장으로 장면을 복원해 보세요.',
-    alt: '복원한 프랑크푸르트 도로 위 Volvo와 같은 시간의 실사 추적 화면',
+    alt: '복원한 프랑크푸르트 도로 위 Volvo와 같은 시각의 실사 추적 화면',
     preparation: '3D 조작은 브라우저에서 시작하세요. 저장된 데이터를 확인할 때는 Python 3, 새로 복원할 때는 Linux와 NVIDIA GPU가 필요합니다.',
   },
 };
@@ -81,7 +81,7 @@ export const courses = [
     en: {
       title: 'From CAD to camera data',
       description: 'Build a workbench scene and generate aligned RGB, depth, and segmentation data.',
-      setup: 'Browser first, then Python. Use an RTX GPU and Isaac Sim 6.2 for new captures.',
+      setup: 'Start in the browser, then use Python. New captures need an RTX GPU and Isaac Sim 6.2.',
       result: 'A USD scene, a reconstructed point cloud, and verified camera data.',
     },
     ko: {
@@ -122,7 +122,7 @@ export const courses = [
     theme: 'mint',
     en: {
       title: 'Robot policies and motion',
-      description: 'Score a GR00T run, check an obstacle-aware path, and train a walking policy.',
+      description: 'Score a GR00T run, check a path that avoids an obstacle, and train a walking policy.',
       setup: 'Start in your browser. Each GPU lab explains which Isaac Sim or Isaac Lab setup you need.',
       result: 'Episode outcomes, planned paths, and a training checkpoint.',
     },
@@ -167,7 +167,7 @@ export const courses = [
         route: 'labs/microduck',
         mode: 'gpu',
         en: ['Train Microduck to walk', 'Train with Isaac Lab and Newton, then inspect the learning curve and replay the checkpoint.'],
-        ko: ['Microduck 보행 정책 학습하기', 'Isaac Lab과 Newton으로 보행 정책을 학습합니다. 보상이 어떻게 변하는지 확인한 뒤 저장한 체크포인트로 로봇을 걸어 보세요.'],
+        ko: ['Microduck 보행 정책 학습하기', 'Isaac Lab과 Newton으로 보행 정책을 학습합니다. 보상이 어떻게 변하는지 확인한 뒤 저장한 체크포인트로 로봇을 걷게 해 보세요.'],
       },
     ],
   },
@@ -219,7 +219,7 @@ export const courses = [
       title: '3D 장면과 월드 모델 입문',
       description: '생성한 공간과 사진으로 복원한 공간을 둘러보고, 로봇이 움직일 수 있는 시뮬레이션 장면을 만듭니다.',
       setup: '저장된 장면은 브라우저에서 볼 수 있습니다. 직접 실행하려면 WorldGen과 Isaac Sim에 쓸 GPU 환경을 각각 준비하세요.',
-      result: '3D 생성과 복원의 입출력 비교, 충돌을 확인한 로봇 주행 경로.',
+      result: '3D 생성과 복원의 입출력 비교, 충돌을 확인한 로봇 주행 경로',
     },
     lessons: [
       {
@@ -229,7 +229,7 @@ export const courses = [
       },
       {
         route: 'labs/spatial-reconstruction#explore', mode: 'browser',
-        en: ['Compare a reconstructed scene', 'Explore the 3DGS plaza and trace how camera images and calibration constrain its geometry.'],
+        en: ['Compare a reconstructed scene', 'Explore the 3DGS plaza and see how camera images and calibration are used to recover its geometry.'],
         ko: ['사진으로 복원한 공간과 비교하기', '3DGS 광장을 둘러보고 카메라 사진과 보정값이 형상 복원에 어떻게 쓰이는지 확인합니다.'],
       },
       {
@@ -243,7 +243,7 @@ export const courses = [
         ko: ['준비된 실험실에서 로봇 주행시키기', '예제 공간을 Isaac Sim에 불러와 충돌체를 확인하고 두 경로의 주행 결과를 비교합니다.'],
       },
       {
-        route: 'labs/world-driving#implementation', mode: 'guide',
+        route: 'labs/world-driving#implementation', mode: 'browser',
         en: ['See what a video world model outputs', 'Compare Cosmos video and Alpamayo trajectories with the 3D scene outputs from earlier steps.'],
         ko: ['영상 월드 모델의 출력 읽기', 'Cosmos가 만든 영상, Alpamayo가 예측한 주행 경로, 앞에서 본 3D 장면은 각각 어떤 데이터를 담고 있을까요?'],
       },
@@ -257,24 +257,24 @@ export const courses = [
       title: 'From the driver’s view to driving policy evaluation',
       description: 'Watch recordings from CARLA’s simulated cameras, inspect the trajectories Alpamayo predicts, then evaluate a driving policy in AlpaSim.',
       setup: 'You can watch the recordings without a GPU. To run CARLA, you need Linux, an NVIDIA GPU and Docker. AlpaSim also requires access to a NuRec scene.',
-      result: 'Inspect the camera frames and predicted paths, then compare driving metrics in AlpaSim.',
-      scope: 'Use the CARLA recordings, a NuRec and Harmonizer lab on a road we built, and saved Alpamayo predictions. The AlpaSim guide follows the official example.',
+      result: 'A review of the camera frames and predicted paths, and a comparison of driving metrics in AlpaSim.',
+      scope: 'This path uses CARLA recordings, a NuRec and Harmonizer lab on a road we built, and saved Alpamayo predictions. The AlpaSim guide follows the official example.',
     },
     ko: {
       title: '운전석 시점 영상부터 주행 평가까지',
       description: 'CARLA의 가상 카메라 영상을 보고 Alpamayo가 예측한 경로를 읽어 보세요. 이어서 AlpaSim에서 주행 정책을 평가합니다.',
       setup: '영상은 GPU 없이 볼 수 있습니다. CARLA를 실행하려면 Linux, NVIDIA GPU, Docker가 필요합니다. AlpaSim에서 쓸 NuRec 장면은 별도로 접근 권한을 받아야 합니다.',
-      result: '카메라 영상과 예측 경로를 확인한 뒤 AlpaSim에서 주행 지표 비교',
+      result: '카메라 영상과 예측 경로 확인, AlpaSim 주행 지표 비교',
       scope: 'CARLA 녹화 영상과 직접 만든 도로에서 진행한 NuRec·Harmonizer 실습, Alpamayo 추론 결과를 볼 수 있습니다. AlpaSim은 공식 예제를 따라 실행하는 방법을 설명합니다.',
     },
     lessons: [
       {
         route: 'labs/carla-ego#implementation', mode: 'gpu',
-        en: ['See through the ego camera', 'Watch four recorded CARLA environments, then follow setup and record your own sensors.'],
+        en: ['See through the ego camera', 'Watch recordings of four CARLA environments, then set up CARLA and record your own sensor data.'],
         ko: ['운전자 시점에서 보기', 'CARLA에서 녹화한 도로 네 곳을 둘러본 뒤 설치부터 센서 영상 녹화까지 따라 해 봅니다.'],
       },
       {
-        route: 'labs/world-driving#implementation', mode: 'gpu',
+        route: 'labs/world-driving#implementation', mode: 'browser',
         en: ['Read Alpamayo’s predictions', 'Compare the six camera views with the positions and headings Alpamayo predicts. A simulated drive tests what happens when a policy controls the car.'],
         ko: ['Alpamayo의 예측 읽기', '카메라 6대의 영상과 Alpamayo가 예측한 차량의 위치와 방향을 대조해 보세요. 정책에 따라 차가 어떻게 움직이는지는 주행 시뮬레이션에서 확인합니다.'],
       },
@@ -284,13 +284,13 @@ export const courses = [
         ko: ['프랑크푸르트 RGB Reality View 만들기', '실사 차량 추적 데이터를 살펴본 뒤 RTX GPU 한 장으로 도로를 복원합니다.'],
       },
       {
-        route: 'labs/nurec-rgb-reality#explore', mode: 'gpu',
+        route: 'labs/nurec-rgb-reality#explore', mode: 'browser',
         en: ['Reconstruct a road from RGB alone', 'Inspect the NuRec scene, compare the Harmonizer correction and follow the path Alpamayo predicts. Then rebuild the scene from RGB on one GPU.'],
         ko: ['RGB 사진만으로 도로 복원하기', 'NuRec으로 복원한 도로에서 Harmonizer 보정 전후를 비교하고 Alpamayo가 예측한 경로를 살펴봅니다. 이어서 GPU 한 장으로 RGB 사진만 써서 도로를 복원합니다.'],
       },
       {
         route: 'labs/reality-view#implementation', mode: 'gpu',
-        en: ['Build a neural road view', 'Fit our own scene in NuRec, compare Harmonizer against held-out USD renders, and project an Alpamayo trajectory.'],
+        en: ['Build a neural road view', 'Use NuRec to reconstruct a road we built, compare Harmonizer output with held-out USD renders, and project the path Alpamayo predicts.'],
         ko: ['도로 장면의 새 시점 만들기', '직접 만든 도로를 NuRec으로 복원합니다. Harmonizer 보정 결과를 원본 USD 렌더링과 비교하고 Alpamayo의 예측 경로를 표시합니다.'],
       },
       {
@@ -308,7 +308,7 @@ export const courses = [
       {
         route: 'workflows/alpasim-closed-loop#inspect-the-results',
         mode: 'guide',
-        en: ['Inspect the result and set up a comparison', 'Find the metrics and hold the scene and renderer fixed before changing the policy.'],
+        en: ['Inspect the result and set up a comparison', 'Find the metrics. Keep the scene and renderer the same when you change the policy.'],
         ko: ['주행 결과 확인하고 비교 조건 정하기', '평가 지표를 확인하고 정책을 바꾸기 전에 장면과 렌더러를 고정합니다.'],
       },
     ],
@@ -323,6 +323,9 @@ export const learningCopy = {
     setup: 'Setup',
     result: 'What you’ll produce',
     openPath: 'View path',
+    startAt: 'Start: ',
+    continueAt: 'Continue: ',
+    nextPath: 'Next path: ',
     lessons: 'Lessons',
     advanced: 'Optional advanced lab',
     code: 'Lab code',
@@ -332,11 +335,14 @@ export const learningCopy = {
   },
   ko: {
     audience: '개발자를 위한 무료 실습',
-    firstExercise: '설치 없이 첫 실습 해보기',
+    firstExercise: '설치 없이 첫 실습 해 보기',
     paths: '학습 경로',
     setup: '준비 환경',
     result: '결과물',
     openPath: '학습 경로 보기',
+    startAt: '시작하기: ',
+    continueAt: '이어서 하기: ',
+    nextPath: '다음 학습 경로: ',
     lessons: '실습 순서',
     advanced: '별도 심화 실습',
     code: '실습 코드',
@@ -347,6 +353,33 @@ export const learningCopy = {
 };
 
 export const courseRoute = (slug) => `learn/${slug}`;
+
+const lessonPage = (route) => route.split('#')[0];
+
+/**
+ * Where a page sits in the learning paths: one entry per run of neighbouring steps it covers.
+ * A page can cover several steps, return later in the same path, or belong to two paths.
+ * `next` is the first step after the run, or null at the end of the path.
+ */
+export function pathPositions(page, list = courses) {
+  const positions = [];
+  for (const course of list) {
+    const { lessons, advanced } = course;
+    lessons.forEach(({ route }, index) => {
+      if (lessonPage(route) !== page) return;
+      const run = positions.at(-1);
+      if (run?.course === course && run.last === index - 1) run.last = index;
+      else positions.push({ key: `${course.slug}:${index}`, course, first: index, last: index });
+    });
+    if (advanced && lessonPage(advanced.route) === page) positions.push({ key: `${course.slug}:advanced`, course, advanced: true });
+  }
+  return positions.map((position) => (position.advanced ? position : {
+    ...position,
+    steps: position.course.lessons.slice(position.first, position.last + 1),
+    next: position.course.lessons[position.last + 1] ?? null,
+  }));
+}
+
 
 export function lessonUrl(locale, route) {
   const [path, fragment] = route.split('#');
