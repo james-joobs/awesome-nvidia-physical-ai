@@ -276,8 +276,20 @@ html[lang="ko"] :is(h1, h2, h3) { word-break: keep-all; }
 .footer-about { flex: 0 1 46ch; }
 .footer-links { flex: 1 1 480px; }
 :lang(ko) .footer-about { word-break: keep-all; overflow-wrap: anywhere; }
-.footer-links a, .footer-about a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; text-decoration: none; }
-.footer-links a:hover, .footer-about a:hover { color: var(--accent); }
+.footer-links a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; text-decoration: none; }
+.footer-links a:hover, .footer-company a:hover { color: var(--accent); }
+.footer-company { flex: 1 0 100%; display: grid; gap: 2px; padding-top: 16px; border-top: 1px solid var(--edge); color: var(--muted); font-size: .8125rem; line-height: 1.7; }
+.footer-inner .footer-company :is(p, span) { font: inherit; }
+.footer-company-name strong { color: var(--text); font-weight: 650; }
+.footer-company address, .footer-company nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-style: normal; }
+.footer-company nav { gap: 0 20px; }
+.footer-company address > * { min-height: 24px; }
+.footer-company address :is(b, a) { margin-inline-start: 3px; color: var(--text); font-weight: 500; }
+.footer-company address a { display: inline-block; min-height: 24px; }
+.footer-company nav a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: none; }
+.footer-company nav .main { color: var(--text); font-weight: 650; }
+.footer-company[data-compact] { padding-top: 10px; font-size: .75rem; line-height: 1.6; }
+:lang(ko) .footer-company { word-break: keep-all; }
 
 @media (max-width: 1000px) {
   .shell { width: calc(100% - 56px); }

@@ -9,7 +9,8 @@ import { fill } from './copy.mjs';
 import { wireEnter } from './enter.mjs';
 import { forEmail, wantsPerson } from './inquiry-wanted.mjs';
 import { renderMarkdown } from './markdown.mjs';
-import { nextSteps, normalizeSources, oneLine, splitCited } from './sources.mjs';
+import { nextSteps, normalizeSources, oneLine, ownLinks, splitCited } from './sources.mjs';
+import { youtubeFrame, youtubeNote } from '../youtube.mjs';
 import { allowWeb, webAllowed, webFeature } from './web-search.mjs';
 
 const figures = globalThis.FalconFigure;
@@ -162,6 +163,8 @@ export function mountChat(root, opts) {
     const scope = scopeNow();
     return convo.turns.slice(convo.turns.findLastIndex((t) => t.web) + 1).filter((t) => t.a && (scope === null || t.scope === scope)).map((t) => t.a).slice(-2);
   };
+  // Shown and copied text names the address the reader is on. The stored text stays as it came: figures count its characters.
+  const own = (text) => ownLinks(text, opts.siteUrl);
   const clean = (text) => (mode === 'tutor' ? stripTutorTag(text) : text);
   let greetingNode = null;
   const pages = opts.pages ?? JSON.parse(root.dataset.pages || '{}');
@@ -253,26 +256,23 @@ export function mountChat(root, opts) {
     return [numberTag(src), el('div', { class: 'ask-src-body' },
       el('p', { class: 'ask-src-meta' },
         el('span', { class: 'ask-src-section', text: src.section || src.title }),
-        src.provenance ? el('span', { class: `ask-prov ask-prov-${src.provenance}`, text: labels.provenance[src.provenance] }) : null),
+        labels.provenance[src.provenance] ? el('span', { class: `ask-prov ask-prov-${src.provenance}`, text: labels.provenance[src.provenance] }) : null),
       el('p', { class: 'ask-src-snippet', text: src.snippet }))];
   }
 
   function videoControl(src) {
     if (opts.mock) return el('p', { class: 'ask-src-note', text: labels.sampleVideo });
     const wrap = el('div', { class: 'ask-video' });
+    const note = el('small', { class: 'ask-video-note', text: youtubeNote(locale) });
     const play = el('button', { type: 'button', class: 'ask-chip ask-play' }, icon('play', 14), fill(labels.play, { t: src.video.time }));
     play.addEventListener('click', () => {
-      const frame = el('iframe', {
-        src: src.video.embed, title: src.title, loading: 'lazy',
-        allow: 'autoplay; encrypted-media; picture-in-picture', allowfullscreen: true,
-        referrerpolicy: 'strict-origin-when-cross-origin',
-      });
+      const frame = youtubeFrame(src.video.embed, src.title);
       const close = el('button', { type: 'button', class: 'ask-chip', text: labels.closeVideo });
-      close.addEventListener('click', () => { wrap.replaceChildren(play); play.focus(); });
+      close.addEventListener('click', () => { wrap.replaceChildren(play, note); play.focus(); });
       wrap.replaceChildren(el('div', { class: 'ask-video-frame' }, frame), close);
       close.focus();
     });
-    wrap.append(play);
+    wrap.append(play, note);
     return wrap;
   }
 
@@ -307,7 +307,7 @@ export function mountChat(root, opts) {
     const body = el('div', { class: 'ask-answer-body' });
     const status = el('p', { class: 'ask-status' });
     const answer = el('div', { class: 'ask-answer', 'aria-labelledby': `${turnId}-a` },
-      el('h3', { class: 'sr-only', id: `${turnId}-a`, text: labels.answer }), body, status); // below the text, so nothing moves when it goes
+      el('h3', { class: 'ask-by', id: `${turnId}-a`, text: labels.answer }), body, status); // below the text, so nothing moves when it goes
     const li = el('li', { class: 'ask-turn' },
       el('div', { class: 'ask-question' }, el('span', { class: 'sr-only', text: `${labels.you}: ` }), el('p', { text: q })),
       answer);
@@ -321,7 +321,7 @@ export function mountChat(root, opts) {
    */
   function fillBody(shell, text, sources, visuals) {
     const cite = makeCiter(shell.turnId, new Set(sources.map((s) => s.n)));
-    const write = (part) => renderMarkdown(document, part, cite);
+    const write = (part) => renderMarkdown(document, own(part), cite);
     const item = figures.list(visuals, text)[0];
     if (!item) { shell.body.replaceChildren(write(text)); return; }
     let node = shell.body.querySelector(':scope > .fig');
@@ -363,7 +363,7 @@ export function mountChat(root, opts) {
     if (webNode) shell.answer.append(webNode);
     if (followups?.length) {
       const list = el('ul', {}, ...followups.map((q) => {
-        const b = el('button', { type: 'button', class: 'ask-chip', text: q });
+        const b = el('button', { type: 'button', class: 'ask-chip', text: own(q) });
         b.addEventListener('click', () => ask(q));
         return el('li', {}, b);
       }));
@@ -375,7 +375,7 @@ export function mountChat(root, opts) {
     if (text) {
       const copyBtn = el('button', { type: 'button', class: 'ask-action' }, icon('copy', 15), labels.copyAnswer);
       copyBtn.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(figures.withText(text, visuals, locale)); announce(labels.copied); } catch { /* clipboard blocked */ }
+        try { await navigator.clipboard.writeText(`${own(figures.withText(text, visuals, locale))}\n\n${labels.copiedFrom}`); announce(labels.copied); } catch { /* clipboard blocked */ }
       });
       actions.append(copyBtn);
     }
@@ -593,6 +593,7 @@ export function mountChat(root, opts) {
         if (failed.length && failed.length === saved.turns.filter((t) => t.a).length) throw failed[0];
       }
       status.remove();
+      if (threadId || answerId) thread.append(el('li', { class: 'ask-shared' }, el('p', { text: labels.sharedNotice })));
       records.forEach(renderRecord);
       const kept = (r) => ({ text: clean(String(r?.answer || '')), visuals: r?.visuals ?? [], sources: r?.sources ?? [], followups: r?.followups ?? [], quality: r?.quality || '', state: 'done' });
       if (saved) convo.turns = saved.turns.map((turn, i) => ({ ...turn, ...kept(records[i]) }));
@@ -619,7 +620,7 @@ export function mountChat(root, opts) {
     return {
       history: mode === 'tutor' ? [] : done.filter((turn) => turn.a).map((turn) => ({ answer_id: turn.a })),
       unanswered: mode === 'tutor' ? undefined : open.slice(-5).map((turn) => forEmail({ q: turn.q }, labels.inquiryCodeLeftOut).q).filter(Boolean),
-      turns: done.map((turn) => forEmail({ q: turn.q, a: turn.text }, labels.inquiryCodeLeftOut)),
+      turns: done.map((turn) => forEmail({ q: turn.q, a: own(turn.text) }, labels.inquiryCodeLeftOut)),
     };
   }
 

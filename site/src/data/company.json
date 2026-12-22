@@ -1,0 +1,124 @@
+{
+  "en": {
+    "name": "Falcon Eyes Inc.",
+    "facts": [
+      {
+        "id": "ceo",
+        "label": "CEO",
+        "value": "Hyunwoo Joo"
+      },
+      {
+        "id": "registration",
+        "label": "Business registration number (South Korea)",
+        "value": "355-87-03548"
+      },
+      {
+        "id": "address",
+        "label": "Address",
+        "value": "302-283, 25 Jangcha-ro 13beon-gil, Gochon-eup, Gimpo-si, Gyeonggi-do, South Korea"
+      },
+      {
+        "id": "email",
+        "label": "Email",
+        "value": "ceo@falconoon.com",
+        "href": "mailto:ceo@falconoon.com"
+      },
+      {
+        "id": "phone",
+        "label": "Phone",
+        "value": null
+      },
+      {
+        "id": "mail_order",
+        "label": "Mail-order business report number",
+        "value": null
+      }
+    ],
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "https://falconoon.com/privacy",
+        "emphasis": true
+      },
+      {
+        "label": "Terms",
+        "href": "https://falconoon.com/terms"
+      },
+      {
+        "label": "Refunds",
+        "href": "https://falconoon.com/refund"
+      },
+      {
+        "label": "Cookies and storage",
+        "href": "https://falconoon.com/cookies"
+      },
+      {
+        "label": "Support",
+        "href": "https://falconoon.com/support"
+      }
+    ],
+    "copyright": "© 2026 Falcon Eyes Inc. All rights reserved.",
+    "nvidia": "Awesome NVIDIA Physical AI is an independent guide, not affiliated with or endorsed by NVIDIA. NVIDIA is a trademark of NVIDIA Corporation."
+  },
+  "ko": {
+    "name": "주식회사 팔콘아이즈",
+    "facts": [
+      {
+        "id": "ceo",
+        "label": "대표",
+        "value": "주현우"
+      },
+      {
+        "id": "registration",
+        "label": "사업자등록번호",
+        "value": "355-87-03548"
+      },
+      {
+        "id": "address",
+        "label": "주소",
+        "value": "경기도 김포시 고촌읍 장차로13번길 25, 302-283호"
+      },
+      {
+        "id": "email",
+        "label": "이메일",
+        "value": "ceo@falconoon.com",
+        "href": "mailto:ceo@falconoon.com"
+      },
+      {
+        "id": "phone",
+        "label": "전화",
+        "value": null
+      },
+      {
+        "id": "mail_order",
+        "label": "통신판매업 신고번호",
+        "value": null
+      }
+    ],
+    "links": [
+      {
+        "label": "개인정보 처리방침",
+        "href": "https://falconoon.com/ko/privacy",
+        "emphasis": true
+      },
+      {
+        "label": "이용약관",
+        "href": "https://falconoon.com/ko/terms"
+      },
+      {
+        "label": "환불·취소",
+        "href": "https://falconoon.com/ko/refund"
+      },
+      {
+        "label": "쿠키와 저장 정보",
+        "href": "https://falconoon.com/ko/cookies"
+      },
+      {
+        "label": "도움말·문의",
+        "href": "https://falconoon.com/ko/support"
+      }
+    ],
+    "copyright": "© 2026 Falcon Eyes Inc. All rights reserved.",
+    "nvidia": "Awesome NVIDIA Physical AI는 독립 가이드이며, NVIDIA와 제휴하지 않았고 NVIDIA의 보증도 받지 않았습니다. NVIDIA는 NVIDIA Corporation의 상표입니다."
+  }
+}

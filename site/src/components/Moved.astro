@@ -1,0 +1,19 @@
+---
+// A page that only leads on to another one, for hosts that cannot redirect.
+import { pageUrl } from '../lib/catalog.mjs';
+
+const { locale, to } = Astro.props;
+const url = pageUrl(locale, to);
+const label = locale === 'ko' ? '실습 둘러보기' : 'Browse the labs';
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${url}`} />
+    <title>{label}</title>
+  </head>
+  <body><p><a href={url}>{label}</a></p></body>
+</html>

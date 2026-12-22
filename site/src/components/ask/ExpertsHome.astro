@@ -11,14 +11,13 @@ import { expertData } from '../../lib/ask/content.mjs';
 
 const { locale } = Astro.props;
 const t = askCopy[locale];
-const { experts, disclaimer } = expertData;
+const { experts } = expertData;
 ---
 <Base locale={locale} page="experts" title={t.expertsTitle} description={t.expertsIntro}>
   <div class="shell ask-page">
     <AskNav locale={locale} current="experts" />
     <h1>{t.expertsTitle}</h1>
     <p class="ask-lede">{t.expertsIntro}</p>
-    <p class="ask-disclaimer">{disclaimer[locale]}</p>
     <div class="ask-off guides-off"><h2>{t.offTitle}</h2><p>{t.offGuides}</p><a class="plain-link" href="?mock=1">{t.offLink} <Icon name="right" size={16} /></a></div>
     <ul class="ask-experts" aria-label={t.expertsTitle}>
       {experts.map((e) => (

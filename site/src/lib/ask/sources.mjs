@@ -34,17 +34,23 @@ export function safeHttpsUrl(raw) {
   }
 }
 
+// Either public address of this site where a text or link names it, but not a longer host or another repository.
+const OWN = new RegExp(`(?:${addresses.map((root) => root.replace(/\/$/, '').replace(/[.]/g, '\\.')).join('|')})(?=[/\\s),;!?"'\\]>*]|[가-힣]|\\.(?:\\s|$)|$)`, 'g');
+
+/** Names the address the reader is on (`siteUrl`) wherever a text names one of the two. */
+export const ownLinks = (text, siteUrl) => (siteUrl ? String(text ?? '').replace(OWN, siteUrl.replace(/\/$/, '')) : String(text ?? ''));
+
 /** One line without control characters or marks that hide or reorder text; for text from other sites. */
 export const oneLine = (raw, max) => str(String(raw ?? '')
   .replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ')
   .replace(/[\u061c\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, ''), max);
 
 /**
- * A page found on the internet for one answer. Always a link away from this site, never rewritten or
- * embedded. The host shown is the one the link really opens, whatever the server says it is.
+ * A page found on the internet for one answer. Always shown as an outside page and never embedded; one of
+ * our own pages opens at the reader's address. The host shown is the one the link really opens, whatever the server says it is.
  */
-function webSource(raw, common) {
-  const href = safeHttpsUrl(raw.url);
+function webSource(raw, common, siteUrl) {
+  const href = safeHttpsUrl(ownLinks(raw.url, siteUrl));
   if (!href) return null;
   const { hostname, port } = new URL(href);
   if (port || !/\.[a-z][a-z0-9-]*$/.test(hostname)) return null; // no ports, no bare names or IP addresses
@@ -135,14 +141,14 @@ export function normalizeSource(raw, { locale = 'en', base = '/', siteUrl = '' }
   if (!Number.isInteger(n) || n < 1 || n > 99) return null;
   const type = SOURCE_TYPES.includes(raw.source_type) ? raw.source_type : 'guide';
   const labels = typeLabels[locale === 'ko' ? 'ko' : 'en'];
-  const title = plainText(str(raw.title, 200));
-  const snippet = plainText(str(raw.snippet, 400));
+  const title = ownLinks(plainText(str(raw.title, 200)), siteUrl);
+  const snippet = ownLinks(plainText(str(raw.snippet, 400)), siteUrl);
   const section = plainText(str(raw.section, 160));
   const provenance = PROVENANCE.includes(raw.provenance) ? raw.provenance : '';
   const date = /^\d{4}-\d{2}-\d{2}$/.test(raw.date) ? raw.date : '';
   const common = { n, type, label: labels[type], title: title || labels[type], section, snippet, provenance, date, path: '' };
 
-  if (type === 'web') return webSource(raw, common);
+  if (type === 'web') return webSource(raw, common, siteUrl);
   if (type === 'video') {
     const fromUrl = youtubeFromUrl(raw.url);
     const id = VIDEO_ID.test(str(raw.video_id, 11)) ? str(raw.video_id, 11) : fromUrl?.id;
@@ -167,8 +173,8 @@ export function normalizeSource(raw, { locale = 'en', base = '/', siteUrl = '' }
   if (path) {
     href = `${pageHref(path, { locale, base })}${onSite?.[2] || ''}` + (ANCHOR.test(anchor) ? `#${anchor}` : '');
   } else {
-    href = safeHttpsUrl(raw.url);
-    external = Boolean(href);
+    href = safeHttpsUrl(ownLinks(raw.url, siteUrl));
+    external = Boolean(href) && !(siteUrl && href.startsWith(siteUrl));
   }
   if (!href) return null;
   return { ...common, path, href, external, video: null };

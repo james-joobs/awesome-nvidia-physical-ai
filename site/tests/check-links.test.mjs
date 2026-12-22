@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { brokenLinks, brokenShareImages } from '../scripts/check-links.mjs';
+import { brokenLinks, brokenShareImages, eagerPlayers } from '../scripts/check-links.mjs';
 
 test('the link check finds missing pages and anchors, and accepts good links', () => {
   const root = mkdtempSync(join(tmpdir(), 'links-'));
@@ -31,4 +31,12 @@ test('share pictures must exist, and never be null or undefined', () => {
   page('gone.html', 'https://site.org/base/gone.jpg');
   page('none.html');
   assert.deepEqual(brokenShareImages(root, '/base/', 'https://site.org').map((line) => line.split(' ')[0]).sort(), ['gone.html', 'none.html', 'null.html', 'undefined.html']);
+});
+
+test('no page may load a YouTube player or picture before a click', () => {
+  const root = mkdtempSync(join(tmpdir(), 'yt-'));
+  writeFileSync(join(root, 'good.html'), '<a href="https://www.youtube.com/watch?v=abc">Play</a>');
+  writeFileSync(join(root, 'frame.html'), '<iframe title="x" src="https://www.youtube-nocookie.com/embed/abc" loading="lazy"></iframe>');
+  writeFileSync(join(root, 'thumb.html'), '<img src="https://i.ytimg.com/vi/abc/0.jpg">');
+  assert.deepEqual(eagerPlayers(root).map((line) => line.split(' ')[0]).sort(), ['frame.html', 'thumb.html']);
 });

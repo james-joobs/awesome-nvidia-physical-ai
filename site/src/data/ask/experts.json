@@ -365,7 +365,6 @@
         "OpenUSD",
         "Omniverse",
         "COLMAP",
-        "4D Gaussian",
         "SMPL",
         "SimReady"
       ],
@@ -386,7 +385,7 @@
       "recommend_labs": [
         "spatial-reconstruction",
         "rgb-reality-view",
-        "human-4d-gaussian",
+        "nurec-rgb-reality",
         "scene-to-data"
       ],
       "pages": [
@@ -401,9 +400,9 @@
           "ko": "RGB 카메라만으로 도로를 복원하고 자유 시점으로 보기"
         },
         {
-          "path": "labs/human-4d-gaussian",
-          "en": "Human 4D Gaussian Reconstruction from Monocular Video",
-          "ko": "단안 영상으로 학습하는 인체 4D Gaussian 재구성"
+          "path": "labs/nurec-rgb-reality",
+          "en": "RGB-only NuRec, Harmonizer and Alpamayo",
+          "ko": "RGB만으로 NuRec, Harmonizer, Alpamayo 연결하기"
         },
         {
           "path": "labs/scene-to-data",
@@ -416,13 +415,13 @@
           "How do captured photos become a new viewpoint in fVDB Reality Capture?",
           "What is a Gaussian in 3D Gaussian Splatting, in plain words?",
           "How do multiple files become one scene in OpenUSD?",
-          "How does the human 4D Gaussian lab get human motion from a single video?"
+          "How do I turn RGB photos into a road I can look around in 3D?"
         ],
         "ko": [
           "fVDB Reality Capture에서 촬영한 사진은 어떻게 새로운 시점이 되나요?",
           "3D 가우시안 스플래팅의 가우시안을 쉽게 설명하면 무엇인가요?",
           "OpenUSD에서는 여러 파일이 어떻게 하나의 장면이 되나요?",
-          "human 4D Gaussian 실습은 영상 하나에서 사람의 움직임을 어떻게 얻나요?"
+          "RGB 사진만으로 둘러볼 수 있는 3D 도로는 어떻게 만드나요?"
         ]
       }
     },

@@ -1,19 +1,5 @@
 // Each step shows a data example or file name, followed by what it means in the lab.
 export const lessonFlows = {
-  'human-4d-gaussian': {
-    en: [
-      ['Read RGB and time', 'RGB[T,H,W,3] + timestamps → observed frames', 'Choose a local video you have permission to use. The separate SOMA example uses synthetic footage with known geometry.'],
-      ['Estimate human motion', 'GEM-X → joints[T,77,3] + SOMA deformations[T,110,4,4]', 'GEM-X estimates motion from RGB, so it can miss a joint or place it incorrectly. For comparison, the synthetic sample includes the original SOMA rig motion.'],
-      ['Learn a time-conditioned model', 'Generated views + actual RGB + original face/hand crops → 4D Gaussians', 'Use the depth and surface normals MoGe-3 estimates as weak constraints. Keep the original camera view and mark which details the model had to generate.'],
-      ['Separate time from viewpoint', 'query time → 3D particles → user camera → rendered RGB', 'Pause the motion and orbit the model. Hold that angle as you resume playback, then check your reconstruction against the comparison video.'],
-    ],
-    ko: [
-      ['RGB와 시간부터 확인', 'RGB[T,H,W,3] + 시각 → 실제 관측 프레임', '사용 권한이 있는 영상을 준비하세요. 먼저 동작을 확인해 보고 싶다면 관절 위치를 알고 있는 SOMA 합성 예제를 쓰세요.'],
-      ['인체 동작 추정', 'GEM-X → 관절[T,77,3] + SOMA 변형[T,110,4,4]', '실사 영상에서는 픽셀을 보고 관절 위치를 추정합니다. SOMA 합성 샘플에는 비교할 수 있는 관절 움직임이 이미 들어 있습니다.'],
-      ['시간에 따라 변하는 모델 학습', '생성 시점 + 실제 RGB + 원본 얼굴·손 영역 → 4D Gaussian', 'MoGe-3가 추정한 깊이와 표면 방향은 학습할 때 보조 기준으로 씁니다. 정면은 원본 RGB와 맞추고, 촬영되지 않은 옆·뒷모습은 생성한 시점으로 채웁니다.'],
-      ['시간과 관찰 시점을 따로 제어', '고른 시각의 3D 입자 → 카메라 시점 → RGB 화면', '동작을 멈추고 원하는 각도로 돌린 뒤 그 자리에서 재생하세요. 직접 학습한 모델은 비교 영상으로 확인하세요.'],
-    ],
-  },
   'nurec-rgb-reality': {
     en: [
       ['Recover a camera rig from RGB', '162 images → COLMAP K/poses/XYZ → rig bundle adjustment', 'Use only RGB images. The pipeline assumes a fixed camera layout and groups photos by approximate capture time. It uses neither LiDAR nor calibration data from the original sensors.'],

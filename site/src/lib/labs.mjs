@@ -25,7 +25,7 @@ export function labCode({ id, code }) {
 export const labCopy = {
   en: {
     ending: {
-      done: 'Finished this lab?', doneMany: 'Finished these steps?', saved: 'Saved in this browser and shown on your learning path.',
+      done: 'Finished this lab?', doneMany: 'Finished these steps?', saved: 'Also shown on your learning path.',
       next: 'Next lab', open: 'Open the next lab', last: 'This is the last step', complete: 'You finished this learning path',
       backTitle: 'Review “{path}”', openPath: 'Back to the learning path', nextPath: 'Next path: {path}',
       related: 'Related lab', openRelated: 'Open this lab',
@@ -42,7 +42,7 @@ export const labCopy = {
   },
   ko: {
     ending: {
-      done: '이 실습을 마쳤나요?', doneMany: '마친 단계를 표시하세요', saved: '이 브라우저에 저장되며 학습 경로에도 함께 표시됩니다.',
+      done: '이 실습을 마쳤나요?', doneMany: '마친 단계를 표시하세요', saved: '학습 경로에도 함께 표시됩니다.',
       next: '다음 실습', open: '다음 실습 열기', last: '마지막 단계입니다', complete: '학습 경로를 모두 마쳤습니다',
       backTitle: '{path} 돌아보기', openPath: '학습 경로로 돌아가기', nextPath: '다음 학습 경로: {path}',
       related: '관련 실습', openRelated: '이 실습 열기',
