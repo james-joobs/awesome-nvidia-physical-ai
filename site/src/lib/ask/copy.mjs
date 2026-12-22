@@ -273,3 +273,10 @@ export const askCopy = {
 };
 
 export const fill = (text, vars) => String(text).replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ''));
+
+// What chat.mjs reads from its `labels`. Pages that only hold a conversation pass just these,
+// so the rest of the copy above stays out of their HTML.
+const CHAT_KEYS = ['send', 'stop', 'you', 'answer', 'searching', 'rewriting', 'generating', 'answerReady', 'sources', 'moreSources',
+  'retrievedSources', 'source', 'play', 'closeVideo', 'sampleVideo', 'provenance', 'quality', 'followups', 'share', 'shareCopied',
+  'shareReady', 'shareFailed', 'copyAnswer', 'copied', 'retry', 'stopped', 'errors', 'loadingShared', 'tutorSays', 'fallback'];
+export const chatLabels = (locale) => Object.fromEntries(CHAT_KEYS.map((key) => [key, askCopy[locale][key]]));

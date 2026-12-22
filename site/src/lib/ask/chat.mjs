@@ -96,16 +96,41 @@ function errorMessage(err, labels) {
   return fill(text, { s: err?.retryAfter || 10 });
 }
 
+/** Link that reopens a shared thread or answer; `path` sends it to another page of this site. */
+export function shareUrl({ href, path, param, id, mock = false }) {
+  const url = new URL(path || href, href);
+  url.search = '';
+  url.hash = '';
+  url.searchParams.set(param, id);
+  if (mock) url.searchParams.set('mock', '1');
+  return url.href;
+}
+
+// Errors where the server, not the question, is the problem.
+const SERVER_ERRORS = ['network', 'busy', 'unavailable', 'http', 'stream', 'rate_limited'];
+
+/** Error box. When the server is at fault it also offers `help`, somewhere useful to go meanwhile. */
+export function errorNote(err, labels, help = null) {
+  const kind = err instanceof ApiError ? err.kind : 'http';
+  const note = el('div', { class: 'ask-error', role: 'alert' }, el('p', { text: errorMessage(err, labels) }));
+  if (help && SERVER_ERRORS.includes(kind)) note.append(el('a', { class: 'plain-link', href: help.href, text: help.label }));
+  return note;
+}
+
 /**
  * @param {HTMLElement} root  element with [data-thread], [data-live] and form[data-composer]
  * @param {{ backend: object, mode: 'ask'|'expert'|'tutor', target?: string|null, locale: 'en'|'ko',
  *   base: string, siteUrl: string, labels: object, mock?: boolean,
  *   request?: () => object, onSaved?: (convo: object) => void,
- *   scope?: () => string, greeting?: () => string, onTutor?: (event: object) => void }} opts
+ *   scope?: () => string, greeting?: () => string, onTutor?: (event: object) => void,
+ *   scroll?: 'nearest'|'start', sharePath?: string, help?: { href: string, label: string } }} opts
  *   scope: tutor only; the learner's place, so `history` sends only answers of the same
  *     prerequisite, step or quiz question (that is how the server climbs the hint ladder).
  *   greeting: a first assistant message shown in an empty conversation (the tutor's opening).
  *   onTutor: called with the `tutor` control event after a tutor answer has finished.
+ *   scroll: where a new question lands in the viewport ('start' leaves room for the answer below it).
+ *   sharePath: page that opens share links, when it is not this one.
+ *   help: link shown with server errors.
  */
 export function mountChat(root, opts) {
   const { backend, mode, locale, labels } = opts;
@@ -247,22 +272,15 @@ export function mountChat(root, opts) {
     if (actions.childElementCount) shell.answer.append(actions);
   }
 
-  function shareUrl(param, id) {
-    const url = new URL(location.href);
-    url.search = '';
-    url.hash = '';
-    url.searchParams.set(param, id);
-    if (opts.mock) url.searchParams.set('mock', '1');
-    return url.href;
-  }
+  const linkTo = (param, id) => shareUrl({ href: location.href, path: opts.sharePath, param, id, mock: opts.mock });
 
   async function shareThread(answerId, out) {
     let href;
     try {
       const { thread_id: id } = await backend.createThread(answerId);
-      href = shareUrl('thread', id);
+      href = linkTo('thread', id);
     } catch {
-      href = shareUrl('a', answerId);
+      href = linkTo('a', answerId);
     }
     try {
       await navigator.clipboard.writeText(href);
@@ -283,7 +301,7 @@ export function mountChat(root, opts) {
     shell.answer.setAttribute('aria-busy', 'true');
     shell.status.textContent = labels.searching;
     announce(labels.searching);
-    shell.li.scrollIntoView({ block: 'nearest' });
+    shell.li.scrollIntoView({ block: opts.scroll ?? 'nearest' });
 
     let text = '';
     let sources = [];
@@ -328,7 +346,9 @@ export function mountChat(root, opts) {
       if (frame) cancelAnimationFrame(frame);
       const aborted = err && err.name === 'AbortError';
       finishTurn(shell, { text: clean(text), sources, followups: [], quality: '', answerId: null, fallback });
-      const note = el('div', { class: 'ask-error', role: aborted ? 'status' : 'alert' }, el('p', { text: aborted ? labels.stopped : errorMessage(err, labels) }));
+      const note = aborted
+        ? el('div', { class: 'ask-error', role: 'status' }, el('p', { text: labels.stopped }))
+        : errorNote(err, labels, opts.help);
       if (!aborted) {
         const retry = el('button', { type: 'button', class: 'ask-chip', text: labels.retry });
         retry.addEventListener('click', () => {
@@ -336,10 +356,10 @@ export function mountChat(root, opts) {
           convo.turns = convo.turns.filter((t) => t !== turn);
           ask(q, extra);
         });
-        note.append(retry);
+        note.querySelector('p').after(retry);
       }
       shell.answer.append(note);
-      if (!aborted) announce(note.textContent);
+      if (!aborted) announce(errorMessage(err, labels));
     } finally {
       shell.answer.removeAttribute('aria-busy');
       controller = null;
@@ -389,7 +409,10 @@ export function mountChat(root, opts) {
       else if (saved) {
         convo = { ...saved };
         target = saved.target ?? target;
-        records = await Promise.all(saved.turns.map((t) => (t.a ? backend.answer(t.a).catch(() => ({ q: t.q, answer: '' })) : { q: t.q, answer: '' })));
+        const failed = [];
+        records = await Promise.all(saved.turns.map((t) => (t.a ? backend.answer(t.a).catch((err) => { failed.push(err); return { q: t.q, answer: '' }; }) : { q: t.q, answer: '' })));
+        // Nothing came back: say why instead of listing questions with no answers.
+        if (failed.length && failed.length === saved.turns.filter((t) => t.a).length) throw failed[0];
       }
       status.remove();
       records.forEach(renderRecord);
@@ -399,7 +422,7 @@ export function mountChat(root, opts) {
       }
     } catch (err) {
       status.remove();
-      thread.append(el('div', { class: 'ask-error', role: 'alert' }, el('p', { text: errorMessage(err, labels) })));
+      thread.append(errorNote(err, labels, opts.help));
     }
   }
 

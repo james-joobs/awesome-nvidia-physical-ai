@@ -1,10 +1,17 @@
 export const homeCopy = {
   en: {
     description: 'Try NVIDIA tools for robotics, physics simulation, world models and autonomous driving. Start with a recording or a browser exercise, then run the code yourself.',
-    askTitle: 'Ask questions as you learn',
-    askIntro: 'Ask in English or Korean. Answers draw on this site’s guides, labs and NVIDIA talks, and each claim links to its source.',
-    askCards: {
-      ask: ['Ask a question', 'Type any Physical AI question and get an answer with sources, including the moment in a talk where it was said.'],
+    chat: {
+      title: 'Ask about Physical AI',
+      intro: 'Type a question in English or Korean. The answer comes from this site’s guides, labs and NVIDIA talks, with links to the sources.',
+      placeholder: 'Type your question',
+      openInAsk: 'Open on the Ask page',
+      offBody: 'The answer server is not connected yet. You can still use the labs and guides below, or try the chat in sample mode with prepared answers.',
+      noscript: 'The chat needs JavaScript. You can still read the labs and guides below.',
+      labs: 'Browse the labs',
+    },
+    guidesTitle: 'Learn with an AI guide or tutor',
+    guideCards: {
       experts: ['Pick an AI guide', 'Choose a guide by field, from learning paths and robot learning to edge deployment.'],
       tutor: ['Practice with the lab tutor', 'Work through a lab step by step with check questions and hints.'],
     },
@@ -56,10 +63,17 @@ export const homeCopy = {
   },
   ko: {
     description: 'NVIDIA 도구로 로봇 제어, 물리 시뮬레이션, 월드 모델, 자율주행을 배워 보세요. 영상을 보거나 브라우저에서 실습한 뒤 예제 코드를 직접 실행할 수 있습니다.',
-    askTitle: '배우다가 막히면 물어보세요',
-    askIntro: '한국어나 영어로 물어보세요. 이 사이트의 가이드와 실습, NVIDIA 발표 영상을 근거로 답하고 내용마다 출처를 연결합니다.',
-    askCards: {
-      ask: ['질문하기', 'Physical AI에 대해 자유롭게 묻고 출처가 달린 답을 받습니다. 영상은 해당 발언 지점부터 재생됩니다.'],
+    chat: {
+      title: '피지컬 AI, 무엇이 궁금하세요?',
+      intro: '한국어나 영어로 물어보세요. 이 사이트의 가이드와 실습, NVIDIA 발표 영상에서 답을 찾고 출처를 함께 보여 줍니다.',
+      placeholder: '질문을 입력하세요',
+      openInAsk: '질문하기 페이지에서 열기',
+      offBody: '아직 답변 서버와 연결되지 않았습니다. 아래 실습과 가이드는 지금 볼 수 있고, 샘플 모드에서는 준비된 답변으로 대화 기능을 미리 써 볼 수 있습니다.',
+      noscript: '대화 기능을 쓰려면 JavaScript를 켜 주세요. 아래 실습과 가이드는 그대로 볼 수 있습니다.',
+      labs: '실습 둘러보기',
+    },
+    guidesTitle: 'AI 가이드·튜터와 배우기',
+    guideCards: {
       experts: ['AI 가이드 고르기', '학습 경로, 로봇 학습, 엣지 배포 등 분야별 가이드에게 묻습니다.'],
       tutor: ['실습 튜터와 연습하기', '확인 질문과 힌트를 받으며 실습을 한 단계씩 진행합니다.'],
     },

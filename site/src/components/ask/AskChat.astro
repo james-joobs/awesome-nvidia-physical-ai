@@ -1,28 +1,37 @@
 ---
 // Thread, composer, mock banner and "coming soon" panel. Wired by src/lib/ask/chat.mjs.
+// Until the script decides, both the composer and the panel are hidden. A page that knows
+// the answer at build time passes initial="live" or "off" so the first paint is complete.
+// Slots: off-actions (links in the panel), composer-end (controls under the message box).
 import Icon from '../Icon.astro';
 import { askCopy } from '../../lib/ask/copy.mjs';
 
-const { locale, id = 'ask-input', placeholder, label } = Astro.props;
+const { locale, id = 'ask-input', placeholder, label, initial, offBody, noscript } = Astro.props;
 const t = askCopy[locale];
+const off = offBody ?? t.offBody;
 ---
 <div class="ask-chat" data-ask-chat>
   <p class="ask-banner" data-ask-mock hidden>{t.mockBanner}</p>
-  <div class="ask-off" data-ask-off hidden>
+  <div class="ask-off" data-ask-off hidden={initial !== 'off'}>
     <h2>{t.offTitle}</h2>
-    <p>{t.offBody}</p>
+    <p>{off}</p>
+    <slot name="off-actions" />
     <a class="plain-link" data-mock-link href="?mock=1">{t.offLink} <Icon name="right" size={16} /></a>
   </div>
-  <noscript><p class="ask-off">{t.offBody}</p></noscript>
+  {initial !== 'off' && <noscript>
+    <style is:inline>.ask-composer { display: none; }</style>
+    <p class="ask-off">{noscript ?? off}</p>
+  </noscript>}
   <ol class="ask-thread" data-thread aria-label={t.answer}></ol>
   <p class="sr-only" data-live aria-live="polite"></p>
-  <form class="ask-composer" data-composer hidden>
+  <form class="ask-composer" data-composer hidden={initial !== 'live'}>
     <p class="ask-filter" data-filter hidden></p>
     <label class="sr-only" for={id}>{label ?? t.inputLabel}</label>
     <div class="ask-box">
       <textarea id={id} rows="1" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder={placeholder ?? t.placeholder} aria-describedby={`${id}-hint`}></textarea>
-      <button class="ask-send" type="submit"><span data-icon aria-hidden="true"></span><span class="sr-only">{t.send}</span></button>
+      <button class="ask-send" type="submit"><span data-icon aria-hidden="true"><Icon name="right" size={18} /></span><span class="sr-only">{t.send}</span></button>
     </div>
     <p class="ask-hint" id={`${id}-hint`}>{t.hint}</p>
+    <slot name="composer-end" />
   </form>
 </div>
