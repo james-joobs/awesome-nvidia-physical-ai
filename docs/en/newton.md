@@ -85,7 +85,7 @@ The Newton repository uses Apache-2.0. Dependencies and robot assets have their 
 
 ## Related guides
 
-[Warp](nvidia-warp.md) · [Isaac Lab](isaac-lab.md) · [MuJoCo Warp](mujoco-warp.md)
+[Warp](nvidia-warp.md) · [Isaac Lab](isaac-lab.md) · [MuJoCo Warp](mujoco-warp.md) · [NeDO lab: a learned solver](labs/nedo-optimizer.md)
 
 ## Official references
 

@@ -40,7 +40,7 @@ def verify_evidence():
     runpy.run_path(str(ROOT / 'nurec-rgb-reality/dense/check.py'))['main']()
     runpy.run_path(str(ROOT / 'nurec-rgb-reality/road/check.py'))['main']()
     runpy.run_path(str(ROOT / 'nurec-rgb-reality/road/highres/check.py'))['main']()
-    for key in ("nurec-rgb-reality", "rgb-reality-view", "pandaset-nurec", "reality-view", "carla-ego", "spatial-reconstruction", "scene-generation", "worldgen-scenes", "worldgen-isaac", "worldgen-navigation", "worldgen-dynamic-navigation"):
+    for key in ("nurec-rgb-reality", "rgb-reality-view", "pandaset-nurec", "reality-view", "carla-ego", "spatial-reconstruction", "scene-generation", "worldgen-scenes", "worldgen-isaac", "worldgen-navigation", "worldgen-dynamic-navigation", "nedo-optimizer"):
         runpy.run_path(str(ROOT / key / "check.py"))["main"]()
     world = report("world-driving")
     assert len(world["cosmos"]) == 3

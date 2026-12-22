@@ -62,4 +62,4 @@ python labs/physics/capture_gui.py ./runs/newton-materials-001 ./runs/newton-gui
 
 천이 늘어나고 접히면서 바닥에 내려앉는 모습을 살펴보세요. 케이블은 강성에 따라 움직임이 어떻게 달라지는지 비교하세요. `verify`는 움직이는 점과 저장 파일을 검사하고, `capture.json`은 GUI 촬영 정보를 담습니다.
 
-[실행 상세](../../../labs/newton-materials/recorded.json) · [접촉·마찰·반발 실험](physics.md) · [Newton 동작 원리](../newton.md)
+[실행 상세](../../../labs/newton-materials/recorded.json) · [접촉·마찰·반발 실험](physics.md) · [학습된 솔버 써 보기](nedo-optimizer.md) · [Newton 동작 원리](../newton.md)
