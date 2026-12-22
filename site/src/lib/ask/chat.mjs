@@ -277,7 +277,7 @@ export function mountChat(root, opts) {
     const body = el('div', { class: 'ask-answer-body' });
     const status = el('p', { class: 'ask-status' });
     const answer = el('div', { class: 'ask-answer', 'aria-labelledby': `${turnId}-a` },
-      el('h3', { class: 'sr-only', id: `${turnId}-a`, text: labels.answer }), status, body);
+      el('h3', { class: 'sr-only', id: `${turnId}-a`, text: labels.answer }), body, status); // below the text, so nothing moves when it goes
     const li = el('li', { class: 'ask-turn' },
       el('div', { class: 'ask-question' }, el('span', { class: 'sr-only', text: `${labels.you}: ` }), el('p', { text: q })),
       answer);

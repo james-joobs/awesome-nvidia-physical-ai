@@ -74,6 +74,7 @@
 /* The loop, and edges past a rank */
 .fig-lane { position: absolute; width: calc(12px + var(--fig-lane) * 16px); border: solid var(--fig-accent); border-width: 1.6px 1.6px 1.6px 0; border-start-end-radius: 6px; border-end-end-radius: 6px; }
 .fig-lane[hidden] { display: none; }
+.fig-lane.is-beside { translate: 100% 0; }
 .fig-lane .fig-head { bottom: -5.6px; left: 0; rotate: 90deg; }
 .fig-lane.is-up .fig-head { top: -5.6px; bottom: auto; }
 .fig-loop { margin-top: 8px; color: var(--fig-muted); font-size: .8125rem; text-align: center; }
@@ -156,7 +157,7 @@
 @media (max-width: 600px) { .fig-dialog { width: 100vw; height: 100dvh; max-height: none; padding: 8px 18px calc(24px + env(safe-area-inset-bottom)); border: 0; border-radius: 0; } }
 
 @media (forced-colors: active) {
-  .fig, .fig-dialog { --fig-accent: CanvasText; --fig-line: CanvasText; --fig-muted: CanvasText; }
+  .fig.fig, .fig-dialog.fig-dialog { --fig-accent: CanvasText; --fig-line: CanvasText; --fig-muted: CanvasText; }
   .fig-track i, .has-out > .fig-out, .fig-gap { forced-color-adjust: none; }
 }
 @media print {

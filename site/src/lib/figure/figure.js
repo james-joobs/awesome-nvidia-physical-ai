@@ -382,8 +382,10 @@
         if (!lane.shown) return;
         var a = boxes[lane.from].getBoundingClientRect(), b = boxes[lane.to].getBoundingClientRect();
         var style = lane.node.style;
+        lane.node.classList.toggle("is-beside", !across);
         lane.node.classList.toggle("is-up", !across && b.top < a.top);
         if (across) {
+          style.right = "auto";
           style.top = b.bottom - base.top + "px";
           style.height = "22px";
           style.left = (b.left + b.right) / 2 - base.left + "px";
@@ -393,7 +395,8 @@
           var edge = Math.min(a.right, b.right);
           style.top = high - base.top + "px";
           style.height = low - high + "px";
-          style.left = edge - base.left + "px";
+          style.left = "auto";
+          style.right = base.right - edge + "px"; // from the right, so it also fits a printed page
           style.width = "";
         }
       });

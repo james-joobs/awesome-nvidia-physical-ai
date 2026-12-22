@@ -197,7 +197,7 @@ export async function consumeAsk(stream, handlers) {
         }
         break;
       case 'tutor': call('onTutor', tutorEvent(payload)); break;
-      // A figure (VISUALS in docs/API.md). Checked where it is drawn; other events are ignored.
+      // A figure (lib/figure/figure.js has the format). Checked where it is drawn; other events are ignored.
       case 'visual': call('onVisual', payload); break;
       case 'followups': if (Array.isArray(payload.questions)) call('onFollowups', payload.questions.filter((q) => typeof q === 'string').slice(0, 3)); break;
       case 'done': finished = true; call('onDone', payload); break;

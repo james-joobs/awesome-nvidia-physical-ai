@@ -66,6 +66,7 @@
 .ask-question p { white-space: pre-wrap; overflow-wrap: anywhere; }
 .ask-turn { container: chat / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .ask-answer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; color: var(--prose-text); line-height: 1.75; }
+.ask-answer-body:empty { display: none; }
 .ask-answer-body > * + * { margin-top: 12px; }
 .ask-answer-body :is(ul, ol) { margin: 0; padding-inline-start: 1.4rem; }
 .ask-answer-body li + li { margin-top: 4px; }
