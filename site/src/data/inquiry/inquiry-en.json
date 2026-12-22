@@ -4,7 +4,7 @@
   "close": "Close",
   "working": "Turning what you wrote into a draft. This takes a few seconds.",
   "skip": "Write it now without waiting",
-  "ready": "The draft is ready.",
+  "ready": "AI wrote this draft. Read and edit it before you send it.",
   "fallback": "This draft was not edited automatically. It contains what you wrote as it was, so please read it before you send it.",
   "kept": "This is the draft you were working on. Starting over discards your changes.",
   "rebuild": "Start over",
