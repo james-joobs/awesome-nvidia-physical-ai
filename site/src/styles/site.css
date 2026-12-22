@@ -247,12 +247,15 @@ html[lang="ko"] :is(h1, h2, h3) { word-break: keep-all; }
 :is(.doc-table, .prose table) tbody tr { border-top: 1px solid var(--edge); }
 
 .site-footer { border-top: 1px solid var(--edge); }
-.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-block: 24px; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; padding-block: 24px; }
 .footer-inner span { font-family: var(--display); font-size: 1rem; font-weight: 650; }
 .footer-inner p, .footer-links { color: var(--muted); font-size: .825rem; line-height: 1.65; }
 .footer-links { display: flex; flex-wrap: wrap; align-items: start; gap: 5px 20px; }
-.footer-links a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; text-decoration: none; }
-.footer-links a:hover { color: var(--accent); }
+.footer-about { flex: 0 1 46ch; }
+.footer-links { flex: 1 1 480px; }
+:lang(ko) .footer-about { word-break: keep-all; overflow-wrap: anywhere; }
+.footer-links a, .footer-about a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; text-decoration: none; }
+.footer-links a:hover, .footer-about a:hover { color: var(--accent); }
 
 @media (max-width: 1000px) {
   .shell { width: calc(100% - 56px); }

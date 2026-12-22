@@ -9,6 +9,7 @@ import TopicMenu from '../components/TopicMenu.astro';
 import { askCopy } from '../lib/ask/copy.mjs';
 import { copy, languages, pageUrl, catalogs, repository, repositoryFile } from '../lib/catalog.mjs';
 import { heroImage } from '../lib/assets.mjs';
+import { falconEyes } from '../lib/home.mjs';
 import { industryCopy, industryRoute } from '../lib/industry.mjs';
 import { showcaseCopy } from '../lib/showcase.mjs';
 import { topicForPage } from '../lib/topics.mjs';
@@ -113,7 +114,11 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
     <main id="main-content" tabindex="-1"><slot /></main>
     <footer class="site-footer">
       <div class="shell footer-inner">
-        <div><span lang="en">{brand}</span><p>{labels.community}</p></div>
+        <div class="footer-about">
+          <span lang="en">{brand}</span>
+          <p>{labels.community}</p>
+          <p><a href={falconEyes.home[locale]}>{falconEyes.footer[locale]} <Icon name="external" size={16} /></a></p>
+        </div>
         <div class="footer-links">
           <a href={`${pageUrl(locale)}#onboarding`}>{labels.setup}</a>
           <a href={pageUrl(locale, 'showcase')}>{showcaseCopy[locale].nav}</a>

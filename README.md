@@ -16,6 +16,8 @@ Watch a robot pick up a cube or explore a reconstructed street in 3D. Each lab s
 
 [GitHub Pages](https://james-joobs.github.io/awesome-nvidia-physical-ai/) · [Site tour video (48s)](https://james-joobs.github.io/awesome-nvidia-physical-ai/tour/) · [Lab code](labs/README.md) · [Tool catalog](CATALOG.md) · [Industry cases](https://james-joobs.github.io/awesome-nvidia-physical-ai/industry-cases/)
 
+Built and maintained by [Falcon Eyes](https://falconoon.com/), a Physical AI education and deployment consulting company. This is an independent guide. It is not affiliated with or endorsed by NVIDIA.
+
 </div>
 
 ## 16 Isaac Sim scenes
