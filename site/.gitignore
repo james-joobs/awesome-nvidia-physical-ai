@@ -2,6 +2,7 @@
 dist/
 node_modules/
 dist-learn/
-# Written by scripts/hosting.mjs
+# Written by scripts/hosting.mjs and scripts/remote-media.mjs
 firebase.json
+remote-media.json
 .firebase/

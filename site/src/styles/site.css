@@ -291,7 +291,7 @@ main { container: page / inline-size; }
 @container page (max-width: 760px) { .shell { width: calc(100% - 36px); } }
 @container page (max-width: 355px) { .shell { width: calc(100% - 28px); } }
 
-@media (min-width: 901px) and (max-width: 1040px) {
+@media (min-width: 901px) and (max-width: 1140px) {
   .header-github { display: none; }
   .brand-company { margin-inline-start: -6px; padding-inline-start: 8px; }
   .main-nav { gap: 14px; }

@@ -6,7 +6,8 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { distDir } from '../address.mjs';
+import { distDir, site } from '../address.mjs';
+import { githubAddress } from '../src/lib/addresses.mjs';
 
 const META = /<meta http-equiv="Content-Security-Policy"[^>]*>/;
 
@@ -19,27 +20,33 @@ export function scriptHashes(html) {
   return hashes;
 }
 
-/** @param {Iterable<string>} hashes  @param {string} [api]  origin of the answer server, '' when there is none */
-export const policyFor = (hashes, api = '') => [
+/**
+ * @param {Iterable<string>} hashes
+ * @param {string} [api]    origin of the answer server, '' when there is none
+ * @param {string} [media]  the one other origin that serves this build's large media (remote-media.mjs)
+ */
+export const policyFor = (hashes, api = '', media = '') => [
   "default-src 'self'",
   ["script-src 'self' 'wasm-unsafe-eval'", ...hashes].join(' '), // wasm: the 3D viewers
   "style-src 'self' 'unsafe-inline'", // highlighted code carries style attributes
   "img-src 'self' data: blob: https:", // guides show pictures from official docs
-  "media-src 'self' blob: https:",
-  ["connect-src 'self' data: blob: https://raw.githubusercontent.com https://media.githubusercontent.com", api].filter(Boolean).join(' '),
+  `media-src 'self' blob: ${media || 'https:'}`,
+  ["connect-src 'self' data: blob: https://raw.githubusercontent.com https://media.githubusercontent.com", media, api].filter(Boolean).join(' '),
   'frame-src https://www.youtube-nocookie.com',
   "worker-src 'self' blob:", "object-src 'none'", "base-uri 'none'", "form-action 'self'",
 ].join('; ');
 
-/** @param {string} html  @param {string} [api] */
-export function withPolicy(html, api = '') {
+/** @param {string} html  @param {string} [api]  @param {string} [media] */
+export function withPolicy(html, api = '', media = '') {
   const page = html.replace(META, '');
   const charset = /<meta charset="utf-8"\s*\/?>/i;
   if (!charset.test(page)) throw new Error('no charset meta to put the policy after');
-  return page.replace(charset, (tag) => `${tag}<meta http-equiv="Content-Security-Policy" content="${policyFor(scriptHashes(page), api)}">`);
+  return page.replace(charset, (tag) => `${tag}<meta http-equiv="Content-Security-Policy" content="${policyFor(scriptHashes(page), api, media)}">`);
 }
 
 export const htmlFiles = (dist) => readdirSync(dist, { recursive: true }).filter((file) => file.endsWith('.html'));
+
+export const mediaOrigin = site.company ? new URL(githubAddress).origin : '';
 
 /** Origin of the answer server from the build environment. */
 export function apiOrigin(env = process.env) {
@@ -50,6 +57,6 @@ export function apiOrigin(env = process.env) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const api = apiOrigin();
   const files = htmlFiles(distDir);
-  for (const file of files) writeFileSync(join(distDir, file), withPolicy(readFileSync(join(distDir, file), 'utf8'), api));
+  for (const file of files) writeFileSync(join(distDir, file), withPolicy(readFileSync(join(distDir, file), 'utf8'), api, mediaOrigin));
   console.log(`Content-Security-Policy: ${files.length} pages${api ? `, answers from ${api}` : ''}.`);
 }

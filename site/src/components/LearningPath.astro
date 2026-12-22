@@ -61,8 +61,8 @@ const following = courses[(courses.indexOf(course) + 1) % courses.length];
         <span role="status"></span>
         {site.company
           // Browsers keep saved progress per address, so nothing from the GitHub address shows here.
-          ? <small>{locale === 'ko' ? '이 브라우저에 저장되고, 이 주소에서만 보입니다. ' : 'Saved in this browser and shown only at this address. '}
-              <a href={`${githubAddress}${pageUrl(locale, courseRoute(course.slug)).slice(1)}`} data-other-address>{locale === 'ko' ? 'GitHub 주소에서 하던 진도 보기' : 'See progress from the GitHub address'}</a></small>
+          ? <small>{locale === 'ko' ? '이 브라우저에 저장되며 이 주소에서만 볼 수 있습니다. ' : 'Saved in this browser, for this address only. '}
+              <a href={`${githubAddress}${pageUrl(locale, courseRoute(course.slug)).slice(1)}`} data-other-address>{locale === 'ko' ? 'GitHub 주소에 저장된 진도 보기' : 'See your progress at the GitHub address'}</a></small>
           : <small>{locale === 'ko' ? '이 브라우저에 저장됩니다.' : 'Saved in this browser.'}</small>}
       </div>
       <ol class="lesson-list">

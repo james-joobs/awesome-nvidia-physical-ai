@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { canonicalUrl, ownAddress, readAddress } from '../address.mjs';
 import { mixedAddresses } from '../scripts/check-links.mjs';
+import { policyFor } from '../scripts/add-csp.mjs';
+import { LIMIT, largeMedia, missingMedia, unlike } from '../scripts/remote-media.mjs';
 import { hostingConfig, robots } from '../scripts/hosting.mjs';
 import { companyAddress, githubAddress } from '../src/lib/addresses.mjs';
 import { normalizeSource } from '../src/lib/ask/sources.mjs';
@@ -61,5 +63,36 @@ test('the hosting file sends the policy with frame-ancestors and caches only nam
   assert.equal(all['Content-Security-Policy'], "default-src 'self'; frame-ancestors 'none'");
   assert.equal(all['X-Content-Type-Options'], 'nosniff');
   assert.equal('Strict-Transport-Security' in all, false);
-  assert.equal('trailingSlash' in hosting || 'cleanUrls' in hosting || 'redirects' in hosting, false);
+  assert.equal('trailingSlash' in hosting || 'cleanUrls' in hosting, false);
+});
+
+test('large media is found by size and type, compared with the GitHub build and redirected', () => {
+  const [learn, github] = ['learn-', 'github-'].map((name) => mkdtempSync(join(tmpdir(), name)));
+  const big = Buffer.alloc(LIMIT + 1, 1);
+  for (const root of [learn, github]) {
+    mkdirSync(join(root, 'showcase'));
+    for (const name of ['drive.mp4', 'cloud.f16.gz', 'data.json', 'app.js']) writeFileSync(join(root, 'showcase', name), big);
+    writeFileSync(join(root, 'showcase', 'poster.jpg'), 'small');
+  }
+  const list = largeMedia(learn);
+  assert.deepEqual(list.map(({ path }) => path), ['showcase/cloud.f16.gz', 'showcase/drive.mp4']);
+  assert.deepEqual(unlike(list, learn, github), []);
+  writeFileSync(join(github, 'showcase', 'drive.mp4'), Buffer.alloc(LIMIT + 1, 2));
+  assert.deepEqual(unlike(list, learn, github), ['showcase/drive.mp4']);
+
+  writeFileSync(join(learn, 'index.html'), '<video src="/showcase/drive.mp4" poster="/showcase/gone.jpg"></video><div data-clip="{&quot;src&quot;:&quot;/showcase/lost.mp4&quot;}"></div>');
+  writeFileSync(join(learn, 'showcase', 'manifest.json'), '{"files":["cloud.f16.gz","part.spz"]}');
+  assert.deepEqual(missingMedia(learn).map((line) => line.split(' → ')[1]).sort(), ['showcase/gone.jpg', 'showcase/lost.mp4', 'showcase/part.spz']);
+
+  const { redirects } = hostingConfig({ publicDir: 'x', policy: '', media: list }).hosting;
+  assert.deepEqual(redirects[1], { source: '/showcase/drive.mp4', destination: `${githubAddress}showcase/drive.mp4`, type: 302 });
+});
+
+test('the media host is allowed for media and data, never for scripts or styles', () => {
+  const origin = 'https://james-joobs.github.io';
+  const parts = Object.fromEntries(policyFor([], '', origin).split('; ').map((part) => [part.split(' ')[0], part]));
+  assert.equal(parts['media-src'], `media-src 'self' blob: ${origin}`);
+  assert.ok(parts['connect-src'].includes(origin));
+  for (const name of ['default-src', 'script-src', 'style-src', 'worker-src', 'frame-src']) assert.ok(!parts[name].includes(origin), name);
+  assert.ok(!policyFor([]).includes(origin));
 });
