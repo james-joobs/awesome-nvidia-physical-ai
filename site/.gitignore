@@ -1,3 +1,7 @@
 .astro/
 dist/
 node_modules/
+dist-learn/
+# Written by scripts/hosting.mjs
+firebase.json
+.firebase/

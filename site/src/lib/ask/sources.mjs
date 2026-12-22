@@ -9,6 +9,7 @@
 // YouTube `video_id` and `start` seconds. Anything that is not a plain https URL
 // or a clean relative path is dropped, so a bad source cannot inject a link.
 
+import { addresses } from '../addresses.mjs';
 export const SOURCE_TYPES = ['guide', 'lab', 'workflow', 'onboarding', 'catalog', 'weekly', 'research', 'industry', 'video'];
 export const PROVENANCE = ['checked', 'official', 'unreviewed'];
 
@@ -134,7 +135,8 @@ export function normalizeSource(raw, { locale = 'en', base = '/', siteUrl = '' }
     };
   }
 
-  const onSite = sitePath(raw.url, siteUrl);
+  // The answer server names pages by one of the two public addresses; open them where the reader is.
+  const onSite = [siteUrl, ...addresses].map((root) => sitePath(raw.url, root)).find(Boolean);
   const path = onSite ? onSite[0] : cleanPath(raw.path);
   const anchor = (onSite?.[1] || str(raw.anchor, 81)).replace(/^#/, '');
   let href = '';

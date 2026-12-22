@@ -7,6 +7,7 @@ import Icon from '../components/Icon.astro';
 import ChatPanel from '../components/ask/ChatPanel.astro';
 import ThemeSelect from '../components/ThemeSelect.astro';
 import TopicMenu from '../components/TopicMenu.astro';
+import { canonicalUrl, site } from '../../address.mjs';
 import { askCopy } from '../lib/ask/copy.mjs';
 import { copy, languages, pageUrl, catalogs, repository, repositoryFile } from '../lib/catalog.mjs';
 import { heroImage } from '../lib/assets.mjs';
@@ -17,9 +18,9 @@ import { showcaseCopy } from '../lib/showcase.mjs';
 import { topicForPage } from '../lib/topics.mjs';
 import { weeklyCopy, weeklyRoute } from '../lib/weekly.mjs';
 
-const { locale, page = '', title, description, socialImage, canonical = page } = Astro.props;
+const { locale, page = '', title, description, socialImage, canonical = page, notFound = false } = Astro.props;
 // The Ask page is the conversation itself; every other page has the panel.
-const hasChat = page !== 'ask';
+const hasChat = page !== 'ask' && !notFound;
 const labels = copy[locale];
 const brand = 'Awesome NVIDIA Physical AI';
 const fullTitle = title ? `${title} · ${brand}` : brand;
@@ -36,10 +37,13 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
     <link rel="icon" type="image/svg+xml" href={`${pageUrl('en')}favicon.svg`} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={absolute(pageUrl(locale, canonical))} />
-    {languages.map((lang) => <link rel="alternate" hreflang={lang} href={absolute(pageUrl(lang, page))} />)}
-    <link rel="alternate" hreflang="x-default" href={absolute(pageUrl('en', page))} />
-    <link rel="sitemap" href={absolute(pageUrl('en') + 'sitemap.xml')} />
+    {notFound ? <meta name="robots" content="noindex" /> : <>
+      <link rel="canonical" href={canonicalUrl(pageUrl(locale, canonical))} />
+      {languages.map((lang) => <link rel="alternate" hreflang={lang} href={canonicalUrl(pageUrl(lang, canonical))} />)}
+      <link rel="alternate" hreflang="x-default" href={canonicalUrl(pageUrl('en', canonical))} />
+      <meta property="og:url" content={canonicalUrl(pageUrl(locale, canonical))} />
+    </>}
+    <link rel="sitemap" href={canonicalUrl(pageUrl('en') + 'sitemap.xml')} />
     <meta property="og:locale" content={locale === 'ko' ? 'ko_KR' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:site_name" content={brand} />
@@ -98,6 +102,7 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
           <span class="brand-mark"><Icon name="cube" size={21} /></span>
           <span>Awesome <strong>NVIDIA Physical AI</strong></span>
         </a>
+        {site.company && <a href={falconEyes.home[locale]} class="brand-company">{falconEyes.brand[locale]}</a>}
         <nav class="main-nav" id="main-nav" aria-label={labels.navigation}>
           <a href={pageUrl(locale, 'ask')} aria-current={page === 'ask' ? 'page' : activeAsk ? 'location' : undefined}>{askCopy[locale].nav}</a>
           <TopicMenu locale={locale} page={page} activeTopic={activeTopic} />

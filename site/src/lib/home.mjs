@@ -137,6 +137,7 @@ export const homeCopy = {
 
 export const falconEyes = {
   name: 'Falcon Eyes',
+  brand: { en: 'Falcon Eyes', ko: '팔콘아이즈' },
   home: { en: 'https://falconoon.com/', ko: 'https://falconoon.com/ko' },
   footer: { en: 'A Falcon Eyes platform', ko: 'Falcon Eyes가 운영하는 플랫폼' },
   technologies: [

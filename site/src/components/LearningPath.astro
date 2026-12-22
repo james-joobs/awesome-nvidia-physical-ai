@@ -1,4 +1,6 @@
 ---
+import { site } from '../../address.mjs';
+import { githubAddress } from '../lib/addresses.mjs';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import LessonLanding from './LessonLanding.astro';
@@ -57,7 +59,11 @@ const following = courses[(courses.indexOf(course) + 1) % courses.length];
       <div class="tracking" hidden>
         <progress max={course.lessons.length} value="0" aria-labelledby="lesson-list-title"></progress>
         <span role="status"></span>
-        <small>{locale === 'ko' ? '이 브라우저에 저장됩니다.' : 'Saved in this browser.'}</small>
+        {site.company
+          // Browsers keep saved progress per address, so nothing from the GitHub address shows here.
+          ? <small>{locale === 'ko' ? '이 브라우저에 저장되고, 이 주소에서만 보입니다. ' : 'Saved in this browser and shown only at this address. '}
+              <a href={`${githubAddress}${pageUrl(locale, courseRoute(course.slug)).slice(1)}`} data-other-address>{locale === 'ko' ? 'GitHub 주소에서 하던 진도 보기' : 'See progress from the GitHub address'}</a></small>
+          : <small>{locale === 'ko' ? '이 브라우저에 저장됩니다.' : 'Saved in this browser.'}</small>}
       </div>
       <ol class="lesson-list">
         {course.lessons.map((lesson, index) => {

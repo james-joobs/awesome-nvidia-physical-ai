@@ -57,6 +57,12 @@ html[lang="ko"] :is(h1, h2, h3) { word-break: keep-all; }
   background: var(--accent-tint);
   color: var(--accent);
 }
+.brand-company {
+  display: inline-flex; align-items: center; min-height: 44px; margin-inline-start: -12px; padding-inline-start: 12px;
+  background: linear-gradient(var(--edge), var(--edge)) left / 1px 20px no-repeat;
+  color: var(--muted); font-size: .84rem; font-weight: 620; text-decoration: none; white-space: nowrap;
+}
+.brand-company:hover { color: var(--accent); }
 .main-nav, .header-actions, .languages {
   display: flex;
   align-items: center;
@@ -287,6 +293,7 @@ main { container: page / inline-size; }
 
 @media (min-width: 901px) and (max-width: 1040px) {
   .header-github { display: none; }
+  .brand-company { margin-inline-start: -6px; padding-inline-start: 8px; }
   .main-nav { gap: 14px; }
 }
 
@@ -294,6 +301,8 @@ main { container: page / inline-size; }
   /* One row: name, search, menu. The rest unfolds below it. */
   .header-inner { flex-wrap: wrap; justify-content: flex-start; gap: 0 4px; min-height: 60px; padding-block: 8px; }
   .brand { margin-inline-end: auto; min-height: 44px; }
+  .brand:has(+ .brand-company) { margin-inline-end: 0; }
+  .brand-company { margin-inline: 6px auto; padding-inline-start: 10px; }
   .menu-button {
     display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px 0 8px; border: 0;
     background: none; color: var(--text); font: inherit; font-size: .875rem; font-weight: 620; cursor: pointer;

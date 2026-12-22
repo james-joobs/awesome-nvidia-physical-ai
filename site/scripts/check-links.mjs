@@ -3,6 +3,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { distDir, site } from '../address.mjs';
+import { addresses } from '../src/lib/addresses.mjs';
 
 const attribute = (tag, name) => tag.match(new RegExp(`\\s${name}=(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`))?.slice(1).find((v) => v !== undefined);
 const decode = (value) => value.replaceAll('&amp;', '&').replaceAll('&#38;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'");
@@ -55,11 +57,34 @@ export function brokenShareImages(root, base, origin) {
   return broken;
 }
 
+/**
+ * Search tags that do not agree, and links that leave for the other public address.
+ * @param {{ address: string, canonical: string }} site
+ */
+export function mixedAddresses(root, { address, canonical }, known = addresses) {
+  const wrong = [];
+  const others = known.filter((item) => item !== address);
+  for (const page of readdirSync(root, { recursive: true }).filter((file) => file.endsWith('.html'))) {
+    const html = readFileSync(join(root, page), 'utf8');
+    const report = (what) => wrong.push(`${page} → ${what}`);
+    const tags = [...html.matchAll(/<(?:link|meta)\b[^>]*>/g)].map(([tag]) => tag);
+    const main = tags.filter((tag) => attribute(tag, 'rel') === 'canonical').map((tag) => decode(attribute(tag, 'href')));
+    const alternates = tags.filter((tag) => attribute(tag, 'hreflang')).map((tag) => decode(attribute(tag, 'href')));
+    if (page !== '404.html') {
+      if (main.length !== 1 || !main[0].startsWith(canonical)) report(`canonical ${main}`);
+      if (!alternates.includes(main[0]) || alternates.some((href) => !href.startsWith(canonical))) report(`hreflang ${alternates}`);
+      const og = tags.find((tag) => attribute(tag, 'property') === 'og:url');
+      if (!og || decode(attribute(og, 'content')) !== main[0]) report('og:url differs from canonical');
+    }
+    const body = html.replace(/<(?:link|meta)\b[^>]*>/g, '').replace(/<a\b[^>]*\bdata-other-address\b[^>]*>/g, '');
+    for (const other of others) if (body.includes(other)) report(`mentions ${other}`);
+  }
+  return wrong;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { default: config } = await import('../astro.config.mjs');
-  const dist = fileURLToPath(new URL('../dist/', import.meta.url));
-  const base = `${config.base.replace(/\/$/, '')}/`;
-  const broken = [...brokenLinks(dist, base), ...brokenShareImages(dist, base, new URL(config.site).origin)];
+  const { base, origin } = site;
+  const broken = [...brokenLinks(distDir, base), ...brokenShareImages(distDir, base, origin), ...mixedAddresses(distDir, site)];
   if (broken.length) {
     console.error(`${broken.length} broken links or share pictures:\n${[...new Set(broken)].slice(0, 60).join('\n')}`);
     process.exit(1);
