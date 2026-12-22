@@ -9,7 +9,7 @@ import { fill } from './copy.mjs';
 import { wireEnter } from './enter.mjs';
 import { forEmail, wantsPerson } from './inquiry-wanted.mjs';
 import { renderMarkdown } from './markdown.mjs';
-import { nextSteps, normalizeSources, oneLine, splitCited } from './sources.mjs';
+import { nextSteps, normalizeSources, oneLine, ownLinks, splitCited } from './sources.mjs';
 import { allowWeb, webAllowed, webFeature } from './web-search.mjs';
 
 const figures = globalThis.FalconFigure;
@@ -162,6 +162,8 @@ export function mountChat(root, opts) {
     const scope = scopeNow();
     return convo.turns.slice(convo.turns.findLastIndex((t) => t.web) + 1).filter((t) => t.a && (scope === null || t.scope === scope)).map((t) => t.a).slice(-2);
   };
+  // Shown and copied text names the address the reader is on. The stored text stays as it came: figures count its characters.
+  const own = (text) => ownLinks(text, opts.siteUrl);
   const clean = (text) => (mode === 'tutor' ? stripTutorTag(text) : text);
   let greetingNode = null;
   const pages = opts.pages ?? JSON.parse(root.dataset.pages || '{}');
@@ -253,7 +255,7 @@ export function mountChat(root, opts) {
     return [numberTag(src), el('div', { class: 'ask-src-body' },
       el('p', { class: 'ask-src-meta' },
         el('span', { class: 'ask-src-section', text: src.section || src.title }),
-        src.provenance ? el('span', { class: `ask-prov ask-prov-${src.provenance}`, text: labels.provenance[src.provenance] }) : null),
+        labels.provenance[src.provenance] ? el('span', { class: `ask-prov ask-prov-${src.provenance}`, text: labels.provenance[src.provenance] }) : null),
       el('p', { class: 'ask-src-snippet', text: src.snippet }))];
   }
 
@@ -321,7 +323,7 @@ export function mountChat(root, opts) {
    */
   function fillBody(shell, text, sources, visuals) {
     const cite = makeCiter(shell.turnId, new Set(sources.map((s) => s.n)));
-    const write = (part) => renderMarkdown(document, part, cite);
+    const write = (part) => renderMarkdown(document, own(part), cite);
     const item = figures.list(visuals, text)[0];
     if (!item) { shell.body.replaceChildren(write(text)); return; }
     let node = shell.body.querySelector(':scope > .fig');
@@ -363,7 +365,7 @@ export function mountChat(root, opts) {
     if (webNode) shell.answer.append(webNode);
     if (followups?.length) {
       const list = el('ul', {}, ...followups.map((q) => {
-        const b = el('button', { type: 'button', class: 'ask-chip', text: q });
+        const b = el('button', { type: 'button', class: 'ask-chip', text: own(q) });
         b.addEventListener('click', () => ask(q));
         return el('li', {}, b);
       }));
@@ -375,7 +377,7 @@ export function mountChat(root, opts) {
     if (text) {
       const copyBtn = el('button', { type: 'button', class: 'ask-action' }, icon('copy', 15), labels.copyAnswer);
       copyBtn.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(figures.withText(text, visuals, locale)); announce(labels.copied); } catch { /* clipboard blocked */ }
+        try { await navigator.clipboard.writeText(own(figures.withText(text, visuals, locale))); announce(labels.copied); } catch { /* clipboard blocked */ }
       });
       actions.append(copyBtn);
     }
@@ -619,7 +621,7 @@ export function mountChat(root, opts) {
     return {
       history: mode === 'tutor' ? [] : done.filter((turn) => turn.a).map((turn) => ({ answer_id: turn.a })),
       unanswered: mode === 'tutor' ? undefined : open.slice(-5).map((turn) => forEmail({ q: turn.q }, labels.inquiryCodeLeftOut).q).filter(Boolean),
-      turns: done.map((turn) => forEmail({ q: turn.q, a: turn.text }, labels.inquiryCodeLeftOut)),
+      turns: done.map((turn) => forEmail({ q: turn.q, a: own(turn.text) }, labels.inquiryCodeLeftOut)),
     };
   }
 

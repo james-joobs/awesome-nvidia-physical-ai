@@ -1,22 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { homeStarters, STARTER_IDS } from '../src/lib/ask/starters.mjs';
+import { homeStarters } from '../src/lib/ask/starters.mjs';
 import { once } from '../src/lib/ask/panel-entry.mjs';
 import { ApiError } from '../src/lib/ask/api.mjs';
 import { errorNote, shareUrl } from '../src/lib/ask/chat.mjs';
 import { askCopy } from '../src/lib/ask/copy.mjs';
 import { publicUsecases, updateQuestion } from '../src/lib/ask/public-content.mjs';
+import { companyFacts, privacyUrl } from '../src/lib/company.mjs';
 import { homeCopy } from '../src/lib/home.mjs';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const usecases = publicUsecases(JSON.parse(read('../src/data/ask/usecases.json')));
 
-test('home starter questions exist in both languages and a missing one fails the build', () => {
-  const cards = homeStarters(usecases);
-  assert.deepEqual(cards.map((card) => card.id), STARTER_IDS);
-  for (const card of cards) assert.ok(card.q.en && card.q.ko, card.id);
-  assert.throws(() => homeStarters({ categories: [] }), /Missing starter/);
+test('first questions are whole sentences that the chat can take as they are', () => {
+  assert.equal(homeStarters.en.length, homeStarters.ko.length);
+  for (const q of [...homeStarters.en, ...homeStarters.ko]) assert.ok(q.length <= 120 && /[.?!]$/.test(q), q);
 });
 
 test('the chat code loads once, and again only after a failure', async () => {
@@ -96,5 +95,22 @@ test('a question sent while the tutor is still loading waits for it', () => {
 });
 
 test('every page links to the privacy policy and the terms', () => {
-  assert.match(read('../src/layouts/Base.astro'), /falconEyes\.policies\[locale\]/);
+  const base = read('../src/layouts/Base.astro');
+  assert.match(base, /company\.policies\.map/);
+  for (const locale of ['en', 'ko']) {
+    const { policies, name, facts, email } = companyFacts(locale);
+    assert.equal(policies.length >= 2 && policies.every(([label, url]) => label && url.startsWith('https://falconoon.com/')), true);
+    assert.match(privacyUrl(locale), /\/privacy$/);
+    assert.ok(name && email && facts.length);
+  }
+  const data = { email: 'a@b.c', registration: null, en: { name: 'N', ceo: 'C', address: null, policies: [] } };
+  assert.deepEqual(companyFacts('en', data).facts, ['CEO: C']);
+  assert.deepEqual(companyFacts('en', { ...data, registration: '123' }).facts, ['CEO: C', 'Business registration no.: 123']);
+});
+
+test('interface texts speak about the visitor, not about our servers', () => {
+  const texts = (value) => (typeof value === 'string' ? [value] : Object.values(value).flatMap(texts));
+  for (const locale of ['en', 'ko']) for (const text of [...texts(askCopy[locale]), ...texts(homeCopy[locale])]) {
+    assert.doesNotMatch(text, /\bservers?\b|서버|relay|중계|proxy|not connected|연결되지 않았/i, text);
+  }
 });

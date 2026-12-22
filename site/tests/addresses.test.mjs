@@ -9,7 +9,7 @@ import { policyFor } from '../scripts/add-csp.mjs';
 import { LIMIT, largeMedia, missingMedia, unlike } from '../scripts/remote-media.mjs';
 import { hostingConfig, robots } from '../scripts/hosting.mjs';
 import { companyAddress, githubAddress } from '../src/lib/addresses.mjs';
-import { normalizeSource } from '../src/lib/ask/sources.mjs';
+import { normalizeSource, ownLinks } from '../src/lib/ask/sources.mjs';
 
 test('without settings the build is the GitHub Pages one, and its own original', () => {
   assert.deepEqual(readAddress({}), {
@@ -49,12 +49,13 @@ test('the build check finds mixed addresses', () => {
   const root = mkdtempSync(join(tmpdir(), 'mixed-'));
   const page = (name, head, body = '') => writeFileSync(join(root, name), `<head>${head}</head><body>${body}</body>`);
   const tags = (url) => `<link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${url}"><meta property="og:url" content="${url}">`;
-  page('good.html', tags(githubAddress), `<a href="${githubAddress}learn/" data-other-address>x</a>`);
+  page('good.html', tags(githubAddress), '<a href="/learn/">x</a>');
+  writeFileSync(join(root, 'data.json'), JSON.stringify({ url: `${githubAddress}ask/` }));
   page('canonical.html', tags(companyAddress));
   page('link.html', tags(githubAddress), `<a href="${githubAddress}learn/">x</a>`);
   page('og.html', tags(githubAddress).replace(/og:url" content="[^"]+/, 'og:url" content="https://learn.falconoon.com/'));
   const found = mixedAddresses(root, { address: companyAddress, canonical: githubAddress }).map((line) => line.split(' ')[0]);
-  assert.deepEqual([...new Set(found)].sort(), ['canonical.html', 'link.html', 'og.html']);
+  assert.deepEqual([...new Set(found)].sort(), ['canonical.html', 'data.json', 'link.html', 'og.html']);
 });
 
 test('the hosting file sends the policy with frame-ancestors and caches only named files', () => {
@@ -101,4 +102,19 @@ test('videos that WebGL draws may come from the media host', () => {
   const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
   assert.match(read('../../labs/nurec-rgb-reality/road/highres/panorama.js'), /video\.crossOrigin = 'anonymous'/);
   assert.match(read('../src/components/RingReplay.astro'), /crossorigin=\{site\.company \? 'anonymous'/);
+});
+
+test('texts name the address the reader is on, from either prefix', () => {
+  for (const [here, there] of [[companyAddress, githubAddress], [githubAddress, companyAddress]]) {
+    assert.equal(ownLinks(`${there}ko/labs/physics/#run, ${there.slice(0, -1)}. 끝`, here), `${here}ko/labs/physics/#run, ${here.slice(0, -1)}. 끝`);
+    assert.equal(ownLinks(`${there.slice(0, -1)}에서 보세요`, here), `${here.slice(0, -1)}에서 보세요`);
+    assert.equal(ownLinks(`${here}ask/`, here), `${here}ask/`);
+    // Links without a page of their own, and our pages found by a search, stay on this address too.
+    assert.equal(normalizeSource({ n: 1, source_type: 'guide', url: there }, { locale: 'ko', base: '/', siteUrl: here }).href, here);
+    assert.equal(normalizeSource({ n: 1, source_type: 'web', url: `${there}labs/physics/` }, { locale: 'ko', base: '/', siteUrl: here }).href, `${here}labs/physics/`);
+  }
+  for (const other of ['https://learn.falconoon.com.evil.org/x', 'https://james-joobs.github.io/awesome-nvidia-physical-ai-2/', 'https://james-joobs.github.io/other/', 'https://github.com/james-joobs/awesome-nvidia-physical-ai', 'https://falconoon.com/']) {
+    assert.equal(ownLinks(other, companyAddress), other);
+    assert.equal(ownLinks(other, githubAddress), other);
+  }
 });

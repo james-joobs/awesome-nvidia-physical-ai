@@ -9,6 +9,7 @@ import Icon from '../Icon.astro';
 import '../../lib/figure/figure.css';
 import { nextPages } from '../../lib/ask/content.mjs';
 import { askCopy } from '../../lib/ask/copy.mjs';
+import { privacyUrl } from '../../lib/company.mjs';
 
 const { locale, id = 'ask-input', placeholder, label, initial, offBody, noscript, sticky = false, cards = true } = Astro.props;
 const t = askCopy[locale];
@@ -36,6 +37,7 @@ const off = offBody ?? t.offBody;
       <button class="ask-send" type="submit"><span data-icon aria-hidden="true"><Icon name="right" size={18} /></span><span class="sr-only">{t.send}</span></button>
     </div>
     <p class="ask-hint" id={`${id}-hint`}>{t.hint}</p>
+    <p class="ask-notice">{t.aiNotice} <a href={privacyUrl(locale)}>{t.aiNoticeLink}</a></p>
     <slot name="composer-end" />
   </form>
 </div>

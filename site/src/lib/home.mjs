@@ -3,10 +3,10 @@ export const homeCopy = {
     description: 'Try NVIDIA tools for robotics, physics simulation, world models and autonomous driving. Start with a recording or a browser exercise, then run the code yourself.',
     chat: {
       title: 'Ask about Physical AI',
-      intro: 'Type a question in English or Korean. Answers come from this site’s guides, labs, tool list and Weekly, and from NVIDIA talks and research papers, with links to the sources.',
-      placeholder: 'Type your question',
-      offBody: 'The answer server is not connected yet. You can still use the labs and guides below, or try the chat in sample mode with prepared answers.',
-      noscript: 'The chat needs JavaScript. You can still read the labs and guides below.',
+      intro: 'Describe your goal, your hardware or where you are stuck, in your own words. Answers come with links to the guides, labs, NVIDIA talks and papers behind them.',
+      placeholder: 'What do you want to build, or where are you stuck?',
+      offBody: 'Start with the labs and guides below, or try the chat in sample mode.',
+      noscript: 'Turn on JavaScript to use the chat. The labs and guides are below.',
       labs: 'Browse the labs',
     },
     tryTitle: 'Try a lab',
@@ -62,18 +62,18 @@ export const homeCopy = {
     falconAction: 'Training and consulting',
     falconBadge: 'Native Falcon Eyes technology',
     falconTech: {
-      gaugeanything: 'Measures objects in a photo. Sizes in millimeters need a scale.',
-      agentFabric: 'Lets agents reach private data on other machines only through a gateway that checks their permissions.',
+      gaugeanything: 'Measures objects in a photo. Include a ruler or marker to get millimeters.',
+      agentFabric: 'Lets agents work with private data on other machines, within the permissions you set.',
     },
   },
   ko: {
     description: 'NVIDIA 도구로 로봇 제어, 물리 시뮬레이션, 월드 모델, 자율주행을 배워 보세요. 영상을 보거나 브라우저에서 실습한 뒤 예제 코드를 직접 실행할 수 있습니다.',
     chat: {
       title: '피지컬 AI, 무엇이 궁금하세요?',
-      intro: '한국어나 영어로 물어보세요. 이 사이트의 가이드와 실습, 도구 목록, 위클리, NVIDIA 발표 영상, 연구 논문에서 답을 찾고 출처 링크를 함께 보여 줍니다.',
-      placeholder: '질문을 입력하세요',
-      offBody: '아직 답변 서버와 연결되지 않았습니다. 아래 실습과 가이드는 지금 볼 수 있고, 샘플 모드에서는 준비된 답변으로 대화 기능을 미리 써 볼 수 있습니다.',
-      noscript: '대화 기능을 쓰려면 JavaScript를 켜 주세요. 아래 실습과 가이드는 그대로 볼 수 있습니다.',
+      intro: '하고 싶은 일, 가진 장비, 막힌 부분을 평소 말하듯 적어 보세요. 가이드와 실습, NVIDIA 발표, 연구 논문에서 답을 찾아 출처와 함께 보여 드립니다.',
+      placeholder: '무엇을 만들고 싶은지, 어디서 막혔는지 적어 보세요',
+      offBody: '아래 실습과 가이드부터 시작하거나 샘플 모드로 대화를 먼저 써 보세요.',
+      noscript: 'JavaScript를 켜면 대화할 수 있습니다. 실습과 가이드는 아래에 있습니다.',
       labs: '실습 둘러보기',
     },
     tryTitle: '직접 해 보기',
@@ -129,8 +129,8 @@ export const homeCopy = {
     falconAction: '교육·구축 컨설팅 알아보기',
     falconBadge: 'Native Falcon Eyes 기술',
     falconTech: {
-      gaugeanything: '사진 속 물체의 치수를 잽니다. mm 단위로 재려면 척도가 필요합니다.',
-      agentFabric: '에이전트는 권한을 확인하는 게이트웨이를 통해서만 다른 컴퓨터의 비공개 데이터에 접근할 수 있습니다.',
+      gaugeanything: '사진 속 물체의 치수를 잽니다. 자나 마커를 함께 찍으면 mm 단위로 알려 줍니다.',
+      agentFabric: '에이전트가 정해 둔 권한 안에서 다른 컴퓨터의 비공개 데이터를 다루게 합니다.',
     },
   },
 };
@@ -140,10 +140,6 @@ export const falconEyes = {
   brand: { en: 'Falcon Eyes', ko: '팔콘아이즈' },
   home: { en: 'https://falconoon.com/', ko: 'https://falconoon.com/ko' },
   footer: { en: 'A Falcon Eyes platform', ko: '팔콘아이즈가 운영하는 플랫폼' },
-  policies: {
-    en: [['Privacy', 'https://falconoon.com/privacy'], ['Terms', 'https://falconoon.com/terms'], ['Support', 'https://falconoon.com/support']],
-    ko: [['개인정보 처리방침', 'https://falconoon.com/ko/privacy'], ['이용약관', 'https://falconoon.com/ko/terms'], ['도움말·문의', 'https://falconoon.com/ko/support']],
-  },
   technologies: [
     { key: 'gaugeanything', name: 'GaugeAnything', icon: 'cube', url: 'https://falconoon.com/gaugeanything' },
     { key: 'agentFabric', name: 'Agent Fabric', icon: 'database', url: 'https://docs.falconoon.com' },

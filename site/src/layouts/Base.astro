@@ -11,6 +11,7 @@ import { canonicalUrl, site } from '../../address.mjs';
 import { askCopy } from '../lib/ask/copy.mjs';
 import { copy, languages, pageUrl, catalogs, repository, repositoryFile } from '../lib/catalog.mjs';
 import { heroImage } from '../lib/assets.mjs';
+import { companyFacts } from '../lib/company.mjs';
 import { falconEyes } from '../lib/home.mjs';
 import { industryCopy, industryRoute } from '../lib/industry.mjs';
 import { principlesRoute } from '../lib/principles.mjs';
@@ -22,6 +23,7 @@ const { locale, page = '', title, description, socialImage, canonical = page, no
 // The Ask page is the conversation itself; every other page has the panel.
 const hasChat = page !== 'ask' && !notFound;
 const labels = copy[locale];
+const company = companyFacts(locale);
 const brand = 'Awesome NVIDIA Physical AI';
 const fullTitle = title ? `${title} · ${brand}` : brand;
 const absolute = (path) => new URL(path, Astro.site);
@@ -138,7 +140,6 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
         <div class="footer-about">
           <span lang="en">{brand}</span>
           <p>{labels.community}</p>
-          <p><a href={falconEyes.home[locale]}>{falconEyes.footer[locale]} <Icon name="external" size={16} /></a></p>
         </div>
         <div class="footer-links">
           <a href={`${pageUrl(locale)}#onboarding`}>{labels.setup}</a>
@@ -150,8 +151,12 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
           <a href={`${pageUrl(locale)}#models`}>{labels.models}</a>
           <a href={repositoryFile(catalogs[locale].file)}>{labels.catalog} <Icon name="github" size={16} /></a>
           <a href={repositoryFile('NOTICE.md')}>{labels.license} <Icon name="github" size={16} /></a>
-          {falconEyes.policies[locale].map(([name, href]) => <a href={href}>{name}</a>)}
         </div>
+        <section class="footer-company" data-compact={site.company ? undefined : ''} aria-label={company.about}>
+          <p class="footer-company-name"><strong>{company.name}</strong> {site.company ? undefined : <span>{falconEyes.footer[locale]}</span>}</p>
+          <address>{company.facts.map((fact) => <span>{fact}</span>)}<a href={`mailto:${company.email}`}>{company.email}</a></address>
+          <nav aria-label={company.about}><a href={falconEyes.home[locale]}>{company.home}</a>{company.policies.map(([name, href], i) => <a href={href} class:list={{ main: i === 0 }}>{name}</a>)}</nav>
+        </section>
       </div>
     </footer>
     <script>

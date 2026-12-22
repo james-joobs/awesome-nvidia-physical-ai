@@ -112,6 +112,10 @@
 @media (prefers-reduced-motion: no-preference) { .ask-web input::before { transition: left .15s; } }
 @media (forced-colors: active) { .ask-web input::before { background: ButtonText; } .ask-web input:checked { background: Highlight; } }
 
+.ask-notice { color: var(--muted); font-size: .75rem; line-height: 1.55; }
+.ask-notice a { color: inherit; text-underline-offset: 3px; }
+.ask-notice a:hover { color: var(--accent); }
+
 /* Figures (lib/figure/figure.css) in this site's colours */
 .fig, .fig-dialog { --fig-text: var(--text); --fig-muted: var(--muted); --fig-line: var(--edge); --fig-frame: var(--surface); --fig-box: var(--bg); --fig-accent: var(--accent); }
 .ask-answer-body > .fig { margin-block: 18px; }
@@ -169,7 +173,6 @@
 .ask-src-meta .ask-src-section { color: var(--text); font-size: .8125rem; font-weight: 600; }
 .ask-tag { font-weight: 600; }
 .ask-prov-checked { color: var(--teal); }
-.ask-prov-unreviewed { color: var(--warning); }
 .ask-src-title { display: inline-flex; align-items: baseline; gap: 4px; justify-self: start; min-height: 24px; color: var(--text); font-weight: 620; text-decoration-color: var(--brand-green); text-underline-offset: 3px; overflow-wrap: anywhere; }
 a.ask-src-title:hover { color: var(--accent); }
 .ask-src-title svg { flex: none; align-self: center; }
@@ -243,7 +246,6 @@ a.ask-src-title:hover { color: var(--accent); }
   display: inline-flex; align-items: center; min-height: 22px; padding: 1px 8px; border: 1px solid var(--edge); border-radius: 4px;
   background: var(--surface); color: var(--muted); font-size: .75rem; font-weight: 650; white-space: nowrap;
 }
-.ask-disclaimer { margin-top: 14px; padding: 10px 14px; border-inline-start: 2px solid var(--brand-green); background: var(--accent-tint); font-size: .875rem; line-height: 1.6; max-width: 80ch; }
 .ask-experts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
 @container page (max-width: 960px) { .ask-experts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container page (max-width: 560px) { .ask-experts { grid-template-columns: minmax(0, 1fr); } }

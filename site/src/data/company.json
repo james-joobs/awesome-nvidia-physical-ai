@@ -1,0 +1,42 @@
+{
+  "email": "ceo@falconoon.com",
+  "registration": null,
+  "en": {
+    "name": "Falcon Eyes Inc.",
+    "ceo": "Hyunwoo Joo",
+    "address": "Gimpo-si, Gyeonggi-do, South Korea",
+    "policies": [
+      [
+        "Privacy",
+        "https://falconoon.com/privacy"
+      ],
+      [
+        "Terms",
+        "https://falconoon.com/terms"
+      ],
+      [
+        "Support",
+        "https://falconoon.com/support"
+      ]
+    ]
+  },
+  "ko": {
+    "name": "주식회사 팔콘아이즈",
+    "ceo": "주현우",
+    "address": "경기도 김포시",
+    "policies": [
+      [
+        "개인정보 처리방침",
+        "https://falconoon.com/ko/privacy"
+      ],
+      [
+        "이용약관",
+        "https://falconoon.com/ko/terms"
+      ],
+      [
+        "도움말·문의",
+        "https://falconoon.com/ko/support"
+      ]
+    ]
+  }
+}

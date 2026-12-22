@@ -76,8 +76,13 @@ export function mixedAddresses(root, { address, canonical }, known = addresses) 
       const og = tags.find((tag) => attribute(tag, 'property') === 'og:url');
       if (!og || decode(attribute(og, 'content')) !== main[0]) report('og:url differs from canonical');
     }
-    const body = html.replace(/<(?:link|meta)\b[^>]*>/g, '').replace(/<a\b[^>]*\bdata-other-address\b[^>]*>/g, '');
+    const body = html.replace(/<(?:link|meta)\b[^>]*>/g, '');
     for (const other of others) if (body.includes(other)) report(`mentions ${other}`);
+  }
+  // Data the pages load: search index, chat data.
+  for (const file of readdirSync(root, { recursive: true }).filter((name) => name.endsWith('.json'))) {
+    const text = readFileSync(join(root, file), 'utf8');
+    for (const other of others) if (text.includes(other)) wrong.push(`${file} → mentions ${other}`);
   }
   return wrong;
 }

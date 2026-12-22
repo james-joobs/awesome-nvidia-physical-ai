@@ -111,7 +111,6 @@ export async function createPanel(dialog, { config, mode, pill, tab, data }) {
     const starters = guide?.starters ?? (partner.mode === 'ask' ? data.starters : []);
     intro.replaceChildren(
       el('p', { class: 'chat-intro-lead', text: guide?.tagline ?? (partner.mode === 'ask' ? data.intro : labels.emptyTutor) }),
-      ...(guide ? [el('p', { class: 'chat-intro-note', text: data.disclaimer })] : []),
       ...(starters.length ? [el('ul', { class: 'ask-starters', 'aria-label': labels.starters }, ...starters.map((q) => {
         const chip = el('button', { type: 'button', class: 'ask-chip', text: q });
         chip.addEventListener('click', () => { chat.ask(q); thread.focus({ preventScroll: true }); });
