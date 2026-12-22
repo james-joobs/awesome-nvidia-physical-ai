@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { askPayload, consumeAsk, readSSE } from '../src/lib/ask/api.mjs';
+import { askCopy } from '../src/lib/ask/copy.mjs';
 import { cleanBase, resolveMode } from '../src/lib/ask/config.mjs';
 import { cleanConvo, createConvos } from '../src/lib/ask/convos.mjs';
 import { createMock, pickAnswer } from '../src/lib/ask/mock.mjs';
@@ -181,4 +182,15 @@ test('finishing the tutor ticks the lab lessons in learning paths', () => {
   const touched = completeLabLessons(store, [{ slug: 'physics-engines', routes: ['labs/physics#example-run', 'workflows/x', 'labs/newton'], lab: ['labs/physics#example-run'] }]);
   assert.deepEqual(touched, ['physics-engines']);
   assert.deepEqual(JSON.parse(store.getItem('physical-ai:path:physics-engines')), ['labs/physics#example-run', 'workflows/x']);
+});
+
+test('tutor pages say the tutor is an AI that can be wrong', () => {
+  assert.match(askCopy.ko.tutorDisclaimer, /AI/);
+  assert.match(askCopy.ko.tutorDisclaimer, /틀릴 수/);
+  assert.match(askCopy.en.tutorDisclaimer, /not a person/);
+  assert.match(askCopy.en.tutorDisclaimer, /can be wrong/);
+  for (const file of ['TutorCoach.astro', 'TutorIndex.astro']) {
+    const src = readFileSync(new URL(`../src/components/ask/${file}`, import.meta.url), 'utf8');
+    assert.match(src, /class="ask-disclaimer">\{t\.tutorDisclaimer\}/, file);
+  }
 });
