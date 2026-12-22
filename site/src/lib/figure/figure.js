@@ -23,7 +23,7 @@
 (function (scope) {
   var TEXT = {
     en: { enlarge: "Enlarge", copy: "Copy as text", copied: "Copied", close: "Close", from: "From {name}", to: "To {name}", back: "Back to {name}", loop: "Repeat from {name}", loopStart: "Repeat from the start" },
-    ko: { enlarge: "크게 보기", copy: "글로 복사", copied: "복사했습니다", close: "닫기", from: "{name}에서", to: "다음: {name}", back: "되돌아감: {name}", loop: "{name}부터 반복", loopStart: "처음부터 반복" },
+    ko: { enlarge: "크게 보기", copy: "텍스트로 복사", copied: "복사했습니다", close: "닫기", from: "{name}에서", to: "{name}{ro}", back: "{name}{ro} 되돌아감", loop: "{name}부터 반복", loopStart: "처음부터 반복" },
   };
   var MAX_FIGURES = 1; // per answer
   var KEYS = {
@@ -126,12 +126,10 @@
     }
   }
 
-  // Offsets count characters as the server does (code points). A figure goes to the start of a
+  // Offsets count UTF-16 units, as JavaScript and the server do. A figure goes to the start of a
   // line, after the paragraph it was written into, and never inside a code block.
   function place(text, at) {
-    var chars = Array.from(text);
-    var from = Number.isInteger(at) ? Math.max(0, Math.min(at, chars.length)) : chars.length;
-    var index = chars.slice(0, from).join("").length;
+    var index = Number.isInteger(at) ? Math.max(0, Math.min(at, text.length)) : text.length;
     var fence = null, start = 0;
     var lines = text.split("\n");
     for (var i = 0; i < lines.length; i += 1) {
@@ -154,7 +152,14 @@
 
   /* ---- The figure as text ---- */
 
-  function put(template, name) { return template.replace("{name}", function () { return name; }); }
+  // Korean writes "로" after a vowel or ㄹ and "으로" after other consonants.
+  function ro(name) {
+    var tail = (name.charCodeAt(name.length - 1) - 0xac00) % 28;
+    return /[가-힣]$/.test(name) && tail !== 0 && tail !== 8 ? "으로" : "로";
+  }
+  function put(template, name) {
+    return template.replace(/\{(name|ro)\}/g, function (all, key) { return key === "ro" ? ro(name) : name; });
+  }
   function words(lang, own) { return Object.assign({}, TEXT[lang === "ko" ? "ko" : "en"], own); }
   function marks(numbers) { return numbers.length ? " [" + numbers.join(", ") + "]" : ""; }
   function amount(value, unit, lang) {
@@ -167,13 +172,14 @@
     var out = [figure.title + marks(figure.cite)];
     var item = function (n, row) { return n + ". " + row.label + (row.note ? ": " + row.note : "") + marks(row.cite); };
     if (figure.type === "flow") {
+      var arrows = plan(figure).edges;
       figure.nodes.forEach(function (node, i) {
         out.push(item(i + 1, node));
-        figure.edges.forEach(function (edge) {
+        arrows.forEach(function (edge) {
           if (edge.from === i) out.push("   → " + figure.nodes[edge.to].label + (edge.label ? ": " + edge.label : ""));
         });
       });
-      if (figure.loop) out.push(loopText(figure, t));
+      out = out.concat(loopText(figure, t) || []);
     } else if (figure.type === "steps") {
       figure.steps.forEach(function (step, i) { out.push(item(i + 1, step)); });
     } else if (figure.type === "compare") {
@@ -274,12 +280,24 @@
       // The other end is written out wherever the lines alone would leave a doubt.
       edge.named = edge.kind !== "down" || (many && !alone) || (ranks[rank[edge.from]].length > 1 && ranks[rank[edge.to]].length > 1);
     });
-    return { ranks: ranks, rank: rank, edges: edges };
+    // A loop may come as `loop`, as an arrow from the last part back to the first, or as both: draw it once.
+    var first = ranks[0], last = ranks[ranks.length - 1], loop = figure.loop, loopLabel = "";
+    if (first.length === 1 && last.length === 1) {
+      edges = edges.filter(function (edge) {
+        if (edge.kind !== "back" || edge.from !== last[0] || edge.to !== first[0]) return true;
+        loop = true;
+        loopLabel = edge.label;
+        return false;
+      });
+    }
+    return { ranks: ranks, rank: rank, edges: edges, loop: loop, loopLabel: loopLabel };
   }
 
   function loopText(figure, t) {
-    var first = plan(figure).ranks[0];
-    return first.length === 1 ? put(t.loop, figure.nodes[first[0]].label) : t.loopStart;
+    var map = plan(figure);
+    if (!map.loop) return "";
+    var first = map.ranks[0];
+    return (first.length === 1 ? put(t.loop, figure.nodes[first[0]].label) : t.loopStart) + (map.loopLabel ? ": " + map.loopLabel : "");
   }
 
   function edgeLabel(figure, edge, t) {
@@ -330,7 +348,7 @@
       rows.push(rankNode);
       flow.append(rankNode);
     });
-    if (figure.loop) {
+    if (map.loop) {
       var again = el("p", "fig-again", loopText(figure, t));
       flow.append(el("div", "fig-loop", again));
       flow.lastChild.setAttribute("role", "listitem");
@@ -340,7 +358,7 @@
     // readable; every one of them is also written out in words.
     var last = map.ranks[map.ranks.length - 1], first = map.ranks[0];
     var sides = map.edges.filter(function (edge) { return edge.kind !== "down"; }).map(function (edge) { return { from: edge.from, to: edge.to }; });
-    if (figure.loop && last.length === 1 && first.length === 1 && last[0] !== first[0]) sides.unshift({ from: last[0], to: first[0], loop: true });
+    if (map.loop && last.length === 1 && first.length === 1 && last[0] !== first[0]) sides.unshift({ from: last[0], to: first[0], loop: true });
     var lanes = [];
     sides.slice(0, 2).forEach(function (side, i) {
       var lane = el("div", "fig-lane", head());

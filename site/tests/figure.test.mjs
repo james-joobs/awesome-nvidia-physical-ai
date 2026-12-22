@@ -53,16 +53,30 @@ test('a figure goes to the start of a line and never into a code block', () => {
   assert.equal(after(24), 'End');
   assert.equal(after(9999), '');
   assert.equal(after(undefined), '');
-  // The server counts characters; an emoji is one there and two here.
-  assert.ok('🤖🤖\nNext'.slice(place('🤖🤖\nNext', 3)).startsWith('Next'));
+  assert.equal(place('🤖🤖\nNext', 5), 5); // UTF-16 units: an emoji counts twice, as on the server
 });
 
 test('ranks, branches, joins, loops and skips', () => {
   const nodes = ['s', 'p', 'n', 'v'].map((id) => ({ id, label: id }));
   const map = plan(parse({ type: 'flow', title: 't', nodes, edges: [['s', 'p'], ['s', 'n'], ['p', 'v'], ['n', 'v'], ['s', 'v'], ['v', 's']].map(([from, to]) => ({ from, to })) }));
   assert.deepEqual(map.ranks, [[0], [1, 2], [3]]);
-  assert.deepEqual(map.edges.map((edge) => edge.kind), ['down', 'down', 'down', 'down', 'skip', 'back']);
-  assert.deepEqual(map.edges.map((edge) => edge.named), [false, false, false, false, true, true]);
+  assert.deepEqual(map.edges.map((edge) => edge.kind), ['down', 'down', 'down', 'down', 'skip']);
+  assert.deepEqual(map.edges.map((edge) => edge.named), [false, false, false, false, true]);
+  assert.equal(map.loop, true); // the arrow back to the start is the loop
+
+  // `loop` and the arrow back say the same thing: it is drawn, and written, once.
+  const both = parse({ ...flow, edges: [...flow.edges, { from: 'b', to: 'a', label: 'joint commands' }] });
+  assert.deepEqual([plan(both).edges.length, plan(both).loopLabel], [1, 'joint commands']);
+  assert.match(toText(both, 'en'), /2\. Policy\nRepeat from Isaac Sim: joint commands\n/);
+  const inner = plan(parse({ ...flow, loop: false, nodes: ['a', 'b', 'c'].map((id) => ({ id, label: id })), edges: [['a', 'b'], ['b', 'c'], ['c', 'b']].map(([from, to]) => ({ from, to })) }));
+  assert.deepEqual([inner.edges[2].kind, inner.edges[2].named, inner.loop], ['back', true, false]);
+});
+
+test('Korean labels take the right particle', () => {
+  const draw = (label) => toText(parse({ type: 'flow', title: 't', nodes: [{ id: 'a', label }, { id: 'b', label: 'x' }], edges: [{ from: 'a', to: 'b' }], loop: true }), 'ko');
+  assert.match(draw('정책'), /정책부터 반복/);
+  const js = read('../src/lib/figure/figure.js');
+  assert.match(js, /back: "\{name\}\{ro\} 되돌아감"/);
 });
 
 test('figures are copied as text, at their place in the answer', () => {

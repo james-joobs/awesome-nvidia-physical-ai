@@ -417,7 +417,7 @@ export function mountChat(root, opts) {
       // text that is being read must not move.
       onVisual: (raw) => {
         if (visuals.length || !figures.parse(raw)) return;
-        visuals = [{ ...raw, at: Array.from(text).length }];
+        visuals = [{ ...raw, at: text.length }];
         if (!frame) frame = requestAnimationFrame(paint);
       },
       onQuality: ({ quality: qv }) => { quality = qv; },
