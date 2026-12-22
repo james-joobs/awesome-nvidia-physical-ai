@@ -68,6 +68,7 @@ const panel = {
   .chat-partner svg { position: absolute; inset-inline-end: 2px; pointer-events: none; color: var(--accent); }
   .chat-partner:hover select { color: var(--accent); }
   .chat-panel > header button { flex: none; white-space: nowrap; }
+  .chat-panel .ask-thread { position: relative; } /* keeps screen-reader-only text inside the scroller */
   .chat-switch { min-height: 44px; padding: 6px 20px; border: 0; border-bottom: 1px solid var(--edge); background: var(--accent-tint); color: var(--accent); font: inherit; font-size: .84rem; font-weight: 620; text-align: start; cursor: pointer; }
   .chat-switch:hover { text-decoration: underline; text-underline-offset: 4px; }
   .chat-problem { margin: 0; padding: 10px 20px; color: var(--warning); font-size: .875rem; }

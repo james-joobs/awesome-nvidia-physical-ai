@@ -53,6 +53,7 @@ test('links open the right partner in place, and other addresses are left alone'
   const to = (path) => { const p = partnerFor(new URL(path, 'https://x.org'), here); return p && partnerKey(p); };
   assert.equal(to('/repo/ko/ask/'), 'ask');
   assert.equal(to('/repo/ko/experts/?expert=sim-physics#guide-sim-physics'), 'expert:sim-physics');
+  assert.equal(to('/repo/ko/experts/#guide-learning-mentor'), 'expert:learning-mentor');
   assert.equal(to('/repo/ko/tutor/physics/'), 'tutor:physics');
   for (const path of ['/repo/ko/tutor/microduck/', '/repo/ko/ask/?q=x', '/repo/ko/experts/', '/repo/ask/', '/repo/tutor/physics/', '/repo/ko/tutor/', 'https://evil.org/repo/ko/ask/']) assert.equal(to(path), null, path);
 });

@@ -22,7 +22,7 @@ export function partnerFor(url, { origin, root, lab = '' }) {
   if (url.origin !== origin || !url.pathname.startsWith(root)) return null;
   const path = url.pathname.slice(root.length);
   if (path === 'ask/' && !url.search) return parsePartner('ask');
-  if (path === 'experts/') return parsePartner(`expert:${url.searchParams.get('expert') ?? ''}`);
+  if (path === 'experts/') return parsePartner(`expert:${url.searchParams.get('expert') ?? /^#guide-(.+)/.exec(url.hash)?.[1] ?? ''}`);
   const tutor = /^tutor\/([a-z0-9-]+)\/$/.exec(path)?.[1];
   return tutor && tutor === lab ? parsePartner(`tutor:${tutor}`) : null;
 }

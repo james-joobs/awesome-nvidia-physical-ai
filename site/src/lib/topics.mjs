@@ -134,7 +134,7 @@ export const topicsCopy = {
     officialMedia: 'Official visual', capturedMedia: 'Captured in Isaac Sim',
   },
   ko: {
-    ask: '이 분야에 대해 묻기', askQuestion: '{title} 분야는 어떤 실습부터 시작하면 좋고, 무엇을 배울 수 있나요?',
+    ask: '이 분야에 대해 묻기', askQuestion: '{title} 분야는 어떤 실습부터 하면 좋을까요? 무엇을 배우게 되나요?',
     nav: '실습', browse: '분야별 실습', all: '전체 분야', topicNav: '분야 선택',
     intro: '데모를 보고 마음에 드는 예제를 고르세요. 실습 페이지에 실행 명령과 장면 파일, 결과를 확인하는 방법이 있습니다.',
     examples: '실습과 예제', tools: '이 분야의 도구', principles: '도구별 동작 원리', openLab: '실습 보기', openGuide: '가이드 보기',

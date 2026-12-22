@@ -77,7 +77,7 @@ export async function createPanel(dialog, { config, mode, pill, tab, data }) {
     onSaved: (convo) => linkAsk(convo),
     onChange: () => { tab.save(partnerKey(partner), chat.snapshot()); changed(); },
   });
-  thread.tabIndex = -1;
+  thread.tabIndex = 0; // scrollable with the keyboard
 
   const linkAsk = (convo) => { openAsk.href = convo ? convoHref(convo, config, mode) : askPath; };
   const hasTalk = () => Boolean(partner && tab.talk(partnerKey(partner)));
