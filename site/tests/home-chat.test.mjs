@@ -85,3 +85,12 @@ test('share links keep the guide they belong to', () => {
   const href = 'https://example.github.io/repo/labs/physics/?x=1#run';
   assert.equal(shareUrl({ href, path: '/repo/experts/?expert=sim-physics', param: 'thread', id: 'abc' }), 'https://example.github.io/repo/experts/?expert=sim-physics&thread=abc');
 });
+
+test('a question sent while the tutor is still loading waits for it', () => {
+  // Real failure: on a slow connection the question was sent before a partner was set, and no answer came.
+  const panel = read('../src/lib/ask/panel.mjs');
+  assert.match(panel, /hold: \(\) => \{ if \(!becoming && partner\) return false; sendLater = true; return true; \}/);
+  assert.match(read('../src/lib/ask/boot.mjs'), /hold: opts\.hold/);
+  assert.match(read('../src/lib/ask/chat.mjs'), /if \(opts\.hold\?\.\(\)\) return false/);
+  assert.equal(panel.match(/await become\(/g).length, 2, 'partners change through turnTo(), which sends the waiting question');
+});

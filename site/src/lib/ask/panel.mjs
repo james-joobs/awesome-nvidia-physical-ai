@@ -61,6 +61,8 @@ export async function createPanel(dialog, { config, mode, pill, tab, data }) {
   let place0 = null; // scroll position before and after opening: closing undoes the difference exactly
   let partner = null;
   let coach = null;
+  let becoming = 0; // partners being set up; a question sent meanwhile waits, so it reaches the right one
+  let sendLater = false;
   const flows = new Map();
 
   const { chat, backend } = await bootChat(dialog, {
@@ -69,6 +71,7 @@ export async function createPanel(dialog, { config, mode, pill, tab, data }) {
       experts: new Map(data.guides.map((guide) => [guide.id, { name: { [config.locale]: guide.name } }])),
       tutor: flows, // sample mode answers from these
     },
+    hold: () => { if (!becoming && partner) return false; sendLater = true; return true; },
     sharePath: () => (partner.mode === 'ask' ? askPath : partner.mode === 'expert' ? `${siteRoot}experts/?expert=${partner.target}` : `${siteRoot}tutor/${partner.target}/`),
     request: () => coach?.request() ?? {},
     scope: () => coach?.scope() ?? null,
@@ -99,9 +102,9 @@ export async function createPanel(dialog, { config, mode, pill, tab, data }) {
     el('optgroup', { label: labels.expertsNav }, ...data.guides.map((guide) => option(`expert:${guide.id}`, guide.name))),
     el('optgroup', { label: labels.partnerOther }, ...others.map((item) => option(`tutor:${item.id}`, tutorName(item)))),
   );
-  picker.addEventListener('change', () => { become(parsePartner(picker.value)); });
+  picker.addEventListener('change', () => { turnTo(parsePartner(picker.value)); });
 
-  switchTutor.addEventListener('click', () => { become({ mode: 'tutor', target: lab }).then(focusIn); });
+  switchTutor.addEventListener('click', () => { turnTo({ mode: 'tutor', target: lab }).then(focusIn); });
 
   const introduce = () => {
     const guide = partner.mode === 'expert' ? data.guides.find((item) => item.id === partner.target) : null;
@@ -171,6 +174,13 @@ export async function createPanel(dialog, { config, mode, pill, tab, data }) {
     thread.scrollTop = thread.scrollHeight;
   }
 
+  /** become(), and then the question that was sent while it was under way. */
+  async function turnTo(next) {
+    becoming += 1;
+    try { await become(next); } finally { becoming -= 1; }
+    if (sendLater && !becoming) { sendLater = false; chat.composer.send(); }
+  }
+
   /* ---- Opening and closing ---- */
 
   // A keyboard would cover half of a touch screen, so only a mouse user lands in the message box.
@@ -218,7 +228,7 @@ export async function createPanel(dialog, { config, mode, pill, tab, data }) {
         }
       }
     } else if (from) trigger = from;
-    if (next || !partner) await become(next ?? tab.partner);
+    if (next || !partner) await turnTo(next ?? tab.partner);
     if (focus) focusIn();
     changed();
   }
