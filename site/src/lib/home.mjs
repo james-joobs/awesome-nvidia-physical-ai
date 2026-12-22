@@ -139,7 +139,11 @@ export const falconEyes = {
   name: 'Falcon Eyes',
   brand: { en: 'Falcon Eyes', ko: '팔콘아이즈' },
   home: { en: 'https://falconoon.com/', ko: 'https://falconoon.com/ko' },
-  footer: { en: 'A Falcon Eyes platform', ko: 'Falcon Eyes가 운영하는 플랫폼' },
+  footer: { en: 'A Falcon Eyes platform', ko: '팔콘아이즈가 운영하는 플랫폼' },
+  policies: {
+    en: [['Privacy', 'https://falconoon.com/privacy'], ['Terms', 'https://falconoon.com/terms'], ['Support', 'https://falconoon.com/support']],
+    ko: [['개인정보 처리방침', 'https://falconoon.com/ko/privacy'], ['이용약관', 'https://falconoon.com/ko/terms'], ['도움말·문의', 'https://falconoon.com/ko/support']],
+  },
   technologies: [
     { key: 'gaugeanything', name: 'GaugeAnything', icon: 'cube', url: 'https://falconoon.com/gaugeanything' },
     { key: 'agentFabric', name: 'Agent Fabric', icon: 'database', url: 'https://docs.falconoon.com' },

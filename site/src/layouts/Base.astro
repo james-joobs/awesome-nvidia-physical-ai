@@ -150,6 +150,7 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
           <a href={`${pageUrl(locale)}#models`}>{labels.models}</a>
           <a href={repositoryFile(catalogs[locale].file)}>{labels.catalog} <Icon name="github" size={16} /></a>
           <a href={repositoryFile('NOTICE.md')}>{labels.license} <Icon name="github" size={16} /></a>
+          {falconEyes.policies[locale].map(([name, href]) => <a href={href}>{name}</a>)}
         </div>
       </div>
     </footer>

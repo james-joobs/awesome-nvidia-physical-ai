@@ -94,3 +94,7 @@ test('a question sent while the tutor is still loading waits for it', () => {
   assert.match(read('../src/lib/ask/chat.mjs'), /if \(opts\.hold\?\.\(\)\) return false/);
   assert.equal(panel.match(/await become\(/g).length, 2, 'partners change through turnTo(), which sends the waiting question');
 });
+
+test('every page links to the privacy policy and the terms', () => {
+  assert.match(read('../src/layouts/Base.astro'), /falconEyes\.policies\[locale\]/);
+});
