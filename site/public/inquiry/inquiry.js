@@ -159,10 +159,12 @@
     return own.length > 0 && own.filter(function (pair) { return there[pair]; }).length / own.length >= 0.6;
   }
 
-  // Whatever the server made of it: the visitor's own words win, and no open question is lost.
-  function complete(data, chat, note) {
+  // The visitor's own words win. An older server does not see the open questions, so they are
+  // added here; the present one has weighed them and leaves out what is not about the request.
+  function complete(data, chat, note, weighed) {
     data.typed = chat.intake;
     Object.keys(chat.intake).forEach(function (key) { data.fields[key] = chat.intake[key]; });
+    if (weighed) return data;
     var open = note && chat.unanswered.indexOf(note) < 0 ? chat.unanswered.concat(note) : chat.unanswered;
     var missing = open.filter(function (q) { return !covered(q, data); });
     data.questions = data.questions.slice(0, Math.max(0, 5 - missing.length)).concat(missing).slice(-5);
@@ -178,7 +180,9 @@
     var task = bare(data.fields.task);
     var goal = bare(data.fields.goal);
     var typed = data.typed || {};
-    var same = Boolean(task && goal) && !(typed.task && typed.goal) && (task.indexOf(goal) >= 0 || goal.indexOf(task) >= 0);
+    // A typed answer stays on its own line; only an exact copy next to it goes.
+    if (task && task === goal && !(typed.task && typed.goal)) data.fields[typed.goal ? "task" : "goal"] = "";
+    var same = Boolean(task && goal) && !typed.task && !typed.goal && (task.indexOf(goal) >= 0 || goal.indexOf(task) >= 0);
     if (same && goal.length > task.length) data.fields.task = data.fields.goal;
     var lines = [f.greeting, ""];
     if (data.summary) lines.push(data.summary, "");
@@ -500,7 +504,7 @@
     request = null;
     if (!ui.dialog.open) { draft = null; return; } // closed while waiting: start again next time
     var onSkip = document.activeElement === ui.skip;
-    if (data && data.summary) show(compose(complete(normalize(data), chat, note), topic), data.edited === true ? "" : "fallback");
+    if (data && data.summary) show(compose(complete(normalize(data), chat, note, !oldServer && "timing" in (data.fields || {})), topic), data.edited === true ? "" : "fallback");
     else show(local(), "fallback");
     if (onSkip || skipped) ui.title.focus();
   }
