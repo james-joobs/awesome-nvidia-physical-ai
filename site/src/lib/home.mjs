@@ -44,6 +44,15 @@ export const homeCopy = {
     referenceIntro: 'Start with the data you have. Follow the map from a scene, a driving log or a robot demonstration to the tools that can use it.',
     catalogDescription: 'Find official sources and filter by field, license, or availability.',
     modelDescription: 'Compare GR00T, the π family, and other robot models by their supported inputs and tasks.',
+    falconTitle: 'Built and run by Falcon Eyes',
+    falconIntro: 'Falcon Eyes is a Physical AI education and deployment consulting company. We build and run this platform, and we work with teams that want training or help putting Physical AI into use.',
+    falconAction: 'Training and consulting',
+    falconTechHeading: 'Technology from Falcon Eyes',
+    falconBadge: 'Native Falcon Eyes technology',
+    falconTech: {
+      gaugeanything: 'Measures real-world objects from a single image.',
+      agentFabric: 'Lets agents reach private data on other machines only through a capability-gated gateway, with every call recorded.',
+    },
   },
   ko: {
     description: 'NVIDIA 도구로 로봇 제어, 물리 시뮬레이션, 월드 모델, 자율주행을 배워 보세요. 영상을 보거나 브라우저에서 실습한 뒤 예제 코드를 직접 실행할 수 있습니다.',
@@ -90,5 +99,24 @@ export const homeCopy = {
     referenceIntro: '가지고 있는 CAD 장면, 주행 로그, 로봇 시연 데이터에서 출발해 다음에 쓸 도구를 찾아보세요.',
     catalogDescription: '분야와 라이선스, 공개 범위로 검색 결과를 좁힌 뒤 공식 자료를 확인하세요.',
     modelDescription: 'GR00T와 π 시리즈 등 로봇 모델이 지원하는 입력과 작업을 비교합니다.',
+    falconTitle: 'Falcon Eyes가 만들고 운영합니다',
+    falconIntro: 'Falcon Eyes(팔콘아이즈)는 피지컬 AI 교육과 구축 컨설팅을 하는 회사입니다. 이 플랫폼을 직접 만들어 운영하고, 팀 교육이나 현장 도입이 필요한 곳을 돕습니다.',
+    falconAction: '교육·구축 컨설팅 알아보기',
+    falconTechHeading: 'Falcon Eyes가 만든 기술',
+    falconBadge: 'Native Falcon Eyes 기술',
+    falconTech: {
+      gaugeanything: '사진 한 장으로 실제 물체의 크기를 잽니다.',
+      agentFabric: '에이전트가 다른 컴퓨터의 비공개 데이터를 쓸 때 권한을 확인하는 게이트웨이만 거치게 하고, 호출을 빠짐없이 기록합니다.',
+    },
   },
+};
+
+export const falconEyes = {
+  name: 'Falcon Eyes',
+  home: { en: 'https://falconoon.com/', ko: 'https://falconoon.com/ko' },
+  footer: { en: 'A Falcon Eyes platform', ko: 'Falcon Eyes가 운영하는 플랫폼' },
+  technologies: [
+    { key: 'gaugeanything', name: 'GaugeAnything', icon: 'cube', url: 'https://falconoon.com/gaugeanything' },
+    { key: 'agentFabric', name: 'Agent Fabric', icon: 'database', url: 'https://docs.falconoon.com' },
+  ],
 };

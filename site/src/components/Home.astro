@@ -7,7 +7,7 @@ import FrankfurtHome from './FrankfurtHome.astro';
 import WeeklyEdition from './WeeklyEdition.astro';
 import { maps } from '../lib/assets.mjs';
 import { copy, modelGuide, pageUrl, repositoryFile } from '../lib/catalog.mjs';
-import { homeCopy } from '../lib/home.mjs';
+import { falconEyes, homeCopy } from '../lib/home.mjs';
 import { industryCopy, industryRoute } from '../lib/industry.mjs';
 import { courses, courseRoute, learningCopy, lessonUrl, onboardingGuides, workbenchRecordingRoute } from '../lib/learning.mjs';
 import { principlesCopy, principlesRoute } from '../lib/principles.mjs';
@@ -166,6 +166,25 @@ const askLinks = [
     </div>
     <RepoTour locale={locale} />
   </section>
+
+  <section class="shell landing-section" id="falcon-eyes" aria-labelledby="falcon-eyes-heading">
+    <div class="section-head landing-heading">
+      <div><h2 id="falcon-eyes-heading">{home.falconTitle}</h2><p>{home.falconIntro}</p></div>
+      <a href={falconEyes.home[locale]} class="plain-link">{home.falconAction}<Icon name="external" size={16} /></a>
+    </div>
+    <h3 class="falcon-tech-heading">{home.falconTechHeading}</h3>
+    <ul class="falcon-tech resource-list" role="list">
+      {falconEyes.technologies.map(({ key, name, icon, url }) => (
+        <li>
+          <a href={url}>
+            <Icon name={icon} size={22} />
+            <span><span class="native-badge">{home.falconBadge}</span><strong lang="en">{name}</strong><span>{home.falconTech[key]}</span></span>
+            <Icon name="external" size={17} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Base>
 
 <script>
@@ -252,16 +271,17 @@ const askLinks = [
   .resource-list strong + span { display: block; margin-top: 4px; color: var(--muted); font-size: .83rem; line-height: 1.45; }
   .resource-list a > :global(svg) { color: var(--accent); }
 
-  .resource-columns, .reference-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+  .resource-columns, .reference-links, .falcon-tech { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
   .ask-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
   .ask-entry { padding-bottom: 0; }
-  .resource-group, .reference-links li, .ask-links li { min-width: 0; border: 1px solid var(--edge); border-radius: 10px; background: var(--surface); }
+  .resource-group, .reference-links li, .ask-links li, .falcon-tech li { min-width: 0; border: 1px solid var(--edge); border-radius: 10px; background: var(--surface); }
   .resource-group h3 { margin: 0 16px; padding-block: 13px 10px; border-bottom: 1px solid var(--edge); font-size: 1.08rem; }
   .resource-group .resource-list { padding: 4px 6px 6px; }
   .resource-group .resource-list li + li { border-top: 1px solid var(--edge); }
-  .reference-band { border-bottom: 0; }
   .reference-inner { padding-bottom: 25px; }
-  .reference-links a, .ask-links a { height: 100%; padding: 13px 16px; border-radius: inherit; }
+  .reference-links a, .ask-links a, .falcon-tech a { height: 100%; padding: 13px 16px; border-radius: inherit; }
+  .falcon-tech-heading { margin-bottom: 12px; font-size: 1.08rem; }
+  .native-badge { display: inline-block; margin-bottom: 7px; padding: 2px 9px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 999px; background: var(--accent-tint); color: var(--accent); font-size: .75rem; font-weight: 650; line-height: 1.5; }
   .map-preview { margin-top: 12px; border: 1px solid var(--edge); border-radius: 10px; background: var(--surface); }
   .map-preview summary { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 9px 16px; cursor: pointer; list-style: none; font-weight: 650; }
   .map-preview summary:hover, .map-preview summary :global(svg) { color: var(--accent); }
@@ -280,10 +300,10 @@ const askLinks = [
   @media (max-width: 870px) {
     .path-cover, .path-cover img { aspect-ratio: 16 / 9; }
     .path-copy { padding-inline: 12px; }
-    .resource-columns, .reference-links, .ask-links { gap: 9px; }
+    .resource-columns, .reference-links, .ask-links, .falcon-tech { gap: 9px; }
   }
   @media (max-width: 715px) {
-    .path-grid, .resource-columns, .reference-links, .ask-links { grid-template-columns: 1fr; }
+    .path-grid, .resource-columns, .reference-links, .ask-links, .falcon-tech { grid-template-columns: 1fr; }
     .path-copy { padding-inline: 14px; }
     .map-preview img { max-height: none; }
   }

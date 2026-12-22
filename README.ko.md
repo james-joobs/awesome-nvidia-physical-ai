@@ -16,6 +16,8 @@
 
 [GitHub Pages](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/) · [사이트 둘러보기 영상 (48초)](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/tour/) · [실습 코드](labs/README.ko.md) · [도구 카탈로그](CATALOG.ko.md) · [산업 적용 사례](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/industry-cases/)
 
+피지컬 AI 교육·구축 컨설팅 회사 [Falcon Eyes(팔콘아이즈)](https://falconoon.com/ko)가 만들고 관리합니다. 독립 가이드이며, NVIDIA와 제휴하지 않았고 NVIDIA의 보증도 받지 않았습니다.
+
 </div>
 
 ## Isaac Sim으로 찍은 16개 장면
