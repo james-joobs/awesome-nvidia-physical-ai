@@ -266,7 +266,7 @@
         "en": "Read the contact table and say what zero penetration does and does not cover.",
         "ko": "접촉 표를 읽고 뚫림이 없다는 말이 어디까지를 뜻하는지 말한다."
       },
-      "anchor": "cloth-what-does-no-penetration-mean",
+      "anchor": "what-does-no-penetration-mean-for-cloth",
       "commands": [],
       "check_question": {
         "en": "There are no crossings between sheets, yet 8,120 within single sheets. Did the solver fail its own check?",

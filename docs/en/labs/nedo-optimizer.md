@@ -69,13 +69,13 @@ Every script stops by itself at 8 GB of system memory. Change `--iterations` to 
 
 ### Which weights can you use?
 
-The code is Apache-2.0. The authors ask that their own weights and example data be used for [research only](https://github.com/zhojyu/nedo/issues/3). This lab uses [nedo-clean-v1](https://huggingface.co/felidai-studio/nedo-clean-v1) instead, a community model under Apache-2.0. Its publisher trained it without the restricted data. Its behavior can differ from the authors' model.
+The code is Apache-2.0. The authors ask that their own weights and example data be used for [research only](https://github.com/zhojyu/nedo/issues/3). This lab uses [nedo-clean-v1](https://huggingface.co/felidai-studio/nedo-clean-v1) instead, a community model under Apache-2.0. Its publisher states that it was trained without the restricted data. Its behavior can differ from the authors' model.
 
 ## Check the result
 
-### Beam: iterations against error
+### How the beam error falls with iterations
 
-| Iterations per step | Average distance at 2 s | Largest average distance | GPU time per simulated second |
+| Iterations | Average distance at 2 s | Largest average distance | GPU time per simulated second |
 | ---: | ---: | ---: | ---: |
 | 5 | 154.9 mm | 226.7 mm | 0.03 s |
 | 10 | 84.2 mm | 184.8 mm | 0.05 s |
@@ -84,19 +84,21 @@ The code is Apache-2.0. The authors ask that their own weights and example data 
 | 100 | 0.2 mm | 21.1 mm | 0.51 s |
 | 400 | 0.1 mm | 0.5 mm | 2.02 s |
 
-The times come from one run per row on an RTX 5090, after 60 warm-up steps. The laptop script gave the same distances to within 1 mm. The [paper](https://zhoujingyu.com/nedo.pdf) reports an error within 1.0 mm for a beam with the same two stiffness values at 15 iterations with the authors' weights, so check the accuracy of the weights you actually use.
+The times come from one run per row on an RTX 5090, after 60 warm-up steps. The laptop script gave the same distances to within 1 mm. The [paper](https://zhoujingyu.com/nedo.pdf) reports an error within 1.0 mm for a beam with 10 kPa and 1 MPa segments at 15 iterations with the authors' weights, so check the accuracy of the weights you actually use.
 
 ### The stiffness ratio is what makes it hard
 
-| Stiff bands compared with soft ones | 5 iterations | 15 iterations | 30 iterations |
+Average distance in millimeters at two seconds, from the laptop script, with 5, 15 and 30 iterations per step:
+
+| Stiff bands compared with soft ones | 5 | 15 | 30 |
 | --- | ---: | ---: | ---: |
-| Same stiffness | 0.03 mm | 0.00 mm | 0.00 mm |
-| 10 times stiffer | 1.37 mm | 0.03 mm | 0.00 mm |
-| 100 times stiffer | 155.5 mm | 44.3 mm | 6.3 mm |
+| Same stiffness | 0.03 | 0.00 | 0.00 |
+| 10 times stiffer | 1.37 | 0.03 | 0.00 |
+| 100 times stiffer | 155.5 | 44.3 | 6.3 |
 
-These are average distances at two seconds from the laptop script. A second beam, whose bands differ 100 to 1 in density, was easy: 0.02 mm after only 5 iterations.
+A second beam, whose bands differ 100 to 1 in density, was easy: 0.02 mm after only 5 iterations.
 
-### Cloth: what does "no penetration" mean?
+### What does "no penetration" mean for cloth?
 
 The five sheets ran for all 1,800 steps at 15 iterations. In half of the steps, the residual fell to about 3% of its starting value or less. In 9 steps it ended higher than it began. One simulated second took 0.72 s on the RTX 5090 in a single timed run.
 
