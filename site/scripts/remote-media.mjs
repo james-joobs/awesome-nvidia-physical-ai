@@ -58,7 +58,7 @@ async function live() {
   await Promise.all(Array.from({ length: 8 }, async () => {
     while (next < list.length) {
       const { path, bytes } = list[next++];
-      const response = await fetch(githubAddress + path, { method: 'HEAD' }).catch((err) => ({ status: String(err), headers: new Headers() }));
+      const response = await fetch(githubAddress + path, { method: 'HEAD', headers: { 'Accept-Encoding': 'identity' } }).catch((err) => ({ status: String(err), headers: new Headers() }));
       const size = Number(response.headers.get('content-length'));
       if (response.status !== 200) problems.push(`${path} (${response.status})`);
       else if (size !== bytes) problems.push(`${path} (${size} bytes there, ${bytes} here)`);

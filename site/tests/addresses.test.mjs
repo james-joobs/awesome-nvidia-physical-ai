@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { canonicalUrl, ownAddress, readAddress } from '../address.mjs';
@@ -95,4 +95,10 @@ test('the media host is allowed for media and data, never for scripts or styles'
   assert.ok(parts['connect-src'].includes(origin));
   for (const name of ['default-src', 'script-src', 'style-src', 'worker-src', 'frame-src']) assert.ok(!parts[name].includes(origin), name);
   assert.ok(!policyFor([]).includes(origin));
+});
+
+test('videos that WebGL draws may come from the media host', () => {
+  const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+  assert.match(read('../../labs/nurec-rgb-reality/road/highres/panorama.js'), /video\.crossOrigin = 'anonymous'/);
+  assert.match(read('../src/components/RingReplay.astro'), /crossorigin=\{site\.company \? 'anonymous'/);
 });
