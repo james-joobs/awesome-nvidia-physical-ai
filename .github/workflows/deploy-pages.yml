@@ -59,6 +59,8 @@ jobs:
         env:
           # Public HTTPS origin of the Ask API. Unset keeps /ask in "coming soon" mode.
           PUBLIC_ASK_API_BASE: ${{ vars.ASK_API_BASE }}
+          # The original that search engines should list. Both copies stay online; this one names learn.falconoon.com.
+          SITE_CANONICAL: https://learn.falconoon.com/
         run: |
           npm ci
           npm test

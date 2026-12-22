@@ -75,6 +75,7 @@ export function wireComposer(form, { onSend, onStop, labels }) {
   paint();
   return {
     textarea: ta,
+    send,
     setBusy(v) { busy = Boolean(v); paint(); },
     fill(text, { focus = true } = {}) {
       ta.value = String(text).slice(0, MAX);
@@ -127,6 +128,7 @@ export function errorNote(err, labels, help = null) {
  *   onChange: called whenever a turn starts or ends, to keep a snapshot().
  *   scroll: where a new question lands in the viewport ('start' leaves room for the answer below it).
  *   scroller: the element that scrolls the thread, when it is not the page; the page then never moves.
+ *   hold: true while a typed question must wait (it stays in the box); the caller then runs composer.send().
  *   sharePath: page that opens share links, when it is not this one.
  *   help: link shown with server errors.
  *   onInquiry: opens an email draft; offered only under answers to questions about price, training,
@@ -156,7 +158,7 @@ export function mountChat(root, opts) {
 
   const composer = wireComposer(root.querySelector('form[data-composer]'), {
     labels,
-    onSend: (q) => { ask(q); },
+    onSend: (q) => { if (opts.hold?.()) return false; ask(q); return true; }, // held: the text stays in the box
     onStop: () => controller?.abort(),
   });
 
