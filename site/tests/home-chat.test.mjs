@@ -1,12 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { homeStarters, STARTER_IDS } from '../src/lib/ask/home-chat.mjs';
+import { homeStarters, STARTER_IDS } from '../src/lib/ask/starters.mjs';
 import { once } from '../src/lib/ask/panel-entry.mjs';
-import { rememberConvo, rememberedConvo, rememberScroll } from '../src/lib/ask/resume.mjs';
 import { ApiError } from '../src/lib/ask/api.mjs';
 import { errorNote, shareUrl } from '../src/lib/ask/chat.mjs';
-import { askCopy, chatLabels } from '../src/lib/ask/copy.mjs';
+import { askCopy } from '../src/lib/ask/copy.mjs';
 import { publicUsecases, updateQuestion } from '../src/lib/ask/public-content.mjs';
 import { homeCopy } from '../src/lib/home.mjs';
 
@@ -28,29 +27,10 @@ test('the chat code loads once, and again only after a failure', async () => {
   assert.equal(calls, 2);
 });
 
-test('the open conversation is kept in history state beside other state', () => {
-  const state = rememberConvo({ demo: 'robotics' }, 'c123');
-  assert.deepEqual(state, { demo: 'robotics', askConvo: 'c123' });
-  assert.equal(rememberedConvo(state), 'c123');
-  assert.deepEqual(rememberConvo(state, null), { demo: 'robotics' });
-  assert.equal(rememberedConvo(null), null);
-  assert.equal(rememberedConvo({ askConvo: 7 }), null);
-});
-
 test('share links from the home page open on the Ask page', () => {
   const href = 'https://example.github.io/repo/ko/?demo=robotics#ask';
   assert.equal(shareUrl({ href, path: '/repo/ko/ask/', param: 'thread', id: 'abc' }), 'https://example.github.io/repo/ko/ask/?thread=abc');
   assert.equal(shareUrl({ href: 'https://example.github.io/repo/ask/?q=x', param: 'a', id: 'abc', mock: true }), 'https://example.github.io/repo/ask/?a=abc&mock=1');
-});
-
-test('home passes every label the chat reads', () => {
-  const used = new Set([...read('../src/lib/ask/chat.mjs').matchAll(/\blabels\.(\w+)/g)].map((m) => m[1]));
-  for (const locale of ['en', 'ko']) {
-    const labels = chatLabels(locale);
-    for (const key of [...used, 'searching', 'rewriting', 'generating']) assert.ok(labels[key], `${locale}: ${key}`);
-    assert.equal(labels.errors, askCopy[locale].errors);
-  }
-  assert.deepEqual(Object.keys(homeCopy.en.chat), Object.keys(homeCopy.ko.chat));
 });
 
 test('server errors point to the labs; a rejected question does not', () => {
@@ -61,7 +41,7 @@ test('server errors point to the labs; a rejected question does not', () => {
   }
   globalThis.document = { createElement: (tag) => new Node(tag) };
   try {
-    const labels = chatLabels('en');
+    const labels = askCopy.en;
     const help = { href: '#focus-areas', label: 'Browse the labs' };
     const busy = errorNote(new ApiError('busy', 'busy', { retryAfter: 7 }), labels, help);
     assert.equal(busy.attrs.role, 'alert');
@@ -82,13 +62,6 @@ test('every weekly update on the home page has a question, reviewed when there i
   }
 });
 
-test('the reading position is dropped with the conversation', () => {
-  const state = rememberScroll(rememberConvo({ demo: 'x' }, 'c1'), 812.6);
-  assert.deepEqual(state, { demo: 'x', askConvo: 'c1', askScroll: 813 });
-  assert.deepEqual(rememberConvo(state, 'c1'), { demo: 'x', askConvo: 'c1' });
-  assert.deepEqual(rememberConvo(state, null), { demo: 'x' });
-});
-
 test('the ids other pages link to are still on the home page', () => {
   const home = ['Home', 'LabExplorer', 'FrankfurtHome', 'RealityHighresViewer', 'WeeklyEdition', 'RepoTour', 'ask/HomeChat']
     .map((name) => read(`../src/components/${name}.astro`)).join('\n');
@@ -97,4 +70,18 @@ test('the ids other pages link to are still on the home page', () => {
   }
   assert.match(home, /id: 'models'/);
   assert.match(home, /frankfurt-3d/);
+});
+
+test('every label the chat, the panel and the tutor card read exists in both languages', () => {
+  const files = ['chat', 'panel', 'coach'].map((name) => read(`../src/lib/ask/${name}.mjs`)).join('\n');
+  const used = new Set([...files.matchAll(/\blabels\.(\w+)/g)].map((m) => m[1]));
+  assert.ok(used.size > 40);
+  for (const locale of ['en', 'ko']) for (const key of [...used, 'searching', 'rewriting', 'generating']) assert.ok(askCopy[locale][key], `${locale}: ${key}`);
+  assert.deepEqual(Object.keys(askCopy.en), Object.keys(askCopy.ko));
+  assert.deepEqual(Object.keys(homeCopy.en.chat), Object.keys(homeCopy.ko.chat));
+});
+
+test('share links keep the guide they belong to', () => {
+  const href = 'https://example.github.io/repo/labs/physics/?x=1#run';
+  assert.equal(shareUrl({ href, path: '/repo/experts/?expert=sim-physics', param: 'thread', id: 'abc' }), 'https://example.github.io/repo/experts/?expert=sim-physics&thread=abc');
 });

@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import LessonLanding from './LessonLanding.astro';
 import LessonPreview from './LessonPreview.astro';
+import AskPrompt from './ask/AskPrompt.astro';
+import { homeCopy } from '../lib/home.mjs';
 import { pageUrl, repositoryFile } from '../lib/catalog.mjs';
 import { courses, courseRoute, learningCopy, lessonUrl } from '../lib/learning.mjs';
 import { topicForPage, topicsCopy } from '../lib/topics.mjs';
@@ -36,6 +38,7 @@ const following = courses[(courses.indexOf(course) + 1) % courses.length];
           data-finished={pageUrl(locale, courseRoute(following.slug))} data-finished-label={labels.nextPath + following[locale].title} href={lessonUrl(locale, course.lessons[0].route)}>
           <span>{labels.startAt}{course.lessons[0][locale][0]}</span> <Icon name="right" size={16} />
         </a>
+        <AskPrompt locale={locale} q={homeCopy[locale].pathQuestions[course.slug]} label={homeCopy[locale].askPath} />
     </Fragment>
     <LessonPreview slot="preview" image={media.image} alt={media[locale].alt ?? media[locale].title}
       caption={topicLabels[media.credit ? 'officialMedia' : media.clip ? 'recording' : 'capturedMedia']}

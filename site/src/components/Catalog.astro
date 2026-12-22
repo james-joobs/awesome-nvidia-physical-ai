@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import AskPrompt from './ask/AskPrompt.astro';
+import '../styles/ask.css';
 import { catalogCopy, catalogFields } from '../lib/catalog-filters.mjs';
 import { catalogs, copy, pageUrl, repositoryFile } from '../lib/catalog.mjs';
 import { catalogEntries } from '../lib/markdown.mjs';
@@ -30,6 +32,7 @@ const featured = ['isaac-sim', 'isaac-lab', 'newton', 'nvidia-warp', 'openusd', 
       <a class="plain-link" href={repositoryFile(catalogs[locale].file)}>
         {copy[locale].catalog} <Icon name="external" size={16} />
       </a>
+      <AskPrompt locale={locale} q={labels.askQuestion} label={labels.ask} />
     </header>
 
     <form data-filters>

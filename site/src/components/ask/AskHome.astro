@@ -77,7 +77,7 @@ const pageLabels = { ...t, domainLabels, typeLabels: typeLabels[locale] };
   import { bootChat, keepMockLinks } from '../../lib/ask/boot.mjs';
   import { mountRecent } from '../../lib/ask/recent.mjs';
   import { cleanPath } from '../../lib/ask/sources.mjs';
-  import { createResume } from '../../lib/ask/resume.mjs';
+  import { createTab } from '../../lib/ask/tab.mjs';
 
   const page = document.querySelector<HTMLElement>('[data-ask-page]')!;
   const labels = JSON.parse(page.dataset.labels!);
@@ -134,22 +134,27 @@ const pageLabels = { ...t, domainLabels, typeLabels: typeLabels[locale] };
     for (const li of page.querySelectorAll<HTMLElement>('[data-category]')) li.hidden = Boolean(chip.dataset.chip) && li.dataset.category !== chip.dataset.chip;
   });
 
-  const resume = createResume();
+  // The same conversation as in the panel on the other pages, in both directions.
+  const tab = createTab();
+  const reopen = (talk: object | null) => talk && chatRef.restore(talk);
+  let chatRef: any;
   (async () => {
     const recent = mountRecent(page.querySelector('[data-recent]')!, { labels, pages: JSON.parse(page.dataset.askConfig!) });
     const { mode, chat } = await bootChat(page, {
       labels, mode: 'ask',
       request: () => ({ filters }),
       scroll: 'start',
-      onSaved: (convo: { id: string }) => { resume.remember(convo.id); recent.refresh(mode); },
+      onSaved: () => recent.refresh(mode),
+      onChange: () => { tab.partner = { mode: 'ask', target: null }; tab.save('ask', chatRef.snapshot()); },
     });
     keepMockLinks(page, mode);
     recent.refresh(mode);
 
+    chatRef = chat;
     if (chat) {
       page.querySelector('[data-new-chat]')!.addEventListener('click', () => {
         chat.reset();
-        resume.forget();
+        tab.save('ask', null);
         history.replaceState(history.state, '', location.pathname + (mode === 'mock' ? '?mock=1' : ''));
         chat.composer.textarea.focus();
       });
@@ -161,14 +166,15 @@ const pageLabels = { ...t, domainLabels, typeLabels: typeLabels[locale] };
         setFilters(card.dataset.domain, card.dataset.sourceType);
         chat.composer.fill(card.dataset.q!);
       });
-      if (await resume.open(chat, (saved: { mode: string }) => saved.mode === 'ask')) { /* came back to it */ }
-      else if (params.get('thread')) chat.open({ threadId: params.get('thread')! });
+      const talk = tab.talk('ask');
+      const saved = params.get('c');
+      if (params.get('thread')) chat.open({ threadId: params.get('thread')! });
       else if (params.get('a')) chat.open({ answerId: params.get('a')! });
-      else if (params.get('c') && chat.convos.get(params.get('c')!)) chat.open({ saved: chat.convos.get(params.get('c')!) });
+      else if (saved && saved !== talk?.id && chat.convos.get(saved)) chat.open({ saved: chat.convos.get(saved) });
       else if (params.get('q')) {
         setFilters(params.get('domain'), params.get('source_type'));
         chat.composer.fill(params.get('q')!);
-      }
+      } else reopen(talk);
     }
   syncState();
   })();

@@ -90,10 +90,10 @@ function errorMessage(err, labels) {
   return fill(text, { s: err?.retryAfter || 10 });
 }
 
-/** Link that reopens a shared thread or answer; `path` sends it to another page of this site. */
+/** Link that reopens a shared thread or answer; `path` sends it to another page of this site and may carry a query. */
 export function shareUrl({ href, path, param, id, mock = false }) {
   const url = new URL(path || href, href);
-  url.search = '';
+  if (!path) url.search = '';
   url.hash = '';
   url.searchParams.set(param, id);
   if (mock) url.searchParams.set('mock', '1');
@@ -116,14 +116,15 @@ export function errorNote(err, labels, help = null) {
  *   data-pages JSON (see nextPages in content.mjs) names the pages the cards under an answer can show
  * @param {{ backend: object, mode: 'ask'|'expert'|'tutor', target?: string|null, locale: 'en'|'ko',
  *   base: string, siteUrl: string, labels: object, mock?: boolean,
- *   request?: () => object, onSaved?: (convo: object) => void,
+ *   request?: () => object, onSaved?: (convo: object) => void, onChange?: () => void, pages?: object,
  *   scope?: () => string, greeting?: () => string, onTutor?: (event: object) => void,
- *   scroll?: 'nearest'|'start', scroller?: HTMLElement, sharePath?: string, help?: { href: string, label: string },
+ *   scroll?: 'nearest'|'start', scroller?: HTMLElement, sharePath?: string|(() => string), help?: { href: string, label: string },
  *   onInquiry?: () => void }} opts
  *   scope: tutor only; the learner's place, so `history` sends only answers of the same
  *     prerequisite, step or quiz question (that is how the server climbs the hint ladder).
  *   greeting: a first assistant message shown in an empty conversation (the tutor's opening).
  *   onTutor: called with the `tutor` control event after a tutor answer has finished.
+ *   onChange: called whenever a turn starts or ends, to keep a snapshot().
  *   scroll: where a new question lands in the viewport ('start' leaves room for the answer below it).
  *   scroller: the element that scrolls the thread, when it is not the page; the page then never moves.
  *   sharePath: page that opens share links, when it is not this one.
@@ -132,7 +133,8 @@ export function errorNote(err, labels, help = null) {
  *     projects or contact, and when the site has no answer.
  */
 export function mountChat(root, opts) {
-  const { backend, mode, locale, labels } = opts;
+  const { backend, locale, labels } = opts;
+  let { mode } = opts;
   let target = opts.target ?? null;
   const thread = root.querySelector('[data-thread]');
   const live = root.querySelector('[data-live]');
@@ -149,7 +151,7 @@ export function mountChat(root, opts) {
   };
   const clean = (text) => (mode === 'tutor' ? stripTutorTag(text) : text);
   let greetingNode = null;
-  const pages = JSON.parse(root.dataset.pages || '{}');
+  const pages = opts.pages ?? JSON.parse(root.dataset.pages || '{}');
   const ctx = { locale, base: opts.base, siteUrl: opts.siteUrl };
 
   const composer = wireComposer(root.querySelector('form[data-composer]'), {
@@ -273,7 +275,7 @@ export function mountChat(root, opts) {
   }
 
   function renderInquiry(q, quality) {
-    const reason = quality === 'no_evidence' ? labels.inquiryNoAnswer : wantsPerson(q) ? labels.inquiryWanted : '';
+    const reason = wantsPerson(q) ? labels.inquiryWanted : quality === 'no_evidence' ? labels.inquiryNoAnswer : '';
     if (!reason || !opts.onInquiry) return null;
     const button = el('button', { type: 'button', class: 'ask-btn', 'aria-haspopup': 'dialog', text: labels.inquiryButton });
     button.addEventListener('click', () => opts.onInquiry());
@@ -285,7 +287,12 @@ export function mountChat(root, opts) {
     if (text) shell.body.replaceChildren(renderMarkdown(document, text, makeCiter(shell.turnId, known)));
     shell.status.remove();
     if (fallback && labels.fallback?.[mode]) shell.answer.append(el('p', { class: 'ask-note ask-note-quiet', text: labels.fallback[mode] }));
-    if (quality && labels.quality[quality]) shell.answer.append(el('p', { class: 'ask-note', text: labels.quality[quality] }));
+    // Asked about training or a project and the site has nothing: the way to a person comes first,
+    // and "try other words" would be the wrong advice.
+    const inquiry = text ? renderInquiry(q, quality) : null;
+    const offerFirst = inquiry && quality === 'no_evidence' && wantsPerson(q);
+    if (offerFirst) shell.body.before(inquiry);
+    else if (quality && labels.quality[quality]) shell.answer.append(el('p', { class: 'ask-note', text: labels.quality[quality] }));
     const nextNode = quality === 'no_evidence' ? null : renderNext(sources, text);
     if (nextNode) shell.answer.append(nextNode);
     const srcNode = renderSources(shell.turnId, sources, text);
@@ -298,8 +305,7 @@ export function mountChat(root, opts) {
       }));
       shell.answer.append(el('div', { class: 'ask-follow' }, el('p', { text: labels.followups }), list));
     }
-    const inquiry = text ? renderInquiry(q, quality) : null;
-    if (inquiry) shell.answer.append(inquiry);
+    if (inquiry && !offerFirst) shell.answer.append(inquiry);
     const actions = el('div', { class: 'ask-actions' });
     if (text) {
       const copyBtn = el('button', { type: 'button', class: 'ask-action' }, icon('copy', 15), labels.copyAnswer);
@@ -317,7 +323,7 @@ export function mountChat(root, opts) {
     if (actions.childElementCount) shell.answer.append(actions);
   }
 
-  const linkTo = (param, id) => shareUrl({ href: location.href, path: opts.sharePath, param, id, mock: opts.mock });
+  const linkTo = (param, id) => shareUrl({ href: location.href, path: typeof opts.sharePath === 'function' ? opts.sharePath() : opts.sharePath, param, id, mock: opts.mock });
 
   async function shareThread(answerId, out) {
     let href;
@@ -338,10 +344,14 @@ export function mountChat(root, opts) {
   async function ask(q, extra = {}) {
     if (controller) return;
     const shell = turnShell(q);
-    const turn = { q, a: null, scope: scopeNow() };
-    convo.turns.push(turn);
-    if (!convo.title) convo.title = q.slice(0, 120);
-    controller = new AbortController();
+    const talk = convo; // the visitor may switch to another conversation before the answer ends
+    const turn = { q, a: null, scope: scopeNow(), state: 'pending' };
+    talk.turns.push(turn);
+    if (!talk.title) talk.title = q.slice(0, 120);
+    const running = new AbortController();
+    controller = running;
+    const changed = () => { if (talk === convo) opts.onChange?.(); };
+    changed();
     composer.setBusy(true);
     shell.answer.setAttribute('aria-busy', 'true');
     shell.status.textContent = labels.searching;
@@ -364,7 +374,7 @@ export function mountChat(root, opts) {
       onStatus: (stage) => { if (labels[stage]) shell.status.textContent = labels[stage]; },
       onMeta: (meta) => { fallback = meta?.fallback === true; },
       onTutor: (event) => { tutorEvent = event; },
-      onSources: (list) => { sources = normalizeSources(list, ctx); },
+      onSources: (list) => { turn.sources = list; sources = normalizeSources(list, ctx); },
       onDelta: (t) => {
         text += t;
         if (shell.status.textContent !== labels.generating) shell.status.textContent = labels.generating;
@@ -376,21 +386,22 @@ export function mountChat(root, opts) {
     };
     const request = { q, history: history(), ...(opts.request ? opts.request() : {}), ...extra };
     try {
-      if (mode === 'expert') await backend.expertAsk(target, request, handlers, controller.signal);
-      else if (mode === 'tutor') await backend.tutorAsk(target, request, handlers, controller.signal);
-      else await backend.ask(request, handlers, controller.signal);
+      if (mode === 'expert') await backend.expertAsk(target, request, handlers, running.signal);
+      else if (mode === 'tutor') await backend.tutorAsk(target, request, handlers, running.signal);
+      else await backend.ask(request, handlers, running.signal);
       if (frame) cancelAnimationFrame(frame);
       turn.a = answerId;
       text = clean(text);
-      turn.text = text;
+      Object.assign(turn, { text, followups, quality, state: 'done' });
       finishTurn(shell, { q, text, sources, followups, quality, answerId, fallback });
       announce(labels.answerReady);
       if (mode === 'tutor' && opts.onTutor) opts.onTutor(tutorEvent || { action: 'wait', valid: false, correct: null });
-      const saved = convos.save(convo);
+      const saved = convos.save(talk);
       if (saved && opts.onSaved) opts.onSaved(saved);
     } catch (err) {
       if (frame) cancelAnimationFrame(frame);
       const aborted = err && err.name === 'AbortError';
+      Object.assign(turn, { text: clean(text), state: aborted ? 'stopped' : 'failed' });
       finishTurn(shell, { text: clean(text), sources, followups: [], quality: '', answerId: null, fallback });
       const note = aborted
         ? el('div', { class: 'ask-error', role: 'status' }, el('p', { text: labels.stopped }))
@@ -399,7 +410,7 @@ export function mountChat(root, opts) {
         const retry = el('button', { type: 'button', class: 'ask-chip', text: labels.retry });
         retry.addEventListener('click', () => {
           shell.li.remove();
-          convo.turns = convo.turns.filter((t) => t !== turn);
+          talk.turns = talk.turns.filter((t) => t !== turn);
           ask(q, extra);
         });
         note.querySelector('p').after(retry);
@@ -408,8 +419,11 @@ export function mountChat(root, opts) {
       if (!aborted) announce(errorMessage(err, labels));
     } finally {
       shell.answer.removeAttribute('aria-busy');
-      controller = null;
-      composer.setBusy(false);
+      if (controller === running) {
+        controller = null;
+        composer.setBusy(false);
+      }
+      changed();
     }
   }
 
@@ -423,6 +437,33 @@ export function mountChat(root, opts) {
       quality: record.quality || '',
       answerId: null,
     });
+    return shell;
+  }
+
+  /** The conversation as shown, for keeping in the tab (tab.mjs). */
+  const snapshot = () => ({ id: convo.id, title: convo.title, turns: convo.turns });
+
+  /** Shows a snapshot() again, without the server. */
+  function restore(talk) {
+    reset();
+    greetingNode?.remove();
+    greetingNode = null;
+    convo = { ...convo, ...talk };
+    for (const turn of talk.turns) {
+      const shell = turnShell(turn.q);
+      finishTurn(shell, { q: turn.q, text: turn.text, sources: normalizeSources(turn.sources, ctx), followups: turn.followups, quality: turn.quality, answerId: turn.a });
+      if (turn.state === 'done') continue;
+      const note = el('div', { class: 'ask-error', role: 'status' }, el('p', { text: turn.state === 'stopped' ? labels.stopped : labels.interrupted }));
+      const retry = el('button', { type: 'button', class: 'ask-chip', text: labels.retry });
+      retry.addEventListener('click', () => {
+        if (controller) return;
+        shell.li.remove();
+        convo.turns = convo.turns.filter((t) => t !== turn);
+        ask(turn.q);
+      });
+      note.append(retry);
+      shell.answer.append(note);
+    }
   }
 
   /** Shows (or replaces) the assistant's opening message at the top of the thread. */
@@ -438,6 +479,8 @@ export function mountChat(root, opts) {
 
   function reset() {
     controller?.abort();
+    controller = null;
+    composer.setBusy(false);
     thread.replaceChildren();
     greetingNode = null;
     convo = { id: newConvoId(), mode, target, title: '', turns: [] };
@@ -463,11 +506,13 @@ export function mountChat(root, opts) {
       }
       status.remove();
       records.forEach(renderRecord);
-      if (saved) convo.turns = saved.turns.map((turn, i) => ({ ...turn, text: clean(String(records[i]?.answer || '')) }));
-      if (!saved) {
-        convo.turns = records.map((r) => ({ q: String(r.q || ''), a: typeof r.answer_id === 'string' ? r.answer_id : null, text: clean(String(r.answer || '')) }));
+      const kept = (r) => ({ text: clean(String(r?.answer || '')), sources: r?.sources ?? [], followups: r?.followups ?? [], quality: r?.quality || '', state: 'done' });
+      if (saved) convo.turns = saved.turns.map((turn, i) => ({ ...turn, ...kept(records[i]) }));
+      else {
+        convo.turns = records.map((r) => ({ q: String(r.q || ''), a: typeof r.answer_id === 'string' ? r.answer_id : null, ...kept(r) }));
         convo.title = convo.turns[0]?.q.slice(0, 120) || '';
       }
+      opts.onChange?.();
     } catch (err) {
       status.remove();
       thread.append(errorNote(err, labels, opts.help));
@@ -475,23 +520,28 @@ export function mountChat(root, opts) {
   }
 
   /**
-   * The finished turns, for the email draft. Tutor chats are full of commands and pasted output,
-   * so the server is not asked to summarise them (no history); the draft is made in the browser.
+   * The finished turns, for the email draft. Answers the site could not give are not stored on the
+   * server and have no id, so their questions are passed on as text (`unanswered`): often they are
+   * the very reason to write. Tutor chats are full of commands and pasted output, so the server is
+   * not asked to summarise them; that draft is made in the browser.
    */
   function conversation() {
     const done = convo.turns.filter((turn) => turn.text);
+    const open = convo.turns.filter((turn) => !turn.a && ['done', 'failed'].includes(turn.state));
     return {
       history: mode === 'tutor' ? [] : done.filter((turn) => turn.a).map((turn) => ({ answer_id: turn.a })),
+      unanswered: mode === 'tutor' ? [] : open.slice(-5).map((turn) => forEmail({ q: turn.q }, labels.inquiryCodeLeftOut).q).filter(Boolean),
       turns: done.map((turn) => forEmail({ q: turn.q, a: turn.text }, labels.inquiryCodeLeftOut)),
     };
   }
 
-  /** Switches to another expert or lab and starts a fresh conversation. */
-  function retarget(next) {
+  /** Switches to another guide, tutor or the whole site and starts a fresh conversation. */
+  function retarget(next, nextMode = mode) {
     target = next;
+    mode = nextMode;
     reset();
   }
 
   if (opts.greeting) greet(opts.greeting());
-  return { ask, reset, open, retarget, greet, conversation, composer, convos, get busy() { return Boolean(controller); } };
+  return { ask, reset, open, snapshot, restore, retarget, greet, conversation, composer, convos, get busy() { return Boolean(controller); } };
 }

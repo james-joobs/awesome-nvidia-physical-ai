@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import ShowcaseVideo from './ShowcaseVideo.astro';
 import ToolTags from './ToolTags.astro';
+import AskPrompt from './ask/AskPrompt.astro';
+import { fill } from '../lib/ask/copy.mjs';
 import { catalogSearchUrl, pageUrl } from '../lib/catalog.mjs';
 import { courseRoute, learningCopy } from '../lib/learning.mjs';
 import { topics, topicsCopy } from '../lib/topics.mjs';
@@ -72,6 +74,7 @@ const topicLinks = topics.map((item) => ({ page: `topics/${item.slug}`, slug: it
         {section.resources?.map(([target, en, ko]) => (
           <a class="plain-link extra-guide" href={pageUrl(locale, target)}>{locale === 'ko' ? ko : en}<Icon name="right" size={18} /></a>
         ))}
+        <p><AskPrompt locale={locale} q={fill(labels.askQuestion, { title: section[locale].title })} label={labels.ask} /></p>
         <details class="fold topic-theory">
           <summary><Icon name="layers" size={20} />{labels.principles}<span class="count">{section.guides.length}</span><Icon name="chevron" size={18} /></summary>
           <ul role="list">

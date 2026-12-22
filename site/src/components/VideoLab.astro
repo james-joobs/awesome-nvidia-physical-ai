@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import GuideCommands from './GuideCommands.astro';
 import Icon from './Icon.astro';
 import AskStep from './ask/AskStep.astro';
-import ChatPanel from './ask/ChatPanel.astro';
+import TutorSteps from './ask/TutorSteps.astro';
 import LabEnding from './LabEnding.astro';
 import PathLine from './PathLine.astro';
 import LessonLanding from './LessonLanding.astro';
@@ -31,7 +31,8 @@ import { renderGuide } from '../lib/markdown.mjs';
 import { additionalRecordings, clips, grids, showcaseMedia } from '../lib/showcase.mjs';
 import { topicForPage, topicsCopy } from '../lib/topics.mjs';
 
-const { locale, lab } = Astro.props;
+// tutor: set on /tutor/<lab>/, where the chat panel opens with this lab's tutor.
+const { locale, lab, tutor } = Astro.props;
 const { id, tags, evidence } = lab;
 const labels = labCopy[locale];
 const path = `docs/${locale}/labs/${id}.md`;
@@ -77,11 +78,12 @@ const steps = [
   { id: 'code', label: labels.code },
 ];
 ---
-<Base locale={locale} page={`labs/${id}`} title={title} description={entry.description}>
+<Base locale={locale} page={`${tutor ? 'tutor' : 'labs'}/${id}`} canonical={`labs/${id}`} title={tutor ? `${askCopy[locale].tutorTitle} · ${title}` : title} description={tutor?.objectives[locale][0] ?? entry.description}>
   <LessonLanding locale={locale} title={title} description={entry.description} theme={topic.theme} steps={steps} preparation={preparation} page={`labs/${id}`}>
     <PathLine slot="position" locale={locale} positions={positions} />
     <Fragment slot="breadcrumbs">
       <a class="breadcrumb" href={pageUrl(locale, `topics/${topic.slug}`)}>{topic[locale].title}</a>
+      {tutor && <a class="breadcrumb" href={pageUrl(locale, 'tutor')}>{askCopy[locale].tutorTitle}</a>}
     </Fragment>
     <ToolTags slot="facts" tags={tags} label={labels.tools} />
     <Fragment slot="actions">
@@ -94,6 +96,7 @@ const steps = [
     <LabEnding slot="ending" locale={locale} title={title} page={`labs/${id}`} lab={id} positions={positions} topic={topic} />
     <LessonPreview slot="preview" image={showcaseMedia(`${heroClip.media?.[locale] ?? heroClip.id}.jpg`)} alt={entry.title} caption={topicLabels.recording}
       href="#example-run" label={exampleLabel} />
+    {tutor && <TutorSteps locale={locale} flow={tutor} />}
     {isPlacement && <PlacementExercise locale={locale} />}
     {id === 'nurec-rgb-reality' && <RealityHighresViewer locale={locale} />}
     {id === 'nurec-rgb-reality' && <p><a class="plain-link" href={pageUrl(locale, frankfurtGuide.page)}>{ko ? '프랑크푸르트 장면을 직접 만드는 실습' : 'Build the Frankfurt scene yourself'} <Icon name="right" size={16} /></a></p>}
@@ -129,7 +132,6 @@ const steps = [
       <p><a class="plain-link" href={repositoryFile(path)}>{ko ? 'GitHub에서 이 실습의 원문 보기' : 'Read this lab on GitHub'}<Icon name="external" size={16} /></a></p>
     </details>
   </LessonLanding>
-  <ChatPanel slot="panel" locale={locale} />
 </Base>
 
 <script>

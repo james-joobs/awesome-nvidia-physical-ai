@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { chatLabels } from '../src/lib/ask/copy.mjs';
+import { askCopy } from '../src/lib/ask/copy.mjs';
 import { forEmail, wantsPerson } from '../src/lib/ask/inquiry-wanted.mjs';
 import { inquiryText } from '../src/lib/inquiry-text.mjs';
 
@@ -48,5 +48,5 @@ test('the module keeps the interface this site relies on', () => {
   const js = read('../public/inquiry/inquiry.js');
   for (const part of ['window.FalconInquiry', 'window.FalconChat', 'falcon:inquiry-ready', 'config.endpoint', 'config.text', 'config.css', 'config.to', 'iq-dialog']) assert.ok(js.includes(part), part);
   assert.doesNotMatch(js, /innerHTML|insertAdjacentHTML|localStorage|sessionStorage/);
-  assert.ok(chatLabels('ko').inquiryButton && chatLabels('en').inquiryButton);
+  assert.ok(askCopy.ko.inquiryButton && askCopy.en.inquiryButton);
 });

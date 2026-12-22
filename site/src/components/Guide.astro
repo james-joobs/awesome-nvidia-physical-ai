@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import AskStep from './ask/AskStep.astro';
-import ChatPanel from './ask/ChatPanel.astro';
 import LabEnding from './LabEnding.astro';
 import PathLine from './PathLine.astro';
 import RealityHighresViewer from './RealityHighresViewer.astro';
@@ -126,7 +125,6 @@ const preparation = isWorkbench
       {isWorkbench && <a class="plain-link" href={catalogSearchUrl(locale, 'Replicator')}>{ko ? 'Replicator 도구 찾기' : 'Find Replicator tools'} <Icon name="right" size={16} /></a>}
     </p>
   </LessonLanding>
-  <ChatPanel slot="panel" locale={locale} />
 </Base>
 
 <script>

@@ -10,6 +10,6 @@ const items = [['ask', 'chat', t.nav], ['experts', 'robot', t.expertsNav], ['tut
 ---
 <nav class="ask-nav-bar" aria-label={t.waysToAsk}>
   {items.map(([route, icon, label]) => (
-    <a href={pageUrl(locale, route)} aria-current={route !== current ? undefined : exact ? 'page' : 'location'} data-keep-mock><Icon name={icon} size={17} />{label}</a>
+    <a href={pageUrl(locale, route)} aria-current={route !== current ? undefined : exact ? 'page' : 'location'} data-full-page data-keep-mock><Icon name={icon} size={17} />{label}</a>
   ))}
 </nav>

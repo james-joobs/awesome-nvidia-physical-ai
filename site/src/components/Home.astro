@@ -1,6 +1,5 @@
 ---
 import AskPrompt from './ask/AskPrompt.astro';
-import ChatPanel from './ask/ChatPanel.astro';
 import HomeChat from './ask/HomeChat.astro';
 import LabExplorer from './LabExplorer.astro';
 import Base from '../layouts/Base.astro';
@@ -41,7 +40,6 @@ const groups = [
 const mentorUrl = `${pageUrl(locale, 'experts')}?expert=learning-mentor#guide-learning-mentor`;
 ---
 <Base locale={locale} description={home.description}>
-  <ChatPanel slot="panel" locale={locale} labs="#focus-areas" />
   <HomeChat locale={locale} />
   <LabExplorer locale={locale} />
 

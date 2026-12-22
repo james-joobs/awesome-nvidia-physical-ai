@@ -1,0 +1,43 @@
+---
+// The tutor's steps as plain text, on /tutor/<lab>/ when the chat cannot run (no JavaScript, or no
+// answer server). With the chat, the same steps are in its step card (src/lib/ask/coach.mjs).
+import Icon from '../Icon.astro';
+import '../../styles/ask.css';
+import { askCopy, fill } from '../../lib/ask/copy.mjs';
+
+const { locale, flow } = Astro.props;
+const t = askCopy[locale];
+const total = flow.steps.length;
+---
+<section class="tutor-steps" aria-labelledby="tutor-steps-heading">
+  <h2 id="tutor-steps-heading">{t.tutorTitle}</h2>
+  {flow.objectives[locale].length > 0 && <><h3>{t.objectives}</h3><ul>{flow.objectives[locale].map((text) => <li>{text}</li>)}</ul></>}
+  {flow.prerequisites.length > 0 && (
+    <><h3>{t.before}</h3><ul>{flow.prerequisites.map((p) => <li>{p.check[locale]}{p.ifMissing[locale] && <><br /><small>{t.ifMissing}: {p.ifMissing[locale]}</small></>}</li>)}</ul></>
+  )}
+  {flow.steps.map((step, index) => (
+    <details open={index === 0}>
+      <summary>{fill(t.step, { n: index + 1, total })}: {step.title[locale]}</summary>
+      <p>{step.goal[locale]}</p>
+      <a class="plain-link" href={`#${step.anchor}`}>{t.openSection} <Icon name="down" size={16} /></a>
+      {step.commands.length > 0 && <pre tabindex="0"><code>{step.commands.join('\n')}</code></pre>}
+      {step.check[locale] && <p><strong>{t.checkQuestion}.</strong> {step.check[locale]}</p>}
+      {step.hints.length > 0 && <ol>{step.hints.map((hint) => <li>{hint[locale]}</li>)}</ol>}
+      {step.expected[locale] && <details><summary>{t.showModel}</summary><p>{step.expected[locale]}</p></details>}
+    </details>
+  ))}
+  {flow.quiz.length > 0 && (
+    <><h3>{t.quiz}</h3>{flow.quiz.map((item) => <details><summary>{item.q[locale]}</summary><p><strong>{item.answer[locale]}</strong></p><p>{item.explanation[locale]}</p></details>)}</>
+  )}
+</section>
+
+<style>
+  :global(html[data-js]:not([data-chat-off])) .tutor-steps { display: none; }
+  .tutor-steps { margin-bottom: 30px; padding: 18px 20px; border: 1px solid var(--edge); border-radius: 10px; background: var(--surface); line-height: 1.65; }
+  h2 { font-size: 1.25rem; }
+  h3 { margin-top: 16px; font-size: 1rem; }
+  details { border-top: 1px solid var(--edge); padding-block: 8px; }
+  summary { min-height: 36px; align-content: center; font-weight: 620; cursor: pointer; }
+  details > :not(summary) { margin-block: 8px; }
+  pre { padding: 10px 12px; overflow-x: auto; border: 1px solid var(--edge); border-radius: 6px; background: var(--code-bg); font-size: .8125rem; }
+</style>

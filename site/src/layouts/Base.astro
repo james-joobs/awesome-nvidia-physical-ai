@@ -4,6 +4,7 @@ import '@fontsource-variable/roboto-mono/wght.css';
 import '../styles/theme.css';
 import '../styles/site.css';
 import Icon from '../components/Icon.astro';
+import ChatPanel from '../components/ask/ChatPanel.astro';
 import ThemeSelect from '../components/ThemeSelect.astro';
 import TopicMenu from '../components/TopicMenu.astro';
 import { askCopy } from '../lib/ask/copy.mjs';
@@ -16,7 +17,9 @@ import { showcaseCopy } from '../lib/showcase.mjs';
 import { topicForPage } from '../lib/topics.mjs';
 import { weeklyCopy, weeklyRoute } from '../lib/weekly.mjs';
 
-const { locale, page = '', title, description, socialImage = heroImage } = Astro.props;
+const { locale, page = '', title, description, socialImage = heroImage, canonical = page } = Astro.props;
+// The Ask page is the conversation itself; every other page has the panel.
+const hasChat = page !== 'ask';
 const labels = copy[locale];
 const brand = 'Awesome NVIDIA Physical AI';
 const fullTitle = title ? `${title} · ${brand}` : brand;
@@ -26,14 +29,14 @@ const activeTopic = !activePath && (page.startsWith('topics/') || Boolean(topicF
 const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || page.startsWith('tutor/');
 ---
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-has-chat={hasChat ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={`${pageUrl('en')}favicon.svg`} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={absolute(pageUrl(locale, page))} />
+    <link rel="canonical" href={absolute(pageUrl(locale, canonical))} />
     {languages.map((lang) => <link rel="alternate" hreflang={lang} href={absolute(pageUrl(lang, page))} />)}
     <link rel="alternate" hreflang="x-default" href={absolute(pageUrl('en', page))} />
     <link rel="sitemap" href={absolute(pageUrl('en') + 'sitemap.xml')} />
@@ -51,6 +54,12 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
         const key = 'physical-ai-theme';
         const root = document.documentElement;
         root.dataset.js = ''; // lets the small-screen menu start closed; without scripts it stays open
+        // The chat panel was open on the page before this one: leave room for it from the first paint.
+        try {
+          const chat = JSON.parse(sessionStorage.getItem('physical-ai:chat') || '{}');
+          if (chat.wide === true) root.dataset.chatWide = '';
+          if (chat.open === true && 'hasChat' in root.dataset && matchMedia('(min-width: 1100px)').matches) root.dataset.chatPanel = 'open';
+        } catch {}
         const device = window.matchMedia('(prefers-color-scheme: dark)');
         const themeColor = document.querySelector('meta[name="theme-color"]');
         const updateColor = () => {
@@ -118,7 +127,7 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
       </div>
     </header>
     <main id="main-content" tabindex="-1"><slot /></main>
-    <slot name="panel" />
+    {hasChat && <ChatPanel locale={locale} page={page} />}
     <footer class="site-footer">
       <div class="shell footer-inner">
         <div class="footer-about">

@@ -60,6 +60,8 @@ export function availability(terms, commit, kind) {
 export const catalogCopy = {
   en: {
     title: 'Find tools',
+    ask: 'Ask which tool fits',
+    askQuestion: 'Which NVIDIA tools should I look at first for simulation, robot learning and driving?',
     description: 'Search for a project, model checkpoint, dataset or platform. Follow an entry to its official source or a related guide.',
     browse: 'Browse by',
     featured: 'Featured',
@@ -98,6 +100,8 @@ export const catalogCopy = {
   },
   ko: {
     title: '도구 찾기',
+    ask: '어떤 도구가 맞을지 묻기',
+    askQuestion: '시뮬레이션, 로봇 학습, 자율주행에는 각각 어떤 NVIDIA 도구부터 살펴보면 좋을까요?',
     description: '프로젝트나 모델 체크포인트, 데이터셋, 플랫폼을 찾아보세요. 각 항목에서 공식 자료와 관련 가이드로 이동할 수 있습니다.',
     browse: '둘러보기',
     featured: '추천',

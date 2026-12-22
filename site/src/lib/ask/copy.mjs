@@ -62,6 +62,15 @@ export const askCopy = {
     },
     newChat: 'New conversation',
     panelTitle: 'Chat',
+    partner: 'Talking to',
+    partnerSite: 'This site’s AI',
+    partnerTutor: 'Tutor: {title}',
+    partnerOther: 'Tutors for other labs',
+    switchTutor: 'Switch to the tutor for the lab on this page',
+    emptyTutor: 'Work through this lab with the tutor.',
+    coachShow: 'Steps and checks',
+    coachStep: 'Step {n}: {title}',
+    interrupted: 'The answer stopped when you left the page.',
     panelWide: 'Widen',
     panelClose: 'Close chat',
     panelResume: 'Resume chat',
@@ -92,6 +101,8 @@ export const askCopy = {
     expertPages: 'Reads from',
     starters: 'Try asking',
     chatWith: 'Ask the {name}',
+    talkToGuide: 'Start a chat',
+    offGuides: 'The answer server is not connected yet. You can see what each guide covers here, or try sample mode with prepared answers.',
     backToGuides: 'All AI guides',
     tutorNav: 'Lab tutor',
     tutorTitle: 'Lab tutor',
@@ -218,6 +229,15 @@ export const askCopy = {
     },
     newChat: '새 대화',
     panelTitle: '대화',
+    partner: '대화 상대',
+    partnerSite: '사이트 전체 AI',
+    partnerTutor: '튜터: {title}',
+    partnerOther: '다른 실습의 튜터',
+    switchTutor: '지금 보는 실습의 튜터로 바꾸기',
+    emptyTutor: '튜터와 함께 이 실습을 진행해 보세요.',
+    coachShow: '단계와 확인 질문',
+    coachStep: '{n}단계: {title}',
+    interrupted: '페이지를 옮기면서 답변이 중단되었습니다.',
     panelWide: '넓게 보기',
     panelClose: '대화 창 닫기',
     panelResume: '대화 이어가기',
@@ -248,6 +268,8 @@ export const askCopy = {
     expertPages: '근거로 삼는 자료',
     starters: '이렇게 물어보세요',
     chatWith: '{name}에게 묻기',
+    talkToGuide: '대화하기',
+    offGuides: '아직 답변 서버와 연결되지 않았습니다. 각 가이드가 다루는 내용은 여기서 볼 수 있고, 샘플 모드에서는 준비된 답변으로 대화해 볼 수 있습니다.',
     backToGuides: 'AI 가이드 전체',
     tutorNav: '실습 튜터',
     tutorTitle: '실습 튜터',
@@ -315,11 +337,3 @@ export const askCopy = {
 };
 
 export const fill = (text, vars) => String(text).replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ''));
-
-// What chat.mjs reads from its `labels`. Pages that only hold a conversation pass just these,
-// so the rest of the copy above stays out of their HTML.
-const CHAT_KEYS = ['send', 'stop', 'you', 'answer', 'searching', 'rewriting', 'generating', 'answerReady', 'sources', 'moreSources',
-  'sourceDetails', 'nextTitle', 'openLab', 'openGuide', 'tutorStart', 'source', 'play', 'closeVideo', 'sampleVideo', 'provenance', 'quality', 'followups', 'share', 'shareCopied',
-  'shareReady', 'shareFailed', 'copyAnswer', 'copied', 'retry', 'stopped', 'errors', 'loadingShared', 'tutorSays', 'fallback',
-  'inquiryButton', 'inquiryWanted', 'inquiryNoAnswer', 'inquiryCodeLeftOut'];
-export const chatLabels = (locale) => Object.fromEntries(CHAT_KEYS.map((key) => [key, askCopy[locale][key]]));
