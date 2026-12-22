@@ -11,6 +11,7 @@ const here = {
     format: {
       chatSummary: 'I asked the AI on the learning site some questions and would like to follow up.',
       chat: 'CONVERSATION WITH THE AI ON THE LEARNING SITE',
+      chatNotice: 'The answers below were written by AI.',
     },
   },
   ko: {
@@ -19,6 +20,7 @@ const here = {
     format: {
       chatSummary: '학습 사이트에서 AI에게 물어본 뒤 더 여쭤보고 싶은 점이 있어 문의드립니다.',
       chat: '■ 학습 사이트에서 AI와 나눈 대화',
+      chatNotice: '아래 답변은 AI가 작성했습니다.',
     },
   },
 };

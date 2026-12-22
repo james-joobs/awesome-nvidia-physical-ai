@@ -4,7 +4,7 @@ export const homeCopy = {
     chat: {
       title: 'Ask about Physical AI',
       intro: 'Describe your goal, your hardware or where you are stuck, in your own words. Answers come with links to the guides, labs, NVIDIA talks and papers behind them.',
-      placeholder: 'What do you want to build, or where are you stuck?',
+      placeholder: 'What are you working on?',
       offBody: 'Start with the labs and guides below, or try the chat in sample mode.',
       noscript: 'Turn on JavaScript to use the chat. The labs and guides are below.',
       labs: 'Browse the labs',
@@ -71,7 +71,7 @@ export const homeCopy = {
     chat: {
       title: '피지컬 AI, 무엇이 궁금하세요?',
       intro: '하고 싶은 일, 가진 장비, 막힌 부분을 평소 말하듯 적어 보세요. 가이드와 실습, NVIDIA 발표, 연구 논문에서 답을 찾아 출처와 함께 보여 드립니다.',
-      placeholder: '무엇을 만들고 싶은지, 어디서 막혔는지 적어 보세요',
+      placeholder: '무엇을 만들고 싶으세요?',
       offBody: '아래 실습과 가이드부터 시작하거나 샘플 모드로 대화를 먼저 써 보세요.',
       noscript: 'JavaScript를 켜면 대화할 수 있습니다. 실습과 가이드는 아래에 있습니다.',
       labs: '실습 둘러보기',
