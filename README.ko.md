@@ -45,12 +45,6 @@
 - **[자율주행](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/learn/principles/#autonomous-driving)** · [CARLA 운전석 시점](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/labs/carla-ego/)으로 녹화한 도로 네 곳을 봅니다. Alpamayo의 출력을 확인한 뒤 AlpaSim, AlpaGym, Cosmos RL 순으로 넘어갑니다.
 - **[3D 세계·렌더링](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/learn/principles/#world-models)** · [WorldGen으로 글이나 이미지에서 3D 공간 만들기](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/labs/worldgen-scenes/) → [생성한 공간에서 로봇 주행](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/labs/worldgen-isaac/) → [센서로 장애물 우회](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/labs/worldgen-navigation/) → [움직이는 장애물에 대응](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/labs/worldgen-dynamic-navigation/) → [fVDB 3DGS 광장 탐색](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/labs/spatial-reconstruction/) → [가구가 있는 집 생성](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/labs/scene-generation/). [Marble·Lyra·복원 도구](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/tools/spatial-worlds/)를 비교하고 Cosmos로 생성한 영상도 살펴봅니다.
 
-## 인체 동작과 4D Gaussian 재구성
-
-**춤 영상을 한 장면에서 멈추고 3D 모델을 옆으로 돌려 보세요.** 원본 카메라에 보인 부분과 모델이 추정한 부분을 비교할 수 있습니다. 실습에서는 GEM-X로 몸과 손의 움직임을 추정하고 SOMA로 3D 인체에 그 동작을 입힙니다. 여러 각도에서 생성한 이미지와 깊이, 표면 법선을 이용해 형태를 다듬는 과정도 살펴봅니다.
-
-[브라우저 실습 열기](https://james-joobs.github.io/awesome-nvidia-physical-ai/ko/labs/human-4d-gaussian/#explore) · [구현 설명과 커리큘럼](docs/ko/labs/human-4d-gaussian.md) · [실습 코드](labs/human-4d-gaussian/)
-
 ## RGB로 NuRec·Harmonizer·Alpamayo 연결하기
 
 실사 RGB 사진에서 COLMAP으로 카메라 위치와 방향을 추정한 뒤 NuRec으로 도로를 복원합니다. Harmonizer로 보정하기 전후를 비교하고 원본 사진에서 검출한 물체와 Alpamayo가 예측한 주행 경로를 살펴보세요. RTX 5090 한 장으로 따라 할 수 있습니다.

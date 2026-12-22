@@ -455,21 +455,21 @@
           }
         },
         {
-          "id": "wm-human-4d",
-          "emoji": "🕺",
+          "id": "wm-worldgen-navigation",
+          "emoji": "🧭",
           "title": {
-            "en": "A moving person in 3D",
-            "ko": "움직이는 사람을 3D로"
+            "en": "Find a way around obstacles",
+            "ko": "장애물을 돌아가는 로봇"
           },
           "desc": {
-            "en": "Reconstruct human motion as 4D Gaussians from one video.",
-            "ko": "영상 하나에서 사람의 움직임을 4D 가우시안으로 재구성합니다."
+            "en": "Drive a robot through a generated room with range sensor readings.",
+            "ko": "생성한 공간에서 거리 센서로 길을 찾는 로봇을 움직여 봅니다."
           },
-          "mode": "expert",
-          "target": "reconstruction-3d",
+          "mode": "tutor",
+          "target": "worldgen-navigation",
           "q": {
-            "en": "How does the human 4D Gaussian lab get human motion from a single video?",
-            "ko": "human 4D Gaussian 실습은 영상 하나에서 사람의 움직임을 어떻게 얻나요?"
+            "en": "I want a robot to find its way around obstacles in a WorldGen room.",
+            "ko": "WorldGen으로 만든 공간에서 로봇이 장애물을 피해 가게 해 보고 싶어요."
           }
         }
       ],

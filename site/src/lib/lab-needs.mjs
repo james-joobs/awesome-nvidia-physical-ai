@@ -15,7 +15,6 @@ export const labNeeds = {
   'carla-ego': { start: 'record', needs: ['Linux', 'NVIDIA GPU', 'Docker'] },
   'everyday-robots': { start: 'pythonFfmpeg', needs: ['RTX GPU', 'Isaac Sim'] },
   'gr00t-placement': { start: 'browser', needs: ['Linux', 'RTX GPU', 'Isaac Lab-Arena'] },
-  'human-4d-gaussian': { start: 'browser', tested: rtx5090 },
   microduck: { start: 'record', needs: ['RTX GPU', 'Isaac Lab'] },
   'newton-materials': { start: 'record', needs: ['Linux', 'NVIDIA GPU', 'Newton', 'Isaac Sim'] },
   'nurec-rgb-reality': { start: 'browser', tested: rtx5090 },

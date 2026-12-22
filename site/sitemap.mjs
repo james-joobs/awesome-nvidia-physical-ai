@@ -13,6 +13,7 @@ export default {
       // Canonical links decide the address, so both builds list the same URLs.
       for (const path of pages) {
         const html = await readFile(join(root, path), 'utf8');
+        if (html.includes('http-equiv="refresh"')) continue; // leads on to another page
         const url = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
         if (!url) throw new Error('Missing canonical URL for ' + path);
         urls.add(url);

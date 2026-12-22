@@ -42,11 +42,16 @@ export function brokenLinks(root, base) {
   return broken;
 }
 
+/** Pages that only lead on to another one have no search tags or picture (components/Moved.astro). */
+const leadsOn = (html) => /<meta http-equiv="refresh"/.test(html);
+
 /** Share pictures (og:image) that lead nowhere: missing, "null" or "undefined", or a local file that was not built. */
 export function brokenShareImages(root, base, origin) {
   const broken = [];
   for (const page of readdirSync(root, { recursive: true }).filter((file) => file.endsWith('.html'))) {
-    const tag = readFileSync(join(root, page), 'utf8').match(/<meta property="og:image"[^>]*>/)?.[0];
+    const html = readFileSync(join(root, page), 'utf8');
+    if (leadsOn(html)) continue;
+    const tag = html.match(/<meta property="og:image"[^>]*>/)?.[0];
     const raw = tag && decode(attribute(tag, 'content') ?? '');
     let url = null;
     try { url = new URL(raw); } catch { /* reported below */ }
@@ -70,7 +75,7 @@ export function mixedAddresses(root, { address, canonical }, known = addresses) 
     const tags = [...html.matchAll(/<(?:link|meta)\b[^>]*>/g)].map(([tag]) => tag);
     const main = tags.filter((tag) => attribute(tag, 'rel') === 'canonical').map((tag) => decode(attribute(tag, 'href')));
     const alternates = tags.filter((tag) => attribute(tag, 'hreflang')).map((tag) => decode(attribute(tag, 'href')));
-    if (page !== '404.html') {
+    if (page !== '404.html' && !leadsOn(html)) {
       if (main.length !== 1 || !main[0].startsWith(canonical)) report(`canonical ${main}`);
       if (!alternates.includes(main[0]) || alternates.some((href) => !href.startsWith(canonical))) report(`hreflang ${alternates}`);
       const og = tags.find((tag) => attribute(tag, 'property') === 'og:url');

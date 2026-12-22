@@ -18,7 +18,6 @@ import JointRealityViewer from './JointRealityViewer.astro';
 import RingReplay from './RingReplay.astro';
 import MeanFlowDemo from './MeanFlowDemo.astro';
 import RealityHighresViewer from './RealityHighresViewer.astro';
-import HumanGaussianViewer from './HumanGaussianViewer.astro';
 import ToolTags from './ToolTags.astro';
 import { pageUrl, repositoryFile } from '../lib/catalog.mjs';
 import { renderCodeBlock } from '../lib/code-blocks.mjs';
@@ -43,7 +42,7 @@ const code = labCode(lab).filter(({ name }) => !lab.codePreview || lab.codePrevi
 const isPlacement = id === 'gr00t-placement';
 const startLabel = learningCopy[locale].firstExercise;
 const exampleLabel = locale === 'ko' ? '시연 영상' : 'Watch the demo';
-const hasViewer = ['nurec-rgb-reality', 'rgb-reality-view', 'spatial-reconstruction', 'worldgen-scenes', 'human-4d-gaussian'].includes(id);
+const hasViewer = ['nurec-rgb-reality', 'rgb-reality-view', 'spatial-reconstruction', 'worldgen-scenes'].includes(id);
 const demoAnchor = id === 'nurec-rgb-reality' ? 'frankfurt-3d' : 'explore';
 const heroClip = id === 'nurec-rgb-reality' ? additionalRecordings.find(r => r.id === 'reality-kitscenes-surround') ?? clip : clip;
 const topic = topicForPage(`labs/${id}`);
@@ -56,7 +55,6 @@ const preparation = {
   'nurec-rgb-reality': ko ? 'RGB 사진으로 복원한 도로를 브라우저에서 둘러보고 비교 모드를 바꿔 보세요.' : 'Explore a street reconstructed from RGB photos. Switch modes to compare the views.',
   'rgb-reality-view': ko ? '브라우저에서 복원한 장면을 둘러보세요. 직접 복원하는 예제는 Linux에서 RTX 5090 한 장으로 실행했습니다.'
     : 'Open the scene in your browser. We tested the reconstruction on Linux with one RTX 5090.',
-  'human-4d-gaussian': ko ? '원하는 동작에서 일시 정지를 누르고 모델을 옆이나 뒤로 돌려 보세요.' : 'Pause the dance and rotate the model to see the same pose from the side or behind.',
   'gr00t-placement': ko ? '브라우저에서 먼저 실습해 보세요. 정책을 직접 실행하려면 RTX GPU가 있는 Linux 컴퓨터가 필요합니다.'
     : 'Start in your browser. To run the policy yourself, use Linux and an RTX GPU.',
   'replicator-outputs': ko ? '심화 실습 · RTX GPU, Isaac Sim 6.1, Isaac Lab 필요.'
@@ -87,7 +85,7 @@ const steps = [
     </Fragment>
     <ToolTags slot="facts" tags={tags} label={labels.tools} />
     <Fragment slot="actions">
-      {hasViewer && <a class="button button-primary" href={`#${demoAnchor}`}>{id === 'human-4d-gaussian' ? (ko ? 'RGB·3D 비교 실습' : 'Compare RGB and 3D') : (ko ? '3D 공간 직접 둘러보기' : 'Explore the 3D scene')}</a>}
+      {hasViewer && <a class="button button-primary" href={`#${demoAnchor}`}>{ko ? '3D 공간 직접 둘러보기' : 'Explore the 3D scene'}</a>}
       {isPlacement && <a class="button button-primary" href="#first-exercise">{startLabel}<Icon name="down" size={16} /></a>}
       <a class={isPlacement || hasViewer ? 'plain-link' : 'button button-primary'} href="#run">{labels.run}<Icon name="down" size={16} /></a>
       {hasTutor && <a class="plain-link" href={pageUrl(locale, `tutor/${id}`)}>{askCopy[locale].tutorStart} <Icon name="right" size={16} /></a>}
@@ -106,8 +104,6 @@ const steps = [
     {id === 'nurec-rgb-reality' && <JointRealityViewer locale={locale} />}
     {id === 'nurec-rgb-reality' && <RgbRealityViewer locale={locale} id={id} featured/>}
     {id === 'rgb-reality-view' && <RgbRealityViewer locale={locale} id={id}/>}
-    {id === 'human-4d-gaussian' && <HumanGaussianViewer locale={locale} manifestUrl={showcaseMedia('human-4d-dance/manifest.json')} reference={true} />}
-    {id === 'human-4d-gaussian' && <details class="lab-disclosure lab-control-example"><summary><span>{ko ? 'SOMA 리깅 예제' : 'SOMA rigging example'}</span><Icon name="chevron" size={17}/></summary><HumanGaussianViewer locale={locale} manifestUrl={showcaseMedia('human-4d-control/manifest.json')} reference={false} id="rig-control" /></details>}
     {id === 'spatial-reconstruction' && <SplatExplorer locale={locale}/>}
     {id === 'worldgen-scenes' && <SplatExplorer locale={locale} sceneId="robot-lab" first/>}
     {id === 'worldgen-scenes' && <details class="lab-disclosure"><summary><span>{ko?'거실과 숲길도 둘러보기':'Explore the living room and forest'}</span><Icon name="chevron" size={17}/></summary>{['livingroom','forest-trail'].map(sceneId=><SplatExplorer locale={locale} sceneId={sceneId}/>)}</details>}

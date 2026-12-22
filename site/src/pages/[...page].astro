@@ -5,6 +5,7 @@ import IndustryIndex from '../components/IndustryIndex.astro';
 import LearningPath from '../components/LearningPath.astro';
 import PrinciplesIndex from '../components/PrinciplesIndex.astro';
 import TopicGallery from '../components/TopicGallery.astro';
+import Moved from '../components/Moved.astro';
 import VideoLab from '../components/VideoLab.astro';
 import WeeklyArchive from '../components/WeeklyArchive.astro';
 import WeeklyEdition from '../components/WeeklyEdition.astro';
@@ -13,6 +14,7 @@ import { languages, modelGuide, workflows } from '../lib/catalog.mjs';
 import { industryCases } from '../lib/industry-content.mjs';
 import { caseRoute, industryRoute } from '../lib/industry.mjs';
 import { labs } from '../lib/labs.mjs';
+import { moved } from '../lib/moved.mjs';
 import { courses, courseRoute, frankfurtGuide, onboardingGuides, workbenchProject } from '../lib/learning.mjs';
 import { principlesRoute } from '../lib/principles.mjs';
 import { topics, topicGuides } from '../lib/topics.mjs';
@@ -51,6 +53,9 @@ export function getStaticPaths() {
     })), ...labs.map((lab) => ({
       params: { page: `${prefix}labs/${lab.id}` },
       props: { locale, lab },
+    })), ...Object.entries(moved).map(([from, to]) => ({
+      params: { page: prefix + from },
+      props: { locale, to },
     })), ...courses.map((course) => ({
       params: { page: prefix + courseRoute(course.slug) },
       props: { locale, course },
@@ -89,5 +94,6 @@ const { locale, edition } = Astro.props;
   : Astro.props.entry ? <IndustryCase {...Astro.props} />
   : Astro.props.gallery ? <TopicGallery {...Astro.props} />
   : Astro.props.course ? <LearningPath {...Astro.props} />
+  : Astro.props.to ? <Moved {...Astro.props} />
   : Astro.props.lab ? <VideoLab {...Astro.props} />
   : <Guide {...Astro.props} />}

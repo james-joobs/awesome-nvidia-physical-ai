@@ -70,12 +70,6 @@ export const grids = [
 
 export const clips = [
   {
-    id: 'human-4d-gaussian', duration: '0:32', width: 720, height: 960,
-    media: { en: 'human-4d-dance/orbit', ko: 'human-4d-dance/orbit' },
-    en: { title: 'Human 4D reconstruction: motion, views and Gaussian rendering', description: 'Pause the 3D avatar mid-dance and rotate it in your browser. Compare the outline of the arms and torso in 3DGS and 4DGS.' },
-    ko: { title: '인체 4D 재구성: 동작·시점·Gaussian 렌더링', description: '춤을 잠깐 멈추고 같은 자세를 정면과 옆에서 보세요. 3DGS와 4DGS에서 팔과 몸의 윤곽이 어떻게 달라지는지 비교하세요.' },
-  },
-  {
     id: 'nurec-rgb-reality', duration: '0:30', width: 1920, height: 1080,
     media: { en: 'nurec-adaptive-live.en', ko: 'nurec-adaptive-live.ko' },
     en: { title: 'Reality View: explore a road reconstructed from RGB', description: 'Explore a Frankfurt intersection in 3D and open the photos from the same instant. Compare the surface details that DA3, Aether and NuRec recover and inspect the path Alpamayo predicts.' },
@@ -178,8 +172,6 @@ export const labMediaFiles = {
   'labs/nurec-rgb-reality/evidence/unified/interaction.ko.mp4': 'reality-joint.ko.mp4',
   'labs/nurec-rgb-reality/evidence/unified/generation.en.mp4': 'reality-aether-generation.en.mp4',
   'labs/nurec-rgb-reality/evidence/unified/generation.ko.mp4': 'reality-aether-generation.ko.mp4',
-  'site/public/showcase/human-4d-dance/orbit.mp4': 'human-4d-dance/orbit.mp4',
-  'site/public/showcase/human-4d-dance/rigged-3dgs.mp4': 'human-4d-dance/rigged-3dgs.mp4',
   'labs/nurec-rgb-reality/evidence/adaptive/interaction.en.mp4': 'nurec-adaptive-live.en.mp4',
   'labs/nurec-rgb-reality/evidence/adaptive/interaction.ko.mp4': 'nurec-adaptive-live.ko.mp4',
   'labs/nurec-rgb-reality/evidence/adaptive/browser.en.mp4': 'nurec-browser-preview.en.mp4',
@@ -261,12 +253,6 @@ export const additionalRecordings = [
     ko: { title: '관측 RGB와 Aether 생성 RGB 비교', description: '왼쪽과 오른쪽에서 같은 도로 경계가 어떻게 이어지는지 보세요. 원본 RGB 영상, 그리고 이미지 한 장과 카메라 경로로 Aether가 생성한 영상입니다.' },
   },
   {
-    id: 'human-rigged-3dgs', lab: 'human-4d-gaussian', duration: '0:32', width: 1280, height: 680,
-    media: { en: 'human-4d-dance/rigged-3dgs', ko: 'human-4d-dance/rigged-3dgs' },
-    en: { title: 'Rigged 3DGS avatar: four views', description: 'View one rigged 3DGS avatar from the front, sides and back.' },
-    ko: { title: '리깅한 3DGS 아바타를 네 방향에서 보기', description: '손을 들 때 네 화면에서 팔과 어깨가 어떻게 보이는지 확인하세요. 하나의 3DGS 아바타를 정면·양옆·뒤에서 동시에 그립니다.' },
-  },
-  {
     id: 'nurec-browser-preview', lab: 'nurec-rgb-reality', duration: '0:30', width: 1920, height: 1080,
     media: { en: 'nurec-browser-preview.en', ko: 'nurec-browser-preview.ko' },
     en: { title: 'Smooth browser 3D preview, then GPU refinement', description: 'Move through the browser preview, then see the GPU-refined view appear when the camera stops.' },
@@ -307,12 +293,6 @@ export const additionalRecordings = [
     media: { en: 'nurec-overview.en', ko: 'nurec-overview.ko' },
     en: { title: 'Reconstruction, recognition and prediction', description: 'Explore the NuRec road with objects recognized in the RGB images and the paths Alpamayo predicts.' },
     ko: { title: '복원·인식·예측 연결', description: 'NuRec 도로에서 RGB 객체 인식과 Alpamayo 경로를 살펴봅니다.' },
-  },
-  {
-    id: 'human-4d-control-render', lab: 'human-4d-gaussian', duration: '0:39', width: 1280, height: 816,
-    media: { en: 'human-4d-control/comparison', ko: 'human-4d-control/comparison' },
-    en: { title: 'Full SOMA control: fixed RGB and Gaussian orbit', description: 'Compare SOMA synthetic mesh motion with a rigged Gaussian rendering.' },
-    ko: { title: 'SOMA 전체 동작: 고정 RGB와 Gaussian 회전 영상', description: '같은 동작에서 두 화면의 팔과 다리가 어떻게 움직이는지 보세요. SOMA 메시를 고정 카메라로 본 화면과 Gaussian 주위를 카메라가 도는 화면입니다.' },
   },
   {
     id: 'nurec-guided-interaction', lab: 'nurec-rgb-reality', duration: '0:14', width: 1280, height: 720,

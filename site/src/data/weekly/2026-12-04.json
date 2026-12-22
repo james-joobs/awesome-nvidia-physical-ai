@@ -101,7 +101,7 @@
         "summary": "Follow how a person moves an object across four synchronized RGB and depth views.",
         "flow": ["Four calibrated RGB-D cameras", "Human and object pose tracks", "Motion and metric meshes"],
         "detail": "Each frame pairs human pose data in SOMA and MHR formats with an object’s position and orientation.",
-        "related": "Human motion and 4D Gaussian lab"
+        "related": "GR00T manipulation lab"
       },
       "ko": {
         "caption": "FORM-HOI의 동기화된 RGB 시점 · NVIDIA",
@@ -109,12 +109,12 @@
         "summary": "RGB와 깊이를 함께 찍는 카메라 4대를 동기화해 사람이 물체를 들어 옮기는 동작을 여러 각도에서 담았습니다.",
         "flow": ["보정된 RGB-D 카메라 4대", "사람과 물체의 자세 추적", "동작과 실측 크기 메시"],
         "detail": "프레임마다 SOMA·MHR 형식의 사람 자세와 물체의 위치·회전이 함께 들어 있습니다.",
-        "related": "사람 동작과 4D Gaussian 실습"
+        "related": "GR00T 물체 집기 실습"
       },
       "artifacts": [
         {"url": "https://huggingface.co/datasets/nvidia/form-hoi/blob/de11557232e4a8dce6da2433786cac6a87a4c13d/README.md", "en": "Public dataset · CC BY 4.0", "ko": "공개 데이터셋 · CC BY 4.0"}
       ],
-      "related": "labs/human-4d-gaussian"
+      "related": "labs/gr00t-placement"
     },
     {
       "id": "dexengine",

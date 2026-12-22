@@ -45,12 +45,6 @@ The [step-by-step guides](https://james-joobs.github.io/awesome-nvidia-physical-
 - **[Autonomous driving](https://james-joobs.github.io/awesome-nvidia-physical-ai/learn/principles/#autonomous-driving)** · Start with [CARLA’s driver’s-eye view](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/carla-ego/) in four recorded driving scenarios. Inspect the Alpamayo outputs before moving on to AlpaSim, AlpaGym and Cosmos RL.
 - **[3D worlds and rendering](https://james-joobs.github.io/awesome-nvidia-physical-ai/learn/principles/#world-models)** · [Generate a 3D world from text or an image](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/worldgen-scenes/) → [drive a robot inside it](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/worldgen-isaac/) → [navigate from sensor scans](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/worldgen-navigation/) → [react to moving obstacles](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/worldgen-dynamic-navigation/) → [explore an fVDB 3DGS plaza](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/spatial-reconstruction/) → [generate a furnished house](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/scene-generation/). Compare [Marble, Lyra and 3D reconstruction tools](https://james-joobs.github.io/awesome-nvidia-physical-ai/tools/spatial-worlds/). The Cosmos example shows how to generate video.
 
-## Human motion and 4D Gaussian reconstruction
-
-**Pause the dance and rotate the 3D model.** Compare the pose with the original video to see which details the camera captured and which the model had to infer. The lab shows how GEM-X estimates body and hand motion, how SOMA maps that motion onto a 3D body, and how generated views, depth and surface normals help refine the reconstruction.
-
-[Open the interactive lab](https://james-joobs.github.io/awesome-nvidia-physical-ai/labs/human-4d-gaussian/#explore) · [Implementation and curriculum](docs/en/labs/human-4d-gaussian.md) · [Lab code](labs/human-4d-gaussian/)
-
 ## RGB-only NuRec, Harmonizer and Alpamayo
 
 Use COLMAP to estimate camera poses from RGB photos, reconstruct the street with NuRec and compare the views before and after Harmonizer. See which objects the detector picked out in the photos and where Alpamayo predicts the vehicle will go. You can run the pipeline on one RTX 5090.
