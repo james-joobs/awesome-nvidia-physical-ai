@@ -4,6 +4,7 @@
 // src/lib/ask/panel-entry.mjs opens it; panel.mjs and the chat load on first use.
 import Icon from '../Icon.astro';
 import AskChat from './AskChat.astro';
+import InquiryLink from './InquiryLink.astro';
 import '../../styles/ask.css';
 import { pageUrl } from '../../lib/catalog.mjs';
 import { homeCopy } from '../../lib/home.mjs';
@@ -24,7 +25,10 @@ const panel = { askPath: pageUrl(locale, 'ask'), help: { href: labs, label: home
     <button type="button" class="close" data-close aria-label={t.panelClose}><Icon name="close" size={20} /></button>
   </header>
   <AskChat locale={locale} id="panel-input" placeholder={t.continuePlaceholder}>
-    <a slot="composer-end" class="ask-action" data-open-ask hidden href={pageUrl(locale, 'ask')}>{t.openInAsk}</a>
+    <div slot="composer-end" class="chat-links">
+      <a class="ask-action" data-open-ask hidden href={pageUrl(locale, 'ask')}>{t.openInAsk}</a>
+      <InquiryLink locale={locale} />
+    </div>
   </AskChat>
 </dialog>
 <div class="chat-resume" data-chat-resume hidden>
@@ -60,7 +64,7 @@ const panel = { askPath: pageUrl(locale, 'ask'), help: { href: labs, label: home
   .chat-panel .ask-banner { margin: 12px 20px 0; }
   .chat-panel .ask-composer { flex: none; gap: 0; padding: 12px 20px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--edge); }
   .chat-panel .ask-hint { display: none; }
-  .chat-panel [data-open-ask] { justify-self: start; }
+  .chat-panel .chat-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
   .chat-panel [hidden] { display: none; }
 
   @media (min-width: 1100px) {

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
 import AskChat from './AskChat.astro';
 import AskNav from './AskNav.astro';
+import InquiryLink from './InquiryLink.astro';
 import '../../styles/ask.css';
 import { pageUrl } from '../../lib/catalog.mjs';
 import { askCopy } from '../../lib/ask/copy.mjs';
@@ -66,6 +67,7 @@ const pageLabels = { ...t, domainLabels, typeLabels: typeLabels[locale] };
         <p class="ask-recent-empty" data-recent-empty>{t.noRecent}</p>
         <ul data-recent-list hidden></ul>
         <button type="button" class="ask-action" data-clear-all hidden>{t.clearAll}</button>
+        <p class="ask-email"><InquiryLink locale={locale} /></p>
       </aside>
     </div>
   </div>

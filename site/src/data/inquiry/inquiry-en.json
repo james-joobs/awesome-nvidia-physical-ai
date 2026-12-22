@@ -1,0 +1,92 @@
+{
+  "title": "Draft of your email",
+  "lede": "Check it, change what you like, then send it yourself. Nothing is emailed until you do. Please leave out confidential information.",
+  "close": "Close",
+  "working": "Turning the conversation into a draft. This takes a few seconds.",
+  "skip": "Write it now without waiting",
+  "ready": "The draft is ready.",
+  "fallback": "This draft was not edited automatically. It contains the conversation as it was, so please read it before you send it.",
+  "kept": "This is the draft you were working on. Starting over discards your changes.",
+  "rebuild": "Start over",
+  "subject": "Subject",
+  "body": "Message",
+  "blanks": "Still blank",
+  "blanksHint": "Fill in only what you know.",
+  "includeChat": "Include the conversation with the AI",
+  "editChat": "Read or edit the conversation",
+  "chatLabel": "Conversation with the AI",
+  "send": "Ways to send it",
+  "copy": "Copy draft",
+  "mailApp": "Open in mail app",
+  "gmail": "Open in Gmail",
+  "outlook": "Open in Outlook on the web (work or school)",
+  "share": "Share to another app",
+  "address": "Our address",
+  "copyAddress": "Copy address",
+  "naver": "For any other web mail, copy the draft and paste it into a new message. We do not store the draft on our server.",
+  "webNote": "Opening Gmail or Outlook also copies the message. If anything is missing, paste it in.",
+  "longNote": "A long draft may be cut short in {names}. The button also copies the full message, so you can clear the new email and paste it in.",
+  "nameMailApp": "the mail app",
+  "copied": "Draft copied. Paste it into your email.",
+  "copiedAddress": "Address copied.",
+  "opened": "A new email is open. Check it, then send it.",
+  "openedCopied": "A new email is open and the message is copied too. Paste it if anything is missing.",
+  "openedShort": "The new email holds only the first part. The whole message is copied: clear the text there and paste it.",
+  "shareFailed": "The share window did not open. Please copy the draft instead.",
+  "manual": "Your browser blocked copying. Please copy the text below yourself.",
+  "manualThenOpen": "Your browser blocked copying. Copy the text below yourself, then press the button again.",
+  "manualLabel": "Text to copy",
+  "truncated": "(Only this much fits here. The whole message is copied: delete this text and paste it.)",
+  "format": {
+    "to": "To",
+    "subject": "Subject",
+    "greeting": "Hello Falcon Eyes,",
+    "chatSummary": "I asked the AI assistant on your site some questions and would like to follow up.",
+    "details": "DETAILS",
+    "topic": "About",
+    "questions": "QUESTIONS",
+    "reply": "HOW TO REACH ME (optional)",
+    "name": "Name",
+    "contact": "Phone or email",
+    "chat": "CONVERSATION WITH THE AI ASSISTANT",
+    "chatNotice": "The answers below were written by AI. Falcon Eyes has not confirmed them.",
+    "q": "Question",
+    "a": "AI answer",
+    "shortened": " (shortened)"
+  },
+  "labels": {
+    "team": "Company and team",
+    "task": "Robot, task or data we work with",
+    "equipment": "Hardware we have (GPU, workstation, server, edge device)",
+    "data": "Data we have",
+    "goal": "What we want to get done, or where we are stuck"
+  },
+  "topics": {
+    "other": {
+      "name": "",
+      "subject": "Physical AI training or deployment inquiry",
+      "fields": [["team", "Company and team"], ["task", "Robot, task or data we work with"], ["equipment", "Hardware we have (GPU, workstation, server, edge device)"], ["goal", "What we want to get done, or where we are stuck"]]
+    },
+    "training": {
+      "name": "Team training",
+      "subject": "Physical AI team training inquiry",
+      "fields": [["team", "Company and team"], ["task", "Robot, simulator or model we work with"], ["", "What our team already knows"], ["goal", "What we want to learn"], ["", "Training language (Korean or English)"]]
+    },
+    "deployment": {
+      "name": "Deployment consulting",
+      "subject": "Physical AI deployment inquiry",
+      "fields": [["team", "Company and team"], ["task", "Robot or task"], ["equipment", "Hardware we have (GPU, workstation, server, edge device)"], ["data", "Data we have"], ["goal", "What we want to get done, or where we are stuck"]]
+    },
+    "technology": {
+      "name": "Technology",
+      "subject": "Question about Falcon Eyes technology",
+      "fields": [["team", "Company and team"], ["task", "Task or object we have in mind"], ["equipment", "Where it will run"], ["goal", "What we want to know"]]
+    },
+    "pilot": {
+      "api": "technology",
+      "name": "GaugeAnything pilot",
+      "subject": "GaugeAnything pilot inquiry",
+      "fields": [["team", "Company and team"], ["task", "Object to measure"], ["", "What we want to measure on it (such as width or diameter)"], ["data", "Photos we have, and the scale in them (marker, known size or mm per pixel)"], ["equipment", "Where it will run"]]
+    }
+  }
+}

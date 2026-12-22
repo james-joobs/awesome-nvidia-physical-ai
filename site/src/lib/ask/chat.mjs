@@ -5,6 +5,7 @@ import { ApiError, stripTutorTag } from './api.mjs';
 import { createConvos, newConvoId } from './convos.mjs';
 import { fill } from './copy.mjs';
 import { wireEnter } from './enter.mjs';
+import { forEmail, wantsPerson } from './inquiry-wanted.mjs';
 import { renderMarkdown } from './markdown.mjs';
 import { nextSteps, normalizeSources, splitCited } from './sources.mjs';
 
@@ -117,7 +118,8 @@ export function errorNote(err, labels, help = null) {
  *   base: string, siteUrl: string, labels: object, mock?: boolean,
  *   request?: () => object, onSaved?: (convo: object) => void,
  *   scope?: () => string, greeting?: () => string, onTutor?: (event: object) => void,
- *   scroll?: 'nearest'|'start', scroller?: HTMLElement, sharePath?: string, help?: { href: string, label: string } }} opts
+ *   scroll?: 'nearest'|'start', scroller?: HTMLElement, sharePath?: string, help?: { href: string, label: string },
+ *   onInquiry?: () => void }} opts
  *   scope: tutor only; the learner's place, so `history` sends only answers of the same
  *     prerequisite, step or quiz question (that is how the server climbs the hint ladder).
  *   greeting: a first assistant message shown in an empty conversation (the tutor's opening).
@@ -126,6 +128,8 @@ export function errorNote(err, labels, help = null) {
  *   scroller: the element that scrolls the thread, when it is not the page; the page then never moves.
  *   sharePath: page that opens share links, when it is not this one.
  *   help: link shown with server errors.
+ *   onInquiry: opens an email draft; offered only under answers to questions about price, training,
+ *     projects or contact, and when the site has no answer.
  */
 export function mountChat(root, opts) {
   const { backend, mode, locale, labels } = opts;
@@ -268,7 +272,15 @@ export function mountChat(root, opts) {
     return { turnId, li, answer, body, status };
   }
 
-  function finishTurn(shell, { text, sources, followups, quality, answerId, fallback = false }) {
+  function renderInquiry(q, quality) {
+    const reason = quality === 'no_evidence' ? labels.inquiryNoAnswer : wantsPerson(q) ? labels.inquiryWanted : '';
+    if (!reason || !opts.onInquiry) return null;
+    const button = el('button', { type: 'button', class: 'ask-btn', 'aria-haspopup': 'dialog', text: labels.inquiryButton });
+    button.addEventListener('click', () => opts.onInquiry());
+    return el('div', { class: 'ask-inquiry' }, el('p', { text: reason }), button);
+  }
+
+  function finishTurn(shell, { q = '', text, sources, followups, quality, answerId, fallback = false }) {
     const known = new Set(sources.map((s) => s.n));
     if (text) shell.body.replaceChildren(renderMarkdown(document, text, makeCiter(shell.turnId, known)));
     shell.status.remove();
@@ -286,6 +298,8 @@ export function mountChat(root, opts) {
       }));
       shell.answer.append(el('div', { class: 'ask-follow' }, el('p', { text: labels.followups }), list));
     }
+    const inquiry = text ? renderInquiry(q, quality) : null;
+    if (inquiry) shell.answer.append(inquiry);
     const actions = el('div', { class: 'ask-actions' });
     if (text) {
       const copyBtn = el('button', { type: 'button', class: 'ask-action' }, icon('copy', 15), labels.copyAnswer);
@@ -368,7 +382,8 @@ export function mountChat(root, opts) {
       if (frame) cancelAnimationFrame(frame);
       turn.a = answerId;
       text = clean(text);
-      finishTurn(shell, { text, sources, followups, quality, answerId, fallback });
+      turn.text = text;
+      finishTurn(shell, { q, text, sources, followups, quality, answerId, fallback });
       announce(labels.answerReady);
       if (mode === 'tutor' && opts.onTutor) opts.onTutor(tutorEvent || { action: 'wait', valid: false, correct: null });
       const saved = convos.save(convo);
@@ -401,6 +416,7 @@ export function mountChat(root, opts) {
   function renderRecord(record) {
     const shell = turnShell(String(record.q || ''));
     finishTurn(shell, {
+      q: String(record.q || ''),
       text: clean(String(record.answer || '')),
       sources: normalizeSources(record.sources, ctx),
       followups: Array.isArray(record.followups) ? record.followups.filter((x) => typeof x === 'string').slice(0, 3) : [],
@@ -447,14 +463,27 @@ export function mountChat(root, opts) {
       }
       status.remove();
       records.forEach(renderRecord);
+      if (saved) convo.turns = saved.turns.map((turn, i) => ({ ...turn, text: clean(String(records[i]?.answer || '')) }));
       if (!saved) {
-        convo.turns = records.map((r) => ({ q: String(r.q || ''), a: typeof r.answer_id === 'string' ? r.answer_id : null }));
+        convo.turns = records.map((r) => ({ q: String(r.q || ''), a: typeof r.answer_id === 'string' ? r.answer_id : null, text: clean(String(r.answer || '')) }));
         convo.title = convo.turns[0]?.q.slice(0, 120) || '';
       }
     } catch (err) {
       status.remove();
       thread.append(errorNote(err, labels, opts.help));
     }
+  }
+
+  /**
+   * The finished turns, for the email draft. Tutor chats are full of commands and pasted output,
+   * so the server is not asked to summarise them (no history); the draft is made in the browser.
+   */
+  function conversation() {
+    const done = convo.turns.filter((turn) => turn.text);
+    return {
+      history: mode === 'tutor' ? [] : done.filter((turn) => turn.a).map((turn) => ({ answer_id: turn.a })),
+      turns: done.map((turn) => forEmail({ q: turn.q, a: turn.text }, labels.inquiryCodeLeftOut)),
+    };
   }
 
   /** Switches to another expert or lab and starts a fresh conversation. */
@@ -464,5 +493,5 @@ export function mountChat(root, opts) {
   }
 
   if (opts.greeting) greet(opts.greeting());
-  return { ask, reset, open, retarget, greet, composer, convos, get busy() { return Boolean(controller); } };
+  return { ask, reset, open, retarget, greet, conversation, composer, convos, get busy() { return Boolean(controller); } };
 }

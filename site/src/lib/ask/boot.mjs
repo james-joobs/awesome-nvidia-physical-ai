@@ -1,6 +1,7 @@
 // Starts one chat panel (AskChat.astro) on the page.
 import { mountChat } from './chat.mjs';
 import { createBackend } from './client.mjs';
+import { openInquiry } from './inquiry.mjs';
 
 /**
  * @param {HTMLElement} page   element carrying data-ask-config JSON {apiBase, base, siteUrl, locale}
@@ -27,7 +28,9 @@ export async function bootChat(page, opts) {
     base: config.base, siteUrl: config.siteUrl, mock: mode === 'mock', request: opts.request, onSaved: opts.onSaved,
     scope: opts.scope, greeting: opts.greeting, onTutor: opts.onTutor,
     scroll: opts.scroll, scroller: opts.scroller, sharePath: opts.sharePath, help: opts.help,
+    onInquiry: () => openInquiry(),
   });
+  window.FalconChat = { conversation: chat.conversation }; // read by the email draft
   return { mode, chat, config, backend };
 }
 

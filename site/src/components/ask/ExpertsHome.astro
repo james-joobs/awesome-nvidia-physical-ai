@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
 import AskChat from './AskChat.astro';
 import AskNav from './AskNav.astro';
+import InquiryLink from './InquiryLink.astro';
 import '../../styles/ask.css';
 import { lessonUrl } from '../../lib/learning.mjs';
 import { pageUrl } from '../../lib/catalog.mjs';
@@ -63,6 +64,7 @@ const names = Object.fromEntries(experts.map((e) => [e.id, { name: e.name }]));
         </div>
       ))}
       <p class="guide-note">{disclaimer[locale]}</p>
+      <p class="ask-email"><InquiryLink locale={locale} /></p>
     </section>
   </div>
 </Base>

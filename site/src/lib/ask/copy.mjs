@@ -66,6 +66,11 @@ export const askCopy = {
     panelClose: 'Close chat',
     panelResume: 'Resume chat',
     openInAsk: 'Open on the Ask page',
+    inquiryLink: 'Email Falcon Eyes',
+    inquiryButton: 'Turn this into an inquiry',
+    inquiryWanted: 'Falcon Eyes answers questions about training and projects by email. This conversation can become your draft.',
+    inquiryNoAnswer: 'If this site does not have your answer, ask Falcon Eyes by email. This conversation can become your draft.',
+    inquiryCodeLeftOut: '(code left out)',
     continuePlaceholder: 'Ask a follow-up',
     continueHint: 'This continues your current conversation.',
     recent: 'Recent conversations',
@@ -217,6 +222,11 @@ export const askCopy = {
     panelClose: '대화 창 닫기',
     panelResume: '대화 이어가기',
     openInAsk: '질문하기 페이지에서 열기',
+    inquiryLink: 'Falcon Eyes에 메일로 문의하기',
+    inquiryButton: '이 내용으로 문의하기',
+    inquiryWanted: '교육이나 프로젝트 문의에는 Falcon Eyes가 메일로 답합니다. 나눈 대화를 메일 초안으로 정리해 드립니다.',
+    inquiryNoAnswer: '찾는 답이 이 사이트에 없다면 Falcon Eyes에 메일로 물어보세요. 나눈 대화를 메일 초안으로 정리해 드립니다.',
+    inquiryCodeLeftOut: '(코드 생략)',
     continuePlaceholder: '이어서 물어보세요',
     continueHint: '지금 대화에 이어서 답합니다.',
     recent: '최근 대화',
@@ -310,5 +320,6 @@ export const fill = (text, vars) => String(text).replace(/\{(\w+)\}/g, (_, k) =>
 // so the rest of the copy above stays out of their HTML.
 const CHAT_KEYS = ['send', 'stop', 'you', 'answer', 'searching', 'rewriting', 'generating', 'answerReady', 'sources', 'moreSources',
   'sourceDetails', 'nextTitle', 'openLab', 'openGuide', 'tutorStart', 'source', 'play', 'closeVideo', 'sampleVideo', 'provenance', 'quality', 'followups', 'share', 'shareCopied',
-  'shareReady', 'shareFailed', 'copyAnswer', 'copied', 'retry', 'stopped', 'errors', 'loadingShared', 'tutorSays', 'fallback'];
+  'shareReady', 'shareFailed', 'copyAnswer', 'copied', 'retry', 'stopped', 'errors', 'loadingShared', 'tutorSays', 'fallback',
+  'inquiryButton', 'inquiryWanted', 'inquiryNoAnswer', 'inquiryCodeLeftOut'];
 export const chatLabels = (locale) => Object.fromEntries(CHAT_KEYS.map((key) => [key, askCopy[locale][key]]));

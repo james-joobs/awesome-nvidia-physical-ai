@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
 import AskChat from './AskChat.astro';
 import AskNav from './AskNav.astro';
+import InquiryLink from './InquiryLink.astro';
 import '../../styles/ask.css';
 import { pageUrl } from '../../lib/catalog.mjs';
 import { askCopy, fill } from '../../lib/ask/copy.mjs';
@@ -124,6 +125,7 @@ const tutorData = { id: flow.id, steps: flow.steps.map((s) => s.id), courses: la
           <p>{t.tutorChatHint}</p>
           <p class="ask-place" data-place aria-live="polite"></p>
           <AskChat locale={locale} id="tutor-input" placeholder={t.tutorPlaceholder} cards={false} />
+          <p class="ask-email"><InquiryLink locale={locale} /></p>
         </section>
       </div>
     </div>
