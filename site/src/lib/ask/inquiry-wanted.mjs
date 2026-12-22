@@ -13,6 +13,7 @@ const WANTED = [
   /\b(get|need|send|request)\b.{0,16}\bquote\b/i,
   /\bhow much\b.{0,40}\b(cost|charge|pay)\b|\bcosts?\b.{0,20}\b(training|course|workshop|project|deployment|service)s?\b/i,
   /\b(team|staff|employee|corporate|company|in-house|on-site|onsite)\b.{0,12}\btraining\b|\btraining\b.{0,24}\b(for|of) (my|our) (team|staff|company|engineers|employees)\b|\btrain (my|our) (team|staff|engineers|employees)\b/i,
+  /\btrain(ing)?\b.{0,30}\b(engineers?|employees|staff|people|students)\b/i,
   /\b(hire|contract|outsource)\b.{0,24}\b(you|someone|team|engineer|project)\b|\bwork with (you|your team)\b/i,
   /\b(contact|email|call|reach|talk to|speak (to|with))\b.{0,16}\b(you|someone|somebody|sales|a person|a human|your team|the team)\b/i,
   /\b(my|our) (company|team|factory|business)\b.{0,40}\b(project|deploy|deployment|help|workshop)\b|\bhelp (my|our) (company|team|factory|business)\b/i,

@@ -8,8 +8,14 @@
 // Any link or button with data-inquiry="training|deployment|technology|pilot|" opens the
 // draft; without this script its href (mailto: or #contact) still works. data-inquiry-blank
 // ignores the chat. A chat on the page can offer its conversation:
-//   window.FalconChat = { conversation() { return { history: [{answer_id}], turns: [{q, a}] } } }
-// and call FalconInquiry.open({ topic, note, blank }).
+//   window.FalconChat = { conversation() { return {
+//     history: [{answer_id}],              stored answers, oldest first
+//     turns: [{q, a, answer_id?}],         as shown; answer_id "" or null: the server has no copy
+//     unanswered: ["…"],                   optional: questions without a usable answer
+//     intake: {team, task, equipment, data, goal, timing},   optional: what the visitor told us
+//   } } }
+// and call FalconInquiry.open({ topic, note, blank, intake, unanswered }). The last two
+// replace what conversation() returns. An opened draft sends "falcon:inquiry-open".
 //
 // Nothing is emailed from here: the visitor copies the draft or opens it in a mail
 // program. Text from the server goes into textareas only, the recipient comes from
@@ -27,6 +33,7 @@
   var SAFE_MAILTO = 1900;
   var LIMIT = { mailto: /Windows/.test(navigator.userAgent) ? SAFE_MAILTO : 8000, gmail: 4500, outlook: 2000 };
   var WAIT_MS = 14000; // the server gives up after about 9 s
+  var INTAKE = ["team", "task", "equipment", "data", "goal", "timing"];
   var MAX_ANSWER = 320; // characters of an answer in a draft made in the browser
 
   var text = null;
@@ -34,6 +41,7 @@
   var draft = null; // { key, edited }
   var request = null;
   var copiedByHand = false;
+  var oldServer = false; // the answer server does not know "intake" and "unanswered" yet
 
   var phone = window.matchMedia("(pointer: coarse)").matches;
 
@@ -84,6 +92,22 @@
     };
   }
 
+  // What the visitor typed for us, one line each.
+  function cleanIntake(raw) {
+    var out = {};
+    INTAKE.forEach(function (key) {
+      var value = clean(raw && raw[key], 300, true);
+      if (value) out[key] = value;
+    });
+    return out;
+  }
+
+  function cleanList(raw) {
+    return list(raw, 50).map(function (q) { return clean(q, 500, true); }).filter(function (q, i, all) {
+      return q && all.lastIndexOf(q) === i;
+    }).slice(-5); // the latest matter most
+  }
+
   // Answers carry citations and light markup that make no sense in an email.
   function plain(answer) {
     var out = answer
@@ -100,15 +124,49 @@
     return cut.slice(0, stop > MAX_ANSWER / 3 ? stop + 1 : MAX_ANSWER).trim() + text.format.shortened;
   }
 
-  function fromPage(topic, turns, note) {
-    var asked = turns.map(function (turn) { return turn.q; });
-    if (note) asked.push(note);
+  function fromPage(topic, chat, note) {
+    // Without a list of unanswered questions every question goes in, as before.
+    var asked = chat.unanswered.length || chat.known ? chat.unanswered.slice() : chat.turns.map(function (turn) { return turn.q; });
+    if (note && asked.indexOf(note) < 0) asked.push(note);
     return normalize({
       topic: topic,
-      summary: turns.length ? text.format.chatSummary : "",
+      subject: localSubject(topic, chat.intake),
+      summary: chat.turns.length ? text.format.chatSummary : "",
       questions: asked.slice(-5),
-      discussed: turns.slice(-5).map(function (turn) { return { q: turn.q, a: plain(turn.a) }; }),
+      discussed: chat.turns.slice(-5).map(function (turn) { return { q: turn.q, a: plain(turn.a) }; }),
     });
+  }
+
+  // "Team training inquiry: ACME robotics", as long as it stays readable in an inbox.
+  function localSubject(topic, intake) {
+    var subject = text.topics[known(topic) || "other"].subject;
+    var who = intake.team || intake.task || "";
+    return who && (subject + ": " + who).length <= 60 ? subject + ": " + who : subject;
+  }
+
+  // Is this question already in the draft, perhaps in other words? Compares letter pairs,
+  // which works for Korean and English alike.
+  function pairs(value) {
+    var bare = value.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+    var out = {};
+    for (var i = 0; i < bare.length - 1; i += 1) out[bare.slice(i, i + 2)] = true;
+    return Object.keys(out);
+  }
+  function covered(question, data) {
+    var there = {};
+    pairs([data.subject, data.summary].concat(data.questions).join(" ")).forEach(function (pair) { there[pair] = true; });
+    var own = pairs(question);
+    return own.length > 0 && own.filter(function (pair) { return there[pair]; }).length / own.length >= 0.6;
+  }
+
+  // Whatever the server made of it: the visitor's own words win, and no open question is lost.
+  function complete(data, chat, note) {
+    data.typed = chat.intake;
+    Object.keys(chat.intake).forEach(function (key) { data.fields[key] = chat.intake[key]; });
+    var open = note && chat.unanswered.indexOf(note) < 0 ? chat.unanswered.concat(note) : chat.unanswered;
+    var missing = open.filter(function (q) { return !covered(q, data); });
+    data.questions = data.questions.slice(0, Math.max(0, 5 - missing.length)).concat(missing).slice(-5);
+    return data;
   }
 
   function compose(data, asTopic) {
@@ -119,7 +177,8 @@
     var bare = function (value) { return value.replace(/[\s.,]/g, "").toLowerCase(); };
     var task = bare(data.fields.task);
     var goal = bare(data.fields.goal);
-    var same = Boolean(task && goal) && (task.indexOf(goal) >= 0 || goal.indexOf(task) >= 0);
+    var typed = data.typed || {};
+    var same = Boolean(task && goal) && !(typed.task && typed.goal) && (task.indexOf(goal) >= 0 || goal.indexOf(task) >= 0);
     if (same && goal.length > task.length) data.fields.task = data.fields.goal;
     var lines = [f.greeting, ""];
     if (data.summary) lines.push(data.summary, "");
@@ -374,12 +433,27 @@
     ui.live.textContent = say(noteKey || "ready");
   }
 
+  // Questions first, latest first, then the facts, in whole pieces up to the server's limit.
+  function asNote(note, chat) {
+    var pieces = (note ? [note] : []).concat(chat.unanswered.slice().reverse().filter(function (q) { return q !== note; }))
+      .concat(Object.keys(chat.intake).map(function (key) { return (text.labels[key] || key) + ": " + chat.intake[key]; }));
+    var out = "";
+    pieces.forEach(function (piece) {
+      var next = out ? out + "\n" + piece : piece.slice(0, 500);
+      if (next.length <= 500) out = next;
+    });
+    return out;
+  }
+
   async function make(options, chat, key) {
     draft = { key: key, edited: false };
     var topic = known(options.topic || "");
-    var local = function () { return compose(fromPage(topic || "other", chat.turns, options.note), topic); };
-    if (!chat.turns.length && !options.note) { show(local()); return; } // the blank form
-    if (!config.endpoint || !(chat.history.length || options.note)) { show(local(), "fallback"); return; }
+    var note = options.note || "";
+    var local = function () { return compose(complete(fromPage(topic || "other", chat, note), chat, note), topic); };
+    var told = Object.keys(chat.intake).length > 0;
+    var open = note || chat.unanswered.length > 0;
+    if (!chat.turns.length && !open && !told) { show(local()); return; } // the blank form
+    if (!config.endpoint || !(chat.history.length || open || told)) { show(local(), "fallback"); return; }
 
     ui.form.hidden = true;
     ui.working.hidden = false;
@@ -388,12 +462,8 @@
     var skipped = false;
     var timer = window.setTimeout(function () { call.abort(); }, WAIT_MS);
     ui.skip.onclick = function () { skipped = true; call.abort(); };
-    var data = null;
-    try {
-      var payload = { lang: config.lang, history: chat.history.slice(-10) };
-      if (topic) payload.topic = text.topics[topic].api || topic;
-      if (options.note) payload.note = options.note.slice(0, 500);
-      var response = await fetch(config.endpoint, {
+    var ask = function (payload) {
+      return fetch(config.endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
@@ -401,14 +471,36 @@
         cache: "no-store",
         signal: call.signal,
       });
-      if (response.ok) data = await response.json();
-    } catch (error) { /* offline, too slow, skipped or closed: use the page's own copy */ }
+    };
+    var payload = { lang: config.lang, history: chat.history.slice(-10) };
+    if (topic) payload.topic = text.topics[topic].api || topic;
+    var data = null;
+    try {
+      var response = null;
+      if (!oldServer || !(told || chat.unanswered.length)) {
+        var full = Object.assign({}, payload);
+        if (note) full.note = note.slice(0, 500);
+        if (told) full.intake = chat.intake;
+        if (chat.unanswered.length) full.unanswered = chat.unanswered;
+        response = await ask(full);
+        if (response.ok) data = await response.json();
+        // A server that knows the new parts always returns fields.timing.
+        var ignored = data ? !(data.fields && "timing" in data.fields) : response.status === 400 || response.status === 404;
+        if (ignored && (told || chat.unanswered.length)) oldServer = true;
+      }
+      if (oldServer && (told || chat.unanswered.length)) {
+        // The only place for the visitor's words on that server is the note.
+        payload.note = asNote(note, chat);
+        response = await ask(payload);
+        if (response.ok) data = await response.json();
+      }
+    } catch (error) { /* offline, too slow, skipped or closed: use what there is */ }
     window.clearTimeout(timer);
     if (request !== call) return;
     request = null;
     if (!ui.dialog.open) { draft = null; return; } // closed while waiting: start again next time
     var onSkip = document.activeElement === ui.skip;
-    if (data && data.summary) show(compose(normalize(data), topic), data.edited === true ? "" : "fallback");
+    if (data && data.summary) show(compose(complete(normalize(data), chat, note), topic), data.edited === true ? "" : "fallback");
     else show(local(), "fallback");
     if (onSkip || skipped) ui.title.focus();
   }
@@ -418,11 +510,23 @@
     if (!text) return false;
     if (!ui) build();
     var talk = !options.blank && window.FalconChat ? window.FalconChat.conversation() : null;
-    var chat = { history: talk ? talk.history : [], turns: talk ? talk.turns : [] };
-    var last = chat.turns[chat.turns.length - 1];
-    var key = [options.topic || "", options.note || "", chat.turns.length, last ? last.q + last.a.length : ""].join("|");
+    var turns = talk ? list(talk.turns, 50) : [];
+    var lost = turns.filter(function (turn) { return "answer_id" in turn && !turn.answer_id; });
+    var given = options.unanswered || (talk && talk.unanswered);
+    var chat = {
+      history: talk ? talk.history : [],
+      turns: turns,
+      unanswered: cleanList((given || []).concat(lost.map(function (turn) { return turn.q; }))),
+      known: Boolean(given || lost.length),
+      intake: cleanIntake(options.intake || (talk && talk.intake)),
+    };
+    var last = turns[turns.length - 1];
+    var key = [options.topic || "", options.note || "", turns.length, last ? last.q + last.a.length : "", JSON.stringify([chat.intake, chat.unanswered])].join("|");
     var again = function () { make(options, chat, key); };
-    if (!ui.dialog.open) ui.dialog.showModal();
+    if (!ui.dialog.open) {
+      ui.dialog.showModal();
+      document.dispatchEvent(new CustomEvent("falcon:inquiry-open"));
+    }
     ui.title.focus();
     ui.dialog.scrollTop = 0;
     if (draft && (draft.key === key || draft.edited)) {

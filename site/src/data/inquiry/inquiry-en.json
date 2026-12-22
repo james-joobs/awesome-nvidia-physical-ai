@@ -2,10 +2,10 @@
   "title": "Draft of your email",
   "lede": "Check it, change what you like, then send it yourself. Nothing is emailed until you do. Please leave out confidential information.",
   "close": "Close",
-  "working": "Turning the conversation into a draft. This takes a few seconds.",
+  "working": "Turning what you wrote into a draft. This takes a few seconds.",
   "skip": "Write it now without waiting",
   "ready": "The draft is ready.",
-  "fallback": "This draft was not edited automatically. It contains the conversation as it was, so please read it before you send it.",
+  "fallback": "This draft was not edited automatically. It contains what you wrote as it was, so please read it before you send it.",
   "kept": "This is the draft you were working on. Starting over discards your changes.",
   "rebuild": "Start over",
   "subject": "Subject",
@@ -59,7 +59,8 @@
     "task": "Robot, task or data we work with",
     "equipment": "Hardware we have (GPU, workstation, server, edge device)",
     "data": "Data we have",
-    "goal": "What we want to get done, or where we are stuck"
+    "goal": "What we want to get done, or where we are stuck",
+    "timing": "When we would like to start"
   },
   "topics": {
     "other": {
@@ -70,12 +71,12 @@
     "training": {
       "name": "Team training",
       "subject": "Physical AI team training inquiry",
-      "fields": [["team", "Company and team"], ["task", "Robot, simulator or model we work with"], ["", "What our team already knows"], ["goal", "What we want to learn"], ["", "Training language (Korean or English)"]]
+      "fields": [["team", "Company and team"], ["task", "Robot, simulator or model we work with"], ["", "What our team already knows"], ["goal", "What we want to learn"], ["", "Training language (Korean or English)"], ["timing", "When we would like to start"]]
     },
     "deployment": {
       "name": "Deployment consulting",
       "subject": "Physical AI deployment inquiry",
-      "fields": [["team", "Company and team"], ["task", "Robot or task"], ["equipment", "Hardware we have (GPU, workstation, server, edge device)"], ["data", "Data we have"], ["goal", "What we want to get done, or where we are stuck"]]
+      "fields": [["team", "Company and team"], ["task", "Robot or task"], ["equipment", "Hardware we have (GPU, workstation, server, edge device)"], ["data", "Data we have"], ["goal", "What we want to get done, or where we are stuck"], ["timing", "When we would like to start"]]
     },
     "technology": {
       "name": "Technology",
@@ -86,7 +87,7 @@
       "api": "technology",
       "name": "GaugeAnything pilot",
       "subject": "GaugeAnything pilot inquiry",
-      "fields": [["team", "Company and team"], ["task", "Object to measure"], ["", "What we want to measure on it (such as width or diameter)"], ["data", "Photos we have, and the scale in them (marker, known size or mm per pixel)"], ["equipment", "Where it will run"]]
+      "fields": [["team", "Company and team"], ["task", "Object to measure"], ["goal", "What we want to measure on it (such as width or diameter)"], ["data", "Photos we have, and the scale in them (marker, known size or mm per pixel)"], ["equipment", "Where it will run"]]
     }
   }
 }

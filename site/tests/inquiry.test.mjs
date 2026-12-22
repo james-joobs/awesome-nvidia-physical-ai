@@ -50,3 +50,13 @@ test('the module keeps the interface this site relies on', () => {
   assert.doesNotMatch(js, /innerHTML|insertAdjacentHTML|localStorage|sessionStorage/);
   assert.ok(askCopy.ko.inquiryButton && askCopy.en.inquiryButton);
 });
+
+test('questions without an answer reach the draft as "unanswered"', () => {
+  const chat = read('../src/lib/ask/chat.mjs');
+  assert.match(chat, /unanswered: mode === 'tutor' \? undefined : open/);
+  assert.match(read('../public/inquiry/inquiry.js'), /unanswered/);
+  // The owner's real question must bring up the offer.
+  assert.equal(wantsPerson('우리 회사 엔지니어 8명 대상으로 Isaac Lab 교육을 받을 수 있나요? 비용도 궁금해요'), true);
+  assert.equal(wantsPerson('Can you train 8 of our engineers on Isaac Lab, and what would it cost?'), true);
+  assert.equal(wantsPerson('젠슨 황은 피지컬 AI에 대해 뭐라고 했나요?'), false);
+});

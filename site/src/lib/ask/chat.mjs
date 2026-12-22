@@ -530,7 +530,7 @@ export function mountChat(root, opts) {
     const open = convo.turns.filter((turn) => !turn.a && ['done', 'failed'].includes(turn.state));
     return {
       history: mode === 'tutor' ? [] : done.filter((turn) => turn.a).map((turn) => ({ answer_id: turn.a })),
-      unanswered: mode === 'tutor' ? [] : open.slice(-5).map((turn) => forEmail({ q: turn.q }, labels.inquiryCodeLeftOut).q).filter(Boolean),
+      unanswered: mode === 'tutor' ? undefined : open.slice(-5).map((turn) => forEmail({ q: turn.q }, labels.inquiryCodeLeftOut).q).filter(Boolean),
       turns: done.map((turn) => forEmail({ q: turn.q, a: turn.text }, labels.inquiryCodeLeftOut)),
     };
   }
