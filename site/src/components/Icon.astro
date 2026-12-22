@@ -1,7 +1,9 @@
 ---
 const { name, size = 20 } = Astro.props;
+// Official logos, only beside a text link to that service (rules and sources: src/assets/brands/README.md).
+const logo = ['github', 'huggingface'].includes(name);
 ---
-<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+{logo ? <span class={`logo logo-${name}`} style={size === 16 ? undefined : `--logo:${size}px`} aria-hidden="true"></span> : <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   {name === 'cube' && <path d="M12 2.8 21 8v8l-9 5.2L3 16V8l9-5.2ZM3 8l9 5.2L21 8m-9 5.2v8" />}
   {name === 'workbench' && <path d="M3 7h18v4H3zM5 11v8m14-8v8M5 15h14m-9-8V4h4v3" />}
@@ -25,4 +27,4 @@ const { name, size = 20 } = Astro.props;
   {name === 'monitor' && <path d="M3 4h18v13H3zM12 17v4m-4 0h8" />}
   {name === 'sun' && <path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19" />}
   {name === 'moon' && <path d="M21 14a9 9 0 1 1-11-11 7 7 0 0 0 11 11Z" />}
-</svg>
+</svg>}

@@ -1,6 +1,7 @@
 // Browser-side chat: composer, streamed answers, citations, sources, follow-ups,
 // share links and the local conversation list. Shared by Ask, AI guides and Tutor.
 
+import { linkIcon } from '../link-icon.mjs';
 import '../figure/figure.js'; // sets globalThis.FalconFigure; the company site uses the same file
 import { ApiError, stripTutorTag } from './api.mjs';
 import { createConvos, newConvoId } from './convos.mjs';
@@ -85,6 +86,12 @@ export function wireComposer(form, { onSend, onStop, labels }) {
       if (focus) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
     },
   };
+}
+
+/** GitHub and Hugging Face links carry their logo (styles/site.css), others an arrow. */
+function linkMark(href) {
+  const name = linkIcon(href);
+  return name === 'external' ? icon(name, 14) : el('span', { class: `logo logo-${name}`, 'aria-hidden': 'true' });
 }
 
 function errorMessage(err, labels) {
@@ -205,7 +212,7 @@ export function mountChat(root, opts) {
     const title = src.video && opts.mock
       ? el('span', { class: 'ask-src-title', text: src.title })
       : el('a', { class: 'ask-src-title', href: src.href, ...(src.external ? { rel: 'noopener noreferrer', target: '_blank' } : {}) },
-        src.title, src.external ? icon('external', 14) : null);
+        src.title, src.external ? linkMark(src.href) : null);
     const body = el('div', { class: 'ask-src-body' }, title, el('p', { class: 'ask-src-meta' },
       el('span', { class: 'ask-tag', text: src.label }), src.date ? el('time', { datetime: src.date, text: src.date }) : null));
     if (src.video) body.append(videoControl(src));

@@ -1,4 +1,5 @@
 ---
+import { linkIcon } from '../lib/link-icon.mjs';
 import Icon from './Icon.astro';
 import AskPrompt from './ask/AskPrompt.astro';
 import { usecases } from '../lib/ask/content.mjs';
@@ -56,7 +57,7 @@ const icons = { research: 'layers', model: 'robot', dataset: 'database', repo: '
               <p class="summary">{item.summary}</p>
             </div>
             <div class="card-links">
-              <a class="plain-link" href={entry.source}>{entry.sourceLabel?.[locale] ?? labels.official}<Icon name="external" size={15} /></a>
+              <a class="plain-link" href={entry.source}>{entry.sourceLabel?.[locale] ?? labels.official}<Icon name={linkIcon(entry.source)} size={16} /></a>
               {entry.related && <a class="plain-link related" href={lessonUrl(locale, entry.related)}>{item.related}<Icon name="right" size={15} /></a>}
               <AskPrompt locale={locale} q={question(entry.title)} label={homeCopy[locale].askUpdate} />
             </div>
