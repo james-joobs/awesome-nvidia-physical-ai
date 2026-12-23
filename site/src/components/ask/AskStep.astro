@@ -12,12 +12,12 @@ const t = askCopy[locale];
 const question = fill(page.startsWith('labs/') ? t.labPrompt : t.launcherPrompt, { title });
 const query = new URLSearchParams({ q: question, from: page });
 ---
-<div class="ask-step">
+<div class="ask-step" data-insight-area="lab-help">
   <span>{t.launcherTitle}</span>
   <a href={`${pageUrl(locale, 'ask')}?${query}`} data-ask-step={step ? fill(t.stepPrompt, { title, step: '{step}' }) : undefined} data-from={page} data-ask-prompt={question}>
     <Icon name="chat" size={16} />{step ? t.askStep : t.onThisPage}
   </a>
-  {lab && tutorById.has(lab) && <a href={pageUrl(locale, `tutor/${lab}`)}><Icon name="workbench" size={16} />{t.tutorTitle}</a>}
+  {lab && tutorById.has(lab) && <a data-insight-cta="lab-tutor" href={pageUrl(locale, `tutor/${lab}`)}><Icon name="workbench" size={16} />{t.tutorTitle}</a>}
 </div>
 
 <script>

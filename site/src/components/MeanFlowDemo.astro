@@ -53,10 +53,13 @@ const scores = [
   <small><a href="https://dsec.ifi.uzh.ch/">DSEC</a> · Gehrig et al. (2021) · <a href={dir+'ATTRIBUTION.txt'}>{ko?'사진·영상 가공 내역':'Media adaptations'}</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small>
 </section>
 <script>
+  import { track } from '../lib/insight/insight.mjs';
+
   const root = document.querySelector<HTMLElement>('#meanflow');
   if (root) {
     const dir = root.dataset.dir!;
     const video = root.querySelector('video')!;
+    video.addEventListener('play', () => track('video', { id: 'meanflow-thun' }), { once: true });
     let position = 0;
     let resume = false;
     const buttons = root.querySelectorAll('button');

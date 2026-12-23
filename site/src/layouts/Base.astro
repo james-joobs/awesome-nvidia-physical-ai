@@ -5,6 +5,7 @@ import '../styles/theme.css';
 import '../styles/site.css';
 import Icon from '../components/Icon.astro';
 import ChatPanel from '../components/ask/ChatPanel.astro';
+import InsightNotice from '../components/InsightNotice.astro';
 import ThemeSelect from '../components/ThemeSelect.astro';
 import TopicMenu from '../components/TopicMenu.astro';
 import { canonicalUrl, site } from '../../address.mjs';
@@ -13,6 +14,7 @@ import { copy, languages, pageUrl, catalogs, repository, repositoryFile } from '
 import { heroImage } from '../lib/assets.mjs';
 import { companyFacts } from '../lib/company.mjs';
 import { falconEyes } from '../lib/home.mjs';
+import { insightConfig } from '../lib/insight/config.mjs';
 import { industryCopy, industryRoute } from '../lib/industry.mjs';
 import { principlesRoute } from '../lib/principles.mjs';
 import { showcaseCopy } from '../lib/showcase.mjs';
@@ -22,6 +24,7 @@ import { weeklyCopy, weeklyRoute } from '../lib/weekly.mjs';
 const { locale, page = '', title, description, socialImage, canonical = page, notFound = false } = Astro.props;
 // The Ask page is the conversation itself; every other page has the panel.
 const hasChat = page !== 'ask' && !notFound;
+const insight = insightConfig(import.meta.env);
 const labels = copy[locale];
 const company = companyFacts(locale);
 const brand = 'Awesome NVIDIA Physical AI';
@@ -95,6 +98,14 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
         });
       })();
     </script>
+    {insight && <>
+      <meta name="insight" content={JSON.stringify(insight)} />
+      {/* First of the page's modules, so that the others can record from their first line. */}
+      <script>
+        import { startInsight } from '../lib/insight/site.mjs';
+        startInsight();
+      </script>
+    </>}
   </head>
   <body>
     <a href="#main-content" class="skip-link">{labels.skip}</a>
@@ -104,7 +115,7 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
           <span class="brand-mark"><Icon name="cube" size={21} /></span>
           <span>Awesome <strong>NVIDIA Physical AI</strong></span>
         </a>
-        {site.company && <a href={falconEyes.home[locale]} class="brand-company">{falconEyes.brand[locale]}</a>}
+        {site.company && <a href={falconEyes.home[locale]} class="brand-company" data-insight-cta="company-header">{falconEyes.brand[locale]}</a>}
         <nav class="main-nav" id="main-nav" aria-label={labels.navigation}>
           <a href={pageUrl(locale, 'ask')} aria-current={page === 'ask' ? 'page' : activeAsk ? 'location' : undefined}>{askCopy[locale].nav}</a>
           <TopicMenu locale={locale} page={page} activeTopic={activeTopic} />
@@ -129,7 +140,7 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
             })}
           </nav>
           <ThemeSelect locale={locale} />
-          <a class="header-github" href={repository} lang="en"><Icon name="github" size={16} />GitHub</a>
+          <a class="header-github" data-insight-cta="github" href={repository} lang="en"><Icon name="github" size={16} />GitHub</a>
         </div>
       </div>
     </header>
@@ -152,10 +163,11 @@ const activeAsk = page === 'ask' || page === 'experts' || page === 'tutor' || pa
           <a href={repositoryFile(catalogs[locale].file)}>{labels.catalog} <Icon name="github" size={16} /></a>
           <a href={repositoryFile('NOTICE.md')}>{labels.license} <Icon name="github" size={16} /></a>
         </div>
-        <section class="footer-company" data-compact={site.company ? undefined : ''} aria-label={company.about}>
+        <section class="footer-company" data-insight-area="footer-company" data-compact={site.company ? undefined : ''} aria-label={company.about}>
           <p class="footer-company-name"><strong>{company.name}</strong> {site.company ? undefined : <span>{falconEyes.footer[locale]}</span>}</p>
           <address>{company.facts.map(({ label, value, href }) => <span>{label} {href ? <a href={href}>{value}</a> : <b>{value}</b>}</span>)}</address>
           <nav aria-label={company.about}><a href={falconEyes.home[locale]}>{company.home}</a>{company.links.map(({ label, href, emphasis }) => <a href={href} class:list={{ main: emphasis }}>{label}</a>)}</nav>
+          {insight && <InsightNotice locale={locale} />}
           <p>{company.copyright}</p>
         </section>
       </div>

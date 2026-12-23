@@ -1,7 +1,9 @@
 // The message box on the home page. The chat it opens (panel.mjs) loads once the page is idle,
 // or as soon as the visitor starts to use it.
 import { wireEnter } from './enter.mjs';
-import { panelEntry } from './panel-entry.mjs';
+import { once, panelEntry } from './panel-entry.mjs';
+import { chatStats } from '../insight/chat-stats.mjs';
+import { track } from '../insight/insight.mjs';
 
 /** The first screen only asks: the conversation itself opens in the chat panel, so the page never grows. */
 export function mountHomeChat(section) {
@@ -38,19 +40,24 @@ export function mountHomeChat(section) {
     loadError.append(text, link('ask-chip', `${askPath}?${new URLSearchParams({ q })}`, labels.retry), link('plain-link', help.href, help.label));
     form.append(loadError);
   };
-  const ask = (q, options) => panel.ask(q, options).then(() => loadError?.remove(), () => showLoadError(q));
+  // In the visit statistics these questions belong to the home page, though the answer opens in the panel.
+  const stats = chatStats({ sample: panel.sample });
+  const opened = once(async () => stats.opened('home'));
+  const ask = (q, options) => (opened(), panel.ask(q, { ...options, surface: 'home' })).then(() => loadError?.remove(), () => showLoadError(q));
 
   const send = async () => {
     const q = input.value.trim();
     if (!q) { input.focus(); return; }
-    await ask(q, { trigger: input });
+    await ask(q, { trigger: input, how: 'typed' });
     if (!loadError?.isConnected && input.value.trim() === q) input.value = '';
   };
   form.addEventListener('submit', (event) => { event.preventDefault(); send(); });
-  wireEnter(input, send);
+  // The button is a [data-insight-cta]; Enter does the same without a click.
+  wireEnter(input, () => { if (input.value.trim() && !panel.sample) track('cta_click', { cta: 'home-chat' }); send(); });
+  input.addEventListener('focus', opened);
   starters.addEventListener('click', (event) => {
     const starter = event.target.closest('[data-starter]');
-    if (starter) ask(starter.textContent, { trigger: starter, fresh: true });
+    if (starter) ask(starter.textContent, { trigger: starter, fresh: true, how: 'starter' });
   });
 
   // While a conversation is going on, say that the box adds to it.

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { distDir, site } from '../address.mjs';
 import { githubAddress } from '../src/lib/addresses.mjs';
-import { apiOrigin, htmlFiles, mediaOrigin, policyFor, scriptHashes } from './add-csp.mjs';
+import { apiOrigin, htmlFiles, insightOrigin, mediaOrigin, policyFor, scriptHashes } from './add-csp.mjs';
 import { readManifest } from './remote-media.mjs';
 
 const LINE = 2000; // characters: the host drops longer lines, and with them the policy
@@ -46,7 +46,7 @@ export const robots = (canonical) => `User-agent: *\nAllow: /\n\nSitemap: ${cano
 if (process.argv[1] === fileURLToPath(import.meta.url) && site.company) {
   writeFileSync(join(distDir, 'robots.txt'), robots(site.canonical));
   const hashes = new Set(htmlFiles(distDir).flatMap((file) => [...scriptHashes(readFileSync(join(distDir, file), 'utf8'))]));
-  const policy = policyFor([...hashes].sort(), apiOrigin(), mediaOrigin);
+  const policy = policyFor([...hashes].sort(), apiOrigin(), mediaOrigin, insightOrigin());
   const media = readManifest();
   writeFileSync(join(distDir, '_headers'), headersFile(policy));
   writeFileSync(join(distDir, '_redirects'), redirectsFile(media));

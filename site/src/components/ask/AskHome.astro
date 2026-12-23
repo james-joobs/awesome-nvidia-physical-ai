@@ -39,7 +39,7 @@ const pageLabels = { ...t, domainLabels, typeLabels: typeLabels[locale] };
           <Fragment slot="composer-end"><WebSwitch locale={locale} /></Fragment>
           <p slot="composer-end" data-back hidden><a class="plain-link"><Icon name="left" size={16} />{t.backToLab}</a></p>
         </AskChat>
-        <section class="ask-explore" aria-labelledby="ask-explore-title" data-explore>
+        <section class="ask-explore" aria-labelledby="ask-explore-title" data-explore data-insight-area="questions">
           <h2 id="ask-explore-title" style="margin-top: 28px">{t.exploreTitle}</h2>
           <ul class="ask-chips" aria-label={t.categories} data-chips hidden>
             <li><button type="button" class="ask-chip" aria-pressed="true" data-chip="">{t.all}</button></li>
@@ -60,7 +60,7 @@ const pageLabels = { ...t, domainLabels, typeLabels: typeLabels[locale] };
           </ul>
         </section>
       </div>
-      <aside class="ask-recent" aria-labelledby="ask-recent-title" data-recent>
+      <aside class="ask-recent" aria-labelledby="ask-recent-title" data-recent data-insight-private data-insight-area="chat">
         <div class="ask-toolbar" data-toolbar hidden>
           <button type="button" class="ask-btn ask-btn-primary" data-new-chat>{t.newChat}</button>
         </div>
@@ -154,8 +154,9 @@ const pageLabels = { ...t, domainLabels, typeLabels: typeLabels[locale] };
 
     chatRef = chat;
     if (chat) {
+      chat.opened();
       page.querySelector('[data-new-chat]')!.addEventListener('click', () => {
-        chat.reset();
+        chat.restart();
         tab.save('ask', null);
         history.replaceState(history.state, '', location.pathname + (mode === 'mock' ? '?mock=1' : ''));
         chat.composer.textarea.focus();

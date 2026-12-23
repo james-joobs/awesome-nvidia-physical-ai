@@ -12,6 +12,8 @@ import { renderMarkdown } from './markdown.mjs';
 import { nextSteps, normalizeSources, oneLine, ownLinks, splitCited } from './sources.mjs';
 import { youtubeFrame, youtubeNote } from '../youtube.mjs';
 import { allowWeb, webAllowed, webFeature } from './web-search.mjs';
+import { chatStats } from '../insight/chat-stats.mjs';
+import { track } from '../insight/insight.mjs';
 
 const figures = globalThis.FalconFigure;
 const MAX = 500;
@@ -54,6 +56,7 @@ export function wireComposer(form, { onSend, onStop, labels }) {
   const btnText = btn.querySelector('.sr-only');
   const btnIcon = btn.querySelector('[data-icon]');
   let busy = false;
+  let suggested = ''; // a question of ours put into the box; sent as it is, it was not typed
 
   const grow = () => {
     ta.style.height = 'auto';
@@ -70,7 +73,7 @@ export function wireComposer(form, { onSend, onStop, labels }) {
     if (busy) return;
     const q = ta.value.trim().slice(0, MAX);
     if (!q) { ta.focus(); return; }
-    if (onSend(q) !== false) { ta.value = ''; grow(); }
+    if (onSend(q, q === suggested ? 'starter' : 'typed') !== false) { ta.value = ''; grow(); }
   };
   form.addEventListener('submit', (e) => { e.preventDefault(); send(); });
   btn.addEventListener('click', (e) => { if (busy) { e.preventDefault(); onStop(); } });
@@ -82,8 +85,9 @@ export function wireComposer(form, { onSend, onStop, labels }) {
     textarea: ta,
     send,
     setBusy(v) { busy = Boolean(v); paint(); },
-    fill(text, { focus = true } = {}) {
+    fill(text, { focus = true, how = 'starter' } = {}) {
       ta.value = String(text).slice(0, MAX);
+      suggested = how === 'starter' ? ta.value.trim() : '';
       grow();
       if (focus) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
     },
@@ -142,6 +146,7 @@ export function errorNote(err, labels, help = null) {
  *   hold: true while a typed question must wait (it stays in the box); the caller then runs composer.send().
  *   sharePath: page that opens share links, when it is not this one.
  *   help: link shown with server errors.
+ *   surface: the name of this chat in the visit statistics when it talks to the whole site (default 'ask').
  *   onInquiry: opens an email draft; offered only under answers to questions about price, training,
  *     projects or contact, and when the site has no answer.
  */
@@ -158,6 +163,8 @@ export function mountChat(root, opts) {
 
   const announce = (text) => { live.textContent = ''; setTimeout(() => { live.textContent = text; }, 30); };
   const scopeNow = () => (opts.scope ? opts.scope() : null);
+  const stats = chatStats({ sample: opts.mock });
+  const whereNow = () => (mode === 'ask' ? { surface: opts.surface ?? 'ask', scope: '' } : { surface: mode, scope: `${mode}:${target}` });
   // Answers from the internet are not stored, so the server cannot build on them: after one, a question starts afresh.
   const history = () => {
     const scope = scopeNow();
@@ -172,7 +179,7 @@ export function mountChat(root, opts) {
 
   const composer = wireComposer(root.querySelector('form[data-composer]'), {
     labels,
-    onSend: (q) => { if (opts.hold?.()) return false; ask(q); return true; }, // held: the text stays in the box
+    onSend: (q, how) => { if (opts.hold?.()) return false; ask(q, {}, { how }); return true; }, // held: the text stays in the box
     onStop: () => controller?.abort(),
   });
 
@@ -206,7 +213,7 @@ export function mountChat(root, opts) {
   }
 
   /** Cited sources as a short list; the excerpts, and sources the answer did not use, open together. */
-  function renderSources(turnId, list, text) {
+  function renderSources(turnId, list, text, seen) {
     if (!list.length) return null;
     const split = splitCited(list, text);
     const cited = split.cited.filter((src) => src.type !== 'web'); // these have their own list (renderWeb)
@@ -214,41 +221,42 @@ export function mountChat(root, opts) {
     if (!cited.length && !rest.length) return null;
     const section = el('section', { class: 'ask-sources', 'aria-label': labels.sources },
       el('h3', { class: 'ask-sources-title', text: labels.sources }));
-    if (cited.length) section.append(el('ol', { class: 'ask-source-list' }, ...cited.map((src) => sourceRow(turnId, src))));
+    if (cited.length) section.append(el('ol', { class: 'ask-source-list' }, ...cited.map((src) => sourceRow(turnId, src, seen))));
     const excerpts = cited.filter((src) => src.snippet);
     if (excerpts.length || rest.length) {
       section.append(el('details', { class: 'ask-details ask-sources-more' },
         el('summary', { text: labels.sourceDetails }),
         excerpts.length ? el('ol', { class: 'ask-excerpts' }, ...excerpts.map((src) => el('li', {}, ...sourceDetail(src)))) : null,
         rest.length ? el('p', { class: 'ask-sources-title', text: labels.moreSources }) : null,
-        rest.length ? el('ol', { class: 'ask-source-list' }, ...rest.map((src) => sourceRow(turnId, src))) : null));
+        rest.length ? el('ol', { class: 'ask-source-list' }, ...rest.map((src) => sourceRow(turnId, src, seen))) : null));
     }
     return section;
   }
 
   /** Pages from the internet that the answer cites, apart from our own sources and marked as unchecked. */
-  function renderWeb(turnId, list, text, query) {
+  function renderWeb(turnId, list, text, query, seen) {
     const { cited } = splitCited(list.filter((src) => src.type === 'web'), text);
     if (!cited.length) return null;
     const words = oneLine(query, 100);
     return el('section', { class: 'ask-sources ask-web-sources', 'aria-label': labels.webSources },
       el('h3', { class: 'ask-sources-title', text: labels.webSources }),
       el('p', { class: 'ask-web-note' }, el('strong', { text: labels.webUnchecked }), words ? ` ${fill(labels.webWords, { words })}` : ''),
-      el('ol', { class: 'ask-source-list' }, ...cited.map((src) => sourceRow(turnId, src))));
+      el('ol', { class: 'ask-source-list' }, ...cited.map((src) => sourceRow(turnId, src, seen))));
   }
 
   const numberTag = (src) => el('span', { class: 'ask-src-n', 'aria-hidden': 'true', text: String(src.n) });
 
-  function sourceRow(turnId, src) {
+  function sourceRow(turnId, src, seen) {
     const title = src.video && opts.mock
       ? el('span', { class: 'ask-src-title', text: src.title })
       : el('a', { class: 'ask-src-title', href: src.href, ...(src.external ? { rel: src.type === 'web' ? 'noopener noreferrer nofollow' : 'noopener noreferrer', target: '_blank' } : {}) },
         src.title, src.type === 'web' ? icon('external', 14) : src.external ? linkMark(src.href) : null);
+    if (title.href) title.addEventListener('click', () => stats.source(seen, src));
     const body = el('div', { class: 'ask-src-body' }, title, el('p', { class: 'ask-src-meta' },
       el('span', { class: 'ask-tag', text: src.type === 'web' ? src.host : src.label }),
       src.date ? el('time', { datetime: src.date, text: src.edited ? fill(labels.webEdited, { date: src.date }) : src.date }) : null));
     if (src.type === 'web' && src.snippet) body.append(el('p', { class: 'ask-src-snippet', text: src.snippet }));
-    if (src.video) body.append(videoControl(src));
+    if (src.video) body.append(videoControl(src, seen));
     return el('li', { class: 'ask-src', id: `src-${turnId}-${src.n}`, tabindex: '-1' }, numberTag(src), body);
   }
 
@@ -260,12 +268,14 @@ export function mountChat(root, opts) {
       el('p', { class: 'ask-src-snippet', text: src.snippet }))];
   }
 
-  function videoControl(src) {
+  function videoControl(src, seen) {
     if (opts.mock) return el('p', { class: 'ask-src-note', text: labels.sampleVideo });
     const wrap = el('div', { class: 'ask-video' });
     const note = el('small', { class: 'ask-video-note', text: youtubeNote(locale) });
     const play = el('button', { type: 'button', class: 'ask-chip ask-play' }, icon('play', 14), fill(labels.play, { t: src.video.time }));
     play.addEventListener('click', () => {
+      stats.source(seen, { n: src.n, href: src.video.embed });
+      track('video', { id: src.video.id });
       const frame = youtubeFrame(src.video.embed, src.title);
       const close = el('button', { type: 'button', class: 'ask-chip', text: labels.closeVideo });
       close.addEventListener('click', () => { wrap.replaceChildren(play, note); play.focus(); });
@@ -286,13 +296,15 @@ export function mountChat(root, opts) {
     box.scrollBy({ top: by, behavior });
   }
 
-  function makeCiter(turnId, known) {
+  function makeCiter(turnId, sources, seen) {
+    const known = new Map(sources.map((src) => [src.n, src]));
     return (n) => {
       if (!known.has(n)) return null;
       const a = el('a', { class: 'ask-cite', href: `#src-${turnId}-${n}`, 'aria-label': fill(labels.source, { n }) }, String(n));
       a.addEventListener('click', (e) => {
         const node = document.getElementById(`src-${turnId}-${n}`);
         if (!node) return;
+        stats.source(seen, known.get(n));
         e.preventDefault();
         bringIntoView(node, 'nearest', matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
         node.focus({ preventScroll: true });
@@ -319,8 +331,8 @@ export function mountChat(root, opts) {
    * Writes the answer into its box, with a figure at its place. A figure that is already there is
    * not touched: only the text around it is renewed, so it keeps its focus and its size.
    */
-  function fillBody(shell, text, sources, visuals) {
-    const cite = makeCiter(shell.turnId, new Set(sources.map((s) => s.n)));
+  function fillBody(shell, text, sources, visuals, seen) {
+    const cite = makeCiter(shell.turnId, sources, seen);
     const write = (part) => renderMarkdown(document, own(part), cite);
     const item = figures.list(visuals, text)[0];
     if (!item) { shell.body.replaceChildren(write(text)); return; }
@@ -343,8 +355,9 @@ export function mountChat(root, opts) {
     return el('div', { class: 'ask-inquiry' }, el('p', { text: reason }), button);
   }
 
-  function finishTurn(shell, { q = '', text, visuals = [], sources, followups, quality, answerId, fallback = false, web = null }) {
-    if (text) fillBody(shell, text, sources, visuals);
+  /** Adds what belongs under a finished answer; returns how many sources it cites. */
+  function finishTurn(shell, { q = '', text, visuals = [], sources, followups, quality, answerId, fallback = false, web = null, seen }) {
+    if (text) fillBody(shell, text, sources, visuals, seen);
     shell.status.remove();
     if (fallback && labels.fallback?.[mode]) shell.answer.append(el('p', { class: 'ask-note ask-note-quiet', text: labels.fallback[mode] }));
     // Asked about training or a project and the site has nothing: the way to a person comes first,
@@ -357,14 +370,14 @@ export function mountChat(root, opts) {
     const cited = [text, ...figures.list(visuals, text).map((item) => figures.toText(item.figure, locale))].join('\n');
     const nextNode = quality === 'no_evidence' ? null : renderNext(sources, cited);
     if (nextNode) shell.answer.append(nextNode);
-    const srcNode = renderSources(shell.turnId, sources, cited);
+    const srcNode = renderSources(shell.turnId, sources, cited, seen);
     if (srcNode) shell.answer.append(srcNode);
-    const webNode = renderWeb(shell.turnId, sources, cited, web?.query);
+    const webNode = renderWeb(shell.turnId, sources, cited, web?.query, seen);
     if (webNode) shell.answer.append(webNode);
     if (followups?.length) {
       const list = el('ul', {}, ...followups.map((q) => {
         const b = el('button', { type: 'button', class: 'ask-chip', text: own(q) });
-        b.addEventListener('click', () => ask(q));
+        b.addEventListener('click', () => ask(q, {}, { how: 'followup', surface: seen.surface }));
         return el('li', {}, b);
       }));
       shell.answer.append(el('div', { class: 'ask-follow' }, el('p', { text: labels.followups }), list));
@@ -375,6 +388,7 @@ export function mountChat(root, opts) {
     if (text) {
       const copyBtn = el('button', { type: 'button', class: 'ask-action' }, icon('copy', 15), labels.copyAnswer);
       copyBtn.addEventListener('click', async () => {
+        stats.action('copy', seen);
         try { await navigator.clipboard.writeText(`${own(figures.withText(text, visuals, locale))}\n\n${labels.copiedFrom}`); announce(labels.copied); } catch { /* clipboard blocked */ }
       });
       actions.append(copyBtn);
@@ -382,10 +396,11 @@ export function mountChat(root, opts) {
     if (answerId) {
       const share = el('button', { type: 'button', class: 'ask-action' }, icon('share', 15), labels.share);
       const out = el('p', { class: 'ask-share-out', role: 'status' });
-      share.addEventListener('click', () => shareThread(answerId, out));
+      share.addEventListener('click', () => { stats.action('share', seen); shareThread(answerId, out); });
       actions.append(share, out);
     }
     if (actions.childElementCount) shell.answer.append(actions);
+    return splitCited(sources, cited).cited.length;
   }
 
   const linkTo = (param, id) => shareUrl({ href: location.href, path: typeof opts.sharePath === 'function' ? opts.sharePath() : opts.sharePath, param, id, mock: opts.mock });
@@ -406,13 +421,21 @@ export function mountChat(root, opts) {
     }
   }
 
-  async function ask(q, extra = {}) {
+  /**
+   * @param {{ how?: 'typed'|'followup'|'starter'|'retry', surface?: string, n?: number }} origin  for the visit statistics;
+   *   surface: where the question was asked, when that is not this chat. Its answer and follow-ups count there too.
+   */
+  async function ask(q, extra = {}, { how = 'typed', surface, n } = {}) {
     if (controller) return;
     const shell = turnShell(q);
     const talk = convo; // the visitor may switch to another conversation before the answer ends
     const turn = { q, a: null, scope: scopeNow(), state: 'pending' };
     talk.turns.push(turn);
     if (!talk.title) talk.title = q.slice(0, 120);
+    const place = opts.request ? opts.request() : {};
+    const step = { phase: place.phase, step: place.phase === 'step' ? place.step : '' };
+    const seen = stats.asked(talk, turn, { ...whereNow(), ...(surface ? { surface } : {}), how, n, ...step });
+    let firstMs;
     const running = new AbortController();
     controller = running;
     const changed = () => { if (talk === convo) opts.onChange?.(); };
@@ -435,7 +458,7 @@ export function mountChat(root, opts) {
     let frame = 0;
     const paint = () => {
       frame = 0;
-      fillBody(shell, clean(text), sources, visuals);
+      fillBody(shell, clean(text), sources, visuals, seen);
     };
     const handlers = {
       onStatus: (stage, detail) => {
@@ -452,6 +475,7 @@ export function mountChat(root, opts) {
       onTutor: (event) => { tutorEvent = event; },
       onSources: (list) => { turn.sources = list; sources = normalizeSources(list, ctx); },
       onDelta: (t) => {
+        firstMs ??= stats.since(seen);
         text += t;
         if (shell.status.textContent !== labels.generating) shell.status.textContent = labels.generating;
         if (!frame) frame = requestAnimationFrame(paint);
@@ -471,16 +495,20 @@ export function mountChat(root, opts) {
         answerId = typeof done.answer_id === 'string' ? done.answer_id : null;
       },
     };
-    const request = { q, history: history(), ...(webOn || mode === 'tutor' ? {} : { web: false }), ...(opts.request ? opts.request() : {}), ...extra };
+    const request = { q, history: history(), ...(webOn || mode === 'tutor' ? {} : { web: false }), ...place, ...extra };
     try {
       if (mode === 'expert') await backend.expertAsk(target, request, handlers, running.signal);
       else if (mode === 'tutor') await backend.tutorAsk(target, request, handlers, running.signal);
       else await backend.ask(request, handlers, running.signal);
+      const ms = stats.since(seen);
       if (frame) cancelAnimationFrame(frame);
       turn.a = answerId;
+      seen.answer_id = answerId ?? '';
       text = clean(text);
       Object.assign(turn, { text, visuals, followups, quality, web, state: 'done' });
-      finishTurn(shell, { q, text, visuals, sources, followups, quality, answerId, fallback, web });
+      const cited = finishTurn(shell, { q, text, visuals, sources, followups, quality, answerId, fallback, web, seen });
+      stats.answered(seen, { quality, ms, firstMs, sources: cited, web: Boolean(web), followups: followups.length });
+      if (mode === 'tutor' && tutorEvent) stats.tutor(seen, step, tutorEvent);
       announce(labels.answerReady);
       if (mode === 'tutor' && opts.onTutor) opts.onTutor(tutorEvent || { action: 'wait', valid: false, correct: null });
       const saved = convos.save(talk);
@@ -488,8 +516,9 @@ export function mountChat(root, opts) {
     } catch (err) {
       if (frame) cancelAnimationFrame(frame);
       const aborted = err && err.name === 'AbortError';
+      stats.failed(seen, err, { partial: Boolean(text) });
       Object.assign(turn, { text: clean(text), visuals, state: aborted ? 'stopped' : 'failed' });
-      finishTurn(shell, { text: clean(text), visuals, sources, followups: [], quality: '', answerId: null, fallback });
+      finishTurn(shell, { text: clean(text), visuals, sources, followups: [], quality: '', answerId: null, fallback, seen });
       const note = aborted
         ? el('div', { class: 'ask-error', role: 'status' }, el('p', { text: labels.stopped }))
         : errorNote(err, labels, opts.help);
@@ -498,7 +527,7 @@ export function mountChat(root, opts) {
         retry.addEventListener('click', () => {
           shell.li.remove();
           talk.turns = talk.turns.filter((t) => t !== turn);
-          ask(q, extra);
+          ask(q, extra, { how: 'retry', surface: seen.surface, n: turn.n });
         });
         note.querySelector('p').after(retry);
       }
@@ -524,12 +553,13 @@ export function mountChat(root, opts) {
       followups: Array.isArray(record.followups) ? record.followups.filter((x) => typeof x === 'string').slice(0, 3) : [],
       quality: record.quality || '',
       answerId: null,
+      seen: stats.shown(convo, null, whereNow()),
     });
     return shell;
   }
 
   /** The conversation as shown, for keeping in the tab (tab.mjs). */
-  const snapshot = () => ({ id: convo.id, title: convo.title, turns: convo.turns });
+  const snapshot = () => ({ id: convo.id, title: convo.title, turns: convo.turns, insight: convo.insight });
 
   /** Shows a snapshot() again, without the server. */
   function restore(talk) {
@@ -539,7 +569,7 @@ export function mountChat(root, opts) {
     convo = { ...convo, ...talk };
     for (const turn of talk.turns) {
       const shell = turnShell(turn.q);
-      finishTurn(shell, { q: turn.q, text: turn.text, visuals: turn.visuals, sources: normalizeSources(turn.sources, ctx), followups: turn.followups, quality: turn.quality, answerId: turn.a, web: turn.web });
+      finishTurn(shell, { q: turn.q, text: turn.text, visuals: turn.visuals, sources: normalizeSources(turn.sources, ctx), followups: turn.followups, quality: turn.quality, answerId: turn.a, web: turn.web, seen: stats.shown(convo, turn, whereNow()) });
       if (turn.state === 'done') continue;
       const note = el('div', { class: 'ask-error', role: 'status' }, el('p', { text: turn.state === 'stopped' ? labels.stopped : labels.interrupted }));
       const retry = el('button', { type: 'button', class: 'ask-chip', text: labels.retry });
@@ -547,7 +577,7 @@ export function mountChat(root, opts) {
         if (controller) return;
         shell.li.remove();
         convo.turns = convo.turns.filter((t) => t !== turn);
-        ask(turn.q);
+        ask(turn.q, {}, { how: 'retry', n: turn.n });
       });
       note.append(retry);
       shell.answer.append(note);
@@ -573,6 +603,18 @@ export function mountChat(root, opts) {
     greetingNode = null;
     convo = { id: newConvoId(), mode, target, title: '', turns: [] };
     if (opts.greeting) greet(opts.greeting());
+  }
+
+  /** The visitor's own "new conversation". */
+  function restart() {
+    stats.action('new', stats.shown(convo, convo.turns.at(-1), whereNow()));
+    reset();
+  }
+
+  /** The visitor opened this chat, or turned to another guide in it. */
+  function opened() {
+    const { surface, scope } = whereNow();
+    stats.opened(surface, scope);
   }
 
   /** Reopens a shared thread (?thread=) or answer (?a=), or a conversation saved in this browser. */
@@ -633,5 +675,5 @@ export function mountChat(root, opts) {
   }
 
   if (opts.greeting) greet(opts.greeting());
-  return { ask, reset, open, snapshot, restore, retarget, greet, conversation, composer, convos, get busy() { return Boolean(controller); } };
+  return { ask, reset, restart, opened, open, snapshot, restore, retarget, greet, conversation, composer, convos, get busy() { return Boolean(controller); } };
 }

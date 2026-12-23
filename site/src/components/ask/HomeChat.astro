@@ -25,11 +25,11 @@ const live = Boolean(cleanBase(apiBase, { local: true }));
     <p>{home.intro}</p>
   </header>
   <AskChat locale={locale} id="home-ask-input" placeholder={home.placeholder}
-    cards={false} initial={live ? 'live' : 'off'} offBody={home.offBody} noscript={home.noscript}>
+    cards={false} cta="home-chat" initial={live ? 'live' : 'off'} offBody={home.offBody} noscript={home.noscript}>
     <a slot="off-actions" class="button button-primary" href={labs}>{home.labs} <Icon name="down" size={16} /></a>
   </AskChat>
   <noscript><style is:inline>.home-chat-starters { display: none; }</style></noscript>
-  <div class="home-chat-starters" data-starters hidden={!live}>
+  <div class="home-chat-starters" data-starters hidden={!live} data-insight-area="chat" data-insight-cta="home-starters" data-insight-private>
     <h2 id="ask-starters">{t.starters}</h2>
     <ul aria-labelledby="ask-starters">
       {homeStarters[locale].map((q) => <li><button type="button" class="ask-chip" data-starter>{q}</button></li>)}

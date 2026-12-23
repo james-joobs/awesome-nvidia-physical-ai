@@ -21,7 +21,7 @@ const config = {
 };
 const mailto = `mailto:${inquiryAddress}?subject=${encodeURIComponent(text.topics.other.subject)}&body=${encodeURIComponent(`${text.format.greeting}\n\n`.replaceAll('\n', '\r\n'))}`;
 ---
-<a class="ask-action" href={mailto} data-inquiry-config={JSON.stringify(config)}>{askCopy[locale].inquiryLink}</a>
+<a class="ask-action" data-insight-cta="inquiry" href={mailto} data-inquiry-config={JSON.stringify(config)}>{askCopy[locale].inquiryLink}</a>
 
 <script>
   import { wireInquiry } from '../../lib/ask/inquiry.mjs';

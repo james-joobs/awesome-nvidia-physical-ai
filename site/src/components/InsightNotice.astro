@@ -1,0 +1,46 @@
+---
+// What the visit statistics record, and the switch that turns them off. Only on builds that have
+// statistics. The choice is kept in this browser for this address.
+const { locale } = Astro.props;
+const t = locale === 'ko' ? {
+  off: '방문 통계 끄기',
+  what: '쿠키나 브라우저 식별자 없이 방문 경로, 본 페이지, 클릭, 스크롤, 사이트 검색어, 챗봇·실습·문의 이용 과정(직접 쓴 내용과 답변은 제외), 영상 재생, 대략적인 위치와 기기 종류를 기록하며, 브라우저가 추적 거부 신호를 보내면 아무것도 기록하지 않습니다.',
+  failed: '이 브라우저에 설정을 저장하지 못했습니다.',
+} : {
+  off: 'Turn off visit statistics',
+  what: 'Without cookies or a browser identifier, we record how you got here, pages viewed, clicks, scrolling, site search words, how you use the chat, labs and inquiry form (never what you write or the answers), video plays, and your approximate location and device type; if your browser sends a do-not-track signal, we record nothing.',
+  failed: 'This browser could not save the setting.',
+};
+---
+<div class="insight-notice" data-insight-notice>
+  <label><input type="checkbox" data-insight-off aria-describedby="insight-what" />{t.off}</label>
+  <p id="insight-what">{t.what}</p>
+  <p role="status" data-failed={t.failed}></p>
+</div>
+
+<script>
+  import { optedOut, setOptOut } from '../lib/insight/insight.mjs';
+  import { startInsight } from '../lib/insight/site.mjs';
+
+  const notice = document.querySelector<HTMLElement>('[data-insight-notice]')!;
+  const off = notice.querySelector<HTMLInputElement>('[data-insight-off]')!;
+  const status = notice.querySelector<HTMLElement>('[role=status]')!;
+  const sync = () => { off.checked = optedOut(); };
+  sync();
+  off.addEventListener('change', () => {
+    status.textContent = setOptOut(off.checked) ? '' : status.dataset.failed!;
+    sync();
+    if (!off.checked) startInsight();
+  });
+  window.addEventListener('storage', sync);
+  window.addEventListener('pageshow', sync);
+</script>
+
+<style>
+  :global(html:not([data-js])) .insight-notice { display: none; }
+  .insight-notice { display: grid; gap: 2px; margin-block: 4px; }
+  label { display: inline-flex; align-items: center; gap: 8px; justify-self: start; min-height: 36px; color: var(--text); font-weight: 500; cursor: pointer; }
+  input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent-fill); }
+  p { max-width: 90ch; }
+  [role=status]:empty { display: none; }
+</style>

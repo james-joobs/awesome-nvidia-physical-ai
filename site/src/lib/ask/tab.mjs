@@ -33,8 +33,11 @@ export function cleanTalk(raw) {
     followups: strings(t.followups, 3, 300),
     quality: str(t.quality, 20),
     state: STATES.includes(t.state) ? t.state : 'done',
+    ...(Number.isInteger(t.n) && t.n > 0 ? { n: t.n } : {}), // its number in the visit statistics
   }));
-  return turns.length ? { id: raw.id.slice(0, 24), title: str(raw.title, 120), turns } : null;
+  // insight: a random id for this conversation in the visit statistics (insight/chat-stats.mjs); it ends with the tab.
+  const insight = /^[A-Za-z0-9_-]{12}$/.test(raw.insight) ? { insight: raw.insight } : {};
+  return turns.length ? { id: raw.id.slice(0, 24), title: str(raw.title, 120), turns, ...insight } : null;
 }
 
 const session = () => { try { return globalThis.sessionStorage ?? null; } catch { return null; } };

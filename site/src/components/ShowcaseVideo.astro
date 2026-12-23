@@ -10,7 +10,7 @@ const [width,height] = clip.dimensions?.[locale] ?? [clip.width,clip.height];
 const playLabel = locale === 'ko' ? `${title} ${labels.play}` : `${labels.play} ${title}`;
 ---
 <div class="video-frame" style={{aspectRatio: `${width} / ${height}`}}>
-  <a href={movie} class="video-cover" data-video-cover data-autoplay={autoplay ? '' : undefined} aria-label={playLabel}>
+  <a href={movie} class="video-cover" data-video-cover data-video={mediaId} data-autoplay={autoplay ? '' : undefined} aria-label={playLabel}>
     <img src={poster} width={width} height={height} loading={eager ? 'eager' : 'lazy'}
       fetchpriority={eager ? 'high' : 'auto'} alt="" />
     <span class="video-play" aria-hidden="true">
@@ -22,6 +22,8 @@ const playLabel = locale === 'ko' ? `${title} ${labels.play}` : `${labels.play} 
 </div>
 
 <script>
+  import { track } from '../lib/insight/insight.mjs';
+
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   for (const cover of document.querySelectorAll<HTMLAnchorElement>('[data-video-cover]')) {
     const player = cover.nextElementSibling;
@@ -38,6 +40,7 @@ const playLabel = locale === 'ko' ? `${title} ${labels.play}` : `${labels.play} 
     cover.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      track('video', { id: cover.dataset.video! });
       void play().catch(() => {});
       player.focus();
     });
