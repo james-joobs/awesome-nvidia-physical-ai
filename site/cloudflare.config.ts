@@ -5,7 +5,8 @@ export default {
 		compatibilityDate: "2026-12-22",
 		workersDev: false,
 		previewUrls: false,
-		domains: ["learn.falconoon.com"],
+		// The DNS record of this name must be proxied. A route can be added before that, without a gap.
+		triggers: [{ type: "fetch", pattern: "learn.falconoon.com/*", zone: "falconoon.com" }],
 		assets: { htmlHandling: "auto-trailing-slash", notFoundHandling: "404-page" },
 	},
 };
