@@ -2,7 +2,6 @@
 dist/
 node_modules/
 dist-learn/
-# Written by scripts/hosting.mjs and scripts/remote-media.mjs
-firebase.json
+# Written by scripts/remote-media.mjs and the deploy command
 remote-media.json
-.firebase/
+.cloudflare/

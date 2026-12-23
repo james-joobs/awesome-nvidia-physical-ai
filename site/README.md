@@ -27,7 +27,7 @@ The same commit is served at two addresses. Neither redirects to the other.
 | --- | --- | --- |
 | Address | `https://james-joobs.github.io/awesome-nvidia-physical-ai/` | `https://learn.falconoon.com/` |
 | Command | `npm run build` | `npm run build:learn` |
-| Output | `dist/` | `dist-learn/`, plus `firebase.json` |
+| Output | `dist/` | `dist-learn/` |
 
 Settings, read from the environment by `address.mjs`:
 
@@ -35,6 +35,6 @@ Settings, read from the environment by `address.mjs`:
 - `SITE_CANONICAL`: the address search engines should list. The default is GitHub Pages. Give both builds the same value. Canonical links, `hreflang`, `og:url` and the sitemap all follow it, so the other copy tells search engines to list this one. Switch it to `https://learn.falconoon.com/` only after that address is live.
 - `PUBLIC_ASK_API_BASE`: the answer server, which must accept requests from both origins.
 
-`build:learn` builds both copies. Media files over 400 KB are then taken out of `dist-learn/`, and that address redirects them to the same path on GitHub Pages (`scripts/remote-media.mjs` has the rule and writes the list to `remote-media.json`). Release GitHub Pages first, then run `npm run check:media`: it fails while a file is missing there.
+`build:learn` builds both copies. Videos and other media files over 400 KB are then taken out of `dist-learn/`, and that address redirects them to the same path on GitHub Pages (`scripts/remote-media.mjs` has the rule and writes the list to `remote-media.json`). Release GitHub Pages first, then run `npm run check:media`: it fails while a file is missing there.
 
-`firebase.json` holds those redirects and the response headers. It, `remote-media.json` and `dist-learn/` stay out of Git, and the GitHub Pages workflow uses none of them. The build stops if a page links to the other address, or if its search tags disagree.
+The Falcon Eyes address is a static site on Cloudflare Workers. `cf deploy dist-learn` publishes it with the settings in `cloudflare.config.ts`; `dist-learn/_headers` and `dist-learn/_redirects` hold the response headers and those redirects. That host sends whole files only, and Safari needs parts of a file to play video, so no video stays there. `remote-media.json` and `dist-learn/` stay out of Git, and the GitHub Pages workflow uses none of this. The build stops if a page links to the other address, or if its search tags disagree.

@@ -1,6 +1,6 @@
-// The company address pays for transfer; GitHub Pages does not. So the company build leaves out
-// large media and sends visitors to the same file on GitHub Pages. The rule is LIMIT and TYPES
-// below: nothing is listed by hand. Pages, scripts, styles, fonts and data always stay local.
+// The company build leaves out large media and all video, and sends visitors to the same file on
+// GitHub Pages. Its own host answers a request for part of a file with the whole file, and Safari
+// does not play video from such a host. The rule is LIMIT, TYPES and VIDEO below: nothing is listed by hand. Pages, scripts, styles, fonts and data always stay local.
 //
 //   node scripts/remote-media.mjs           part of `npm run build:learn`: checks every media reference,
 //                                           compares the large files with dist/, takes them out of
@@ -15,16 +15,17 @@ import { githubAddress } from '../src/lib/addresses.mjs';
 
 export const LIMIT = 400_000; // bytes
 const TYPES = 'mp4|webm|gz|spz|ply|splat|bin|zip|glb|usdz|jpe?g|png|webp|gif';
+const VIDEO = /\.(mp4|webm)$/i;
 export const manifestFile = fileURLToPath(new URL('../remote-media.json', import.meta.url));
 
 const files = (root) => readdirSync(root, { recursive: true }).filter((file) => statSync(join(root, file)).isFile());
 const sha = (path) => createHash('sha256').update(readFileSync(path)).digest('hex');
 
-/** @returns {{ path: string, bytes: number }[]} the large media in a build, by path */
+/** @returns {{ path: string, bytes: number }[]} the large media and the videos in a build, by path */
 export const largeMedia = (root) => files(root)
   .filter((file) => new RegExp(`\\.(${TYPES})$`, 'i').test(file))
   .map((path) => ({ path, bytes: statSync(join(root, path)).size }))
-  .filter(({ bytes }) => bytes > LIMIT)
+  .filter(({ path, bytes }) => bytes > LIMIT || VIDEO.test(path))
   .sort((a, b) => a.path.localeCompare(b.path));
 
 /** Media named in pages, and in the data files the 3D viewers read, that the build does not hold. */
@@ -69,7 +70,7 @@ async function live() {
     console.error(`${problems.length} of ${list.length} files are not ready on GitHub Pages. Release that site first:\n${problems.sort().join('\n')}`);
     process.exit(1);
   }
-  console.log(`All ${list.length} large files are on GitHub Pages.`);
+  console.log(`All ${list.length} files are on GitHub Pages.`);
 }
 
 function split() {
@@ -86,7 +87,7 @@ function split() {
   writeFileSync(manifestFile, `${JSON.stringify({ from: githubAddress, limit: LIMIT, files: list }, null, 1)}\n`);
   const mb = (n) => `${(n / 1e6).toFixed(1)} MB`;
   const total = files(distDir).reduce((sum, file) => sum + statSync(join(distDir, file)).size, 0);
-  console.log(`Large media: ${list.length} files (${mb(list.reduce((sum, item) => sum + item.bytes, 0))}) come from GitHub Pages; ${mb(total)} stay here.`);
+  console.log(`Large media and video: ${list.length} files (${mb(list.reduce((sum, item) => sum + item.bytes, 0))}) come from GitHub Pages; ${mb(total)} stay here.`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
