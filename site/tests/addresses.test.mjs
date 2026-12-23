@@ -7,7 +7,7 @@ import { canonicalUrl, ownAddress, readAddress } from '../address.mjs';
 import { mixedAddresses } from '../scripts/check-links.mjs';
 import { policyFor } from '../scripts/add-csp.mjs';
 import { LIMIT, largeMedia, missingMedia, unlike } from '../scripts/remote-media.mjs';
-import { hostingConfig, robots } from '../scripts/hosting.mjs';
+import { headersFile, redirectsFile, robots } from '../scripts/hosting.mjs';
 import { companyAddress, githubAddress } from '../src/lib/addresses.mjs';
 import { normalizeSource, ownLinks } from '../src/lib/ask/sources.mjs';
 
@@ -58,25 +58,25 @@ test('the build check finds mixed addresses', () => {
   assert.deepEqual([...new Set(found)].sort(), ['canonical.html', 'data.json', 'link.html', 'og.html']);
 });
 
-test('the hosting file sends the policy with frame-ancestors and caches only named files', () => {
-  const { hosting } = hostingConfig({ publicDir: 'dist-learn', policy: "default-src 'self'" });
-  const all = Object.fromEntries(hosting.headers[0].headers.map(({ key, value }) => [key, value]));
-  assert.equal(all['Content-Security-Policy'], "default-src 'self'; frame-ancestors 'none'");
-  assert.equal(all['X-Content-Type-Options'], 'nosniff');
-  assert.equal('Strict-Transport-Security' in all, false);
-  assert.equal('trailingSlash' in hosting || 'cleanUrls' in hosting, false);
+test('the header file sends the policy with frame-ancestors, caches only named files and keeps to the host limits', () => {
+  const [all, ...others] = headersFile("default-src 'self'").split(/\n(?=\/)/);
+  assert.match(all, /^\/\*\n  Content-Security-Policy: default-src 'self'; frame-ancestors 'none'\n/);
+  assert.match(all, /X-Content-Type-Options: nosniff/);
+  assert.doesNotMatch(all, /Cache-Control|Strict-Transport-Security/);
+  assert.ok(others.length < 100 && others.every((rule) => /^\/\S+\n  (Cache-Control: public, max-age=\d+|Content-Type: text\/\w+; charset=utf-8)/.test(rule)));
+  assert.throws(() => headersFile('x'.repeat(2000)), /2000 characters/);
 });
 
-test('large media is found by size and type, compared with the GitHub build and redirected', () => {
+test('large media and video are found by size and type, compared with the GitHub build and redirected', () => {
   const [learn, github] = ['learn-', 'github-'].map((name) => mkdtempSync(join(tmpdir(), name)));
   const big = Buffer.alloc(LIMIT + 1, 1);
   for (const root of [learn, github]) {
     mkdirSync(join(root, 'showcase'));
     for (const name of ['drive.mp4', 'cloud.f16.gz', 'data.json', 'app.js']) writeFileSync(join(root, 'showcase', name), big);
-    writeFileSync(join(root, 'showcase', 'poster.jpg'), 'small');
+    for (const name of ['poster.jpg', 'short.webm']) writeFileSync(join(root, 'showcase', name), 'small');
   }
   const list = largeMedia(learn);
-  assert.deepEqual(list.map(({ path }) => path), ['showcase/cloud.f16.gz', 'showcase/drive.mp4']);
+  assert.deepEqual(list.map(({ path }) => path), ['showcase/cloud.f16.gz', 'showcase/drive.mp4', 'showcase/short.webm']);
   assert.deepEqual(unlike(list, learn, github), []);
   writeFileSync(join(github, 'showcase', 'drive.mp4'), Buffer.alloc(LIMIT + 1, 2));
   assert.deepEqual(unlike(list, learn, github), ['showcase/drive.mp4']);
@@ -85,8 +85,7 @@ test('large media is found by size and type, compared with the GitHub build and 
   writeFileSync(join(learn, 'showcase', 'manifest.json'), '{"files":["cloud.f16.gz","part.spz"]}');
   assert.deepEqual(missingMedia(learn).map((line) => line.split(' → ')[1]).sort(), ['showcase/gone.jpg', 'showcase/lost.mp4', 'showcase/part.spz']);
 
-  const { redirects } = hostingConfig({ publicDir: 'x', policy: '', media: list }).hosting;
-  assert.deepEqual(redirects[1], { source: '/showcase/drive.mp4', destination: `${githubAddress}showcase/drive.mp4`, type: 302 });
+  assert.equal(redirectsFile(list).split('\n')[1], `/showcase/drive.mp4 ${githubAddress}showcase/drive.mp4 302`);
 });
 
 test('the media host is allowed for media and data, never for scripts or styles', () => {
