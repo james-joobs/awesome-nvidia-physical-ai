@@ -4,6 +4,7 @@
 // the answer at build time passes initial="live" or "off" so the first paint is complete.
 // sticky keeps the message box at the bottom of the window while an answer is read;
 // cards={false} leaves out the labs and guides offered under an answer.
+// cta names the message box for the visit statistics. Nothing said in the thread reaches them (data-insight-private).
 // Slots: off-actions (links in the panel), composer-end (controls under the message box).
 import Icon from '../Icon.astro';
 import '../../lib/figure/figure.css';
@@ -11,11 +12,11 @@ import { nextPages } from '../../lib/ask/content.mjs';
 import { askCopy } from '../../lib/ask/copy.mjs';
 import { privacyUrl } from '../../lib/company.mjs';
 
-const { locale, id = 'ask-input', placeholder, label, initial, offBody, noscript, sticky = false, cards = true } = Astro.props;
+const { locale, id = 'ask-input', placeholder, label, initial, offBody, noscript, sticky = false, cards = true, cta } = Astro.props;
 const t = askCopy[locale];
 const off = offBody ?? t.offBody;
 ---
-<div class="ask-chat" data-ask-chat data-sticky={sticky ? '' : undefined} data-pages={cards ? JSON.stringify(nextPages(locale)) : undefined}>
+<div class="ask-chat" data-ask-chat data-insight-area="chat" data-sticky={sticky ? '' : undefined} data-pages={cards ? JSON.stringify(nextPages(locale)) : undefined}>
   <p class="ask-banner" data-ask-mock hidden>{t.mockBanner}</p>
   <div class="ask-off" data-ask-off hidden={initial !== 'off'}>
     <h2>{t.offTitle}</h2>
@@ -27,12 +28,12 @@ const off = offBody ?? t.offBody;
     <style is:inline>.ask-composer { display: none; }</style>
     <p class="ask-off">{noscript ?? off}</p>
   </noscript>}
-  <ol class="ask-thread" data-thread aria-label={t.answer}></ol>
+  <ol class="ask-thread" data-thread data-insight-private aria-label={t.answer}></ol>
   <p class="sr-only" data-live aria-live="polite"></p>
   <form class="ask-composer" data-composer hidden={initial !== 'live'}>
     <p class="ask-filter" data-filter hidden></p>
     <label class="sr-only" for={id}>{label ?? t.inputLabel}</label>
-    <div class="ask-box">
+    <div class="ask-box" data-insight-cta={cta}>
       <textarea id={id} rows="1" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder={placeholder ?? t.placeholder} aria-describedby={`${id}-hint`}></textarea>
       <button class="ask-send" type="submit"><span data-icon aria-hidden="true"><Icon name="right" size={18} /></span><span class="sr-only">{t.send}</span></button>
     </div>

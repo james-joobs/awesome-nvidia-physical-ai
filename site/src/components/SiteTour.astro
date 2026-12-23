@@ -33,10 +33,13 @@ const poster = locale === 'ko' ? posterKo : posterEn;
 </Base>
 
 <script>
+  import { track } from '../lib/insight/insight.mjs';
+
   const video = document.querySelector<HTMLVideoElement>('.player video')!;
   const play = document.querySelector<HTMLButtonElement>('.player button')!;
   play.hidden = !video.paused;
   video.addEventListener('play', () => { play.hidden = true; });
+  video.addEventListener('play', () => track('video', { id: 'site-tour' }), { once: true });
   video.addEventListener('ended', () => { play.hidden = false; });
   play.addEventListener('click', async () => {
     try {

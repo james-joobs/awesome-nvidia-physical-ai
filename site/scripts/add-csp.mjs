@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { distDir, site } from '../address.mjs';
 import { githubAddress } from '../src/lib/addresses.mjs';
+import { insightConfig } from '../src/lib/insight/config.mjs';
 
 const META = /<meta http-equiv="Content-Security-Policy"[^>]*>/;
 
@@ -24,24 +25,25 @@ export function scriptHashes(html) {
  * @param {Iterable<string>} hashes
  * @param {string} [api]    origin of the answer server, '' when there is none
  * @param {string} [media]  the one other origin that serves this build's large media (remote-media.mjs)
+ * @param {string} [insight]  origin that takes the visit statistics, '' when there are none
  */
-export const policyFor = (hashes, api = '', media = '') => [
+export const policyFor = (hashes, api = '', media = '', insight = '') => [
   "default-src 'self'",
   ["script-src 'self' 'wasm-unsafe-eval'", ...hashes].join(' '), // wasm: the 3D viewers
   "style-src 'self' 'unsafe-inline'", // highlighted code carries style attributes
   "img-src 'self' data: blob: https:", // guides show pictures from official docs
   `media-src 'self' blob: ${media || 'https:'}`,
-  ["connect-src 'self' data: blob: https://raw.githubusercontent.com https://media.githubusercontent.com", media, api].filter(Boolean).join(' '),
+  ["connect-src 'self' data: blob: https://raw.githubusercontent.com https://media.githubusercontent.com", media, api, insight].filter(Boolean).join(' '),
   'frame-src https://www.youtube-nocookie.com',
   "worker-src 'self' blob:", "object-src 'none'", "base-uri 'none'", "form-action 'self'",
 ].join('; ');
 
-/** @param {string} html  @param {string} [api]  @param {string} [media] */
-export function withPolicy(html, api = '', media = '') {
+/** @param {string} html  @param {string} [api]  @param {string} [media]  @param {string} [insight] */
+export function withPolicy(html, api = '', media = '', insight = '') {
   const page = html.replace(META, '');
   const charset = /<meta charset="utf-8"\s*\/?>/i;
   if (!charset.test(page)) throw new Error('no charset meta to put the policy after');
-  return page.replace(charset, (tag) => `${tag}<meta http-equiv="Content-Security-Policy" content="${policyFor(scriptHashes(page), api, media)}">`);
+  return page.replace(charset, (tag) => `${tag}<meta http-equiv="Content-Security-Policy" content="${policyFor(scriptHashes(page), api, media, insight)}">`);
 }
 
 export const htmlFiles = (dist) => readdirSync(dist, { recursive: true }).filter((file) => file.endsWith('.html'));
@@ -54,9 +56,17 @@ export function apiOrigin(env = process.env) {
   return base ? new URL(base).origin : '';
 }
 
+/** Origin that takes the visit statistics, when both of its settings are there and valid. */
+export function insightOrigin(env = process.env) {
+  const config = insightConfig(env);
+  if (!config && (env.PUBLIC_INSIGHT_BASE || env.PUBLIC_INSIGHT_SITE)) console.warn('Visit statistics are off: PUBLIC_INSIGHT_BASE must be an https address and PUBLIC_INSIGHT_SITE a UUID.');
+  return config ? new URL(config.base).origin : '';
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const api = apiOrigin();
+  const insight = insightOrigin();
   const files = htmlFiles(distDir);
-  for (const file of files) writeFileSync(join(distDir, file), withPolicy(readFileSync(join(distDir, file), 'utf8'), api, mediaOrigin));
-  console.log(`Content-Security-Policy: ${files.length} pages${api ? `, answers from ${api}` : ''}.`);
+  for (const file of files) writeFileSync(join(distDir, file), withPolicy(readFileSync(join(distDir, file), 'utf8'), api, mediaOrigin, insight));
+  console.log(`Content-Security-Policy: ${files.length} pages${api ? `, answers from ${api}` : ''}${insight ? `, statistics to ${insight}` : ''}.`);
 }

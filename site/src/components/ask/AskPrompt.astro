@@ -6,6 +6,6 @@ import { pageUrl } from '../../lib/catalog.mjs';
 
 const { locale, q, label } = Astro.props;
 ---
-<a class="ask-prompt" data-ask-prompt={q} href={`${pageUrl(locale, 'ask')}?q=${encodeURIComponent(q)}`}>
+<a class="ask-prompt" data-insight-private data-ask-prompt={q} href={`${pageUrl(locale, 'ask')}?q=${encodeURIComponent(q)}`}>
   <Icon name="chat" size={16} /><span>{label}<span class="sr-only">: {q}</span></span>
 </a>

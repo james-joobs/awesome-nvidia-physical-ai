@@ -43,7 +43,7 @@ const mentorUrl = `${pageUrl(locale, 'experts')}?expert=learning-mentor#guide-le
   <HomeChat locale={locale} />
   <LabExplorer locale={locale} />
 
-  <section class="shell home-section" id="workflows" aria-labelledby="workflows-heading">
+  <section class="shell home-section" id="workflows" data-insight-area="learning-paths" aria-labelledby="workflows-heading">
     <header class="home-head">
       <div><h2 id="workflows-heading">{home.pathsTitle}</h2><p>{home.pathsIntro}</p></div>
       <a href={theoryUrl} class="plain-link">{principles.nav}<Icon name="right" size={17} /></a>
@@ -68,7 +68,7 @@ const mentorUrl = `${pageUrl(locale, 'experts')}?expert=learning-mentor#guide-le
             </div>
             <div class="path-actions">
               <a class="plain-link resume" hidden href={url}></a>
-              <a class="plain-link" href={url} aria-label={learning.openPath + ' · ' + entry.title}>{learning.openPath}<Icon name="right" size={16} /></a>
+              <a class="plain-link" data-insight-cta="open-path" href={url} aria-label={learning.openPath + ' · ' + entry.title}>{learning.openPath}<Icon name="right" size={16} /></a>
               <AskPrompt locale={locale} q={home.pathQuestions[course.slug]} label={home.askPath} />
             </div>
           </article>
@@ -78,7 +78,7 @@ const mentorUrl = `${pageUrl(locale, 'experts')}?expert=learning-mentor#guide-le
         <div class="path-copy">
           <h3 id="guides-heading">{home.mentorTitle}</h3>
           <p>{home.mentorText}</p>
-          <a class="button button-primary" href={mentorUrl}>{home.mentorAction}<Icon name="right" size={17} /></a>
+          <a class="button button-primary" data-insight-cta="mentor" href={mentorUrl}>{home.mentorAction}<Icon name="right" size={17} /></a>
         </div>
         <div class="path-actions">
           <a class="plain-link" href={pageUrl(locale, 'experts')}><Icon name="robot" size={18} />{home.guideLinks.experts}</a>
@@ -91,7 +91,7 @@ const mentorUrl = `${pageUrl(locale, 'experts')}?expert=learning-mentor#guide-le
   <FrankfurtHome locale={locale} />
   <WeeklyEdition locale={locale} edition={editions[0]} home />
 
-  <section class="home-section home-minor" id="onboarding" aria-labelledby="onboarding-heading">
+  <section class="home-section home-minor" id="onboarding" data-insight-area="setup" aria-labelledby="onboarding-heading">
     <div class="shell">
       <header class="home-head">
         <h2 id="onboarding-heading">{home.prepareTitle}</h2>
@@ -130,10 +130,10 @@ const mentorUrl = `${pageUrl(locale, 'experts')}?expert=learning-mentor#guide-le
     </div>
   </section>
 
-  <section class="shell home-section home-minor" id="falcon-eyes" aria-labelledby="falcon-eyes-heading">
+  <section class="shell home-section home-minor" id="falcon-eyes" data-insight-area="company" aria-labelledby="falcon-eyes-heading">
     <header class="home-head">
       <div><h2 id="falcon-eyes-heading">{home.falconTitle}</h2><p>{home.falconIntro}</p></div>
-      <a href={falconEyes.home[locale]} class="plain-link">{home.falconAction}<Icon name="external" size={16} /></a>
+      <a href={falconEyes.home[locale]} class="plain-link" data-insight-cta="company-training">{home.falconAction}<Icon name="external" size={16} /></a>
     </header>
     <ul class="falcon-tech resource-list" role="list">
       {falconEyes.technologies.map(({ key, name, icon, url }) => (

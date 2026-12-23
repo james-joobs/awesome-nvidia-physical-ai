@@ -51,12 +51,13 @@ const entries = siteSearchEntries(locale);
     </nav>
     <noscript><p>{ko ? '통합 검색에는 JavaScript가 필요합니다. 도구 찾기와 산업 적용 사례는 바로 둘러볼 수 있습니다.' : 'Site search requires JavaScript. You can still browse the tool list and the industry case studies.'} <a href={pageUrl(locale, 'industry-cases')}>{labels.kinds.industry}</a></p></noscript>
     <p class="result-status" role="status" data-search-status></p>
-    <div class="result-groups" data-search-results></div>
+    <div class="result-groups" data-search-results data-insight-area="search-results"></div>
   </div>
 </Base>
 
 <script>
   import { prepareCatalogSearch, searchCatalog } from '../lib/catalog-search.mjs';
+  import { arrival, searchStats } from '../lib/insight/search-stats.mjs';
 
   const root = document.querySelector<HTMLElement>('[data-search-page]')!;
   const form = root.querySelector<HTMLFormElement>('[data-search-form]')!;
@@ -111,7 +112,13 @@ const entries = siteSearchEntries(locale);
     return section;
   }
 
-  function update() {
+  const stats = searchStats('site', query);
+  results.addEventListener('click', (event) => {
+    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('li a');
+    if (link) stats.opened([...results.querySelectorAll('li a')].indexOf(link) + 1, link.href);
+  });
+
+  function update(known = false) {
     const value = query.value.trim();
     const url = new URL(location.href);
     for (const [key, field] of [['q', value], ['kind', scope.value]]) {
@@ -134,6 +141,7 @@ const entries = siteSearchEntries(locale);
     }
     results.replaceChildren(...Array.from(groups, ([kind, items]) => renderGroup(kind, items)));
     status.textContent = !value ? '' : matches.length ? labels.count.replace('{count}', String(matches.length)) : labels.none;
+    stats.show(value, matches.length, { known });
   }
 
   const params = new URLSearchParams(location.search);
@@ -147,9 +155,9 @@ const entries = siteSearchEntries(locale);
   query.addEventListener('input', (event) => {
     if (!(event instanceof InputEvent) || !event.isComposing) update();
   });
-  query.addEventListener('compositionend', update);
-  scope.addEventListener('change', update);
-  update();
+  query.addEventListener('compositionend', () => update());
+  scope.addEventListener('change', () => update());
+  update(arrival(query.value.trim()) === 'counted');
 </script>
 
 <style>

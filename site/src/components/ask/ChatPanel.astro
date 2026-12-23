@@ -23,7 +23,7 @@ const panel = {
   help: { href: page ? pageUrl(locale, 'topics') : '#focus-areas', label: homeCopy[locale].chat.labs },
 };
 ---
-<dialog class="chat-panel" id="chat-panel" aria-labelledby="chat-panel-title" tabindex="-1" data-chat-panel
+<dialog class="chat-panel" id="chat-panel" aria-labelledby="chat-panel-title" tabindex="-1" data-chat-panel data-insight-area="chat"
   data-ask-config={JSON.stringify(config)} data-panel={JSON.stringify(panel)}>
   <header>
     <h2 id="chat-panel-title" class="sr-only">{t.panelTitle}</h2>
@@ -35,7 +35,7 @@ const panel = {
   <details class="coach" data-coach hidden></details>
   <button type="button" class="chat-switch" data-switch hidden>{t.switchTutor}</button>
   <p class="chat-problem" role="alert" data-problem></p>
-  <div class="chat-intro" data-intro></div>
+  <div class="chat-intro" data-intro data-insight-private></div>
   <AskChat locale={locale} id="panel-input" placeholder={t.continuePlaceholder} cards={false}>
     <div slot="composer-end" class="chat-links">
       <WebSwitch locale={locale} />
@@ -44,7 +44,7 @@ const panel = {
     </div>
   </AskChat>
 </dialog>
-<div class="chat-resume" data-chat-resume hidden>
+<div class="chat-resume" data-chat-resume data-insight-area="chat" hidden>
   <button type="button" aria-haspopup="dialog" aria-controls="chat-panel"><Icon name="chat" size={17} />{t.panelResume}</button>
 </div>
 

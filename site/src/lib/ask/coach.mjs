@@ -3,6 +3,7 @@
 // chat which step a question is about. Loaded only when someone talks to a tutor.
 import { el } from './chat.mjs';
 import { fill } from './copy.mjs';
+import { track } from '../insight/insight.mjs';
 import { applyTutorAction, completeLabLessons, placeScope, readTutor, saveTutor, startPlace, tutorOpening } from './tutor-progress.mjs';
 
 /**
@@ -46,7 +47,10 @@ export function createCoach(box, { flow, courses, labels, locale, labUrl, ask })
     return node;
   };
   const markDone = (id) => {
-    if (!state.done.includes(id)) state.done.push(id);
+    if (!state.done.includes(id)) {
+      state.done.push(id);
+      track('lab_done', { slug: flow.id, done: state.done.length, total: ids.length });
+    }
     if (store && state.done.length === ids.length) try { completeLabLessons(store, courses); } catch { /* storage blocked */ }
   };
   const revealHint = (id) => {

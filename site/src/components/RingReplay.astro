@@ -57,9 +57,11 @@ const t = (a:string,b:string) => ko?a:b;
   <small><a href="https://kitscenes.org/multimodal/">KITScenes Multimodal</a> · KIT / FZI · <a href={dir+'ATTRIBUTION.txt'}>Voxel51 · CC BY-NC 4.0</a></small>
 </section>
 <script>
+  import { track } from '../lib/insight/insight.mjs';
   import { setupRing } from '../lib/ring-replay';
   const root=document.querySelector<HTMLElement>('#ring');
   if(root) setupRing(root);
+  root?.querySelector('video')?.addEventListener('play', () => track('video', { id: 'ring-replay' }), { once: true });
 </script>
 <style>
   section{min-width:0;scroll-margin-top:7rem;margin:3rem 0}

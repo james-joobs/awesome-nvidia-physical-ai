@@ -8,7 +8,7 @@ import { openInquiry } from './inquiry.mjs';
  * @param {{ labels: object, mode: 'ask'|'expert'|'tutor', target?: string|null, extras?: object,
  *   request?: () => object, onSaved?: (c: object) => void, onChange?: () => void, pages?: object,
  *   hold?: () => boolean, scope?: () => string, greeting?: () => string, onTutor?: (event: object) => void,
- *   scroll?: string, scroller?: HTMLElement, sharePath?: string|(() => string), help?: object }} opts  (see mountChat)
+ *   scroll?: string, scroller?: HTMLElement, sharePath?: string|(() => string), help?: object, surface?: string }} opts  (see mountChat)
  */
 export async function bootChat(page, opts) {
   const config = JSON.parse(page.dataset.askConfig);
@@ -27,7 +27,7 @@ export async function bootChat(page, opts) {
     backend, mode: opts.mode, target: opts.target ?? null, locale: config.locale, labels: opts.labels,
     base: config.base, siteUrl: config.siteUrl, mock: mode === 'mock', request: opts.request, onSaved: opts.onSaved, onChange: opts.onChange, pages: opts.pages,
     hold: opts.hold, scope: opts.scope, greeting: opts.greeting, onTutor: opts.onTutor,
-    scroll: opts.scroll, scroller: opts.scroller, sharePath: opts.sharePath, help: opts.help,
+    scroll: opts.scroll, scroller: opts.scroller, sharePath: opts.sharePath, help: opts.help, surface: opts.surface,
     onInquiry: () => openInquiry(),
   });
   window.FalconChat = { conversation: chat.conversation }; // read by the email draft

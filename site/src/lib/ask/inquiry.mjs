@@ -1,11 +1,13 @@
 // Opens the email draft (public/inquiry/inquiry.js, shared with the company site). Its script,
 // styles and text load on the first click; if they cannot load, the link's mailto address opens.
 import { resolveMode } from './config.mjs';
+import { track } from '../insight/insight.mjs';
 
 const FLAG = 'inquiry';
 const flagged = () => Boolean(history.state?.[FLAG]);
 let loading = null;
 let dialog = null;
+let begin = null;
 
 /** Any "Email Falcon Eyes" link on the page: it carries the settings (InquiryLink.astro). */
 const link = () => document.querySelector('a[data-inquiry-config]');
@@ -27,20 +29,42 @@ function load() {
   return loading;
 }
 
+/**
+ * Steps of the draft for the visit statistics. The dialog holds what the visitor writes, so no label
+ * inside it is recorded. The script is shared and stays as it is; its steps are read from the page.
+ */
+function count(topic) {
+  const step = (stage) => track('inquiry', { stage, topic });
+  const form = dialog.querySelector('.iq-form');
+  let ready = false;
+  const shown = () => { if (!ready && dialog.open && !form.hidden) { ready = true; step('draft'); } };
+  Object.assign(dialog.dataset, { insightPrivate: '', insightArea: 'inquiry' });
+  new MutationObserver(shown).observe(form, { attributes: true, attributeFilter: ['hidden'] });
+  dialog.addEventListener('click', (event) => {
+    const way = event.target.closest?.('.iq-ways .iq-button');
+    if (!way || event.defaultPrevented) return; // prevented: the text has to be copied by hand first
+    step(way === dialog.querySelector('.iq-ways button') ? 'copy' : 'mail');
+  });
+  return () => { ready = false; step('open'); shown(); };
+}
+
 /** The browser's Back closes the draft instead of leaving the page. */
-function watch() {
+function watch(topic) {
   if (dialog) return;
   dialog = document.querySelector('.iq-dialog');
+  begin = count(topic);
   dialog.addEventListener('close', () => { if (flagged()) history.back(); });
   addEventListener('popstate', () => { if (dialog.open && !flagged()) dialog.close(); });
 }
 
-/** @param {{ note?: string }} options  see inquiry.js */
+/** @param {{ note?: string, topic?: string }} options  see inquiry.js */
 export async function openInquiry(options = {}) {
+  const { topic = '' } = options;
   let draft;
-  try { draft = await load(); } catch { location.href = link().href; return; }
+  try { draft = await load(); } catch { track('inquiry', { stage: 'mail', topic }); location.href = link().href; return; }
   if (dialog?.open || !draft.open(options)) return;
-  watch();
+  watch(topic);
+  begin();
   if (!flagged()) history.pushState({ ...history.state, [FLAG]: true }, '');
 }
 

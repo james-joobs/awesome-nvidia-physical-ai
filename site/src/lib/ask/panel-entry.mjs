@@ -63,7 +63,7 @@ const plainClick = (event) => !event.defaultPrevented && !event.ctrlKey && !even
 let entry;
 
 /**
- * @returns {null | { ask: (q: string, opts?: { trigger?: HTMLElement, fresh?: boolean }) => Promise<void>, preload: () => void }}
+ * @returns {null | { ask: (q: string, opts?: { trigger?: HTMLElement, fresh?: boolean, how?: string, surface?: string }) => Promise<void>, preload: () => void, sample: boolean }}
  *   null when no answer server is set for this page view; links then open their pages as usual.
  *   ask rejects when the chat code cannot be loaded.
  */
@@ -91,7 +91,7 @@ export function panelEntry() {
     return createPanel(dialog, { config, mode, pill, tab, data: await data });
   });
   const preload = () => { load().catch(() => { /* reported when it is needed */ }); };
-  entry = { preload, ask: async (q, opts) => (await load()).ask(q, opts) };
+  entry = { preload, sample: mode === 'mock', ask: async (q, opts) => (await load()).ask(q, opts) };
 
   // Links to a chat open it here; if it cannot load, the link opens its page.
   const target = (node) => {

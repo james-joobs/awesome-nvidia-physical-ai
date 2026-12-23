@@ -59,6 +59,9 @@ jobs:
         env:
           # Public HTTPS origin of the Ask API. Unset keeps /ask in "coming soon" mode.
           PUBLIC_ASK_API_BASE: ${{ vars.ASK_API_BASE }}
+          # Collector address and site id of the visit statistics. Unless both are set, nothing is recorded.
+          PUBLIC_INSIGHT_BASE: ${{ vars.INSIGHT_BASE }}
+          PUBLIC_INSIGHT_SITE: ${{ vars.INSIGHT_SITE }}
           # The original that search engines should list. Both copies stay online; this one names learn.falconoon.com.
           SITE_CANONICAL: https://learn.falconoon.com/
         run: |

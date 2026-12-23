@@ -34,6 +34,7 @@ Settings, read from the environment by `address.mjs`:
 - `SITE_ADDRESS`: where the build is served. The default is GitHub Pages. `build:learn` sets it.
 - `SITE_CANONICAL`: the address search engines should list. The default is GitHub Pages. Give both builds the same value. Canonical links, `hreflang`, `og:url` and the sitemap all follow it, so the other copy tells search engines to list this one. Switch it to `https://learn.falconoon.com/` only after that address is live.
 - `PUBLIC_ASK_API_BASE`: the answer server, which must accept requests from both origins.
+- `PUBLIC_INSIGHT_BASE` and `PUBLIC_INSIGHT_SITE`: collector address and site id of the visit statistics. Unless both are set, nothing is recorded and the content policy does not change. Give both builds the same values: the privacy notice says that both addresses have the switch. No cookies; the footer has a switch to turn them off. Never sent: chat text, answers, what is written in an inquiry, share ids. Text that a visitor or the chat wrote must sit under `data-insight-private`.
 
 `build:learn` builds both copies. Videos and other media files over 400 KB are then taken out of `dist-learn/`, and that address redirects them to the same path on GitHub Pages (`scripts/remote-media.mjs` has the rule and writes the list to `remote-media.json`). Release GitHub Pages first, then run `npm run check:media`: it fails while a file is missing there.
 

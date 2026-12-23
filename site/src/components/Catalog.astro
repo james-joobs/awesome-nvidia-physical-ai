@@ -101,7 +101,7 @@ const featured = ['isaac-sim', 'isaac-lab', 'newton', 'nvidia-warp', 'openusd', 
         <div class="catalog-content">
           <p class="catalog-note" data-broader hidden>{labels.broader}</p>
           <p class="catalog-empty" data-empty hidden>{labels.none}</p>
-          <ul class="catalog-results" data-results role="list">
+          <ul class="catalog-results" data-results data-insight-area="catalog-results" role="list">
             {entries.map((entry) => (
               <li class="catalog-card" data-entry data-title={entry.title} data-field={entry.field}
                 data-access={entry.access} data-license={entry.license} data-search={entry.search}>
@@ -127,6 +127,7 @@ const featured = ['isaac-sim', 'isaac-lab', 'newton', 'nvidia-warp', 'openusd', 
 
 <script>
   import { prepareCatalogSearch, searchCatalog } from '../lib/catalog-search.mjs';
+  import { arrival, searchStats } from '../lib/insight/search-stats.mjs';
 
   const catalog = document.querySelector<HTMLElement>('[data-catalog]')!;
   const form = catalog.querySelector<HTMLFormElement>('[data-filters]')!;
@@ -207,7 +208,13 @@ const featured = ['isaac-sim', 'isaac-lab', 'newton', 'nvidia-warp', 'openusd', 
     }
   }
 
-  function update(deferUrl = false) {
+  const stats = searchStats('catalog', search);
+  list.addEventListener('click', (event) => {
+    const link = (event.target as HTMLElement).closest('a');
+    if (link) stats.opened([...list.children].indexOf(link.closest('li[data-entry]')!) + 1, link.href);
+  });
+
+  function update(deferUrl = false, counting = {}) {
     const { q, field, license, access, sort: order } = Object.fromEntries(new FormData(form)) as Record<string, string>;
     const filtered = entries.filter(({ element }) =>
       (!field || element.dataset.field === field) &&
@@ -230,6 +237,7 @@ const featured = ['isaac-sim', 'isaac-lab', 'newton', 'nvidia-warp', 'openusd', 
     empty.hidden = matching.length !== 0;
     more.hidden = matching.length <= visible;
     writeUrl(deferUrl);
+    stats.show(q, matching.length, counting);
   }
 
   function resetLimit(deferUrl = false) {
@@ -298,7 +306,9 @@ const featured = ['isaac-sim', 'isaac-lab', 'newton', 'nvidia-warp', 'openusd', 
 
   readUrl();
   showView();
-  update();
+  // Guides and search results link here with a tool's name filled in: not a search until a tool is opened.
+  const came = arrival(search.value.trim());
+  update(false, { known: came === 'counted', hold: came === 'linked' });
   for (const control of catalog.querySelectorAll<HTMLElement>('[data-catalog-controls]')) control.hidden = false;
 </script>
 

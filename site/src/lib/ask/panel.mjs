@@ -66,7 +66,7 @@ export async function createPanel(dialog, { config, mode, pill, tab, data }) {
   const flows = new Map();
 
   const { chat, backend } = await bootChat(dialog, {
-    labels, mode: 'ask', scroll: 'start', scroller: thread, pages: data.pages, help,
+    labels, mode: 'ask', scroll: 'start', scroller: thread, pages: data.pages, help, surface: 'panel',
     extras: {
       experts: new Map(data.guides.map((guide) => [guide.id, { name: { [config.locale]: guide.name } }])),
       tutor: flows, // sample mode answers from these
@@ -102,9 +102,15 @@ export async function createPanel(dialog, { config, mode, pill, tab, data }) {
     el('optgroup', { label: labels.expertsNav }, ...data.guides.map((guide) => option(`expert:${guide.id}`, guide.name))),
     el('optgroup', { label: labels.partnerOther }, ...others.map((item) => option(`tutor:${item.id}`, tutorName(item)))),
   );
-  picker.addEventListener('change', () => { turnTo(parsePartner(picker.value)); });
+  /** The visitor chose someone else to talk to. */
+  const choose = async (next) => {
+    const before = partner;
+    await turnTo(next);
+    if (partner !== before) chat.opened();
+  };
+  picker.addEventListener('change', () => { choose(parsePartner(picker.value)); });
 
-  switchTutor.addEventListener('click', () => { turnTo({ mode: 'tutor', target: lab }).then(focusIn); });
+  switchTutor.addEventListener('click', () => { choose({ mode: 'tutor', target: lab }).then(focusIn); });
 
   const introduce = () => {
     const guide = partner.mode === 'expert' ? data.guides.find((item) => item.id === partner.target) : null;
@@ -113,7 +119,7 @@ export async function createPanel(dialog, { config, mode, pill, tab, data }) {
       el('p', { class: 'chat-intro-lead', text: guide?.tagline ?? (partner.mode === 'ask' ? data.intro : labels.emptyTutor) }),
       ...(starters.length ? [el('ul', { class: 'ask-starters', 'aria-label': labels.starters }, ...starters.map((q) => {
         const chip = el('button', { type: 'button', class: 'ask-chip', text: q });
-        chip.addEventListener('click', () => { chat.ask(q); thread.focus({ preventScroll: true }); });
+        chip.addEventListener('click', () => { chat.ask(q, {}, { how: 'starter' }); thread.focus({ preventScroll: true }); });
         return el('li', {}, chip);
       }))] : []),
     );
@@ -210,8 +216,10 @@ export async function createPanel(dialog, { config, mode, pill, tab, data }) {
   };
   const setState = (changes) => history.replaceState({ ...history.state, ...changes }, '');
 
-  /** @param {{ trigger?: HTMLElement, partner?: object, push?: boolean, focus?: boolean, keep?: boolean }} options */
-  async function show({ trigger: from = null, partner: next = null, push = true, focus = true, keep = true } = {}) {
+  /** @param {{ trigger?: HTMLElement, partner?: object, push?: boolean, focus?: boolean, keep?: boolean, count?: boolean }} options
+   *  count: false when the visitor did not open the chat just now (visit statistics) */
+  async function show({ trigger: from = null, partner: next = null, push = true, focus = true, keep = true, count = true } = {}) {
+    const before = opened ? partner : null;
     if (!opened) {
       trigger = from;
       opened = true;
@@ -231,6 +239,7 @@ export async function createPanel(dialog, { config, mode, pill, tab, data }) {
       }
     } else if (from) trigger = from;
     if (next || !partner) await turnTo(next ?? tab.partner);
+    if (count && partner !== before) chat.opened();
     if (focus) focusIn();
     changed();
   }
@@ -284,7 +293,7 @@ export async function createPanel(dialog, { config, mode, pill, tab, data }) {
       if (beside.matches) setState({ askPanel: null });
       else {
         pushed = true;
-        show({ push: false });
+        show({ push: false, count: false });
       }
     }
   });
@@ -319,7 +328,7 @@ export async function createPanel(dialog, { config, mode, pill, tab, data }) {
   find('[data-close]').addEventListener('click', () => close());
   find('[data-new-chat]').addEventListener('click', () => {
     tab.save(partnerKey(partner), null);
-    chat.reset();
+    chat.restart();
     linkAsk(null);
     changed();
     focusIn();
@@ -343,20 +352,21 @@ export async function createPanel(dialog, { config, mode, pill, tab, data }) {
     /**
      * Opens the panel and asks. Questions from the page go to the whole site, except on a lab whose
      * tutor is already in the conversation. `fresh`: a new subject, so earlier answers are left out.
+     * `how` and `surface`: see ask() in chat.mjs.
      */
-    async ask(q, { trigger: from, fresh = false } = {}) {
+    async ask(q, { trigger: from, fresh = false, how = 'starter', surface } = {}) {
       const current = partner ?? tab.partner;
       const stay = opened && current.mode === 'tutor' && current.target === lab;
-      await show({ trigger: from, partner: stay ? null : parsePartner('ask') });
-      if (chat.busy) chat.composer.fill(q, { focus: false });
-      else chat.ask(q, fresh ? { history: [] } : {});
+      await show({ trigger: from, partner: stay ? null : parsePartner('ask'), count: !surface });
+      if (chat.busy) chat.composer.fill(q, { focus: false, how });
+      else chat.ask(q, fresh ? { history: [] } : {}, { how, surface });
     },
     /** Reopens the panel after a page change, Back or a reload, with the thread where it was. */
     async restore() {
       const top = tab.top;
       pushed = history.state?.askPanel === 'pushed';
       const page = history.state?.askPage;
-      await show({ push: false, focus: !beside.matches, keep: false });
+      await show({ push: false, focus: !beside.matches, keep: false, count: false });
       if (pushed && Number.isFinite(page)) {
         scrollTo(0, page);
         place0 = [page, page];
