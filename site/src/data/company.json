@@ -31,10 +31,15 @@
       {
         "id": "mail_order",
         "label": "Mail-order business report number",
-        "value": null
+        "value": "2026-경기김포-4788",
+        "href": "https://www.ftc.go.kr/bizCommPop.do?wrkr_no=3558703548"
       }
     ],
     "links": [
+      {
+        "label": "About these sites",
+        "href": "https://falconoon.com/about"
+      },
       {
         "label": "Privacy",
         "href": "https://falconoon.com/privacy",
@@ -92,10 +97,15 @@
       {
         "id": "mail_order",
         "label": "통신판매업 신고번호",
-        "value": null
+        "value": "2026-경기김포-4788",
+        "href": "https://www.ftc.go.kr/bizCommPop.do?wrkr_no=3558703548"
       }
     ],
     "links": [
+      {
+        "label": "사이트 개요",
+        "href": "https://falconoon.com/ko/about"
+      },
       {
         "label": "개인정보 처리방침",
         "href": "https://falconoon.com/ko/privacy",
