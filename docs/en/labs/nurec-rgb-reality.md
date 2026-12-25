@@ -130,10 +130,6 @@ Use the [comparison viewer](#joint-geometry) to switch at the same viewpoint, or
 
 On the same 1,887 validation projections, a second LoMa and BA pass lowered the overall p90 error from 6.39 to 5.97 px. Facade projection and road texture retain the better-performing first-pass outputs.
 
-### 8. Render novel views in Frankfurt
-
-Choose a Frankfurt route and play it in the Volvo chase view. At an intersection, pause and switch to **3D cameras** or **Camera RGB** to compare the side and rear views at the same time. Enable **RGB tracking inset** to follow actual vehicles while driving in 3D. In **Free orbit**, drag the scene or adjust lateral position and height. [Reproduction, dataset shortlist and terms](../../../labs/nurec-rgb-reality/road/highres/README.en.md).
-
 ## Run the lab
 
 ### 1. Explore without a CUDA GPU

@@ -15,7 +15,7 @@ import { industryCases } from '../lib/industry-content.mjs';
 import { caseRoute, industryRoute } from '../lib/industry.mjs';
 import { labs } from '../lib/labs.mjs';
 import { moved } from '../lib/moved.mjs';
-import { courses, courseRoute, frankfurtGuide, onboardingGuides, workbenchProject } from '../lib/learning.mjs';
+import { courses, courseRoute, onboardingGuides, workbenchProject } from '../lib/learning.mjs';
 import { principlesRoute } from '../lib/principles.mjs';
 import { topics, topicGuides } from '../lib/topics.mjs';
 import { toolGuides } from '../lib/tool-guides.mjs';
@@ -36,7 +36,7 @@ export function getStaticPaths() {
       guide: modelGuide,
       parent: 'models',
     });
-    entries.push(...[...onboardingGuides, workbenchProject, frankfurtGuide].map((guide) => ({
+    entries.push(...[...onboardingGuides, workbenchProject].map((guide) => ({
       page: guide.page,
       sourcePath: `docs/${locale}/${guide.page}.md`,
       guide,

@@ -3,7 +3,7 @@ import alpasimImage from '../../../assets/project-marks/alpasim-hdmap.webp?url&n
 import cosmosImage from '../../../assets/project-marks/cosmos.png?url&no-inline';
 import switchyardImage from '../../../assets/project-marks/switchyard-logo.webp?url&no-inline';
 import { modelGuide, workflows } from './catalog.mjs';
-import { courseRoute, frankfurtGuide, workbenchProject } from './learning.mjs';
+import { courseRoute, workbenchProject } from './learning.mjs';
 import { clips, grids, showcaseMedia } from './showcase.mjs';
 import { toolGuides } from './tool-guides.mjs';
 
@@ -25,11 +25,6 @@ const driving = {
   en: { ...drivingGuide.en, alt: 'Official AlpaSim frame with a high-definition map overlaid on a road scene' },
   ko: { ...drivingGuide.ko, alt: '도로 카메라 영상에 정밀지도를 겹친 AlpaSim 공식 예시' },
 };
-const frankfurt = {
-  ...frankfurtGuide, image: showcaseMedia('reality-kitscenes-surround.jpg'),
-  kind: 'screenshot', tools: ['KITScenes', 'LoMa', 'COLMAP', 'gsplat', 'RT-DETR'],
-};
-
 export const topicGuides = [
   {
     page: 'tools/cosmos', source: 'cosmos', image: cosmosImage, kind: 'official', fit: 'contain',
@@ -94,7 +89,7 @@ export const topics = [
       en: { title: 'Autonomous driving', outcome: 'Follow a run on one RTX 5090 from RGB photos and COLMAP camera poses to NuRec reconstruction and Harmonizer correction. Compare detections in the original photos with the path Alpamayo predicts.', availability: 'RGB only · interactive 3D · code and checks' },
       ko: { title: '자율주행', outcome: 'RTX 5090 한 장으로 RGB 사진을 처리한 과정을 따라가 보세요. COLMAP으로 카메라 위치를 구하고 NuRec으로 도로를 복원한 뒤 Harmonizer로 보정합니다. 원본에서 검출한 물체와 Alpamayo가 예측한 경로도 확인하세요.', availability: 'RGB 전용 · 3D 직접 조작 · 코드와 결과 검사' },
     },
-    entries: [frankfurt, recording('nurec-rgb-reality', ['RGB only', 'NuRec', 'Harmonizer', 'Alpamayo 2 Edge']), recording('rgb-reality-view', ['RGB only', 'COLMAP', 'NVIDIA 3DGUT', 'Spark']), recording('pandaset-nurec', ['PandaSet', 'NuRec', 'Harmonizer', 'Blender']), recording('carla-ego', ['CARLA', 'Unreal Engine', 'Ego RGB']), recording('reality-view', ['NuRec', 'Harmonizer', 'Alpamayo 2 Edge', 'Isaac Sim']), driving, recording('world-driving', ['Isaac Sim', 'Alpamayo2-Edge', 'Cosmos3-Edge'])],
+    entries: [{ ...recording('nurec-rgb-reality', ['RGB only', 'NuRec', 'Harmonizer', 'Alpamayo 2 Edge']), image: showcaseMedia('reality-road-novel.jpg') }, recording('rgb-reality-view', ['RGB only', 'COLMAP', 'NVIDIA 3DGUT', 'Spark']), recording('pandaset-nurec', ['PandaSet', 'NuRec', 'Harmonizer', 'Blender']), recording('carla-ego', ['CARLA', 'Unreal Engine', 'Ego RGB']), recording('reality-view', ['NuRec', 'Harmonizer', 'Alpamayo 2 Edge', 'Isaac Sim']), driving, recording('world-driving', ['Isaac Sim', 'Alpamayo2-Edge', 'Cosmos3-Edge'])],
   },
   {
     slug: 'world-models', theme: 'blue', icon: 'layers', course: 'world-models',

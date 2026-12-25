@@ -35,7 +35,6 @@ export const labNeeds = {
   'worldgen-navigation': { start: 'record', needs: isaac62 },
   'worldgen-scenes': { start: 'browser', tested: rtx5090 },
   // Labs without a tutor.
-  'frankfurt-reality': { start: 'browser', tested: ['Linux', 'RTX 5090'] },
   'workbench-capstone': { start: 'browser', needs: ['RTX GPU', 'Isaac Sim 6.2'] },
 };
 

@@ -15,14 +15,12 @@ import LabRecordings from './LabRecordings.astro';
 import SplatExplorer from './SplatExplorer.astro';
 import RgbRealityViewer from './RgbRealityViewer.astro';
 import JointRealityViewer from './JointRealityViewer.astro';
-import RingReplay from './RingReplay.astro';
 import MeanFlowDemo from './MeanFlowDemo.astro';
-import RealityHighresViewer from './RealityHighresViewer.astro';
 import ToolTags from './ToolTags.astro';
 import { pageUrl, repositoryFile } from '../lib/catalog.mjs';
 import { renderCodeBlock } from '../lib/code-blocks.mjs';
 import { labCode, labCopy } from '../lib/labs.mjs';
-import { frankfurtGuide, learningCopy, pathPositions } from '../lib/learning.mjs';
+import { learningCopy, pathPositions } from '../lib/learning.mjs';
 import { askCopy } from '../lib/ask/copy.mjs';
 import { tutorById } from '../lib/ask/content.mjs';
 import { lessonFlows } from '../lib/lesson-flows.mjs';
@@ -43,8 +41,8 @@ const isPlacement = id === 'gr00t-placement';
 const startLabel = learningCopy[locale].firstExercise;
 const exampleLabel = locale === 'ko' ? '시연 영상' : 'Watch the demo';
 const hasViewer = ['nurec-rgb-reality', 'rgb-reality-view', 'spatial-reconstruction', 'worldgen-scenes'].includes(id);
-const demoAnchor = id === 'nurec-rgb-reality' ? 'frankfurt-3d' : 'explore';
-const heroClip = id === 'nurec-rgb-reality' ? additionalRecordings.find(r => r.id === 'reality-kitscenes-surround') ?? clip : clip;
+const demoAnchor = id === 'nurec-rgb-reality' ? 'joint-geometry' : 'explore';
+const heroClip = id === 'nurec-rgb-reality' ? additionalRecordings.find(r => r.id === 'reality-road-novel') ?? clip : clip;
 const topic = topicForPage(`labs/${id}`);
 const topicLabels = topicsCopy[locale];
 // The path of this lab's own field comes first; the page script switches if the reader came from another one.
@@ -65,10 +63,9 @@ const preparation = {
 const steps = [
   ...(hasViewer ? [{ id: demoAnchor, label: ko ? '3D 데모' : '3D demo' }] : []),
   ...(isPlacement ? [{ id: 'first-exercise', label: startLabel }] : []),
-  ...(id === 'nurec-rgb-reality' ? [{ id: 'ring', label: ko ? '360° RGB 주행' : '360° RGB drive' }, { id: 'meanflow', label: ko ? '툰 · MeanFlow 비교' : 'Thun · MeanFlow' }] : []),
+  ...(id === 'nurec-rgb-reality' ? [{ id: 'meanflow', label: ko ? '툰 · MeanFlow 비교' : 'Thun · MeanFlow' }] : []),
   { id: 'example-run', label: isPlacement ? (ko ? '성공·실패 영상 비교' : 'Compare a success and a miss') : exampleLabel },
   ...(id === 'nurec-rgb-reality' ? [
-    { id: 'joint-geometry', label: ko ? 'PandaSet 노면 비교' : 'PandaSet road comparison' },
     { id: 'explore', label: ko ? '기존 고화질 3DGS' : 'Previous high-quality 3DGS' },
   ] : []),
   ...(isPlacement ? [{ id: 'decision-data', label: ko ? '판정 데이터 읽기' : 'Check the trial logs' }] : []),
@@ -96,12 +93,9 @@ const steps = [
       href="#example-run" label={exampleLabel} />
     {tutor && <TutorSteps locale={locale} flow={tutor} />}
     {isPlacement && <PlacementExercise locale={locale} />}
-    {id === 'nurec-rgb-reality' && <RealityHighresViewer locale={locale} />}
-    {id === 'nurec-rgb-reality' && <p><a class="plain-link" href={pageUrl(locale, frankfurtGuide.page)}>{ko ? '프랑크푸르트 장면을 직접 만드는 실습' : 'Build the Frankfurt scene yourself'} <Icon name="right" size={16} /></a></p>}
-    {id === 'nurec-rgb-reality' && <RingReplay locale={locale} />}
+    {id === 'nurec-rgb-reality' && <JointRealityViewer locale={locale} />}
     {id === 'nurec-rgb-reality' && <MeanFlowDemo locale={locale} />}
     {id === 'nurec-rgb-reality' && <LabRecordings locale={locale} id={id} clip={clip} evidence={evidence}/>}
-    {id === 'nurec-rgb-reality' && <JointRealityViewer locale={locale} />}
     {id === 'nurec-rgb-reality' && <RgbRealityViewer locale={locale} id={id} featured/>}
     {id === 'rgb-reality-view' && <RgbRealityViewer locale={locale} id={id}/>}
     {id === 'spatial-reconstruction' && <SplatExplorer locale={locale}/>}

@@ -93,9 +93,9 @@ Porsche는 FiftyOne으로 주행 기록을 골라 NuRec으로 도로 상황을 �
 
 **공개된 적용 단계.** Porsche 주도 초기 워크플로 공개.
 
-![이 저장소에서 복원한 프랑크푸르트 RGB 실습 장면](../../site/public/showcase/reality-kitscenes-surround.jpg)
+![이 저장소에서 복원한 PandaSet 도로 실습 장면](../../site/public/showcase/reality-road-novel.jpg)
 
-[이 저장소 실습 화면](labs/frankfurt-reality.md)
+[이 저장소 실습 화면](labs/nurec-rgb-reality.md)
 
 #### 기술을 어떻게 연결했나
 
@@ -117,7 +117,7 @@ Porsche는 FiftyOne으로 주행 기록을 골라 NuRec으로 도로 상황을 �
 
 #### 이어지는 실습과 가이드
 
-- [RGB 영상으로 프랑크푸르트 장면 복원](labs/frankfurt-reality.md)
+- [RGB 영상으로 도로 장면 복원](labs/nurec-rgb-reality.md)
 - [AlpaSim에서 주행 정책 평가](workflows/alpasim-closed-loop.md)
 
 <!-- case: volkswagen-id-buzz | driving | demo | Hyperion, ID. Buzz AD -->

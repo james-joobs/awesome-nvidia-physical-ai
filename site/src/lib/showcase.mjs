@@ -4,6 +4,11 @@ export function showcaseMedia(file) {
   return `${pageUrl('en')}showcase/${file}`;
 }
 
+export const pandasetCredit = {
+  source: 'PandaSet: Scale AI / Hesai', url: showcaseMedia('reality-joint-geometry/ATTRIBUTION.txt'),
+  en: 'Sources and licenses', ko: '출처·라이선스',
+};
+
 export const showcaseCopy = {
   en: {
     nav: 'Videos',
@@ -72,8 +77,8 @@ export const clips = [
   {
     id: 'nurec-rgb-reality', duration: '0:30', width: 1920, height: 1080,
     media: { en: 'nurec-adaptive-live.en', ko: 'nurec-adaptive-live.ko' },
-    en: { title: 'Reality View: explore a road reconstructed from RGB', description: 'Explore a Frankfurt intersection in 3D and open the photos from the same instant. Compare the surface details that DA3, Aether and NuRec recover and inspect the path Alpamayo predicts.' },
-    ko: { title: 'Reality View: RGB로 복원한 도로 둘러보기', description: '프랑크푸르트 교차로를 돌려 보고 같은 시각의 RGB 사진을 열어 보세요. 비교 뷰어에서는 DA3·Aether·NuRec이 채운 도로와 건물 표면도 살펴볼 수 있습니다.' },
+    en: { title: 'Reality View: explore a road reconstructed from RGB', description: 'Explore a PandaSet road in 3D and open the photos from the same instant. Compare the surface details that DA3, Aether and NuRec recover and inspect the path Alpamayo predicts.' },
+    ko: { title: 'Reality View: RGB로 복원한 도로 둘러보기', description: 'PandaSet 도로를 돌려 보고 같은 시각의 RGB 사진을 열어 보세요. 비교 뷰어에서는 DA3·Aether·NuRec이 채운 도로와 건물 표면도 살펴볼 수 있습니다.' },
   },
   {
     id: 'rgb-reality-view', duration: '0:25', width: 1280, height: 720,
@@ -169,7 +174,6 @@ export const clips = [
 
 // Extra runs share an existing lab and its reading order.
 export const labMediaFiles = {
-  'site/public/showcase/reality-kitscenes.mp4': 'reality-kitscenes.mp4',
   'site/public/showcase/reality-road-novel.mp4': 'reality-road-novel.mp4',
   'site/public/showcase/reality-dense.en.mp4': 'reality-dense.en.mp4',
   'site/public/showcase/reality-dense.ko.mp4': 'reality-dense.ko.mp4',
@@ -219,20 +223,6 @@ export const labMediaFiles = {
 };
 
 export const additionalRecordings = [
-  {
-    id: 'reality-kitscenes-surround', lab: 'nurec-rgb-reality', duration: '0:28', width: 1280, height: 720,
-    en: { title: 'Three Frankfurt routes · Volvo and surround cameras',
-      description: 'Check that the Volvo’s tires sit on the road, then switch to the real front and rear camera images with tracked objects.' },
-    ko: { title: '프랑크푸르트 세 구간 · Volvo와 주변 카메라',
-      description: 'Volvo 바퀴가 노면에 닿는 곳을 보세요. 전·후방 RGB로 전환한 뒤, 같은 카메라 안에서 주변 차량의 추적 ID가 이어지는지도 확인할 수 있습니다.' },
-  },
-  {
-    id: 'reality-kitscenes', lab: 'nurec-rgb-reality', duration: '0:16', width: 1280, height: 720,
-    en: { title: 'Frankfurt from new viewpoints · KITScenes',
-      description: 'Follow the route, shift sideways and rise above an RGB reconstruction from six KITScenes cameras.' },
-    ko: { title: '프랑크푸르트 도로의 새 시점 · KITScenes',
-      description: 'KITScenes 카메라 6대로 복원한 도로에서 좌우로 이동하고 시점을 높여 봅니다.' },
-  },
   {
     id: 'reality-road-novel', lab: 'nurec-rgb-reality', duration: '0:16', width: 1280, height: 638,
     en: { title: 'PandaSet road from new viewpoints', description: 'Orbit the reconstructed road and its building facades. The road texture is reprojected from RGB photos, and the sky is a separate layer.' },

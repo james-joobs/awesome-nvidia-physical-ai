@@ -2,12 +2,12 @@
 import Icon from './Icon.astro';
 import ShowcaseVideo from './ShowcaseVideo.astro';
 import { pageUrl, repositoryFile } from '../lib/catalog.mjs';
-import { additionalRecordings } from '../lib/showcase.mjs';
+import { additionalRecordings, pandasetCredit } from '../lib/showcase.mjs';
 const {locale,id,clip,evidence}=Astro.props;
 const ko=locale==='ko';
 const placement = id === 'gr00t-placement';
 const extra=additionalRecordings.filter(r=>r.lab===id&&!r.labRoute);
-const primary=id==='nurec-rgb-reality'?extra.find(r=>r.id==='reality-kitscenes-surround')??clip:clip;
+const primary=id==='nurec-rgb-reality'?extra.find(r=>r.id==='reality-road-novel')??clip:clip;
 const others=primary===clip?extra:[clip,...extra.filter(r=>r!==primary)];
 ---
 <section class="lab-recordings" id="example-run" aria-labelledby="example-run-title">
@@ -21,7 +21,7 @@ const others=primary===clip?extra:[clip,...extra.filter(r=>r!==primary)];
     {placement ? <h3>{ko ? '성공 · 큐브를 그릇에 놓음' : 'Success · The cube stays in the bowl'}</h3>
       : primary !== clip && <h3>{primary[locale].title}</h3>}
     <div class="video-preview"><ShowcaseVideo locale={locale} clip={primary} title={primary[locale].title}/></div>
-    {primary.id==='reality-kitscenes-surround'&&<p class="recording-credit"><a href="https://kitscenes.org/multimodal/">KITScenes Multimodal</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>}
+    {primary.id==='reality-road-novel'&&<p class="recording-credit">{pandasetCredit.source} · <a href={pandasetCredit.url}>{pandasetCredit[locale]}</a></p>}
   </div>
   {placement ? <div class="placement-comparison">
     {others.map(r => <div id={r.id}>

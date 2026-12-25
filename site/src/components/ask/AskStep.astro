@@ -23,7 +23,7 @@ const query = new URLSearchParams({ q: question, from: page });
 <script>
   // Sections every lab has under a shared name ("Demo video", "Source code"): the answers know
   // the lab but not these names, so the question stays about the whole lab.
-  const SHARED = new Set(['#example-run', '#run', '#code', '#explore', '#frankfurt-3d', '#ring']);
+  const SHARED = new Set(['#example-run', '#run', '#code', '#explore', '#joint-geometry']);
   const steps = Array.from(document.querySelectorAll<HTMLAnchorElement>('#lesson-steps a'))
     .map((link) => ({ label: link.textContent!.trim(), hash: link.hash, target: document.getElementById(decodeURIComponent(link.hash.slice(1))) }));
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-from]')) {

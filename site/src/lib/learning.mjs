@@ -44,35 +44,6 @@ export const workbenchProject = {
   },
 };
 
-export const frankfurtGuide = {
-  page: 'labs/frankfurt-reality',
-  sections: ['first-look', 'inspect-data', 'pipeline', 'setup', 'rebuild', 'verify'],
-  flow: {
-    en: [
-      ['Read synchronized cameras', 'RGB × 6 + K per camera', 'Group the camera views by recording time. K relates a pixel to a ray.'],
-      ['Reconstruct and track', 'LoMa + COLMAP → poses · RT-DETR → boxes', 'Match features across photos to reconstruct the static scene. Track each object across frames from the same camera.'],
-      ['Display both on one timeline', 'scene.spz + ground.webp + tracks.json', 'Orbit the 3D road, or switch to the matching RGB observations and track IDs.'],
-    ],
-    ko: [
-      ['같은 시각의 카메라 영상 읽기', 'RGB 6장 + 카메라별 내부 파라미터 K', '같은 시각에 촬영한 사진을 묶고 카메라 내부 파라미터 K로 각 픽셀에 해당하는 광선의 방향을 구합니다.'],
-      ['장면 복원과 객체 추적', 'LoMa·COLMAP → 카메라 자세 · RT-DETR → 박스', '여러 사진에서 같은 특징점을 찾아 정적 장면을 복원합니다. 각 카메라 영상에서 프레임을 따라 같은 물체를 추적합니다.'],
-      ['한 타임라인에서 보기', 'scene.spz + ground.webp + tracks.json', '3D 도로를 돌려 보거나, 같은 시각에 촬영한 실사 영상과 추적 ID를 확인합니다.'],
-    ],
-  },
-  en: {
-    title: 'Build the Frankfurt RGB Reality View',
-    description: 'Explore the same intersection in 3D and through six vehicle cameras. Follow the tram with Python, then rebuild the scene on one RTX GPU.',
-    alt: 'Volvo on the reconstructed Frankfurt road beside the synchronized RGB tracking view',
-    preparation: 'Explore the scene in your browser. Use Python 3 to inspect the data and a Linux machine with an NVIDIA GPU to rebuild the scene.',
-  },
-  ko: {
-    title: '프랑크푸르트 RGB Reality View 만들기',
-    description: '3D 교차로를 돌려 보다가 같은 시각에 찍힌 전방 사진에서 초록색 트램을 찾으세요. Python으로 트램의 추적 ID와 위치를 확인한 뒤 RTX GPU 한 장으로 장면을 복원해 보세요.',
-    alt: '복원한 프랑크푸르트 도로 위 Volvo와 같은 시각의 실사 추적 화면',
-    preparation: '3D 조작은 브라우저에서 시작하세요. 저장된 데이터를 확인할 때는 Python 3, 새로 복원할 때는 Linux와 NVIDIA GPU가 필요합니다.',
-  },
-};
-
 export const courses = [
   {
     slug: 'simulation-data',
@@ -277,11 +248,6 @@ export const courses = [
         route: 'labs/world-driving#implementation', mode: 'browser',
         en: ['Read Alpamayo’s predictions', 'Compare the six camera views with the positions and headings Alpamayo predicts. A simulated drive tests what happens when a policy controls the car.'],
         ko: ['Alpamayo의 예측 읽기', '카메라 6대의 영상과 Alpamayo가 예측한 차량의 위치와 방향을 대조해 보세요. 정책에 따라 차가 어떻게 움직이는지는 주행 시뮬레이션에서 확인합니다.'],
-      },
-      {
-        route: frankfurtGuide.page, mode: 'browser',
-        en: ['Rebuild the Frankfurt RGB Reality View', 'Inspect a real object track first, then reproduce a road scene on one RTX GPU.'],
-        ko: ['프랑크푸르트 RGB Reality View 만들기', '실사 차량 추적 데이터를 살펴본 뒤 RTX GPU 한 장으로 도로를 복원합니다.'],
       },
       {
         route: 'labs/nurec-rgb-reality#explore', mode: 'browser',

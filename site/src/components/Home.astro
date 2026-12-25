@@ -5,7 +5,6 @@ import LabExplorer from './LabExplorer.astro';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import RepoTour from './RepoTour.astro';
-import FrankfurtHome from './FrankfurtHome.astro';
 import WeeklyEdition from './WeeklyEdition.astro';
 import { maps } from '../lib/assets.mjs';
 import { copy, modelGuide, pageUrl, repositoryFile } from '../lib/catalog.mjs';
@@ -88,7 +87,6 @@ const mentorUrl = `${pageUrl(locale, 'experts')}?expert=learning-mentor#guide-le
     </div>
   </section>
 
-  <FrankfurtHome locale={locale} />
   <WeeklyEdition locale={locale} edition={editions[0]} home />
 
   <section class="home-section home-minor" id="onboarding" data-insight-area="setup" aria-labelledby="onboarding-heading">
