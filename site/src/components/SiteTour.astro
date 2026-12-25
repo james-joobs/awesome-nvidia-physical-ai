@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import { homeCopy } from '../lib/home.mjs';
-import { showcaseCopy, showcaseMedia } from '../lib/showcase.mjs';
+import { showcaseCopy } from '../lib/showcase.mjs';
 import videoEn from '../../../assets/promo/physical-ai-pages-walkthrough-en.mp4?url&no-inline';
 import videoKo from '../../../assets/promo/physical-ai-pages-walkthrough-ko.mp4?url&no-inline';
 import posterEn from '../../../assets/promo/physical-ai-pages-walkthrough-en.jpg?url';
@@ -26,9 +26,6 @@ const poster = locale === 'ko' ? posterKo : posterEn;
       </button>
     </div>
     <a class="plain-link" href={video}>{showcaseCopy[locale].open}<Icon name="external" size={16} /></a>
-    <a class="plain-link" href={showcaseMedia('reality-kitscenes/ATTRIBUTION.txt')}>
-      {locale === 'ko' ? 'KITScenes · 차량 모델 출처' : 'KITScenes and vehicle credits'}
-    </a>
   </section>
 </Base>
 

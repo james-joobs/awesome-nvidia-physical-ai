@@ -100,7 +100,7 @@ test('the media host is allowed for media and data, never for scripts or styles'
 test('videos that WebGL draws may come from the media host', () => {
   const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
   assert.match(read('../../labs/nurec-rgb-reality/road/highres/panorama.js'), /video\.crossOrigin = 'anonymous'/);
-  assert.match(read('../src/components/RingReplay.astro'), /crossorigin=\{site\.company \? 'anonymous'/);
+  assert.match(read('../../archive/frankfurt-kitscenes/site/src/components/RingReplay.astro'), /crossorigin=\{site\.company \? 'anonymous'/);
 });
 
 test('texts name the address the reader is on, from either prefix', () => {

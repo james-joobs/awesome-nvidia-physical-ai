@@ -3,9 +3,9 @@ import Icon from './Icon.astro';
 import ShowcaseVideo from './ShowcaseVideo.astro';
 import AskPrompt from './ask/AskPrompt.astro';
 import { pageUrl } from '../lib/catalog.mjs';
-import { lessonUrl, firstExerciseRoute, frankfurtGuide } from '../lib/learning.mjs';
+import { lessonUrl, firstExerciseRoute } from '../lib/learning.mjs';
 import { focusTopics } from '../lib/topics.mjs';
-import { clips, additionalRecordings } from '../lib/showcase.mjs';
+import { clips, additionalRecordings, pandasetCredit } from '../lib/showcase.mjs';
 import { homeCopy } from '../lib/home.mjs';
 
 const { locale } = Astro.props;
@@ -29,9 +29,9 @@ const examples = {
     en: ['World models', 'What does the robotics lab WorldGen generated look like from the side?', 'Explore the 3D lab', 'How does WorldGen turn text or an image into a 3D space?'],
   },
   'autonomous-driving': {
-    id: 'reality-kitscenes-surround', lab: '#frankfurt-3d', code: frankfurtGuide.page + '#inspect-data',
-    ko: ['자율주행', '카메라 6대로 복원한 도로에서 트램을 찾아볼까요?', '3D 시점 바꾸기', '카메라 사진으로 프랑크푸르트 도로를 어떻게 3D로 복원했나요?'],
-    en: ['Driving', 'Can you spot the tram in a street rebuilt from six cameras?', 'Change the 3D view', 'How was the Frankfurt road rebuilt in 3D from camera photos?'],
+    id: 'reality-road-novel', lab: 'labs/nurec-rgb-reality#joint-geometry', code: 'labs/nurec-rgb-reality#run', credit: pandasetCredit,
+    ko: ['자율주행', '사진으로 복원한 도로를 차 옆에서 보면 어떤 모습일까요?', '3D 시점 바꾸기', '카메라 사진만으로 PandaSet 도로를 어떻게 3D로 복원했나요?'],
+    en: ['Driving', 'What does a road rebuilt from photos look like from beside the car?', 'Change the 3D view', 'How was the PandaSet road rebuilt in 3D from camera photos?'],
   },
 };
 const demos = focusTopics.map(({slug, icon}) => {
@@ -57,12 +57,13 @@ const resources = [
     <nav class="fields" aria-label={ko ? '분야 선택' : 'Labs by field'}>
       {demos.map(({slug, icon, field}, i) => <a href={pageUrl(locale, 'topics/' + slug)} data-field={slug} aria-current={i === 0 ? 'true' : undefined}><Icon name={icon} size={18}/>{field}</a>)}
     </nav>
-    {demos.map(({clip, slug, question, action, ask, lab, code, field}, i) => (
+    {demos.map(({clip, slug, question, action, ask, lab, code, field, credit}, i) => (
       <article hidden={i !== 0} data-demo={slug}>
         <ShowcaseVideo locale={locale} clip={clip} title={clip[locale].title}/>
         <div class="demo-copy">
           <h3>{question}</h3>
           <p>{clip[locale].description}</p>
+          {credit && <p class="credit">{credit.source} · <a href={credit.url}>{credit[locale]}</a></p>}
           <div class="actions">
             <a class="button button-primary" href={lab.startsWith('#') ? lab : lessonUrl(locale, lab)}>{action}<Icon name={lab.startsWith('#') ? 'down' : 'right'} size={17}/></a>
             <a class="plain-link" href={lessonUrl(locale, code)}>{ko ? '코드 보기' : 'View code'}</a>
@@ -129,6 +130,7 @@ const resources = [
   article :global(.video-frame) { border-radius:10px; }
   h3 { font-size:clamp(1.2rem,1.9vw,1.6rem); line-height:1.3; letter-spacing:-.025em; }
   .demo-copy p { margin:10px 0 16px; color:var(--muted); font-size:.95rem; line-height:1.65; }
+  .demo-copy .credit { font-size:.8rem; }
   :lang(ko) .demo-copy p { word-break:keep-all; }
   .actions { display:flex; flex-wrap:wrap; align-items:center; gap:0 18px; }
   .actions .plain-link { min-height:44px; }

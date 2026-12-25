@@ -62,13 +62,13 @@ test('every weekly update on the home page has a question, reviewed when there i
 });
 
 test('the ids other pages link to are still on the home page', () => {
-  const home = ['Home', 'LabExplorer', 'FrankfurtHome', 'RealityHighresViewer', 'WeeklyEdition', 'RepoTour', 'ask/HomeChat']
+  const home = ['Home', 'LabExplorer', 'WeeklyEdition', 'RepoTour', 'ask/HomeChat']
     .map((name) => read(`../src/components/${name}.astro`)).join('\n');
   for (const id of ['ask', 'guides', 'focus-areas', 'topics', 'workflows', 'weekly', 'onboarding', 'ecosystem', 'repo-tour', 'falcon-eyes']) {
     assert.equal(home.split(` id="${id}"`).length - 1, 1, id);
   }
   assert.match(home, /id: 'models'/);
-  assert.match(home, /frankfurt-3d/);
+  assert.match(home, /nurec-rgb-reality#joint-geometry/);
 });
 
 test('every label the chat, the panel and the tutor card read exists in both languages', () => {

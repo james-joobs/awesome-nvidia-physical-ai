@@ -85,9 +85,9 @@ Porsche leads a Volkswagen Group effort to turn fleet recordings into regression
 
 **Published status.** The collaborators published an initial workflow. The announced reductions in repeated road testing and development time are projections.
 
-![The repository’s Frankfurt RGB reconstruction exercise](../../site/public/showcase/reality-kitscenes-surround.jpg)
+![The repository’s PandaSet road reconstruction exercise](../../site/public/showcase/reality-road-novel.jpg)
 
-[Still from the community lab](labs/frankfurt-reality.md)
+[Still from the community lab](labs/nurec-rgb-reality.md)
 
 #### How the technology fits
 
@@ -109,7 +109,7 @@ Teams use FiftyOne to find relevant recordings, check calibration and verify cam
 
 #### Related hands-on work
 
-- [Reconstruct Frankfurt from RGB images](labs/frankfurt-reality.md)
+- [Reconstruct a road from RGB images](labs/nurec-rgb-reality.md)
 - [Evaluate a driving policy in AlpaSim](workflows/alpasim-closed-loop.md)
 
 <!-- case: volkswagen-id-buzz | driving | demo | Hyperion, ID. Buzz AD -->

@@ -31,6 +31,17 @@ def verify_files():
             assert guide.is_file() and sum(s.startswith("## ") for s in guide.read_text().splitlines()) == 3, guide
 
 
+def verify_frankfurt(check):
+    """The same checks as main() in road/highres/check.py. The Frankfurt files are in archive/, off the site."""
+    site = ROOT.parent / "site/public/showcase"
+    archive = ROOT.parent / "archive/frankfurt-kitscenes/site/public/showcase"
+    for route, views, seconds, minimum_psnr in check["ROUTES"].values():
+        check["verify_route"](archive / "reality-kitscenes" / route / "road", views, seconds, minimum_psnr)
+    for clip in (archive / "reality-kitscenes", archive / "reality-kitscenes-surround", site / "reality-road-novel"):
+        assert clip.with_name(clip.name + ".mp4").stat().st_size > 10000
+        assert clip.with_name(clip.name + ".jpg").stat().st_size > 1000
+
+
 def verify_evidence():
     runpy.run_path(str(ROOT / 'nurec-rgb-reality/guidance/check.py'))['main']()
     runpy.run_path(str(ROOT / 'nurec-rgb-reality/temporal/check.py'))['main']()
@@ -39,7 +50,7 @@ def verify_evidence():
     runpy.run_path(str(ROOT / 'nurec-rgb-reality/unified/check.py'))['main']()
     runpy.run_path(str(ROOT / 'nurec-rgb-reality/dense/check.py'))['main']()
     runpy.run_path(str(ROOT / 'nurec-rgb-reality/road/check.py'))['main']()
-    runpy.run_path(str(ROOT / 'nurec-rgb-reality/road/highres/check.py'))['main']()
+    verify_frankfurt(runpy.run_path(str(ROOT / 'nurec-rgb-reality/road/highres/check.py')))
     for key in ("nurec-rgb-reality", "rgb-reality-view", "pandaset-nurec", "reality-view", "carla-ego", "spatial-reconstruction", "scene-generation", "worldgen-scenes", "worldgen-isaac", "worldgen-navigation", "worldgen-dynamic-navigation", "nedo-optimizer"):
         runpy.run_path(str(ROOT / key / "check.py"))["main"]()
     world = report("world-driving")
