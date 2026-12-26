@@ -1057,6 +1057,8 @@ Onshape에서 로봇의 형상을 설계하고 OpenUSD로 보내 Isaac Sim에서
 
 PhysicsNeMo가 예측한 소재 물성을 반도체 열·구조 해석의 입력으로 씁니다. 벤치마크에서 예측 대상인 물성과 CUDA로 가속한 계산을 확인하세요.
 
+AI가 온도 분포를 얼마나 맞히는지는 [부품 온도 실습](labs/heat-operator.md)에서 직접 비교할 수 있습니다. 삼성전자의 방식을 재현한 것이 아니라 단순한 부품으로 만든 별도 실험입니다.
+
 #### 공식 자료와 영상
 
 - [Samsung Electronics](https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-showcases-ai-driven-semiconductor-engineering-research-and-collaboration-with-nvidia-at-nvidia-ai-day-seoul-2026/)

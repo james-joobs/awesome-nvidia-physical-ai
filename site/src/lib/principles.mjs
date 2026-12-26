@@ -37,12 +37,14 @@ const tracks = [
     read: [
       'tools/isaac-sim', 'workflows/isaac-sim-first-cube', 'tools/nvidia-physx', 'tools/simready',
       'labs/physics', 'tools/newton', 'labs/newton-materials', 'labs/nedo-optimizer', 'tools/nvidia-warp', 'labs/warp-particles',
+      'tools/physicsnemo', 'labs/heat-operator',
     ],
     practice: [
       lab('workflows/isaac-sim-first-cube#open-the-scene', 'Drop a cube with and without a collider', '충돌체를 켜고 끄며 큐브 떨어뜨리기'),
       lab('labs/physics#run', 'Compare colliders, friction, and bounce', '충돌체·마찰·반발 비교하기'),
       lab('labs/newton-materials#run', 'Simulate cloth and cables in Newton', 'Newton으로 천과 케이블 계산하기'),
       lab('labs/nedo-optimizer#run', 'Solve a beam with a learned optimizer', '학습된 최적화기로 막대 풀어 보기'),
+      lab('labs/heat-operator#run', 'Compare an AI model with a heat solver', 'AI 모델과 열 해석 비교하기'),
     ],
   },
   {
@@ -131,6 +133,8 @@ const labByPage = new Map([
   [lab('labs/nedo-optimizer#run', 'Solve a beam with a learned optimizer', '학습된 최적화기로 막대 풀어 보기'), 'labs/nedo-optimizer'],
   [lab('labs/warp-particles#run', 'Run the Warp particle experiment', 'Warp 입자 실험 실행하기'),
     'tools/nvidia-warp', 'labs/warp-particles'],
+  [lab('labs/heat-operator#run', 'Compare an AI model with a heat solver', 'AI 모델과 열 해석 비교하기'),
+    'tools/physicsnemo', 'labs/heat-operator'],
   [lab('workflows/workbench-cad-to-isaac-sim#convert-to-usd', 'Convert the CAD workbench to USD', '작업대 CAD를 USD로 변환하기'),
     'tools/openusd', 'workflows/workbench-cad-to-isaac-sim'],
   [lab('labs/scene-to-data#run', 'Reconstruct a point cloud from saved data', '저장된 데이터로 점군 복원하기'), 'labs/scene-to-data'],

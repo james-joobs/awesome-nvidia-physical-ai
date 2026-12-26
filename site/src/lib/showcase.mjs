@@ -141,6 +141,11 @@ export const clips = [
     ko: { title: '월드 모델 생성과 주행 모델의 출력', description: 'Cosmos가 사진 한 장으로 만든 카메라 이동 영상과 Alpamayo가 교차로 영상에서 예측한 차량 경로를 나란히 보세요.' },
   },
   {
+    id: 'heat-operator', duration: '0:12', width: 960, height: 540, guide: 'physicsnemo',
+    en: { title: 'Can AI replace a solver? Check it on a heated part', description: 'A cut moves through three parts. Compare the solver with two networks: one saw a single pair of materials in training, the other saw many.' },
+    ko: { title: 'AI가 해석을 대신할 수 있을까? 부품 온도로 확인하기', description: '부품 세 개의 단면을 차례로 훑습니다. 한 가지 소재 조합만 배운 모델과 여러 조합을 배운 모델이 기존 해석과 얼마나 다른지 비교해 보세요.' },
+  },
+  {
     id: 'nedo-optimizer', duration: '0:13', width: 960, height: 540, guide: 'newton',
     en: { title: 'Solve cloth and soft bodies with a learned optimizer', description: 'Five sheets of cloth fall on a turning ball. Then compare three beams: how close does each get to the exact answer with 5, 15 and 30 iterations?' },
     ko: { title: '학습된 최적화기로 천과 말랑한 물체 풀어 보기', description: '천 다섯 장이 돌아가는 공 위로 떨어집니다. 이어서 5회, 15회, 30회 반복한 막대가 정확한 답에 얼마나 가까워지는지 비교해 보세요.' },

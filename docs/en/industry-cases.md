@@ -901,6 +901,8 @@ Samsung feeds predicted effective material properties into GPU simulations. It i
 
 **Published status.** Published speedups apply to specific benchmarks, not general chip design.
 
+To see how well a model can predict temperature, try the [heated part lab](labs/heat-operator.md). It is our own experiment with a simple part and does not reproduce Samsung's method.
+
 #### Official sources and media
 
 - [Samsung Electronics](https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-showcases-ai-driven-semiconductor-engineering-research-and-collaboration-with-nvidia-at-nvidia-ai-day-seoul-2026/)

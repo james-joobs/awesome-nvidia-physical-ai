@@ -149,6 +149,18 @@ export const lessonFlows = {
       ['각 결과 확인', 'MP4 61프레임 · 미래 자세 64개', '영상과 저장된 텐서를 검사합니다. Isaac Sim 속 차량은 예측 경로를 재생합니다.'],
     ],
   },
+  'heat-operator': {
+    en: [
+      ['Make parts and solve them', 'materials + heaters → temperature', 'A conventional solver computes the answer for 1,000 random parts.'],
+      ['Train the network', '32 × 32 × 32 cells in → 32 × 32 × 32 temperatures out', 'It learns to give the temperature of the whole part in one go.'],
+      ['Test it on new parts', '10x · 40x · 100x material difference', 'Compare the error and the run time with the solver.'],
+    ],
+    ko: [
+      ['부품을 만들고 해석하기', '소재 배치 + 열원 → 온도', '무작위로 만든 부품 1,000개의 답을 기존 해석으로 구합니다.'],
+      ['신경망 학습하기', '32 × 32 × 32칸 입력 → 32 × 32 × 32칸 온도', '부품 전체의 온도를 한 번에 내놓도록 학습합니다.'],
+      ['새 부품으로 시험하기', '소재 차이 10배 · 40배 · 100배', '오차와 계산 시간을 기존 해석과 비교합니다.'],
+    ],
+  },
   'nedo-optimizer': {
     en: [
       ['Compute the leftover force', 'guessed positions → 3 numbers per point', 'Physics formulas give the force on every point. No network is involved here.'],

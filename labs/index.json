@@ -214,6 +214,13 @@
       "evidence": "recorded.json"
     },
     {
+      "id": "heat-operator",
+      "codePreview": ["heat.py", "train.py"],
+      "tags": ["PhysicsNeMo", "neuraloperator", "PyTorch", "CUDA"],
+      "code": ["heat.py", "train.py", "render.py", "check.py", "requirements.txt"],
+      "evidence": "recorded.json"
+    },
+    {
       "id": "nedo-optimizer",
       "codePreview": ["laptop.py", "measure.py"],
       "tags": ["NeDO", "Warp", "PyTorch", "CUDA"],

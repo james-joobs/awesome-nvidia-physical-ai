@@ -1,0 +1,285 @@
+{
+  "id": "heat-operator",
+  "version": 1,
+  "lab": "heat-operator",
+  "title": {
+    "en": "Can AI replace a solver? Check it on a heated part",
+    "ko": "AI가 해석을 대신할 수 있을까? 부품 온도로 확인하기"
+  },
+  "domain": "simulation",
+  "level": "intermediate",
+  "guide": "lab:heat-operator",
+  "related_refs": [
+    "guide:physicsnemo",
+    "lab:nedo-optimizer",
+    "lab:physics"
+  ],
+  "objectives": {
+    "en": [
+      "Explain how a neural operator differs from a solver.",
+      "Say why a model fails on materials outside its training range.",
+      "Compare a model with a solver at a stated tolerance before calling it faster."
+    ],
+    "ko": [
+      "신경 연산자와 솔버가 어떻게 다른지 설명한다.",
+      "학습 범위를 벗어난 소재에서 모델이 틀리는 이유를 말한다.",
+      "모델이 빠르다고 말하기 전에 솔버의 허용 오차까지 밝혀 비교한다."
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "python",
+      "check": {
+        "en": "Do you have Python 3.10 or newer and a terminal open in this repository?",
+        "ko": "Python 3.10 이상이 있고 이 저장소 폴더에서 터미널을 열었나요?"
+      },
+      "why": {
+        "en": "The saved results and the small model run on an ordinary computer.",
+        "ko": "저장된 결과 확인과 작은 모델 학습은 일반 컴퓨터에서 됩니다."
+      },
+      "if_missing": {
+        "en": "Read the result tables in the guide. They hold every number used in the questions.",
+        "ko": "가이드의 결과 표를 읽으세요. 질문에 나오는 값이 모두 들어 있습니다."
+      }
+    },
+    {
+      "id": "nvidia-gpu",
+      "check": {
+        "en": "For the full experiment, do you have Linux with an NVIDIA GPU?",
+        "ko": "전체 실험을 실행할 Linux와 NVIDIA GPU가 있나요?"
+      },
+      "why": {
+        "en": "Training on 1,000 parts takes minutes on a GPU and far longer on a CPU.",
+        "ko": "부품 1,000개를 학습하는 데 GPU로는 몇 분이지만 CPU로는 훨씬 오래 걸립니다."
+      },
+      "if_missing": {
+        "en": "Skip step s3 and read the recorded results instead.",
+        "ko": "s3 단계는 건너뛰고 기록된 결과를 읽으세요."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": {
+        "en": "Predict the error",
+        "ko": "오차 예상하기"
+      },
+      "goal": {
+        "en": "Guess how a model that saw only 10x parts does on 40x parts.",
+        "ko": "10배 부품만 배운 모델이 40배 부품에서 얼마나 틀릴지 예상한다."
+      },
+      "anchor": "predict-first",
+      "commands": [],
+      "check_question": {
+        "en": "What does the model read, and what does it return?",
+        "ko": "모델은 무엇을 읽고 무엇을 내놓나요?"
+      },
+      "expected_answer": {
+        "en": "It reads the material and the heat of every cell and returns the temperature of every cell in one go.",
+        "ko": "모든 칸의 소재와 열을 읽고 모든 칸의 온도를 한 번에 내놓습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Thinking the model checks the heat balance as a solver does."
+        ],
+        "ko": [
+          "모델도 솔버처럼 열의 균형을 확인한다고 여긴다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Look at the first section of the guide.",
+          "ko": "가이드의 첫 절을 보세요."
+        },
+        {
+          "en": "A solver repeats a calculation. The model answers once.",
+          "ko": "솔버는 계산을 반복하고 모델은 한 번에 답합니다."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": {
+        "en": "Try the small model",
+        "ko": "작은 모델 돌려 보기"
+      },
+      "goal": {
+        "en": "Check the solver against a formula, then train on 200 parts.",
+        "ko": "솔버를 공식과 비교한 뒤 부품 200개로 학습한다."
+      },
+      "anchor": "try-a-small-model-first",
+      "commands": [
+        "python3 -m venv .venv-heat",
+        ".venv-heat/bin/python -m pip install -r labs/heat-operator/requirements.txt",
+        ".venv-heat/bin/python labs/heat-operator/heat.py",
+        ".venv-heat/bin/python labs/heat-operator/train.py --small --output runs/heat-small"
+      ],
+      "check_question": {
+        "en": "Which test has the largest error, and for which training range?",
+        "ko": "오차가 가장 큰 시험 조건과 학습 범위는 무엇인가요?"
+      },
+      "expected_answer": {
+        "en": "100x for the narrow range: about 424% in the recorded run. The small model has little data, so its errors are large everywhere.",
+        "ko": "10배만 배운 모델(narrow)의 100배 조건입니다. 기록된 실행에서는 약 424%입니다. 작은 모델은 데이터가 적어 모든 조건에서 오차가 큽니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Judging the method by the small run.",
+          "Using an output folder that already exists."
+        ],
+        "ko": [
+          "작은 실행 결과만으로 방법을 평가한다.",
+          "이미 있는 출력 폴더를 쓴다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Each printed line is one training.",
+          "ko": "출력 한 줄이 학습 한 번입니다."
+        },
+        {
+          "en": "narrow saw only 10x. wide saw 3x to 50x.",
+          "ko": "narrow는 10배만, wide는 3~50배를 배웠습니다."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": {
+        "en": "Run the full experiment",
+        "ko": "전체 실험하기"
+      },
+      "goal": {
+        "en": "Train on 1,000 parts with a GPU and compare both training ranges.",
+        "ko": "GPU로 부품 1,000개를 학습하고 두 학습 범위를 비교한다."
+      },
+      "anchor": "run-the-full-experiment-on-an-nvidia-gpu",
+      "commands": [
+        ".venv-heat/bin/python labs/heat-operator/train.py --output runs/heat-full",
+        ".venv-heat/bin/python -m json.tool runs/heat-full/result.json"
+      ],
+      "check_question": {
+        "en": "What changes at 40x when the training range is wider?",
+        "ko": "학습 범위를 넓히면 40배 부품의 오차가 어떻게 달라지나요?"
+      },
+      "expected_answer": {
+        "en": "It falls from about 125.7% to about 18.2%. The number of parts stays the same, and 40x now lies inside the training range.",
+        "ko": "약 125.7%에서 약 18.2%로 줄어듭니다. 부품 수는 같고 40배가 학습 범위 안에 들어왔습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Calling 40x an unseen condition for the wide model."
+        ],
+        "ko": [
+          "넓게 배운 모델에게도 40배가 처음 보는 조건이라고 여긴다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Compare the 40 entry under narrow and wide.",
+          "ko": "narrow와 wide 아래의 40 항목을 비교하세요."
+        },
+        {
+          "en": "The wide range runs from 3x to 50x.",
+          "ko": "넓은 범위는 3배부터 50배까지입니다."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": {
+        "en": "Compare the speed fairly",
+        "ko": "속도를 공정하게 비교하기"
+      },
+      "goal": {
+        "en": "Read the time table together with the errors.",
+        "ko": "시간 표를 오차와 함께 읽는다."
+      },
+      "anchor": "is-it-really-faster",
+      "commands": [],
+      "check_question": {
+        "en": "At 64 cells, would you use the model or the solver for this problem?",
+        "ko": "64칸에서 이 문제를 풀 때 모델과 솔버 가운데 무엇을 쓰겠어요?"
+      },
+      "expected_answer": {
+        "en": "The solver. With a loose tolerance it takes about 27 ms, the model about 32 ms, and the solver's error is far smaller.",
+        "ko": "솔버입니다. 느슨한 허용 오차에서 약 27ms, 모델은 약 32ms가 걸리고 오차는 솔버가 훨씬 작습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Comparing only with the slowest solver setting.",
+          "Forgetting the time spent on data and training."
+        ],
+        "ko": [
+          "가장 느린 솔버 설정하고만 비교한다.",
+          "데이터를 만들고 학습한 시간을 빼놓는다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Look at the last column of the speed table.",
+          "ko": "속도 표의 마지막 열을 보세요."
+        },
+        {
+          "en": "Find the solver row whose time is closest to the model.",
+          "ko": "모델과 시간이 가장 비슷한 솔버 행을 찾으세요."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Why did the error on 40x parts fall?",
+        "ko": "40배 부품의 오차는 왜 줄었나요?"
+      },
+      "answer": {
+        "en": "The training data covered a wider range of materials.",
+        "ko": "학습 데이터가 더 넓은 소재 범위를 담았기 때문입니다."
+      },
+      "explanation": {
+        "en": "Both models have the same size, the same number of parts and the same number of training rounds.",
+        "ko": "두 모델은 크기와 부품 수, 학습 횟수가 같습니다."
+      },
+      "choices": {
+        "en": [
+          "The model was larger.",
+          "The training data covered a wider range of materials.",
+          "The solver was more precise."
+        ],
+        "ko": [
+          "모델이 더 컸기 때문입니다.",
+          "학습 데이터가 더 넓은 소재 범위를 담았기 때문입니다.",
+          "솔버가 더 정밀했기 때문입니다."
+        ]
+      }
+    },
+    {
+      "q": {
+        "en": "What should you do before trusting the model on a new material?",
+        "ko": "새 소재에서 모델을 믿기 전에 무엇을 해야 하나요?"
+      },
+      "answer": {
+        "en": "Solve a few cases again and compare.",
+        "ko": "솔버로 몇 건을 다시 계산해 비교합니다."
+      },
+      "explanation": {
+        "en": "The model gives no warning when it leaves its training range.",
+        "ko": "모델은 학습 범위를 벗어나도 알려 주지 않습니다."
+      },
+      "choices": {
+        "en": [
+          "Solve a few cases again and compare.",
+          "Use a finer grid.",
+          "Run the model twice."
+        ],
+        "ko": [
+          "솔버로 몇 건을 다시 계산해 비교합니다.",
+          "격자를 더 촘촘하게 합니다.",
+          "모델을 두 번 실행합니다."
+        ]
+      }
+    }
+  ]
+}

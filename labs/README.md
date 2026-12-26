@@ -44,6 +44,7 @@ cd awesome-nvidia-physical-ai
 | [Replicator outputs](../docs/en/labs/replicator-outputs.md) | Isaac Sim, Replicator, OpenUSD | Render twelve matching RGB, depth and mask triplets. |
 | [Microduck](../docs/en/labs/microduck.md) | Isaac Lab, Newton, RSL-RL | Train the walking policy and replay the checkpoint. |
 | [Warp particles](../docs/en/labs/warp-particles.md) | NVIDIA Warp, CUDA, OpenGL | Run the particle simulation and inspect its metrics. |
+| [Heated part: AI against a solver](../docs/en/labs/heat-operator.md) | PhysicsNeMo, neuraloperator, PyTorch, CUDA | Train a network to predict temperature, then test it on materials it has not seen. |
 
 From the repository root, prepare the CPU checker and verify the included measurements and source references:
 
