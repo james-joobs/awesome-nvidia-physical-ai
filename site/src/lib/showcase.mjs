@@ -146,6 +146,11 @@ export const clips = [
     ko: { title: 'AI가 해석을 대신할 수 있을까? 부품 온도로 확인하기', description: '부품 세 개의 단면을 차례로 훑습니다. 한 가지 소재 조합만 배운 모델과 여러 조합을 배운 모델이 기존 해석과 얼마나 다른지 비교해 보세요.' },
   },
   {
+    id: 'steel-solver', duration: '0:11', width: 960, height: 540, guide: 'newton',
+    en: { title: 'Is the Steel solver really faster? Measure it in Newton', description: 'Five light boxes hold a 100 kg box. See which solver settings keep the tower standing, then compare speed and error.' },
+    ko: { title: 'Steel 솔버는 정말 더 빠를까? Newton에서 직접 재 보기', description: '가벼운 상자 다섯 개 위에 100kg 상자를 올립니다. 어떤 설정에서 탑이 버티는지 보고 속도와 오차를 비교해 보세요.' },
+  },
+  {
     id: 'nedo-optimizer', duration: '0:13', width: 960, height: 540, guide: 'newton',
     en: { title: 'Solve cloth and soft bodies with a learned optimizer', description: 'Five sheets of cloth fall on a turning ball. Then compare three beams: how close does each get to the exact answer with 5, 15 and 30 iterations?' },
     ko: { title: '학습된 최적화기로 천과 말랑한 물체 풀어 보기', description: '천 다섯 장이 돌아가는 공 위로 떨어집니다. 이어서 5회, 15회, 30회 반복한 막대가 정확한 답에 얼마나 가까워지는지 비교해 보세요.' },

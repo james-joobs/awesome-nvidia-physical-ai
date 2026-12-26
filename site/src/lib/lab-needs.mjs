@@ -30,6 +30,7 @@ export const labNeeds = {
   'scene-to-data': { cpu: ['Python 3.12'] },
   'spatial-reconstruction': { start: 'browser', tested: ['Linux', 'RTX 5090'] },
   'warp-particles': { needs: ['Linux', 'NVIDIA GPU'] },
+  'steel-solver': { cpu: ['Python 3.12'] },
   'world-driving': { start: 'recordFfmpeg', tested: [...rtx5090, 'Isaac Sim 6.1'] },
   'worldgen-dynamic-navigation': { start: 'record', needs: isaac62 },
   'worldgen-isaac': { start: 'record', needs: isaac62 },

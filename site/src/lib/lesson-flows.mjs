@@ -161,6 +161,18 @@ export const lessonFlows = {
       ['새 부품으로 시험하기', '소재 차이 10배 · 40배 · 100배', '오차와 계산 시간을 기존 해석과 비교합니다.'],
     ],
   },
+  'steel-solver': {
+    en: [
+      ['Build one scene', 'boxes + masses + friction → Newton model', 'The scene stays the same for every solver.'],
+      ['Change only the solver', 'XPBD · MuJoCo Warp · Steel → next positions', 'Set the number of iterations and the steps per frame.'],
+      ['Compare speed and error', 'time per step and per frame · distance from the correct answer', 'A formula or a standing tower provides the answer to compare with.'],
+    ],
+    ko: [
+      ['장면 하나 만들기', '상자 + 무게 + 마찰 → Newton 모델', '어느 솔버를 쓰든 장면은 그대로 둡니다.'],
+      ['솔버만 바꾸기', 'XPBD · MuJoCo Warp · Steel → 다음 위치', '반복 횟수와 프레임당 스텝 수를 정합니다.'],
+      ['속도와 오차 비교하기', '스텝당·프레임당 시간 · 정답과의 거리', '비탈은 공식으로, 탑은 그대로 서 있는지로 확인합니다.'],
+    ],
+  },
   'nedo-optimizer': {
     en: [
       ['Compute the leftover force', 'guessed positions → 3 numbers per point', 'Physics formulas give the force on every point. No network is involved here.'],

@@ -1,0 +1,288 @@
+{
+  "id": "steel-solver",
+  "version": 1,
+  "lab": "steel-solver",
+  "title": {
+    "en": "Is the Steel solver really faster? Measure it in Newton",
+    "ko": "Steel 솔버는 정말 더 빠를까? Newton에서 직접 재 보기"
+  },
+  "domain": "simulation",
+  "level": "intermediate",
+  "guide": "lab:steel-solver",
+  "related_refs": [
+    "guide:newton",
+    "lab:nedo-optimizer",
+    "lab:physics"
+  ],
+  "objectives": {
+    "en": [
+      "Explain what a step and an iteration are.",
+      "Say why light boxes under a heavy one can fall, and which setting helps.",
+      "Compare solver speed per step and per frame, together with the error."
+    ],
+    "ko": [
+      "스텝과 반복이 무엇인지 설명한다.",
+      "가벼운 상자가 무거운 상자를 받칠 때 탑이 무너지는 이유와 바꿔야 할 설정을 말한다.",
+      "솔버 속도를 스텝당, 프레임당으로 나누고 오차와 함께 비교한다."
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "python",
+      "check": {
+        "en": "Do you have Python 3.12 and a terminal open in this repository?",
+        "ko": "Python 3.12가 있고 이 저장소 폴더에서 터미널을 열었나요?"
+      },
+      "why": {
+        "en": "The tower and the slope run on the CPU.",
+        "ko": "탑과 비탈 실습은 CPU에서 됩니다."
+      },
+      "if_missing": {
+        "en": "Read the result tables in the guide. They hold every number used in the questions.",
+        "ko": "가이드의 결과 표를 읽으세요. 질문에 나오는 값이 모두 들어 있습니다."
+      }
+    },
+    {
+      "id": "nvidia-gpu",
+      "check": {
+        "en": "For the 4,096 humanoids, do you have Linux with an NVIDIA GPU?",
+        "ko": "휴머노이드 4,096개를 돌릴 Linux와 NVIDIA GPU가 있나요?"
+      },
+      "why": {
+        "en": "That many robots at once need a GPU.",
+        "ko": "로봇을 이만큼 동시에 돌리려면 GPU가 필요합니다."
+      },
+      "if_missing": {
+        "en": "Skip the commands in step s4 and read the recorded results instead.",
+        "ko": "s4 단계의 명령은 건너뛰고 기록된 결과를 읽으세요."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": {
+        "en": "Predict which tower falls",
+        "ko": "무너질 탑 예상하기"
+      },
+      "goal": {
+        "en": "Guess which of four towers cannot hold a 100 kg box.",
+        "ko": "100kg 상자를 버티지 못할 탑을 넷 가운데 고른다."
+      },
+      "anchor": "make-a-prediction",
+      "commands": [],
+      "check_question": {
+        "en": "What does a solver repeat within one step?",
+        "ko": "솔버는 한 스텝 안에서 무엇을 되풀이하나요?"
+      },
+      "expected_answer": {
+        "en": "It corrects its guess of the contact forces. Each correction is one iteration.",
+        "ko": "접촉에 필요한 힘을 어림잡고 고치는 일을 되풀이합니다. 한 번 고치는 것이 반복 1회입니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Mixing up steps and iterations."
+        ],
+        "ko": [
+          "스텝과 반복을 혼동한다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Read the first part of the guide.",
+          "ko": "가이드의 첫 부분을 읽으세요."
+        },
+        {
+          "en": "A step moves time forward. An iteration does not.",
+          "ko": "스텝은 시간을 앞으로 옮기고 반복은 옮기지 않습니다."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": {
+        "en": "Stack the tower",
+        "ko": "탑 쌓아 보기"
+      },
+      "goal": {
+        "en": "Find how many iterations Steel needs to hold 100 kg.",
+        "ko": "Steel이 100kg을 버티는 데 필요한 반복 횟수를 찾는다."
+      },
+      "anchor": "stack-the-tower-without-a-gpu",
+      "commands": [
+        "python3 -m venv .venv-steel",
+        ".venv-steel/bin/python -m pip install -r labs/steel-solver/requirements.txt",
+        ".venv-steel/bin/python labs/steel-solver/steel.py stack --device cpu",
+        ".venv-steel/bin/python labs/steel-solver/steel.py stack --device cpu --solvers steel --ratio 100 --iterations 16 32 64 128"
+      ],
+      "check_question": {
+        "en": "At which iteration count did the tower first stay up?",
+        "ko": "탑이 처음 버틴 반복 횟수는 몇 회인가요?"
+      },
+      "expected_answer": {
+        "en": "32 in the recorded run. It fell at 16. With 64 the top box dropped about 7.3 mm.",
+        "ko": "기록된 실행에서는 32회입니다. 16회에서는 무너졌고, 64회에서는 맨 위 상자가 약 7.3mm 내려왔습니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Judging Steel only by its default setting.",
+          "Expecting the same fall in every run."
+        ],
+        "ko": [
+          "기본 설정의 결과만으로 Steel을 평가한다.",
+          "무너지는 모양이 매번 같다고 여긴다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Look at standing in each printed line.",
+          "ko": "출력 줄마다 standing 값을 보세요."
+        },
+        {
+          "en": "Compare the lines for 16 and 32.",
+          "ko": "16회와 32회 줄을 비교하세요."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": {
+        "en": "Check the slope",
+        "ko": "비탈에서 확인하기"
+      },
+      "goal": {
+        "en": "Compare each solver with a formula.",
+        "ko": "솔버의 결과를 공식과 비교한다."
+      },
+      "anchor": "check-a-problem-with-a-known-answer",
+      "commands": [
+        ".venv-steel/bin/python labs/steel-solver/steel.py slope --device cpu",
+        ".venv-steel/bin/python labs/steel-solver/steel.py slope --device cpu --solvers steel --mu 0.2 --substeps 1 2 8 16"
+      ],
+      "check_question": {
+        "en": "What happens to the error when you double the steps per frame?",
+        "ko": "프레임당 스텝을 두 배로 늘리면 오차가 어떻게 되나요?"
+      },
+      "expected_answer": {
+        "en": "For the sliding box it halves: 25.2, 12.6, 6.3, 3.1 and 1.5 mm at 1, 2, 4, 8 and 16 steps.",
+        "ko": "미끄러지는 상자의 오차가 절반이 됩니다. 1, 2, 4, 8, 16스텝에서 25.2, 12.6, 6.3, 3.1, 1.5mm입니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Blaming the solver for an error that comes from the step size."
+        ],
+        "ko": [
+          "스텝 크기에서 생긴 오차를 솔버 탓으로 돌린다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Read error_mm in each line.",
+          "ko": "줄마다 error_mm 값을 읽으세요."
+        },
+        {
+          "en": "The value for 4 steps comes from the first command.",
+          "ko": "4스텝의 값은 첫 번째 명령에서 나옵니다."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": {
+        "en": "Compare the speed fairly",
+        "ko": "속도를 공정하게 비교하기"
+      },
+      "goal": {
+        "en": "Read time per step, time per frame and depth together.",
+        "ko": "스텝당 시간, 프레임당 시간, 파고든 깊이를 함께 읽는다."
+      },
+      "anchor": "run-4096-humanoids-on-an-nvidia-gpu",
+      "commands": [
+        ".venv-steel/bin/python labs/steel-solver/steel.py worlds --count 4096 --solvers mujoco steel --substeps 1 4",
+        ".venv-steel/bin/python labs/steel-solver/steel.py worlds --count 4096 --solvers steel --iterations 2 --substeps 1 4"
+      ],
+      "check_question": {
+        "en": "Steel is 7.8 times faster per frame on the G1. Why only 1.3 times per step?",
+        "ko": "G1에서 Steel은 프레임당 7.8배 빠릅니다. 스텝당으로는 왜 1.3배인가요?"
+      },
+      "expected_answer": {
+        "en": "The Steel settings use one step per frame and the MuJoCo settings use six. Most of the gain comes from taking fewer steps.",
+        "ko": "Steel 설정은 프레임을 한 스텝으로, MuJoCo 설정은 여섯 스텝으로 계산합니다. 빨라진 이유는 대부분 스텝을 덜 쓰기 때문입니다."
+      },
+      "common_pitfalls": {
+        "en": [
+          "Quoting a speed without the settings.",
+          "Ignoring how far the bodies sink into the floor."
+        ],
+        "ko": [
+          "설정을 밝히지 않고 속도만 말한다.",
+          "몸이 바닥을 얼마나 파고드는지 보지 않는다."
+        ]
+      },
+      "hint_ladder": [
+        {
+          "en": "Look at the steps per frame column.",
+          "ko": "프레임당 스텝 열을 보세요."
+        },
+        {
+          "en": "Divide the frame time by the number of steps.",
+          "ko": "프레임 시간을 스텝 수로 나누세요."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "A heavy tool in a light robot hand sinks or slips. What do you try first with Steel?",
+        "ko": "가벼운 로봇 손으로 무거운 공구를 들자 파고들거나 미끄러집니다. Steel에서 무엇부터 해 보나요?"
+      },
+      "answer": {
+        "en": "Raise the number of iterations.",
+        "ko": "반복 횟수를 늘립니다."
+      },
+      "explanation": {
+        "en": "The 100 kg tower fell at 16 iterations and stood from 32.",
+        "ko": "100kg 탑은 16회에서 무너지고 32회부터 버텼습니다."
+      },
+      "choices": {
+        "en": [
+          "Raise the number of iterations.",
+          "Run more robots at once.",
+          "Take fewer steps per frame."
+        ],
+        "ko": [
+          "반복 횟수를 늘립니다.",
+          "로봇을 더 많이 돌립니다.",
+          "프레임당 스텝을 줄입니다."
+        ]
+      }
+    },
+    {
+      "q": {
+        "en": "A post says a solver is four times faster. What should you ask?",
+        "ko": "어떤 글에서 솔버가 네 배 빠르다고 합니다. 무엇을 물어봐야 하나요?"
+      },
+      "answer": {
+        "en": "Whether that is per step or per frame, and with what error.",
+        "ko": "스텝당인지 프레임당인지, 오차는 얼마인지 묻습니다."
+      },
+      "explanation": {
+        "en": "On ANYmal D, Steel was 4.0 times faster per frame and equal per step.",
+        "ko": "ANYmal D에서 Steel은 프레임당 4.0배 빨랐지만 스텝당 속도는 같았습니다."
+      },
+      "choices": {
+        "en": [
+          "Whether that is per step or per frame, and with what error.",
+          "Which color the robot was.",
+          "Only which GPU was used."
+        ],
+        "ko": [
+          "스텝당인지 프레임당인지, 오차는 얼마인지 묻습니다.",
+          "로봇이 무슨 색이었는지 묻습니다.",
+          "어떤 GPU를 썼는지만 묻습니다."
+        ]
+      }
+    }
+  ]
+}

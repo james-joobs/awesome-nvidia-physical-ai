@@ -36,6 +36,7 @@ cd awesome-nvidia-physical-ai
 | [로봇 동작](../docs/ko/labs/robot-motion.md) | cuRobo, AutoData, MimicGen, Isaac Lab, Newton, GR00T | Franka 팔의 두 경로를 재생해 비교합니다. |
 | [물리 비교](../docs/ko/labs/physics.md) | Isaac Sim, PhysX, OpenUSD, SimReady, Newton | 충돌체가 어긋난 씬을 열고 Play를 누릅니다. |
 | [Newton 천·케이블](../docs/ko/labs/newton-materials.md) | Newton, Warp, OpenUSD, Isaac Sim | 천과 케이블을 계산하고 검토용 장면을 GUI에서 엽니다. |
+| [Steel 솔버 속도와 정확도](../docs/ko/labs/steel-solver.md) | Newton, Steel, MuJoCo Warp, Warp | 상자 탑과 비탈을 세 가지 솔버로 풀어 속도와 오차를 비교합니다. GPU 없이 시작할 수 있습니다. |
 | [학습된 최적화기](../docs/ko/labs/nedo-optimizer.md) | NeDO, Warp, PyTorch, CUDA | 작은 학습형 솔버로 막대를 풀고 정확한 답과 비교합니다. 내 컴퓨터에서 실행할 수 있습니다. |
 | [월드·주행 모델](../docs/ko/labs/world-driving.md) | Cosmos3-Edge, Alpamayo2-Edge, Isaac Sim | 영상을 생성하고 자체 카메라 입력에서 예측한 차량 자세 64개를 검사합니다. |
 | [CAD에서 센서 데이터까지](../docs/ko/labs/scene-to-data.md) | CadQuery, OpenUSD, Isaac Sim, PhysX, Replicator | 동봉된 카메라 데이터로 큐브의 이동량을 계산합니다. |

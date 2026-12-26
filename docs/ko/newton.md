@@ -85,7 +85,7 @@ Newton 저장소는 Apache-2.0을 사용합니다. 의존성과 로봇 에셋에
 
 ## 관련 가이드
 
-[Warp](nvidia-warp.md) · [Isaac Lab](isaac-lab.md) · [MuJoCo Warp](mujoco-warp.md) · [NeDO 실습: 학습된 솔버](labs/nedo-optimizer.md)
+[Warp](nvidia-warp.md) · [Isaac Lab](isaac-lab.md) · [MuJoCo Warp](mujoco-warp.md) · [Steel 실습: 솔버 속도와 정확도](labs/steel-solver.md) · [NeDO 실습: 학습된 솔버](labs/nedo-optimizer.md)
 
 ## 공식 자료
 

@@ -83,7 +83,7 @@ CAD 모델로 OpenUSD 장면을 만들면 카메라 영상에 라벨을 붙일 �
 
 - **Isaac Sim** · 현재 정식판은 [6.2.0](https://github.com/isaac-sim/IsaacSim/releases/tag/v6.2.0)입니다. [7.0 Alpha 1](https://github.com/isaac-sim/IsaacSim/releases/tag/v7.0.0a1)은 Kit 없이 물리 계산과 로봇 제어를 수행하는 모듈형 라이브러리의 미리보기입니다. [가이드](docs/ko/isaac-sim.md)
 - **Isaac Lab** · [3.0 정식판](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0)은 같은 작업 API에서 물리 엔진과 렌더러를 선택할 수 있게 합니다. Kit 기반 워크플로의 기준 버전은 Isaac Sim 6.2입니다. [가이드](docs/ko/isaac-lab.md)
-- **Newton / Warp** · [Newton 1.8.0](https://github.com/newton-physics/newton/releases/tag/v1.8.0)은 실험 기능인 SolverSteel을, [Warp 1.19.0](https://github.com/NVIDIA/warp/releases/tag/v1.19.0)은 재사용 가능한 희소 행렬 조립과 Surface Nets를 추가했습니다. 함께 설치할 때는 Isaac Lab이 지정한 버전을 확인하세요.
+- **Newton / Warp** · [Newton 1.8.0](https://github.com/newton-physics/newton/releases/tag/v1.8.0)은 실험 기능인 SolverSteel을, [Warp 1.19.0](https://github.com/NVIDIA/warp/releases/tag/v1.19.0)은 재사용 가능한 희소 행렬 조립과 Surface Nets를 추가했습니다. [Steel 솔버 실습](docs/ko/labs/steel-solver.md)에서 SolverSteel을 MuJoCo Warp, XPBD와 비교합니다. 함께 설치할 때는 Isaac Lab이 지정한 버전을 확인하세요.
 - **Alpamayo 2** · [Super](https://huggingface.co/nvidia/Alpamayo2-Super)는 34B 주행 VLA입니다. 차량 탑재 환경을 위한 [Edge](https://huggingface.co/nvidia/Alpamayo2-Edge)는 11월 10일 가중치를 공개했습니다. 두 모델 카드 모두 OpenMDW-1.1을 명시합니다. [가이드](docs/ko/alpamayo.md)
 - **Cosmos 3** · NVIDIA가 영상 및 주행 센서 관측을 생성하는 [대화형 시뮬레이션 체크포인트](https://huggingface.co/blog/nvidia/cosmos-interactive-world-simulation)를 공개했습니다. [가이드](docs/ko/cosmos.md)
 - **Isaac Lab-Arena** · NVIDIA가 CoRL에서 [0.4 개발자 프리뷰](https://blogs.nvidia.com/blog/robotics-simulation-advancements-corl/)를 발표했습니다. Arena로 반복 가능한 로봇 정책 평가를 구성할 수 있습니다. [가이드](docs/ko/isaac-lab-arena.md)

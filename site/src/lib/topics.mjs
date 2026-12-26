@@ -58,7 +58,7 @@ export const topics = [
       en: { title: 'Physics engines', outcome: 'Change the collision shape, friction and bounce in Isaac Sim. Compare the results of the Newton and Warp simulations.', availability: 'Recorded runs · scripts and USD scenes' },
       ko: { title: '물리 엔진·시뮬레이션', outcome: 'Isaac Sim에서 충돌체·마찰·반발력에 따른 차이를 보고, Newton과 Warp의 계산 결과도 확인합니다.', availability: '실행 영상 · 코드와 USD 장면' },
     },
-    entries: [recording('newton-materials', ['Newton', 'Warp', 'Isaac Sim']), recording('nedo-optimizer', ['NeDO', 'Warp', 'PyTorch']), recording('physics', ['Isaac Sim', 'PhysX', 'SimReady', 'Newton']), recording('warp-particles', ['Warp', 'CUDA']), recording('heat-operator', ['PhysicsNeMo', 'neuraloperator', 'PyTorch'])],
+    entries: [recording('newton-materials', ['Newton', 'Warp', 'Isaac Sim']), recording('steel-solver', ['Newton', 'Steel', 'MuJoCo Warp']), recording('nedo-optimizer', ['NeDO', 'Warp', 'PyTorch']), recording('physics', ['Isaac Sim', 'PhysX', 'SimReady', 'Newton']), recording('warp-particles', ['Warp', 'CUDA']), recording('heat-operator', ['PhysicsNeMo', 'neuraloperator', 'PyTorch'])],
   },
   {
     slug: 'synthetic-data', theme: 'mint', icon: 'workbench', course: 'simulation-data',
