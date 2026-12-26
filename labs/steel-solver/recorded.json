@@ -1,0 +1,80 @@
+{
+ "device": "NVIDIA GB10",
+ "recorded": "2026-12-26",
+ "versions": {
+  "newton": "1.9.0",
+  "warp-lang": "1.20.1",
+  "mujoco-warp": "4.1.0"
+ },
+ "slope": [
+  { "solver": "xpbd", "mu": 0.2, "iterations": null, "substeps": 4, "exact_m": 3.0231, "moved_m": 3.0294, "error_mm": 6.27 },
+  { "solver": "xpbd", "mu": 0.5, "iterations": null, "substeps": 4, "exact_m": 0.0, "moved_m": 0.0139, "error_mm": 13.86 },
+  { "solver": "mujoco", "mu": 0.2, "iterations": null, "substeps": 4, "exact_m": 3.0231, "moved_m": 3.0296, "error_mm": 6.48 },
+  { "solver": "mujoco", "mu": 0.5, "iterations": null, "substeps": 4, "exact_m": 0.0, "moved_m": 0.0037, "error_mm": 3.72 },
+  { "solver": "steel", "mu": 0.2, "iterations": null, "substeps": 4, "exact_m": 3.0231, "moved_m": 3.0294, "error_mm": 6.32 },
+  { "solver": "steel", "mu": 0.5, "iterations": null, "substeps": 4, "exact_m": 0.0, "moved_m": 0.0, "error_mm": 0.0 },
+  { "solver": "steel", "mu": 0.2, "iterations": null, "substeps": 1, "exact_m": 3.0231, "moved_m": 3.0483, "error_mm": 25.19 },
+  { "solver": "steel", "mu": 0.2, "iterations": null, "substeps": 2, "exact_m": 3.0231, "moved_m": 3.0357, "error_mm": 12.61 },
+  { "solver": "steel", "mu": 0.2, "iterations": null, "substeps": 8, "exact_m": 3.0231, "moved_m": 3.0262, "error_mm": 3.13 },
+  { "solver": "steel", "mu": 0.2, "iterations": null, "substeps": 16, "exact_m": 3.0231, "moved_m": 3.0246, "error_mm": 1.53 }
+ ],
+ "stack": [
+  { "solver": "xpbd", "ratio": 1, "iterations": null, "substeps": 4, "top_sink_mm": 6.4, "sideways_mm": 0.0, "standing": true },
+  { "solver": "xpbd", "ratio": 10, "iterations": null, "substeps": 4, "top_sink_mm": 15.98, "sideways_mm": 0.0, "standing": true },
+  { "solver": "xpbd", "ratio": 100, "iterations": null, "substeps": 4, "top_sink_mm": 155.75, "sideways_mm": 2.56, "standing": false },
+  { "solver": "mujoco", "ratio": 1, "iterations": null, "substeps": 4, "top_sink_mm": 0.92, "sideways_mm": 0.0, "standing": true },
+  { "solver": "mujoco", "ratio": 10, "iterations": null, "substeps": 4, "top_sink_mm": 2.55, "sideways_mm": 0.0, "standing": true },
+  { "solver": "mujoco", "ratio": 100, "iterations": null, "substeps": 4, "top_sink_mm": 12.32, "sideways_mm": 0.01, "standing": true },
+  { "solver": "steel", "ratio": 1, "iterations": null, "substeps": 4, "top_sink_mm": 1.0, "sideways_mm": 1.21, "standing": true },
+  { "solver": "steel", "ratio": 10, "iterations": null, "substeps": 4, "top_sink_mm": 4.6, "sideways_mm": 2.48, "standing": true },
+  { "solver": "steel", "ratio": 100, "iterations": null, "substeps": 4, "top_sink_mm": 1000.0, "sideways_mm": 915.56, "standing": false },
+  { "solver": "steel", "ratio": 100.0, "iterations": 16, "substeps": 4, "top_sink_mm": 1000.0, "sideways_mm": 583.08, "standing": false },
+  { "solver": "steel", "ratio": 100.0, "iterations": 32, "substeps": 4, "top_sink_mm": 14.68, "sideways_mm": 20.8, "standing": true },
+  { "solver": "steel", "ratio": 100.0, "iterations": 64, "substeps": 4, "top_sink_mm": 7.33, "sideways_mm": 24.41, "standing": true },
+  { "solver": "steel", "ratio": 100.0, "iterations": 128, "substeps": 4, "top_sink_mm": 3.56, "sideways_mm": 2.18, "standing": true }
+ ],
+ "worlds": [
+  { "solver": "mujoco", "worlds": 4096, "iterations": null, "substeps": 1, "moving": true, "contacts_per_world": 22.6, "speed": 1.75, "steps_per_second": 1585461, "seconds": [ 0.1545, 0.1551, 0.155 ], "finite": true, "deepest_mm": 96.2, "highest_body_m": 0.73, "bodies": 13, "dofs": 27 },
+  { "solver": "mujoco", "worlds": 4096, "iterations": null, "substeps": 4, "moving": true, "contacts_per_world": 22.6, "speed": 1.69, "steps_per_second": 1895598, "seconds": [ 0.5186, 0.5208, 0.517 ], "finite": true, "deepest_mm": 39.62, "highest_body_m": 0.74, "bodies": 13, "dofs": 27 },
+  { "solver": "steel", "worlds": 4096, "iterations": null, "substeps": 1, "moving": true, "contacts_per_world": 22.8, "speed": 1.62, "steps_per_second": 605892, "seconds": [ 0.4011, 0.4056, 0.4072 ], "finite": true, "deepest_mm": 6.12, "highest_body_m": 0.69, "bodies": 13, "dofs": 27 },
+  { "solver": "steel", "worlds": 4096, "iterations": null, "substeps": 4, "moving": true, "contacts_per_world": 22.6, "speed": 1.61, "steps_per_second": 605294, "seconds": [ 1.6013, 1.6344, 1.6241 ], "finite": true, "deepest_mm": 0.58, "highest_body_m": 0.72, "bodies": 13, "dofs": 27 },
+  { "solver": "steel", "worlds": 4096, "iterations": 2, "substeps": 1, "moving": true, "contacts_per_world": 22.8, "speed": 1.64, "steps_per_second": 1008991, "seconds": [ 0.2439, 0.2414, 0.2436 ], "finite": true, "deepest_mm": 8.41, "highest_body_m": 0.68, "bodies": 13, "dofs": 27 },
+  { "solver": "steel", "worlds": 4096, "iterations": 2, "substeps": 4, "moving": true, "contacts_per_world": 22.4, "speed": 1.62, "steps_per_second": 1021632, "seconds": [ 0.9622, 0.9568, 0.9684 ], "finite": true, "deepest_mm": 3.34, "highest_body_m": 0.73, "bodies": 13, "dofs": 27 },
+  { "solver": "mujoco", "worlds": 4096, "iterations": null, "substeps": 1, "moving": true, "contacts_per_world": 22.6, "speed": 1.75, "steps_per_second": 1583436, "seconds": [ 0.1544, 0.1552, 0.1561 ], "finite": true, "deepest_mm": 96.17, "highest_body_m": 0.73, "bodies": 13, "dofs": 27 },
+  { "solver": "mujoco", "worlds": 4096, "iterations": null, "substeps": 4, "moving": true, "contacts_per_world": 22.6, "speed": 1.69, "steps_per_second": 1854804, "seconds": [ 0.53, 0.537, 0.5198 ], "finite": true, "deepest_mm": 40.16, "highest_body_m": 0.74, "bodies": 13, "dofs": 27 },
+  { "solver": "steel", "worlds": 4096, "iterations": null, "substeps": 1, "moving": true, "contacts_per_world": 22.7, "speed": 1.62, "steps_per_second": 590396, "seconds": [ 0.4163, 0.4062, 0.4183 ], "finite": true, "deepest_mm": 5.97, "highest_body_m": 0.69, "bodies": 13, "dofs": 27 },
+  { "solver": "steel", "worlds": 4096, "iterations": null, "substeps": 4, "moving": true, "contacts_per_world": 22.6, "speed": 1.6, "steps_per_second": 608221, "seconds": [ 1.6163, 1.6235, 1.6084 ], "finite": true, "deepest_mm": 0.4, "highest_body_m": 0.72, "bodies": 13, "dofs": 27 },
+  { "solver": "steel", "worlds": 4096, "iterations": 2, "substeps": 1, "moving": true, "contacts_per_world": 22.8, "speed": 1.63, "steps_per_second": 1015975, "seconds": [ 0.244, 0.2419, 0.2418 ], "finite": true, "deepest_mm": 8.98, "highest_body_m": 0.68, "bodies": 13, "dofs": 27 },
+  { "solver": "steel", "worlds": 4096, "iterations": 2, "substeps": 4, "moving": true, "contacts_per_world": 22.4, "speed": 1.61, "steps_per_second": 1022050, "seconds": [ 0.9605, 0.9694, 0.9618 ], "finite": true, "deepest_mm": 2.91, "highest_body_m": 0.72, "bodies": 13, "dofs": 27 },
+  { "solver": "mujoco", "worlds": 4096, "iterations": null, "substeps": 1, "moving": true, "contacts_per_world": 22.6, "speed": 1.75, "steps_per_second": 1590691, "seconds": [ 0.1541, 0.1684, 0.1545 ], "finite": true, "deepest_mm": 92.14, "highest_body_m": 0.73, "bodies": 13, "dofs": 27 },
+  { "solver": "mujoco", "worlds": 4096, "iterations": null, "substeps": 4, "moving": true, "contacts_per_world": 22.6, "speed": 1.69, "steps_per_second": 1890494, "seconds": [ 0.52, 0.5391, 0.5176 ], "finite": true, "deepest_mm": 39.62, "highest_body_m": 0.74, "bodies": 13, "dofs": 27 },
+  { "solver": "steel", "worlds": 4096, "iterations": null, "substeps": 1, "moving": true, "contacts_per_world": 22.7, "speed": 1.62, "steps_per_second": 605733, "seconds": [ 0.4017, 0.4057, 0.4061 ], "finite": true, "deepest_mm": 6.35, "highest_body_m": 0.69, "bodies": 13, "dofs": 27 },
+  { "solver": "steel", "worlds": 4096, "iterations": null, "substeps": 4, "moving": true, "contacts_per_world": 22.6, "speed": 1.6, "steps_per_second": 612508, "seconds": [ 1.5971, 1.6301, 1.6049 ], "finite": true, "deepest_mm": 0.47, "highest_body_m": 0.72, "bodies": 13, "dofs": 27 },
+  { "solver": "steel", "worlds": 4096, "iterations": 2, "substeps": 1, "moving": true, "contacts_per_world": 22.8, "speed": 1.63, "steps_per_second": 1015519, "seconds": [ 0.2586, 0.242, 0.242 ], "finite": true, "deepest_mm": 8.89, "highest_body_m": 0.68, "bodies": 13, "dofs": 27 },
+  { "solver": "steel", "worlds": 4096, "iterations": 2, "substeps": 4, "moving": true, "contacts_per_world": 22.4, "speed": 1.62, "steps_per_second": 1036265, "seconds": [ 0.945, 0.9575, 0.9486 ], "finite": true, "deepest_mm": 2.92, "highest_body_m": 0.73, "bodies": 13, "dofs": 27 }
+ ],
+ "presets": {
+  "steel_repo": "6386f2a0fb0006b2998a05e890b7140f75b079de",
+  "newton_fork": "4616e85f4b6e24d8fd5205cd7a706e3e2fe0ad8b",
+  "worlds": 4096,
+  "frames": 200,
+  "runs": [
+   { "example": "robot_g1", "preset": "steel", "substeps": 1, "frame_ms_median": 4.2259890178684145, "frame_ms_p95": 4.618828999809921, "world_steps_per_s": 958193.2035323727, "process_gpu_mem_mb": 1605.0, "healthy": true },
+   { "example": "robot_g1", "preset": "mujoco", "substeps": 6, "frame_ms_median": 32.7708880067803, "frame_ms_p95": 34.88664602627978, "world_steps_per_s": 122943.84039161835, "process_gpu_mem_mb": 1865.0, "healthy": true },
+   { "example": "robot_anymal_d", "preset": "steel", "substeps": 1, "frame_ms_median": 1.4222745085135102, "frame_ms_p95": 1.7693850095383823, "world_steps_per_s": 2810284.0262586693, "process_gpu_mem_mb": 773.0, "healthy": true },
+   { "example": "robot_anymal_d", "preset": "mujoco", "substeps": 4, "frame_ms_median": 5.661186500219628, "frame_ms_p95": 5.748314026277512, "world_steps_per_s": 718322.9376469466, "process_gpu_mem_mb": 679.0, "healthy": true },
+   { "example": "robot_g1", "preset": "steel", "substeps": 1, "frame_ms_median": 4.201999981887639, "frame_ms_p95": 4.751006024889648, "world_steps_per_s": 963191.9161217384, "process_gpu_mem_mb": 1605.0, "healthy": true },
+   { "example": "robot_g1", "preset": "mujoco", "substeps": 6, "frame_ms_median": 32.7961909933947, "frame_ms_p95": 34.6434079692699, "world_steps_per_s": 122885.14529600393, "process_gpu_mem_mb": 1865.0, "healthy": true },
+   { "example": "robot_anymal_d", "preset": "steel", "substeps": 1, "frame_ms_median": 1.419898500898853, "frame_ms_p95": 1.7315769800916314, "world_steps_per_s": 2813156.948640138, "process_gpu_mem_mb": 773.0, "healthy": true },
+   { "example": "robot_anymal_d", "preset": "mujoco", "substeps": 4, "frame_ms_median": 5.684123490937054, "frame_ms_p95": 6.021274020895362, "world_steps_per_s": 715301.8231222463, "process_gpu_mem_mb": 679.0, "healthy": true },
+   { "example": "robot_g1", "preset": "steel", "substeps": 1, "frame_ms_median": 4.222465009661391, "frame_ms_p95": 4.638448008336127, "world_steps_per_s": 958383.6073029756, "process_gpu_mem_mb": 1605.0, "healthy": true },
+   { "example": "robot_g1", "preset": "mujoco", "substeps": 6, "frame_ms_median": 32.75798901449889, "frame_ms_p95": 34.975860035046935, "world_steps_per_s": 122983.57713893165, "process_gpu_mem_mb": 1865.0, "healthy": true },
+   { "example": "robot_anymal_d", "preset": "steel", "substeps": 1, "frame_ms_median": 1.4089069736655802, "frame_ms_p95": 1.7238970031030476, "world_steps_per_s": 2842912.5486450656, "process_gpu_mem_mb": 773.0, "healthy": true },
+   { "example": "robot_anymal_d", "preset": "mujoco", "substeps": 4, "frame_ms_median": 5.66629201057367, "frame_ms_p95": 6.005515984725207, "world_steps_per_s": 717602.279641124, "process_gpu_mem_mb": 679.0, "healthy": true },
+   { "example": "robot_g1", "preset": "steel", "substeps": 1, "frame_ms_median": 4.228497506119311, "frame_ms_p95": 4.57593600731343, "world_steps_per_s": 959024.7451462066, "process_gpu_mem_mb": 1605.0, "healthy": true },
+   { "example": "robot_g1", "preset": "mujoco", "substeps": 6, "frame_ms_median": 32.83930598990992, "frame_ms_p95": 34.879595041275024, "world_steps_per_s": 122655.70848294115, "process_gpu_mem_mb": 1865.0, "healthy": true },
+   { "example": "robot_anymal_d", "preset": "steel", "substeps": 1, "frame_ms_median": 1.4056109939701855, "frame_ms_p95": 1.7649700166657567, "world_steps_per_s": 2820379.7753695953, "process_gpu_mem_mb": 773.0, "healthy": true },
+   { "example": "robot_anymal_d", "preset": "mujoco", "substeps": 4, "frame_ms_median": 5.682013463228941, "frame_ms_p95": 6.069723982363939, "world_steps_per_s": 715097.5132779224, "process_gpu_mem_mb": 679.0, "healthy": true }
+  ]
+ }
+}
