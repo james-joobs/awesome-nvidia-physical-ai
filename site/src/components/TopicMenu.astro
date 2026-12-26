@@ -9,7 +9,7 @@ import { topics, topicsCopy } from '../lib/topics.mjs';
 
 const { locale, page, activeTopic } = Astro.props;
 const labels = topicsCopy[locale];
-const labsOf = (topic) => topic.entries.filter((entry) => /^(labs|workflows)\//.test(entry.page)).slice(0, 4);
+const labsOf = (topic) => topic.entries.filter((entry) => /^(labs|workflows)\//.test(entry.page)).slice(0, 5);
 const more = [
   { page: 'topics', label: labels.browse },
   { page: 'showcase', label: showcaseCopy[locale].nav },
