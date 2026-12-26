@@ -1,0 +1,7 @@
+# Python 3.10 or newer. heat.py and train.py need these.
+neuraloperator==2.0.0
+torch==2.14.1
+# Only for train.py --library physicsnemo.
+# nvidia-physicsnemo==2.3.0
+# Only for render.py, together with FFmpeg.
+# Pillow==13.0.0

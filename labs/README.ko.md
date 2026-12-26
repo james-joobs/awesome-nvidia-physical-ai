@@ -44,6 +44,7 @@ cd awesome-nvidia-physical-ai
 | [Replicator 출력](../docs/ko/labs/replicator-outputs.md) | Isaac Sim, Replicator, OpenUSD | 같은 프레임의 RGB·깊이·분할 데이터 12세트를 생성합니다. |
 | [Microduck 보행](../docs/ko/labs/microduck.md) | Isaac Lab, Newton, RSL-RL | 보행 정책을 학습하고 체크포인트를 재생합니다. |
 | [Warp 입자](../docs/ko/labs/warp-particles.md) | NVIDIA Warp, CUDA, OpenGL | 입자 충돌을 계산하고 결과를 확인합니다. |
+| [부품 온도: AI와 기존 해석 비교](../docs/ko/labs/heat-operator.md) | PhysicsNeMo, neuraloperator, PyTorch, CUDA | 온도를 예측하는 신경망을 학습하고 처음 보는 소재로 시험합니다. |
 
 레포의 최상위 폴더에서 검사에 필요한 패키지를 설치하고 동봉된 결과와 코드 연결을 확인하세요.
 

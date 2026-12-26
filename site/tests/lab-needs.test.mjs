@@ -7,7 +7,7 @@ const tutorLabs = readdirSync(new URL('../src/data/ask/tutor/', import.meta.url)
   .filter((name) => name.endsWith('.json')).map((name) => name.replace('.json', ''));
 
 test('every tutor lab says what it needs in both languages', () => {
-  assert.ok(tutorLabs.length >= 22);
+  assert.ok(tutorLabs.length >= 23);
   for (const id of tutorLabs) {
     assert.ok(labNeeds[id], `${id} has no requirement`);
     for (const locale of ['en', 'ko']) {

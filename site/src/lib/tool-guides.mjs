@@ -49,6 +49,17 @@ export const toolGuides = [
     ['한 스텝 계산', '접촉 + 솔버 + 시간 간격', '솔버가 다음 상태를 계산합니다.'],
     ['저장된 상태 확인', 'newton-poses.npy', '같은 강체와 시점의 좌표를 골라 두 실행을 비교합니다.'],
   ]),
+  guide('physicsnemo', 'simulation', ['architecture', 'neuraloperator', ...referenceSections.slice(1)], 'PhysicsNeMo', [
+    'Train a model on simulation results, then let it predict temperature, pressure or flow for a new design. Check where the prediction can be trusted.',
+    ['Collect solver results', 'shapes + conditions → pressure · velocity · temperature', 'The model can only learn from the range of cases you give it.'],
+    ['Train the model', 'fields in → fields out', 'FNO works on grids. DoMINO works on points from a 3D shape.'],
+    ['Compare with the solver', 'new design → prediction and error', 'Try conditions that were not in the training data as well.'],
+  ], [
+    '해석 결과로 모델을 학습해 새 설계의 온도나 압력, 유동을 예측합니다. 예측을 어디까지 믿을 수 있는지도 확인해 보세요.',
+    ['해석 결과 모으기', '형상 + 조건 → 압력 · 속도 · 온도', '모델은 학습 데이터에 담긴 범위 안에서 배웁니다.'],
+    ['모델 학습하기', '입력 분포 → 결과 분포', 'FNO는 격자를, DoMINO는 3D 형상에서 뽑은 점을 다룹니다.'],
+    ['기존 해석과 비교하기', '새 설계 → 예측값과 오차', '학습 데이터에 없던 조건도 함께 시험합니다.'],
+  ]),
   guide('openusd', 'synthetic-data', referenceSections, 'OpenUSD', [
     'Reference the same asset in several scenes. See how USD combines those references with edits when Isaac Sim opens the stage.',
     ['Reusable asset', 'workbench.usdc', 'Store the workbench geometry in its own file.'],

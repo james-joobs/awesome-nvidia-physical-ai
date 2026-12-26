@@ -15,6 +15,7 @@ export const labNeeds = {
   'carla-ego': { start: 'record', needs: ['Linux', 'NVIDIA GPU', 'Docker'] },
   'everyday-robots': { start: 'pythonFfmpeg', needs: ['RTX GPU', 'Isaac Sim'] },
   'gr00t-placement': { start: 'browser', needs: ['Linux', 'RTX GPU', 'Isaac Lab-Arena'] },
+  'heat-operator': { start: 'record', tested: ['Linux', 'NVIDIA GB10'] },
   microduck: { start: 'record', needs: ['RTX GPU', 'Isaac Lab'] },
   'nedo-optimizer': { cpu: ['Python 3.12'] },
   'newton-materials': { start: 'record', needs: ['Linux', 'NVIDIA GPU', 'Newton', 'Isaac Sim'] },

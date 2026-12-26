@@ -50,7 +50,7 @@ function recording(id, tools, kind = 'recording') {
 export const topics = [
   {
     slug: 'simulation', theme: 'lime', icon: 'cube', course: 'physics-engines',
-    stacks: ['Isaac Sim', 'PhysX', 'Newton', 'Warp', 'SimReady'],
+    stacks: ['Isaac Sim', 'PhysX', 'Newton', 'Warp', 'SimReady', 'PhysicsNeMo'],
     resources: [[`workflows/${workflows[0].slug}`, workflows[0].en.action, workflows[0].ko.action]],
     en: { title: 'Simulation', description: 'See what changes when you swap a collider, adjust friction, or calculate forces on the GPU.' },
     ko: { title: '시뮬레이션', description: '충돌체나 마찰을 바꾸면 물체가 어디에서 멈출까요? 두 실험을 비교하고 GPU로 입자 충돌도 계산해 보세요.' },
@@ -58,7 +58,7 @@ export const topics = [
       en: { title: 'Physics engines', outcome: 'Change the collision shape, friction and bounce in Isaac Sim. Compare the results of the Newton and Warp simulations.', availability: 'Recorded runs · scripts and USD scenes' },
       ko: { title: '물리 엔진·시뮬레이션', outcome: 'Isaac Sim에서 충돌체·마찰·반발력에 따른 차이를 보고, Newton과 Warp의 계산 결과도 확인합니다.', availability: '실행 영상 · 코드와 USD 장면' },
     },
-    entries: [recording('newton-materials', ['Newton', 'Warp', 'Isaac Sim']), recording('nedo-optimizer', ['NeDO', 'Warp', 'PyTorch']), recording('physics', ['Isaac Sim', 'PhysX', 'SimReady', 'Newton']), recording('warp-particles', ['Warp', 'CUDA'])],
+    entries: [recording('newton-materials', ['Newton', 'Warp', 'Isaac Sim']), recording('nedo-optimizer', ['NeDO', 'Warp', 'PyTorch']), recording('physics', ['Isaac Sim', 'PhysX', 'SimReady', 'Newton']), recording('warp-particles', ['Warp', 'CUDA']), recording('heat-operator', ['PhysicsNeMo', 'neuraloperator', 'PyTorch'])],
   },
   {
     slug: 'synthetic-data', theme: 'mint', icon: 'workbench', course: 'simulation-data',
