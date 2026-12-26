@@ -59,6 +59,8 @@ CAD 모델로 OpenUSD 장면을 만들면 카메라 영상에 라벨을 붙일 �
 
 ## 최근 업스트림 릴리스
 
+- **NVIDIA-NeMo/nemo-helix 0.10.0** · 타임스탬프가 붙은 릴리스 빌드를 RC로 변경합니다. · 릴리스 · 2026-11-16 · [공식 출처](https://github.com/NVIDIA-NeMo/nemo-helix/releases/tag/0.10.0) · [Apache-2.0](https://raw.githubusercontent.com/NVIDIA-NeMo/nemo-helix/0.10.0/LICENSE) <!-- research-events:d23ce264368ea677965a65bd -->
+
 - **AlpaSim v2026.12** · [12월 10일 릴리스](https://github.com/NVlabs/alpasim/releases/tag/v2026.12). Alpamayo 2 Super·Edge를 지원하고, 후보 경로 점수 계산과 3D 충돌 판정을 추가했습니다. 기본 렌더러 NuRec 26.10은 드라이버 R580 이상이 필요합니다. [Apache-2.0 코드](https://github.com/NVlabs/alpasim/blob/v2026.12/LICENSE) <!-- research-events:38caa398f61af37b337ba089 -->
 
 **12월 5일에 확인한 릴리스**
@@ -370,6 +372,8 @@ NeMo는 데이터 준비부터 모델 후학습, 에이전트 운영까지 여�
 
 | 모델 | 개발팀과 역할 | 체크포인트 공개 여부 및 조건 | 공식 자료 |
 |---|---|---|---|
+| **nvidia/Cosmos3-Super-Image2Video** | 이미지를 영상으로 변환합니다. · [공식 자료 · Model Overview: Cosmos3-Super-Image2Video](https://huggingface.co/nvidia/Cosmos3-Super-Image2Video/blob/aff3063f6864d1f426aa8b650d2448d1c2e2cf54/README.md#model-overview-cosmos3-super-image2video) | 다운로드 가능 · [OpenMDW-1.1](https://huggingface.co/nvidia/Cosmos3-Super-Image2Video/blob/aff3063f6864d1f426aa8b650d2448d1c2e2cf54/README.md) | [공식 출처](https://huggingface.co/nvidia/Cosmos3-Super-Image2Video)  <!-- research-events:8dc778ebc9118250428b1a79,9fdb2579b5a12e43a16e6a9c,ce104199aa802f5dc4c97a70 --> |
+| **nvidia/Cosmos3-Super-Text2Image** | 텍스트를 입력으로 받아 이미지를 생성합니다. · [공식 자료 · Model Overview: Cosmos3-Super-Text2Image](https://huggingface.co/nvidia/Cosmos3-Super-Text2Image/blob/67f2635037e7846ff167f16f972cc7198d31fa67/README.md#model-overview-cosmos3-super-text2image) | 다운로드 가능 · [OpenMDW-1.1](https://huggingface.co/nvidia/Cosmos3-Super-Text2Image/blob/67f2635037e7846ff167f16f972cc7198d31fa67/README.md) | [공식 출처](https://huggingface.co/nvidia/Cosmos3-Super-Text2Image)  <!-- research-events:370b1e28d085b423fb96a4a2,3c69ce7eeaa4eeac382be0be,dde2e8c7d7fbe0fcc7fe93dc --> |
 | **Alpamayo 2 Edge for Robotics**  | NVIDIA · 최근 RGB와 목표를 주면 로봇 기준 경유점 8개를 예측하는 2.6B VLA입니다. 공식 코드에서 Habitat 평가와 Unitree G1 예제를 찾아보세요. | 다운로드 가능 · [NVIDIA One-Way Noncommercial](https://developer.download.nvidia.com/licenses/NVIDIA-OneWay-Noncommercial-License-22Mar2022.pdf) · 비상업 학술 연구용 | [모델 카드](https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics/blob/bc7969dd46836cacaa17a5a08c0234fc429513a4/README.md) · [공식 코드](https://github.com/NVlabs/alpamayo2-edge-robotics) |
 | **Cosmos 3 Super (64B; base / FP8)**  | NVIDIA · 영상·월드 모델의 64B 기반 체크포인트입니다. 모델 카드에서 Base와 FP8의 실행 환경을 확인하세요. | 다운로드 가능 · [OpenMDW-1.1 (base)](https://huggingface.co/nvidia/Cosmos3-Super/blob/73d5746645961a0ec9607123a003bd9c1f8a0282/README.md) · [FP8 이용 조건](https://huggingface.co/nvidia/Cosmos3-Super-FP8/blob/3f62010edec964e581cd5752c011d4e3b5d2d059/README.md) | [Base](https://huggingface.co/nvidia/Cosmos3-Super) · [FP8](https://huggingface.co/nvidia/Cosmos3-Super-FP8) |
 | **Cosmos3-Nano-Sim-Auto**  | NVIDIA · 현재 장면을 바탕으로 다음 카메라 영상과 LiDAR 관측값을 생성합니다. 폐루프 시험에서 이 값이 주행 정책의 다음 입력이 됩니다. | 다운로드 가능 · [OpenMDW-1.1](https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Auto/blob/bea7452062866fdd8eebe4c38f305d02baed3699/README.md) | [모델 카드](https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Auto) · [가이드](docs/ko/cosmos.md) |
