@@ -10,3 +10,4 @@ export function companyFacts(locale, data = company) {
 
 export const companyEmail = company.en.facts.find(({ id }) => id === 'email').value;
 export const privacyUrl = (locale) => company[locale].links.find(({ emphasis }) => emphasis).href;
+export const termsUrl = (locale) => company[locale].links.find(({ href }) => href.endsWith('/terms')).href;

@@ -1,6 +1,9 @@
-// Visit statistics without cookies or a browser identifier. What is sent, and when nothing is: services/insight/CONTRACT.md.
+// Visit statistics without cookies. What is sent, and when nothing is: services/insight/CONTRACT.md.
 const UTM = ['source', 'medium', 'campaign', 'content', 'term'];
 const OFF = 'insight:off';
+const LINK = 'insight:link';
+const LINK_DAYS = 30; // the server forgets the connection by then
+const LINK_MAX = 150;
 const DEPTHS = [25, 50, 75, 90];
 
 export function maskText(value, max = 200) {
@@ -15,7 +18,51 @@ export function optedOut(storage) {
   try { return (storage ?? globalThis.localStorage).getItem(OFF) === '1'; } catch { return false; }
 }
 export function setOptOut(off, storage) {
-  try { const box = storage ?? globalThis.localStorage; if (off) box.setItem(OFF, '1'); else box.removeItem(OFF); return true; } catch { return false; }
+  try { const box = storage ?? globalThis.localStorage; if (off) box.setItem(OFF, '1'); else box.removeItem(OFF); } catch { return false; }
+  if (off) setLinked(false, storage);
+  return true;
+}
+
+/* Connecting a visit with the questions asked in it: only after the visitor has agreed, and only answers that came after that.
+   `ids`: the answers connected so far. `out`: those to be disconnected, kept until the server has been told. */
+function readLinks(storage) {
+  let found;
+  try { found = JSON.parse((storage ?? globalThis.localStorage).getItem(LINK)); } catch { /* as if nothing were stored */ }
+  const recent = (list) => (Array.isArray(list) ? list : []).filter((x) => Array.isArray(x) && typeof x[0] === 'string' && Date.now() - x[1] < LINK_DAYS * 864e5);
+  return { on: found?.on === true, ids: recent(found?.ids), out: recent(found?.out) };
+}
+function writeLinks(state, storage) {
+  try {
+    const box = storage ?? globalThis.localStorage;
+    if (state.on || state.out.length) box.setItem(LINK, JSON.stringify(state)); else box.removeItem(LINK);
+    return true;
+  } catch { return false; }
+}
+export const linked = (storage) => readLinks(storage).on;
+/** Taking consent back also disconnects what was connected before. False when the browser cannot store the choice. */
+export function setLinked(on, storage) {
+  const { ids, out } = readLinks(storage);
+  const saved = writeLinks(on ? { on: true, ids, out } : { on: false, ids: [], out: [...out, ...ids] }, storage);
+  if (!on) unlink(storage);
+  return saved;
+}
+/** An answer as the statistics may name it. fresh: it has just arrived; only then can it become connected. */
+export function answerRef(id, { fresh = false, storage } = {}) {
+  const state = readLinks(storage);
+  let known = state.on && Boolean(id) && state.ids.some(([one]) => one === id);
+  // Beyond the limit nothing more is connected, so that every connection can still be taken back.
+  if (state.on && id && fresh && !known && state.ids.length < LINK_MAX) known = writeLinks({ ...state, ids: [...state.ids, [id, Date.now()]] }, storage);
+  return known ? { answer_id: id, linked: true } : { answer_id: '', linked: false };
+}
+let post = null;
+/** Sent even when nothing else may be: it only takes something away. What does not arrive is sent again on the next page. */
+async function unlink(storage) {
+  if (!post) return;
+  for (const [id] of readLinks(storage).out) {
+    try { if (!(await post({ path: '/', name: 'chat_unlink', data: { answer_id: id } })).ok) return; } catch { return; }
+    const state = readLinks(storage);
+    writeLinks({ ...state, out: state.out.filter(([one]) => one !== id) }, storage);
+  }
 }
 export function allowed({ nav = globalThis.navigator, storage, host, hosts }) {
   if (!hosts.includes(host) || optedOut(storage)) return false;
@@ -80,17 +127,19 @@ function areaOf(node) {
  */
 export function start({ base, site, hosts }) {
   try {
-    if (send || !base || !site || !allowed({ host: location.hostname, hosts })) return false;
+    if (send || !base || !site || !hosts.includes(location.hostname)) return false;
     const endpoint = `${base.replace(/\/+$/, '')}/e`;
+    post = (event) => fetch(endpoint, { method: 'POST', body: JSON.stringify({ site, host: location.hostname, ...event }), keepalive: true, credentials: 'omit', mode: 'cors', headers: { 'Content-Type': 'text/plain' } });
+    unlink();
+    if (!allowed({ host: location.hostname, hosts })) return false;
     const common = {
-      site, host: location.hostname, path: location.pathname, title: document.title.slice(0, 200),
+      path: location.pathname, title: document.title.slice(0, 200),
       ref: cleanReferrer(document.referrer, hosts), utm: campaign(location.search),
       lang: navigator.language, screen: `${screen.width}x${screen.height}`,
     };
     send = (name, data) => {
       if (optedOut()) return;
-      const body = JSON.stringify(name ? { ...common, name, data } : common);
-      fetch(endpoint, { method: 'POST', body, keepalive: true, credentials: 'omit', mode: 'cors', headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+      post(name ? { ...common, name, data } : common).catch(() => {});
     };
     send();
 

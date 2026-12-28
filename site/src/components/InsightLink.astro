@@ -1,0 +1,58 @@
+---
+// Asks whether the visit may be connected with the questions asked in it. Off until ticked, and nothing depends on it.
+// Stands under the message box and in the footer, where it can also be taken back. Only on builds that have statistics.
+import { privacyUrl } from '../lib/company.mjs';
+
+const { locale } = Astro.props;
+const t = locale === 'ko' ? {
+  label: '(선택) 내 질문과 답변을 방문 기록과 연결하는 데 동의합니다',
+  more: '동의 내용 보기',
+  terms: [
+    ['목적', '질문 전후의 이용 흐름을 검토해 답변과 자료 개선'],
+    ['항목', '동의한 뒤에 받은 답변의 번호. 이 번호로 담당자가 질문과 답변을 방문 기록(대략적인 위치와 기기, 본 페이지, 누른 버튼)과 함께 볼 수 있습니다.'],
+    ['보유 기간', '연결은 30일까지'],
+    ['거부할 권리', '동의하지 않아도 모든 기능을 똑같이 쓸 수 있습니다. 언제든 체크를 풀면 이미 연결된 것도 끊습니다.'],
+  ],
+  policy: '개인정보 처리방침',
+  failed: '이 브라우저에 설정을 저장하지 못했습니다. 질문은 방문 기록과 연결되지 않습니다.',
+} : {
+  label: '(Optional) I agree to my questions and answers being connected with my visit records',
+  more: 'What this means',
+  terms: [
+    ['Purpose', 'Reviewing what happens before and after a question, to improve the answers and our material'],
+    ['Information', 'The number of each answer you receive after agreeing. With it, our staff can look at the question and answer together with your visit records: approximate location and device, pages opened and buttons clicked.'],
+    ['Kept', 'The connection lasts 30 days at most'],
+    ['Your choice', 'Everything works the same if you do not agree. Untick the box at any time, and what is already connected is disconnected too.'],
+  ],
+  policy: 'Privacy policy',
+  failed: 'This browser could not save the setting. Your questions are not connected with your visit records.',
+};
+---
+<div class="insight-link" data-insight-link data-insight-area="consent" hidden>
+  <label><input type="checkbox" />{t.label}</label>
+  <details>
+    <summary>{t.more}</summary>
+    <dl>{t.terms.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+    <a href={`${privacyUrl(locale)}#connect`}>{t.policy}</a>
+  </details>
+  <p role="status" data-failed={t.failed}></p>
+</div>
+
+<script>
+  import { wireLinks } from '../lib/insight/link-choice.mjs';
+  wireLinks(document);
+</script>
+
+<style>
+  .insight-link { display: grid; gap: 2px; color: var(--muted); font-size: .75rem; line-height: 1.55; }
+  .insight-link[hidden] { display: none; }
+  label { display: inline-flex; align-items: center; gap: 8px; justify-self: start; min-height: 36px; color: var(--text); cursor: pointer; }
+  input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--accent-fill); }
+  summary { width: fit-content; padding-block: 4px; cursor: pointer; }
+  dl { display: grid; gap: 4px; max-width: 80ch; margin: 4px 0; }
+  dl > div { display: grid; grid-template-columns: 6.5em 1fr; gap: 8px; }
+  dt { color: var(--text); font-weight: 600; }
+  dd { margin: 0; }
+  a { color: inherit; text-underline-offset: 3px; }
+  [role=status]:empty { display: none; }
+</style>
