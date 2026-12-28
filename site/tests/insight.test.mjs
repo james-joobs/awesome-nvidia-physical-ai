@@ -69,6 +69,42 @@ test('a browser that asks not to be tracked, a choice to opt out and automation 
   assert.equal(requests.length, 1);
 });
 
+test('a withdrawal that did not arrive is sent again on the next page, whatever else is off', async () => {
+  const ids = JSON.stringify({ on: true, ids: [['AnswerId0001', Date.now()], ['AnswerId0002', Date.now()], ['TooOld000001', Date.now() - 31 * 864e5]], out: [] });
+  page(learn);
+  localStorage.setItem('insight:link', ids);
+  const first = await tracker();
+  first.start(config);
+  globalThis.fetch = async () => { throw new TypeError('offline'); };
+  assert.equal(first.setLinked(false), true);
+  await new Promise((done) => { setTimeout(done, 5); });
+  assert.equal(first.linked(), false);
+  const kept = localStorage.getItem('insight:link');
+  const { requests } = page(learn, { nav: { globalPrivacyControl: true } });
+  localStorage.setItem('insight:link', kept);
+  assert.equal((await tracker()).start(config), false);
+  await new Promise((done) => { setTimeout(done, 5); });
+  assert.deepEqual(requests.map(({ body }) => body), ['AnswerId0001', 'AnswerId0002'].map((id) => ({ site: SITE, host: 'learn.falconoon.com', path: '/', name: 'chat_unlink', data: { answer_id: id } })));
+  assert.equal(localStorage.getItem('insight:link'), null);
+});
+
+test('no answer is named without consent, or when the browser cannot keep the choice', async () => {
+  page(learn);
+  const { answerRef, linked, setLinked } = await tracker();
+  const none = { answer_id: '', linked: false };
+  assert.deepEqual([linked(), answerRef('AnswerId0001', { fresh: true })], [false, none]);
+  const blocked = { getItem: () => null, setItem() { throw new Error('blocked'); }, removeItem() {} };
+  assert.equal(setLinked(true, blocked), false);
+  assert.deepEqual(answerRef('AnswerId0001', { fresh: true, storage: blocked }), none);
+  setLinked(true);
+  assert.deepEqual([answerRef('AnswerId0001'), answerRef('', { fresh: true })], [none, none]);
+  assert.deepEqual(answerRef('AnswerId0001', { fresh: true }), { answer_id: 'AnswerId0001', linked: true });
+  for (let n = 0; n < 200; n += 1) answerRef(`Answer${n}`, { fresh: true });
+  assert.deepEqual([answerRef('AnswerId0001').linked, answerRef('Answer199', { fresh: true })], [true, none]); // full: no connection that could not be taken back
+  localStorage.setItem('insight:link', '{broken');
+  assert.equal(linked(), false);
+});
+
 test('a page view carries no query, share id or hash', async () => {
   const { requests } = page(`${learn}?thread=SECRETthread&a=SECRETanswer&q=SECRETquestion&utm_source=news#SECREThash`, { referrer: 'https://learn.falconoon.com/ko/search/?q=SECRETsearch' });
   (await tracker()).start(config);
@@ -128,13 +164,24 @@ test('a collector that is down, or throws, does not reach the page', async () =>
 test('the switch says what is recorded, in both languages and at both addresses', () => {
   assert.match(read('../src/layouts/Base.astro'), /\{insight && <InsightNotice locale=\{locale\} \/>\}/);
   const notice = read('../src/components/InsightNotice.astro');
-  for (const text of ['방문 통계 끄기', 'Turn off visit statistics', '직접 쓴 내용과 답변은 제외', 'never what you write or the answers']) assert.ok(notice.includes(text), text);
+  for (const text of ['방문 통계 끄기', 'Turn off visit statistics', '동의하신 경우에만 방문 기록과 연결', 'connected with your visit records only if you agree']) assert.ok(notice.includes(text), text);
+  assert.doesNotMatch(notice, /식별자 없이|browser identifier/); // a visit code is made from address and browser
   assert.match(notice, /<label><input type="checkbox"/);
   assert.match(notice, /aria-describedby="insight-what"/);
 });
 
+test('the consent box is unticked, optional and says what it is for', () => {
+  const box = read('../src/components/InsightLink.astro');
+  assert.match(box, /<div class="insight-link"[^>]* hidden>/);
+  assert.match(box, /<input type="checkbox" \/>/); // never ticked beforehand
+  for (const text of ['(선택)', '목적', '항목', '보유 기간', '거부할 권리', '(Optional)', 'Purpose', 'Information', 'Kept', 'Your choice']) assert.ok(box.includes(text), text);
+  const chat = read('../src/components/ask/AskChat.astro');
+  assert.match(chat, /\{insight && <InsightLink locale=\{locale\} \/>\}/);
+  assert.match(chat, /termsUrl\(locale\)/);
+});
+
 test('events keep to the names and keys the collector accepts', () => {
-  const names = ['scroll', 'engage', 'click', 'cta_view', 'cta_click', 'search', 'search_click', 'chat_open', 'chat_ask', 'chat_answer', 'chat_fail', 'chat_source', 'chat_followups', 'chat_copy', 'chat_share', 'chat_new', 'tutor', 'lab_done', 'inquiry', 'demo', 'video'];
+  const names = ['scroll', 'engage', 'click', 'cta_view', 'cta_click', 'search', 'search_click', 'chat_open', 'chat_ask', 'chat_answer', 'chat_fail', 'chat_source', 'chat_followups', 'chat_copy', 'chat_share', 'chat_new', 'chat_unlink', 'tutor', 'lab_done', 'inquiry', 'demo', 'video'];
   const files = readdirSync(new URL('../src/', import.meta.url), { recursive: true }).filter((file) => /\.(mjs|ts|astro)$/.test(file));
   const used = files.flatMap((file) => [...read(`../src/${file}`).matchAll(/\b(?:track|emit|send)\('([a-z_]+)'/g)].map((m) => m[1]));
   assert.ok(new Set(used).size > 12);

@@ -6,6 +6,7 @@ import { ApiError } from '../src/lib/ask/api.mjs';
 import { mountChat } from '../src/lib/ask/chat.mjs';
 import { askCopy } from '../src/lib/ask/copy.mjs';
 import { createTab } from '../src/lib/ask/tab.mjs';
+import { linked, setLinked, setOptOut } from '../src/lib/insight/insight.mjs';
 import { failCode } from '../src/lib/insight/chat-stats.mjs';
 import { startInsight } from '../src/lib/insight/site.mjs';
 import { h, page } from './dom.mjs';
@@ -28,7 +29,8 @@ const answer = async (request, on) => {
 };
 const settle = () => new Promise((done) => { setTimeout(done, 15); });
 
-function chat(opts = {}, reply = answer) {
+function chat(opts = {}, reply = answer, { keep = false } = {}) {
+  if (!keep) setLinked(false);
   requests.length = 0;
   const root = h('div', { 'data-insight-area': 'chat' }, h('ol', { 'data-thread': '', 'data-insight-private': '' }), h('p', { 'data-live': '' }),
     h('form', { 'data-composer': '' }, h('textarea'), h('button', { type: 'submit' }, h('span', { 'data-icon': '' }), h('span', { class: 'sr-only' }))));
@@ -53,9 +55,10 @@ test('a typed question and its answer', async () => {
   assert.match(asked.convo, /^[\w-]{12}$/);
   assert.deepEqual(asked, { surface: 'ask', scope: '', convo: asked.convo, turn: 1, how: 'typed', chars: 15, phase: '', step: '' });
   const [{ ms, first_ms: first, ...answered }] = events('chat_answer');
-  assert.deepEqual(answered, { surface: 'ask', scope: '', convo: asked.convo, turn: 1, answer_id: 'AnswerId0001', quality: 'good', sources: 2, web: false });
+  assert.deepEqual(answered, { surface: 'ask', scope: '', convo: asked.convo, turn: 1, answer_id: '', linked: false, stored: true, quality: 'good', sources: 2, web: false });
   assert.ok(Number.isInteger(ms) && first <= ms);
-  assert.deepEqual(events('chat_followups'), [{ surface: 'ask', convo: asked.convo, answer_id: 'AnswerId0001', count: 2 }]);
+  assert.deepEqual(events('chat_followups'), [{ surface: 'ask', convo: asked.convo, turn: 1, answer_id: '', linked: false, count: 2 }]);
+  assert.doesNotMatch(JSON.stringify(requests), /AnswerId/);
   safe();
 });
 
@@ -86,7 +89,7 @@ test('sources, copy, share and a new conversation', async () => {
   button(askCopy.en.copyAnswer).click();
   button(askCopy.en.share).click();
   await settle();
-  const seen = { surface: 'ask', convo, answer_id: 'AnswerId0001' };
+  const seen = { surface: 'ask', convo, turn: 1, answer_id: '', linked: false };
   assert.deepEqual(events('chat_source'), [
     { ...seen, rank: 1, to: '/labs/physics/' }, { ...seen, rank: 1, to: '/labs/physics/' }, { ...seen, rank: 2, to: 'www.youtube-nocookie.com' },
   ]);
@@ -164,10 +167,11 @@ test('the tutor adds the place and its control event', async () => {
 test('the conversation keeps its id on the next page, and only in this tab', async () => {
   const tab = createTab();
   const { chat: talk } = chat();
+  setLinked(true);
   await talk.ask('SECRET one');
   const { convo } = events('chat_ask')[0];
   tab.save('ask', talk.snapshot());
-  const { chat: moved, root } = chat({ surface: 'panel' });
+  const { chat: moved, root } = chat({ surface: 'panel' }, answer, { keep: true });
   moved.restore(createTab().talk('ask'));
   root.querySelector('.ask-src-title').click();
   await moved.ask('SECRET two');
@@ -182,7 +186,7 @@ test('an answer opened from a share link sends no id of it', async () => {
   const { root, chat: talk } = chat({ backend: { thread: async () => ({ turns: [{ q: 'SECRET', answer: 'SECRET [1]', answer_id: 'SharedId0001', sources: [{ n: 1, source_type: 'lab', title: 'x', path: 'labs/physics' }] }] }) } });
   await talk.open({ threadId: 'SECRETthread' });
   root.querySelector('.ask-src-title').click();
-  assert.deepEqual(events('chat_source'), [{ surface: 'ask', convo: '', answer_id: '', rank: 1, to: '/labs/physics/' }]);
+  assert.deepEqual(events('chat_source'), [{ surface: 'ask', convo: '', turn: 0, answer_id: '', linked: false, rank: 1, to: '/labs/physics/' }]);
   tabRoundTrip(talk);
   assert.doesNotMatch(JSON.stringify(requests), /SharedId/);
   safe();
@@ -192,6 +196,37 @@ function tabRoundTrip(talk) {
   next.restore(talk.snapshot());
   root.querySelector('.ask-src-title').click();
 }
+
+test('only answers that came after consent are connected, and all of them until it is taken back', async () => {
+  let n = 0;
+  const { root, chat: talk } = chat({}, async (request, on) => { n += 1; await answer(request, { ...on, onDone: () => on.onDone({ answer_id: `AnswerId000${n}` }) }); });
+  await talk.ask('SECRET before');
+  setLinked(true);
+  root.querySelector('.ask-src-title').click(); // the answer from before stays apart
+  await talk.ask('SECRET after');
+  assert.deepEqual(events('chat_answer').map((data) => pick(data, 'answer_id', 'linked')), [['', false], ['AnswerId0002', true]]);
+  assert.deepEqual(pick(events('chat_source')[0], 'turn', 'answer_id', 'linked'), [1, '', false]);
+  assert.deepEqual(pick(events('chat_followups')[1], 'answer_id', 'linked'), ['AnswerId0002', true]);
+  setLinked(false);
+  await settle();
+  assert.deepEqual(events('chat_unlink'), [{ answer_id: 'AnswerId0002' }]);
+  assert.equal(localStorage.getItem('insight:link'), null);
+  talk.restart();
+  assert.deepEqual(pick(events('chat_new')[0], 'answer_id', 'linked'), ['', false]);
+  safe();
+});
+
+test('turning the statistics off takes the consent back', async () => {
+  const { chat: talk } = chat();
+  setLinked(true);
+  await talk.ask('SECRET question');
+  requests.length = 0;
+  setOptOut(true);
+  await settle();
+  assert.deepEqual(events(), [['chat_unlink', { answer_id: 'AnswerId0001' }]]);
+  setOptOut(false);
+  assert.equal(linked(), false);
+});
 
 test('sample answers do not count', async () => {
   const { chat: talk } = chat({ mock: true });

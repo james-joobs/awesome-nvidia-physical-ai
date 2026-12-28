@@ -1,6 +1,7 @@
 // What the statistics learn about the chat: that a question was asked, how, and how the answer went.
-// Never the words. The server's own answer id is the only link to a stored conversation.
-import { newConvo, track } from './insight.mjs';
+// Never the words. The server's own answer id is the only link to a stored conversation, and it is sent only
+// when the visitor has agreed to that (answerRef).
+import { answerRef, newConvo, track } from './insight.mjs';
 import { destination, measuring } from './site.mjs';
 
 /** One of the five codes both sites use: stopped, timeout, cut (part of an answer came), busy, error. */
@@ -19,7 +20,7 @@ export function chatStats({ sample = false, send = track, active = measuring } =
   const on = () => !sample && active();
   const emit = (name, data) => { if (on()) send(name, data); };
   const question = ({ surface, scope, convo, turn }) => ({ surface, scope, convo, turn });
-  const answer = ({ surface, convo, answer_id: id }) => ({ surface, convo, answer_id: id });
+  const answer = ({ surface, convo, turn, answer_id: id }) => ({ surface, convo, turn, ...answerRef(id) });
   const since = (seen) => performance.now() - seen.at;
   return {
     opened: (surface, scope = '') => emit('chat_open', { surface, scope }),
@@ -41,7 +42,8 @@ export function chatStats({ sample = false, send = track, active = measuring } =
     shown: (talk, turn, { surface, scope }) => ({ surface, scope, convo: talk?.insight ?? '', turn: turn?.n ?? 0, answer_id: (turn?.n && turn.a) || '', at: 0 }),
     since,
     answered(seen, { quality, ms, firstMs, sources, web, followups }) {
-      emit('chat_answer', { ...question(seen), answer_id: seen.answer_id, quality, ms, first_ms: firstMs, sources, web });
+      if (!on()) return;
+      emit('chat_answer', { ...question(seen), ...answerRef(seen.answer_id, { fresh: true }), stored: Boolean(seen.answer_id), quality, ms, first_ms: firstMs, sources, web });
       if (followups) emit('chat_followups', { ...answer(seen), count: followups });
     },
     failed: (seen, err, { partial }) => emit('chat_fail', { ...question(seen), code: failCode(err, { partial }), ms: since(seen) }),
