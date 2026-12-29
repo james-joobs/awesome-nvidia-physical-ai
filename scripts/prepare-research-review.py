@@ -15,6 +15,7 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from research_queue import (
+    PRERELEASE,
     canonical_url, marker, marker_ids, pending_records, reconcile_queue,
     record_review, update_queue,
 )
@@ -35,10 +36,19 @@ NVIDIA_OWNERS = {
     "isaac-sim", "nvidia-cosmos", "nvidia-nemo", "nv-tlabs",
 }
 CODE_LICENSES = {"Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "MIT", "MPL-2.0"}
+# GitHub reports NOASSERTION when a license file starts with extra notes. These
+# files were read by hand. The Git blob ID changes with any edit to the text, so
+# a changed file goes back to manual review.
+REVIEWED_LICENSES = {
+    ("isaac-sim/isaacsim", "6c0a478c97f5994906059642e0a8c3bdc879bf5f"): "Apache-2.0",
+    ("isaac-sim/isaacsim", "d629975a60e7e4acb3c842fd570f7870036bbbc3"): "Apache-2.0",
+    ("isaac-sim/isaaclab", "bc7fc124526bc60793bc387571dd6bc97294708a"): "BSD-3-Clause",
+}
 HUB_LICENSES = {
     "apache-2.0": "Apache-2.0", "mit": "MIT", "cc-by-4.0": "CC BY 4.0",
     "cc-by-nc-4.0": "CC BY-NC 4.0", "cc-by-nc-sa-4.0": "CC BY-NC-SA 4.0",
-    "openmdw1.1-license": "OpenMDW-1.1", "nvidia-open-model-license": "NVIDIA Open Model License",
+    "openmdw1.1-license": "OpenMDW-1.1", "openmdw-1.1": "OpenMDW-1.1",
+    "nvidia-open-model-license": "NVIDIA Open Model License",
 }
 TOPICS = (
     (r"world[-_ ]action|video[-_ ]action|\bwam\b", "World action and video-action modeling", "월드 액션·비디오 액션 모델"),
@@ -202,6 +212,11 @@ class Page(HTMLParser):
             self.heading = " ".join((self.heading + " " + data).split())
 
 
+def code_terms(repo, license_info):
+    terms = (license_info.get("license") or {}).get("spdx_id") or "unrecognized"
+    return REVIEWED_LICENSES.get((repo.lower(), license_info.get("sha")), terms)
+
+
 def verify_repo(repo):
     info = request(f"{API}/repos/{repo}")
     if info["private"] or info["archived"] or info["fork"] or info["full_name"].lower() != repo.lower():
@@ -214,7 +229,7 @@ def verify_repo(repo):
     if not SHA.fullmatch(revision):
         raise ValueError("invalid repository revision")
     license_info = request(f"{API}/repos/{repo}/license?ref={revision}")
-    terms = (license_info.get("license") or {}).get("spdx_id") or "unrecognized"
+    terms = code_terms(repo, license_info)
     path = quote(license_info["path"], safe="/")
     license_url = f"https://raw.githubusercontent.com/{info['full_name']}/{revision}/{path}"
     request(license_url, False)
@@ -236,7 +251,7 @@ def verify_release(url):
     if info["draft"] or not info["published_at"]:
         return None
     license_info = request(f"{API}/repos/{repo}/license?ref={quote(unquote(tag), safe='')}")
-    terms = (license_info.get("license") or {}).get("spdx_id") or "unrecognized"
+    terms = code_terms(repo, license_info)
     license_url = f"https://raw.githubusercontent.com/{repo}/{tag}/{quote(license_info['path'], safe='/')}"
     request(license_url, False)
     if terms not in CODE_LICENSES:
@@ -338,7 +353,7 @@ def candidates(state, known, queue=None):
     counts = dict.fromkeys(limits, 0)
     selected_keys = set()
     checked = state["checked"]
-    items = pending_records(queue, checked) if queue is not None else sorted(
+    items = pending_records(queue, checked, lambda item: family(item["title"])) if queue is not None else sorted(
         state["recent"], key=lambda item: item["date"], reverse=True)
 
     def add(record, item):
@@ -371,6 +386,7 @@ def candidates(state, known, queue=None):
             diagnostics.append({"message": reason, "url": source, "checked": checked})
 
     tried_repos = set()
+    tried_releases = set()
     attempts = dict.fromkeys(limits, 0)
     for item in items:
         # A larger initial backfill must not exhaust the workflow timeout. The
@@ -389,8 +405,12 @@ def candidates(state, known, queue=None):
         if attempts[seed_kind] >= limits[seed_kind] * 3:
             continue
         if key.startswith("release:"):
-            if counts["release"] >= limits["release"]:
+            # The newest version comes first, so one stable release and one
+            # pre-release per repository are enough. Older ones stay pending.
+            line = ("/".join(key.split("/")[:2]), item.get("detail") == PRERELEASE)
+            if counts["release"] >= limits["release"] or line in tried_releases:
                 continue
+            tried_releases.add(line)
             attempted = True
             added = add(attempt(verify_release, url), item)
         elif key.startswith("github:"):

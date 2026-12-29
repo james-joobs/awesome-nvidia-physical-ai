@@ -337,12 +337,20 @@ jobs:
       - name: Save review decisions without replacing collected evidence
         env:
           REPORT_DATE: ${{ needs.plan.outputs.edition }}
+          PROPOSED: ${{ needs.prepare-review.outputs.proposed }}
         run: |
           set -euo pipefail
           report_ref=refs/heads/research-reports
           git fetch --no-tags --depth=1 origin "$report_ref"
           git switch --detach FETCH_HEAD
-          jq --arg edition "$REPORT_DATE" '.completed_edition = $edition' \
+          # An empty review leaves the edition open, so the second Friday slot
+          # examines the next candidates.
+          previous=$(git show FETCH_HEAD:review-state.json 2>/dev/null | jq -r '.completed_edition // ""' || true)
+          completed=$previous
+          if [[ "$PROPOSED" == 'true' ]]; then
+            completed=$REPORT_DATE
+          fi
+          jq --arg edition "$completed" '.completed_edition = $edition' \
             "$RUNNER_TEMP/weekly-review/review-state.json" > review-state.json
           git add -- review-state.json
           if git diff --cached --quiet; then
@@ -352,3 +360,21 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "Save weekly research review decisions"
           git push origin "HEAD:$report_ref"
+
+  report-empty-review:
+    # A failed run sends GitHub's workflow failure notice. Decisions are saved first.
+    needs: [plan, prepare-review, save-review-state]
+    if: >-
+      ( !cancelled() ) && needs.plan.outputs.scheduled == 'true' &&
+      needs.prepare-review.result == 'success' &&
+      needs.prepare-review.outputs.proposed != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Report that no weekly draft was prepared
+        env:
+          REPORT_DATE: ${{ needs.plan.outputs.edition }}
+        run: |
+          echo "::error::No weekly draft for $REPORT_DATE. No candidate passed verification."
+          exit 1

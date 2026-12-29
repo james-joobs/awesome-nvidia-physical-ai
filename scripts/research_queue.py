@@ -13,6 +13,8 @@ from urllib.parse import unquote, urlsplit
 MARKER = re.compile(r"<!--\s*research-events?:([a-f0-9, ]+)\s*-->")
 DECISION_FIELDS = ("status", "reason", "reviewed_at", "next_check", "proposed_at", "blocked_by_review", "verification_notes")
 ACTIVE = {"pending", "deferred"}
+RECENT = timedelta(days=21)
+PRERELEASE = "프리릴리스"  # The collector's label for GitHub pre-releases.
 NVIDIA_OWNERS = {"nvidia", "nvlabs", "nvidia-isaac", "nvidia-omniverse", "isaac-sim",
                  "nvidia-cosmos", "nvidia-nemo", "nv-tlabs"}
 
@@ -255,8 +257,12 @@ def reconcile_queue(queue, merged_contents, pending_contents, reviews, checked):
     return queue
 
 
-def pending_records(queue, checked):
-    """Prioritize official NVIDIA identities, oldest first within each tier."""
+def pending_records(queue, checked, relevant=lambda item: True):
+    """Put recent sources first, then order by topic, NVIDIA identity and date.
+
+    The weekly review examines a limited number of records. This order keeps
+    current releases ahead of the backlog, which stays queued for later.
+    """
     grouped = {}
     for eid, event in queue["events"].items():
         if event["status"] not in ACTIVE or event.get("next_check", "") > checked:
@@ -289,13 +295,17 @@ def pending_records(queue, checked):
                 return True
         return False
     def source_recency(item):
-        value = item.get("updated_at") or item.get("date") or item.get("published_at")
-        try:
-            date = datetime.fromisoformat(value.replace("Z", "+00:00"))
-            return -(date if date.tzinfo else date.replace(tzinfo=UTC)).timestamp()
-        except (AttributeError, ValueError, OverflowError):
-            return 0
-    return sorted(result, key=lambda item: (not official_priority(item), item["_first_seen"],
+        # A page without its own date is as new as its first discovery.
+        for value in (item.get("updated_at"), item.get("date"), item.get("published_at"), item["_first_seen"]):
+            try:
+                date = datetime.fromisoformat(value.replace("Z", "+00:00"))
+                return -(date if date.tzinfo else date.replace(tzinfo=UTC)).timestamp()
+            except (AttributeError, ValueError, OverflowError):
+                continue
+        return 0
+    recent = -(datetime.fromisoformat(checked) - RECENT).timestamp()
+    return sorted(result, key=lambda item: (source_recency(item) > recent, not relevant(item),
+                                           not official_priority(item), item.get("detail") == PRERELEASE,
                                            source_recency(item), item["_project_id"]))
 
 
