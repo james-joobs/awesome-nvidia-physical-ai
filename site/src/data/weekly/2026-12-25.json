@@ -165,6 +165,7 @@
       "preview": {
         "file": "weekly-media/foundationflow.webp",
         "source": "https://arxiv.org/html/2612.02196v1#S0.F1",
+        "diagram": true,
         "license": {
           "name": "CC BY 4.0",
           "url": "https://creativecommons.org/licenses/by/4.0/"
