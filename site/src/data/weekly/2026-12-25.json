@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-25",
+  "entries": [
+    {
+      "id": "isaac-lab-3-1",
+      "kind": "release",
+      "title": "Isaac Lab 3.1.0",
+      "source": "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.1.0",
+      "sourceLabel": {
+        "en": "Open the release notes and try the first command",
+        "ko": "릴리스 노트에서 첫 명령 실행해 보기"
+      },
+      "en": {
+        "summary": "Train a robot policy with the experimental Steel solver, or render camera input with RTX hardware without launching Isaac Sim.",
+        "flow": [
+          "Task, physics solver and renderer",
+          "Run parallel environments on the GPU",
+          "Trained policy and evaluation results"
+        ],
+        "detail": "In Highlights, compare the two Steel results. NVIDIA reports 2.5× the training throughput of Newton MJWarp on Franka drawer opening and 1.7× on flat-terrain ANYmal-D walking. The gain depends on the task, so measure your own. This release targets Isaac Sim 6.3, Newton 1.9.0 and Warp 1.20.1. The Isaac Sim (Kit) execution path is deprecated and scheduled for removal in 3.2.",
+        "related": "Related lab · Compare Newton solvers"
+      },
+      "ko": {
+        "summary": "실험 기능인 Steel 솔버로 로봇 정책을 학습하거나 Isaac Sim을 켜지 않고 RTX 하드웨어로 카메라 화면을 렌더링합니다.",
+        "flow": [
+          "작업과 물리 솔버, 렌더러 선택",
+          "GPU에서 여러 환경을 동시에 실행",
+          "학습한 정책과 평가 결과"
+        ],
+        "detail": "Highlights에서 Steel 결과 두 가지를 비교해 보세요. NVIDIA는 학습 처리량이 Newton MJWarp보다 Franka 서랍 열기에서 2.5배, 평지를 걷는 ANYmal-D에서 1.7배였다고 보고했습니다. 작업에 따라 처리량이 달라지니 내 작업에서 직접 재 보세요. 기준 버전은 Isaac Sim 6.3, Newton 1.9.0, Warp 1.20.1입니다. Isaac Sim(Kit)으로 실행하는 방식은 지원 중단이 예고됐고 3.2에서 제거될 예정입니다.",
+        "related": "관련 실습 · Newton 솔버 비교"
+      },
+      "artifacts": [
+        {
+          "url": "https://isaac-sim.github.io/IsaacLab/v3.1.0/source/isaaclab/environments.html",
+          "en": "Environment list and benchmarks",
+          "ko": "환경 목록과 벤치마크"
+        },
+        {
+          "url": "https://github.com/isaac-sim/IsaacLab/blob/v3.1.0/LICENSE",
+          "en": "Code · BSD-3-Clause",
+          "ko": "코드 · BSD-3-Clause"
+        }
+      ],
+      "related": "labs/steel-solver#run"
+    },
+    {
+      "id": "isaac-sim-6-3",
+      "kind": "release",
+      "title": "Isaac Sim 6.3.0",
+      "source": "https://docs.isaacsim.omniverse.nvidia.com/6.3.0/overview/release_notes.html",
+      "sourceLabel": {
+        "en": "Open the 6.3.0 release notes",
+        "ko": "6.3.0 릴리스 노트 열기"
+      },
+      "en": {
+        "summary": "Move Newton bodies by hand while the simulation plays, and fit a robot’s physical parameters to recorded motion.",
+        "flow": [
+          "Robot USD and recorded motion",
+          "Choose parameters and run System Identification",
+          "Fitted parameters checked on held-out data"
+        ],
+        "detail": "Hold Shift and drag a Newton body in the viewport to see how the robot reacts. System Identification now shows a live cost chart, and you can cancel a solve. Before upgrading, check your setup: Ubuntu 22.04 and the ROS 2 Humble backend are no longer supported. Use Ubuntu 24.04 or 26.04 with ROS 2 Jazzy or Lyrical.",
+        "related": "Related lab · RGB, depth and masks from Replicator"
+      },
+      "ko": {
+        "summary": "재생 중인 시뮬레이션에서 Newton 물체를 직접 끌어 움직이고 기록한 동작에 맞춰 로봇의 물리 파라미터를 추정합니다.",
+        "flow": [
+          "로봇 USD와 동작 기록",
+          "파라미터를 골라 System Identification 실행",
+          "따로 떼어 둔 데이터로 추정값 검증"
+        ],
+        "detail": "뷰포트에서 Shift를 누른 채 Newton 물체를 끌며 로봇의 반응을 살펴보세요. System Identification은 비용 그래프를 실시간으로 보여 주며 계산을 중간에 취소할 수도 있습니다. 업그레이드 전에는 실행 환경을 확인하세요. Ubuntu 22.04와 ROS 2 Humble 백엔드는 더 이상 지원하지 않습니다. Ubuntu 24.04나 26.04에서 ROS 2 Jazzy나 Lyrical을 써야 합니다.",
+        "related": "관련 실습 · Replicator로 RGB·깊이·마스크 얻기"
+      },
+      "artifacts": [
+        {
+          "url": "https://github.com/isaac-sim/IsaacSim/releases/tag/v6.3.0",
+          "en": "GitHub release",
+          "ko": "GitHub 릴리스"
+        },
+        {
+          "url": "https://github.com/isaac-sim/IsaacSim/blob/v6.3.0/LICENSE",
+          "en": "Code · Apache-2.0",
+          "ko": "코드 · Apache-2.0"
+        },
+        {
+          "url": "https://docs.isaacsim.omniverse.nvidia.com/6.3.0/common/license-isaac-sim-asset.html",
+          "en": "Assets · separate license",
+          "ko": "에셋 · 별도 라이선스"
+        }
+      ],
+      "related": "labs/replicator-outputs"
+    },
+    {
+      "id": "scenefields",
+      "kind": "research",
+      "title": "SceneFields",
+      "source": "https://research.nvidia.com/labs/lpr/scenefields/",
+      "sourceLabel": {
+        "en": "See the video and pipeline on the project page",
+        "ko": "프로젝트 페이지에서 영상과 처리 과정 보기"
+      },
+      "preview": {
+        "file": "weekly-media/scenefields.webp",
+        "source": "https://arxiv.org/html/2612.23382v1",
+        "diagram": true,
+        "license": {
+          "name": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "en": {
+        "caption": "From stereo images to a shared 3D map · Sundaralingam et al.",
+        "previewAlt": "Paper figure showing stereo images turned into depth and masks, one shared 3D map, and maps for collision checks and grasping",
+        "summary": "Turn stereo camera images into one 3D map that a robot arm uses for both grasping and collision avoidance.",
+        "flow": [
+          "Stereo RGB images and camera calibration",
+          "Predict depth and masks, then fuse them into a 3D map",
+          "Object points for grasping and a distance field for planning"
+        ],
+        "detail": "Follow the figure from left to right: depth and object masks from two cameras meet in one map. On the team’s real robot, going from stereo images to a collision distance field took 9.73 ms on average on an RTX 6000 Ada. Metric depth needs your camera’s intrinsics and stereo baseline.",
+        "related": "Related lab · Plan a robot arm’s path"
+      },
+      "ko": {
+        "caption": "스테레오 이미지에서 3D 지도까지 · Sundaralingam 외",
+        "previewAlt": "스테레오 이미지에서 깊이와 마스크를 구해 하나의 3D 지도로 합치고, 충돌 확인과 물체 잡기에 쓰는 과정을 보여 주는 논문 그림",
+        "summary": "스테레오 카메라 영상으로 3D 지도 하나를 만들어 로봇 팔이 물체를 잡고 충돌을 피하는 데 함께 씁니다.",
+        "flow": [
+          "스테레오 RGB 이미지와 카메라 보정값",
+          "깊이와 마스크를 예측해 3D 지도로 합치기",
+          "잡기용 물체 점군과 경로 계획용 거리장"
+        ],
+        "detail": "그림을 왼쪽에서 오른쪽으로 따라가면 카메라 두 대의 깊이와 물체 마스크가 지도 하나로 모입니다. 연구진의 실제 로봇에서는 스테레오 이미지로 충돌 거리장을 만드는 데 RTX 6000 Ada로 평균 9.73ms가 걸렸습니다. 실제 거리 단위의 깊이를 얻으려면 카메라 내부 파라미터와 두 렌즈 사이의 거리가 필요합니다.",
+        "related": "관련 실습 · 로봇 팔 경로 계획"
+      },
+      "artifacts": [
+        {
+          "url": "https://arxiv.org/abs/2612.23382",
+          "en": "Paper · CC BY 4.0",
+          "ko": "논문 · CC BY 4.0"
+        },
+        {
+          "url": "https://github.com/NVlabs/scenefields/blob/0dc7d914a2e5428ceb765d63763c170c53605d0a/LICENSE",
+          "en": "Code · Apache-2.0",
+          "ko": "코드 · Apache-2.0"
+        },
+        {
+          "url": "https://huggingface.co/nvidia/scenefields",
+          "en": "Public weights · NVIDIA Open Model License",
+          "ko": "공개 가중치 · NVIDIA Open Model License"
+        }
+      ],
+      "related": "labs/robot-motion"
+    },
+    {
+      "id": "foundationflow",
+      "kind": "research",
+      "title": "FoundationFlow",
+      "source": "https://nvidia-isaac.github.io/FoundationFlow/",
+      "sourceLabel": {
+        "en": "Rotate the 3D motion on the project page",
+        "ko": "프로젝트 페이지에서 3D 움직임 돌려 보기"
+      },
+      "preview": {
+        "file": "weekly-media/foundationflow.webp",
+        "source": "https://arxiv.org/html/2612.02196v1#S0.F1",
+        "license": {
+          "name": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "en": {
+        "caption": "Predicted motion of a real robot arm · Shen et al.",
+        "previewAlt": "Paper figure showing a robot arm over a table and pink lines tracing its predicted 3D motion after one and four seconds",
+        "summary": "Predict how every pixel moves in 3D between two RGB-D frames, for scenes the model never saw in training.",
+        "flow": [
+          "Two RGB-D frames and the camera matrix",
+          "Refine image motion and depth change step by step",
+          "3D motion for each pixel"
+        ],
+        "detail": "In Zero-Shot Results, drag the 3D view to follow the arrows on the moving points. The model was trained only on simulated data. The team reports that it runs 1.7× faster than MS-RAFT-3D. The weights and dataset need an access request. The code license allows non-commercial use only."
+      },
+      "ko": {
+        "caption": "실제 로봇 팔의 움직임 예측 · Shen 외",
+        "previewAlt": "탁자 위 로봇 팔이 1초 뒤와 4초 뒤 어떻게 움직였는지 분홍색 선으로 나타낸 논문 그림",
+        "summary": "RGB-D 프레임 두 장 사이에서 픽셀마다 3D로 어떻게 움직였는지 예측합니다. 학습 때 보지 못한 장면에도 씁니다.",
+        "flow": [
+          "RGB-D 프레임 두 장과 카메라 행렬",
+          "화면 속 이동과 깊이 변화를 단계적으로 보정",
+          "픽셀별 3D 움직임"
+        ],
+        "detail": "Zero-Shot Results에서 3D 화면을 돌려 보며 움직이는 점에 붙은 화살표를 따라가 보세요. 모델은 시뮬레이션 데이터로만 학습했습니다. 연구진은 MS-RAFT-3D보다 1.7배 빠르다고 보고했습니다. 가중치와 데이터셋은 접근 신청이 필요합니다. 코드 라이선스는 비상업적 사용만 허용합니다."
+      },
+      "artifacts": [
+        {
+          "url": "https://arxiv.org/abs/2612.02196",
+          "en": "Paper · CC BY 4.0",
+          "ko": "논문 · CC BY 4.0"
+        },
+        {
+          "url": "https://github.com/nvidia-isaac/FoundationFlow/blob/62f8dfbddf5872aba05513385640edcb49d37aca/LICENSE",
+          "en": "Code · NVIDIA License, non-commercial",
+          "ko": "코드 · NVIDIA License, 비상업용"
+        },
+        {
+          "url": "https://huggingface.co/nvidia/FoundationFlow",
+          "en": "Weights · access request required",
+          "ko": "가중치 · 접근 신청 필요"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/FoundationFlow-Synthetic-Dataset",
+          "en": "Dataset · CC BY 4.0, access request required",
+          "ko": "데이터셋 · CC BY 4.0, 접근 신청 필요"
+        }
+      ]
+    }
+  ]
+}
