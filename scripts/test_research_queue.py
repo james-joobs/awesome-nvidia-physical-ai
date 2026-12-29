@@ -36,13 +36,38 @@ def paper_page(title="BirdDreams: A Driving World Model"):
 
 
 class QueueTests(unittest.TestCase):
-    def test_source_recency_does_not_override_different_first_seen_times(self):
+    def test_newer_release_precedes_one_that_was_discovered_earlier(self):
         base = "https://github.com/NVIDIA/IsaacAutomator/releases/tag/"
         q = update_queue({}, [observation(base + "v4.6.0", date="2026-09-01T00:00:00+00:00")],
                          "2026-11-14T09:00:00+00:00")
         q = update_queue(q, [observation(base + "v4.6.6", date="2026-10-27T00:00:00+00:00")], NOW)
         self.assertEqual([record["url"].rsplit("/", 1)[-1] for record in pending_records(q, NOW)],
-                         ["v4.6.0", "v4.6.6"])
+                         ["v4.6.6", "v4.6.0"])
+
+    def test_relevant_topic_then_official_owner_precede_newer_records(self):
+        model = "https://huggingface.co/nvidia/"
+        q = update_queue({}, [
+            observation(model + "language-model", title="Language model", date="2026-11-20T00:00:00+00:00"),
+            observation(PAPER, date="2026-11-19T00:00:00+00:00"),
+            observation(model + "driving-old", title="Driving old", date="2026-11-05T00:00:00+00:00"),
+            observation(model + "driving-backlog", title="Driving backlog", date="2026-10-01T00:00:00+00:00"),
+            observation(model + "driving-new", title="Driving new", date="2026-11-10T00:00:00+00:00"),
+        ], NOW)
+        ordered = pending_records(q, NOW, lambda item: "driving" in item["title"].lower())
+        self.assertEqual([item["url"].rsplit("/", 1)[-1] for item in ordered],
+                         ["driving-new", "driving-old", "2611.14815", "language-model", "driving-backlog"])
+
+    def test_stable_release_precedes_a_newer_prerelease(self):
+        base = "https://github.com/isaac-sim/IsaacSim/releases/tag/"
+        q = update_queue({}, [
+            observation(base + "v7.0.0a2", detail="프리릴리스", date="2026-11-20T00:00:00+00:00"),
+            observation(base + "v6.3.0", detail="릴리스", date="2026-11-15T00:00:00+00:00")], NOW)
+        self.assertEqual([item["url"].rsplit("/", 1)[-1] for item in pending_records(q, NOW)], ["v6.3.0", "v7.0.0a2"])
+
+    def test_undated_record_uses_its_discovery_time(self):
+        q = update_queue({}, [observation(REPO, date="2026-10-01T00:00:00+00:00")], NOW)
+        q = update_queue(q, [observation(REPO + "-undated", date="")], LATER)
+        self.assertEqual(pending_records(q, LATER)[0]["url"], REPO + "-undated")
 
     def test_unselected_candidate_survives_recent_window(self):
         q = update_queue({}, [observation()], NOW)
@@ -290,18 +315,21 @@ class ReviewTests(unittest.TestCase):
         self.assertIn("이용 조건 동의 필요", entry["ko"]["summary"])
         self.assertEqual(entry["artifacts"][0]["url"], model["license"])
 
-    def test_same_discovery_batch_selects_newest_releases_before_lexical_oldest(self):
-        base = "https://github.com/NVIDIA/IsaacAutomator/releases/tag/"
-        observations = [observation(base + f"v4.6.{i}", id=str(i), revision=f"v4.6.{i}",
-                                    date=f"2026-10-{21 + i:02d}T09:00:00+00:00") for i in range(7)]
+    def test_each_repository_gets_its_newest_stable_and_prerelease_version(self):
+        bases = ["https://github.com/NVIDIA/IsaacAutomator/releases/tag/", "https://github.com/NVIDIA/warp/releases/tag/"]
+        observations = [observation(base + f"v4.6.{i}", id=base + str(i), revision=f"v4.6.{i}", detail="릴리스",
+                                    date=f"2026-10-{21 + i:02d}T09:00:00+00:00") for base in bases for i in range(7)]
+        observations.append(observation(bases[0] + "v5.0.0a1", id="alpha", revision="v5.0.0a1",
+                                        detail="프리릴리스", date="2026-10-30T09:00:00+00:00"))
         q = update_queue({}, observations, NOW)
         def release(url):
-            return {"kind": "release", "url": url, "title": url.rsplit("/", 1)[-1],
+            return {"kind": "release", "url": url, "title": "/".join(url.split("/")[4::3]),
                     "prerelease": False, "terms": "MIT", "license": REPO + "/LICENSE", "date": "2026-10-27"}
         with patch.object(review, "verify_release", side_effect=release):
             selected = review.candidates({"checked": NOW}, set(), q)
-        self.assertEqual([record["title"] for record in selected], [f"v4.6.{i}" for i in (6, 5, 4, 3)])
-        self.assertEqual(len(pending_records(q, NOW)), 3)
+        self.assertCountEqual([record["title"] for record in selected],
+                              ["IsaacAutomator/v5.0.0a1", "IsaacAutomator/v4.6.6", "warp/v4.6.6"])
+        self.assertEqual(len(pending_records(q, NOW)), 12)
 
     def test_real_hero_heading_adjacent_name_and_subtitle_spans_keep_word_boundary(self):
         page = review.Page('<h1 id="project-title"><span class="project-name">BirdDreams</span>'
@@ -403,6 +431,20 @@ class ReviewTests(unittest.TestCase):
         self.assertIn("LicenseRef-Custom", deferred["reason"])
         self.assertIn("/" + "b" * 40 + "/LICENSE", deferred["verification_notes"][0]["url"])
         self.assertIn("LicenseRef-Custom", "\n".join(review.backlog_lines(q)))
+
+    def test_reviewed_license_text_passes_only_while_unchanged(self):
+        url = "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.1.0"
+        reviewed = next(sha for (repo, sha) in review.REVIEWED_LICENSES if repo == "isaac-sim/isaaclab")
+        def source(address, json_response=True, sha=reviewed):
+            if "/releases/tags/" in address:
+                return {"draft": False, "published_at": "2026-12-19T00:00:00Z", "html_url": url,
+                        "tag_name": "v3.1.0", "prerelease": False, "body": ""}
+            return {"license": {"spdx_id": "NOASSERTION"}, "path": "LICENSE", "sha": sha} if "/license" in address else ""
+        with patch.object(review, "request", side_effect=source):
+            self.assertEqual(review.verify_release(url)["terms"], "BSD-3-Clause")
+        with patch.object(review, "request", side_effect=lambda *args: source(*args, sha="0" * 40)):
+            with self.assertRaises(review.ManualVerification):
+                review.verify_release(url)
 
     def test_license_verification_failure_defers_without_oss_claim(self):
         q = update_queue({}, [observation(REPO)], NOW)
