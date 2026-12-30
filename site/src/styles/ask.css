@@ -7,6 +7,10 @@
 .ask-page h1 { font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.15; letter-spacing: -.03em; }
 .ask-lede { max-width: 68ch; margin-top: 10px; color: var(--muted); line-height: 1.65; }
 :lang(ko) :is(.ask-lede, .ask-card-desc, .ask-expert-tagline, .ask-step p) { word-break: keep-all; }
+.tutor-notice {
+  max-width: 72ch; margin-top: 12px; padding-inline-start: 12px; border-inline-start: 3px solid var(--accent);
+  color: var(--muted); font-size: .9rem; line-height: 1.55; text-wrap: pretty;
+}
 .ask-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; margin-top: 28px; align-items: start; }
 .ask-layout > aside { position: sticky; top: 16px; }
 @media (max-width: 960px) {

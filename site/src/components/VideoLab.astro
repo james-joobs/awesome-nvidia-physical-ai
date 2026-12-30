@@ -80,12 +80,15 @@ const steps = [
       <a class="breadcrumb" href={pageUrl(locale, `topics/${topic.slug}`)}>{topic[locale].title}</a>
       {tutor && <a class="breadcrumb" href={pageUrl(locale, 'tutor')}>{askCopy[locale].tutorTitle}</a>}
     </Fragment>
-    <ToolTags slot="facts" tags={tags} label={labels.tools} />
+    <Fragment slot="facts">
+      <ToolTags tags={tags} label={labels.tools} />
+      {tutor && <p class="tutor-notice">{askCopy[locale].tutorDisclaimer}</p>}
+    </Fragment>
     <Fragment slot="actions">
       {hasViewer && <a class="button button-primary" href={`#${demoAnchor}`}>{ko ? '3D 공간 직접 둘러보기' : 'Explore the 3D scene'}</a>}
       {isPlacement && <a class="button button-primary" href="#first-exercise">{startLabel}<Icon name="down" size={16} /></a>}
       <a class={isPlacement || hasViewer ? 'plain-link' : 'button button-primary'} href="#run">{labels.run}<Icon name="down" size={16} /></a>
-      {hasTutor && <a class="plain-link" href={pageUrl(locale, `tutor/${id}`)}>{askCopy[locale].tutorStart} <Icon name="right" size={16} /></a>}
+      {hasTutor && !tutor && <a class="plain-link" href={pageUrl(locale, `tutor/${id}`)}>{askCopy[locale].tutorStart} <Icon name="right" size={16} /></a>}
     </Fragment>
     <AskStep slot="help" locale={locale} title={title} page={`labs/${id}`} lab={id} step />
     <LabEnding slot="ending" locale={locale} title={title} page={`labs/${id}`} lab={id} positions={positions} topic={topic} />
