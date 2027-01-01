@@ -8,6 +8,7 @@ These datasets include demonstrations from real teleoperation, simulated traject
 
 | Card | Data | Integration check |
 |---|---|---|
+| [YAM FailureGen](#yam-bimanual) | Three synchronized RGB streams and two 14-value vectors per frame | Compare the two grippers at the handoff. The end flag only marks the last frame |
 | [GR00T Teleop G1](#physicalai-robotics-gr00t-teleop-g1) | MP4 and HDF5 with 43-dimensional observation and action vectors. The card documents 640 × 480 RGB at 20 FPS | Confirm full-body and hand joint order and align each video to its matching trajectory |
 | [Manipulation Kitchen](#physicalai-robotics-manipulation-kitchen) | LeRobot-format simulated tasks such as opening a drawer or a dishwasher. The card describes a 34-dimensional action and a 13-dimensional object-state observation plus camera streams | Select head, wrist and external cameras deliberately. Match joint and observation definitions to the policy |
 | [GraspGen](#physicalai-robotics-graspgen) | Grasp data and object assets | Check the gripper geometry, object frame and units before using grasps as targets |
@@ -22,6 +23,17 @@ This official kitchen example shows a world view. The card also provides head an
 Read a single G1 pick-and-place trajectory, decode the matching MP4, and plot or replay several action and observation joints against the contact frame. Check dimension, order, units, sample timing and whether the stored action is compatible with the controller. Before mixing real and simulated data, keep embodiment and source labels and split by original episode or collection session. [Official G1 card](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-GR00T-Teleop-G1) · [GR00T model](groot-model.md)
 
 ## Dataset details
+
+<a id="yam-bimanual"></a>
+### YAM Bimanual FailureGen (Unannotated)
+
+Open [episode 0](https://huggingface.co/datasets/nvidia/yam-bimanual-failuregen-unannotated/blob/2a561788b790b95742c5fae986933d1b36e2fa77/videos/chunk-000/observation.images.overhead/episode_000000.mp4) at 16.33 seconds. At frame 490 the grippers meet around the reel. Compare the overhead camera with both wrist cameras at the same frame index. All three clips in this episode have 859 frames, matching the 859 rows in the [Parquet file](https://huggingface.co/datasets/nvidia/yam-bimanual-failuregen-unannotated/blob/2a561788b790b95742c5fae986933d1b36e2fa77/data/chunk-000/episode_000000.parquet).
+
+Each arm contributes six joint values and one gripper value. In the [schema](https://huggingface.co/datasets/nvidia/yam-bimanual-failuregen-unannotated/blob/2a561788b790b95742c5fae986933d1b36e2fa77/meta/info.json), the right gripper is at index 13 counting from zero. In row 490 its recorded state is 0.751 and the command is 0.746, rounded to three decimals. The state tells you what the robot measured. The command tells you what the controller requested.
+
+The release includes task descriptions but omits failure events, task phases and episode outcomes. In episode 0, `next.done` is true only at frame 858 and `next.reward` stays at zero. Define a separate success criterion, such as whether the reel stays in the bin after release. The adapted FailureGen dynamics checkpoint expects normalized 20-dimensional relative end-effector actions. [Prepare those inputs separately](https://huggingface.co/datasets/nvidia/yam-bimanual-failuregen-unannotated#intended-use-and-preparation) before using the 14 raw joint and gripper values.
+
+[NVIDIA Corporation · YAM Bimanual FailureGen](https://huggingface.co/datasets/nvidia/yam-bimanual-failuregen-unannotated) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 <a id="physicalai-robotics-gr00t-x-embodiment-sim"></a>
 ### PhysicalAI-Robotics-GR00T-X-Embodiment-Sim
