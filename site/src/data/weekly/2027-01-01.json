@@ -1,0 +1,243 @@
+{
+  "date": "2027-01-01",
+  "entries": [
+    {
+      "id": "worldrw",
+      "kind": "research",
+      "title": "WorldRW",
+      "source": "https://arxiv.org/html/2612.51197v1#S1.F2",
+      "sourceLabel": {
+        "en": "Follow the read and write loop in Figure 2",
+        "ko": "그림 2에서 장면을 읽고 갱신하는 과정 보기"
+      },
+      "related": "labs/worldgen-scenes",
+      "en": {
+        "summary": "Turn the camera around in a generated video. Does the room you left still look familiar?",
+        "flow": [
+          "One image and a camera path",
+          "Render depth and visibility from the Gaussian scene, then generate the next frames",
+          "A video segment and a revised 3D scene for the next view"
+        ],
+        "detail": "Researchers at UIUC and Google use a single 3D Gaussian scene as memory. Figure 2 shows how the generator takes colors from keyframes and geometry from that scene. The updater revises existing Gaussians as it adds new observations. The authors published demos and a CC BY 4.0 paper. Their repository lists the implementation as forthcoming. We could not verify a weights release.",
+        "related": "Related lab · Explore a WorldGen scene",
+        "caption": "Figure 2, resized · Jiahua Dong et al.",
+        "previewAlt": "WorldRW generates frames from a 3D scene and writes observations back into it."
+      },
+      "ko": {
+        "summary": "영상 속 방을 나갔다가 다시 돌아오면 가구는 원래 자리에 있을까요?",
+        "flow": [
+          "이미지 한 장과 카메라 이동 경로",
+          "3D 가우시안에서 깊이와 가시 영역을 구해 다음 프레임 생성",
+          "새 영상 구간과 다음 시점에 쓸 3D 장면"
+        ],
+        "detail": "일리노이대 어배너샴페인과 Google 연구진은 장면 하나를 계속 고쳐 쓰는 방법을 제안했습니다. 그림 2에서 새 시점의 색은 키프레임에서, 깊이와 가려진 영역은 3D 장면에서 가져옵니다. 새로 보이는 부분을 추가하면서 기존 가우시안도 고칩니다. 논문과 시연은 공개됐고 구현 코드는 공개 예정입니다. 가중치 배포는 확인되지 않았습니다.",
+        "related": "관련 실습 · WorldGen으로 만든 공간 둘러보기",
+        "caption": "그림 2, 크기 조정 · Jiahua Dong 외",
+        "previewAlt": "WorldRW가 3D 장면을 읽어 영상을 만들고 새 관측을 반영하는 과정"
+      },
+      "artifacts": [
+        {
+          "url": "https://worldrw.github.io/",
+          "en": "Camera-path demos",
+          "ko": "카메라 경로별 시연"
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.51197",
+          "en": "Paper · CC BY 4.0",
+          "ko": "논문 · CC BY 4.0"
+        },
+        {
+          "url": "https://github.com/Dongjiahua/worldrw",
+          "en": "Implementation status",
+          "ko": "코드 공개 현황"
+        }
+      ],
+      "preview": {
+        "file": "weekly-media/2027-01-01/worldrw.webp",
+        "source": "https://arxiv.org/html/2612.51197v1#S1.F2",
+        "diagram": true,
+        "license": {
+          "name": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      }
+    },
+    {
+      "id": "human-1m-timing",
+      "kind": "dataset",
+      "title": "PhysicalAI-Human-1M-100K",
+      "source": "https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K#shards-with-uneven-video-times",
+      "sourceLabel": {
+        "en": "See how to load frames by number",
+        "ko": "프레임 번호로 읽는 코드 보기"
+      },
+      "related": "labs/robot-motion",
+      "en": {
+        "summary": "When a hand closes on an object, check that the image matches the recorded action.",
+        "flow": [
+          "An episode and a row index in a LeRobot shard",
+          "Check the list of shards with irregular frame times",
+          "The matching camera frame for each row"
+        ],
+        "detail": "NVIDIA updated the loading guide for the public 100,000-hour subset. In 13% of shards the camera clock differs from a fixed 30 FPS timeline. Raising the time tolerance returned a neighboring frame for 39 of 60 rows in one recording. For affected shards use the frame number within the episode. The example requires torchcodec and does not support delta_timestamps.",
+        "related": "Related lab · Read a motion sequence"
+      },
+      "ko": {
+        "summary": "손이 물체를 잡은 순간의 기록에 바로 옆 프레임이 붙는다면 영상 시각부터 확인하세요.",
+        "flow": [
+          "LeRobot 데이터 묶음에서 에피소드와 행 번호 선택",
+          "프레임 간격이 일정하지 않은 묶음인지 확인",
+          "각 행에 해당하는 카메라 프레임"
+        ],
+        "detail": "NVIDIA가 10만 시간 분량의 공개 데이터에 로딩 예제를 보강했습니다. 전체 데이터 묶음의 13%는 카메라 시계와 고정 30 FPS 기준이 어긋납니다. 한 녹화본에서 시간 오차 허용치를 늘렸더니 60행 중 39행에 이웃 프레임이 붙었습니다. 목록에 있는 묶음은 에피소드 안에서 행 번호와 같은 번호의 프레임을 읽어 보세요. 예제에는 torchcodec이 필요하고 delta_timestamps는 지원하지 않습니다.",
+        "related": "관련 실습 · 동작 시퀀스 읽기"
+      },
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K/blob/main/UNEVEN_VIDEO_TIMES_SHARDS.txt",
+          "en": "Affected shards",
+          "ko": "해당 데이터 묶음 목록"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K/blob/f02f087dcea36a5c6056eeeacaf3166b926ce39f/README.md",
+          "en": "Dataset card · CC BY 4.0",
+          "ko": "데이터셋 카드 · CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "ncore-21-rc1",
+      "kind": "release",
+      "title": "NCore 21.0.0 RC1",
+      "source": "https://github.com/NVIDIA/ncore/releases/tag/v21.0.0-rc.1",
+      "sourceLabel": {
+        "en": "Check video cameras in Highlights",
+        "ko": "Highlights에서 비디오 카메라 변경점 보기"
+      },
+      "related": "labs/nurec-rgb-reality",
+      "en": {
+        "summary": "Keep camera footage in its original compressed format when importing a drive.",
+        "flow": [
+          "Compressed H.264, HEVC or AV1 video",
+          "Import with --camera-format video",
+          "Camera frames accessed through the same API as still images"
+        ],
+        "detail": "NVIDIA reports that camera data for 1,147 clips took 0.15 TB as video versus 1.6 TB as JPEGs. The converter keeps the compressed stream, avoiding a second lossy encode. This is a release candidate. Review the migration guide for APIs retired since 20.1 before changing a loader.",
+        "related": "Related lab · Inspect RGB camera views"
+      },
+      "ko": {
+        "summary": "주행 영상을 프레임마다 JPEG로 바꾸지 않고 원래 압축 형식으로 저장할 수 있습니다.",
+        "flow": [
+          "H.264, HEVC 또는 AV1 영상",
+          "변환할 때 --camera-format video 지정",
+          "사진과 같은 API로 읽는 카메라 프레임"
+        ],
+        "detail": "NVIDIA가 주행 클립 1,147개의 카메라 데이터를 비교했더니 JPEG로 1.6 TB였던 용량이 영상으로는 0.15 TB였습니다. 압축 스트림을 그대로 보관해 다시 인코딩할 때 생기는 화질 손실도 줄입니다. 이번 버전은 출시 후보입니다. 20.1에서 폐기 예정이던 API가 삭제됐으니 기존 코드를 바꾸기 전에 이전 안내를 확인하세요.",
+        "related": "관련 실습 · 차량 주변 RGB 시점 비교"
+      },
+      "artifacts": [
+        {
+          "url": "https://nvidia.github.io/ncore/apis/upgrading_21.html",
+          "en": "Migration guide",
+          "ko": "버전 이전 안내"
+        },
+        {
+          "url": "https://github.com/NVIDIA/ncore/blob/v21.0.0-rc.1/LICENSE",
+          "en": "Code · Apache-2.0",
+          "ko": "코드 · Apache-2.0"
+        }
+      ]
+    },
+    {
+      "id": "isaac-automator-502",
+      "kind": "release",
+      "title": "Isaac Automator 5.0.2",
+      "source": "https://github.com/isaac-sim/IsaacAutomator/releases/tag/v5.0.2",
+      "sourceLabel": {
+        "en": "Read the two fixes in the release notes",
+        "ko": "릴리스 노트에서 두 가지 수정 사항 확인"
+      },
+      "related": "labs/replicator-outputs",
+      "en": {
+        "summary": "Run Isaac Automator from a CI job without an interactive terminal.",
+        "flow": [
+          "A command passed to ./run",
+          "Detect whether standard input is a terminal",
+          "Run the command with the appropriate terminal settings"
+        ],
+        "detail": "The wrapper used to request a terminal even when a script had none. Version 5.0.2 checks standard input first. On a fresh clone it also creates the directories used by cloud CLIs before Azure sign-in. Cloud credentials and compute charges still depend on your provider.",
+        "related": "Related lab · Generate data in Isaac Sim"
+      },
+      "ko": {
+        "summary": "터미널을 열지 않는 CI 작업에서도 Isaac Automator 명령을 실행할 수 있습니다.",
+        "flow": [
+          "./run에 명령 전달",
+          "표준 입력이 터미널인지 확인",
+          "실행 환경에 맞춰 명령 시작"
+        ],
+        "detail": "기존에는 스크립트에서도 터미널 연결을 시도해 the input device is not a TTY 오류가 날 수 있었습니다. 5.0.2는 입력을 먼저 확인합니다. 저장소를 처음 복제한 뒤 Azure에 로그인할 때 필요한 설정 폴더도 미리 만듭니다. 클라우드 이용 권한과 비용은 별도로 확인하세요.",
+        "related": "관련 실습 · Isaac Sim에서 데이터 만들기"
+      },
+      "artifacts": [
+        {
+          "url": "https://github.com/isaac-sim/IsaacAutomator/blob/v5.0.2/run",
+          "en": "Inspect the launcher",
+          "ko": "실행 스크립트"
+        },
+        {
+          "url": "https://github.com/isaac-sim/IsaacAutomator/blob/v5.0.2/LICENSE",
+          "en": "Code · Apache-2.0",
+          "ko": "코드 · Apache-2.0"
+        }
+      ]
+    },
+    {
+      "id": "vomp",
+      "kind": "model",
+      "title": "VoMP",
+      "source": "https://huggingface.co/nvidia/PhysicalAI-Simulation-VoMP-Model#input",
+      "sourceLabel": {
+        "en": "Inspect the input shapes in the model card",
+        "ko": "모델 카드에서 입력 데이터 규격 확인"
+      },
+      "related": "labs/nedo-optimizer",
+      "en": {
+        "summary": "Estimate how stiffness and density vary inside a 3D object.",
+        "flow": [
+          "A 64³ voxel grid and 150 views",
+          "Predict a material code for each occupied voxel and decode it with MatVAE",
+          "Young’s modulus, Poisson’s ratio and density per voxel"
+        ],
+        "detail": "The December 29 update added a gallery image to the existing model card. Follow the example from a mesh to voxel properties. These are predictions to compare against measurements. The weights use the NVIDIA Open Model License and the two linked datasets use CC BY 4.0.",
+        "related": "Related lab · Simulate deformable objects"
+      },
+      "ko": {
+        "summary": "3D 물체 안에서 위치에 따라 강성과 밀도가 어떻게 다른지 추정합니다.",
+        "flow": [
+          "64³ 복셀 격자와 150개 시점의 이미지",
+          "물체가 차지한 칸마다 재료 특성을 예측하고 MatVAE로 변환",
+          "각 칸의 영률, 푸아송비, 밀도"
+        ],
+        "detail": "12월 29일에 기존 모델 카드에 예시 이미지가 추가됐습니다. 물체를 작은 칸으로 나누고 각 칸에서 얼마나 잘 늘어나는지, 늘어날 때 옆으로 얼마나 줄어드는지 살펴보세요. 예측값은 실제 측정값과 대조해야 합니다. 가중치에는 NVIDIA Open Model License가, 학습·평가 데이터에는 CC BY 4.0이 적용됩니다.",
+        "related": "관련 실습 · 물체가 변형되는 모습 확인"
+      },
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/nvidia/PhysicalAI-Simulation-VoMP-Model/tree/main",
+          "en": "Weights",
+          "ko": "가중치"
+        },
+        {
+          "url": "https://huggingface.co/nvidia/PhysicalAI-Simulation-VoMP-Model#licenseterms-of-use",
+          "en": "NVIDIA Open Model License",
+          "ko": "모델 이용 조건"
+        },
+        {
+          "url": "https://huggingface.co/spaces/nvidia/PhysicalAI-Robotics-VoMP-Demo",
+          "en": "Interactive demo",
+          "ko": "공식 데모"
+        }
+      ]
+    }
+  ]
+}

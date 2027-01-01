@@ -82,15 +82,17 @@ MJCF 형식의 주방 물체 자산.
 <a id="physicalai-robotics-physicalassets-vomp"></a>
 ### PhysicalAI-Robotics-PhysicalAssets-VoMP
 
-시각 기반 로봇 동작계획 연구용 자산.
+복셀별 물성 예측을 위해 전처리한 3D 에셋입니다.
 
-**라이선스·접근:** 라이선스 미확인; 공개.  
+**라이선스·접근:** 공개 · CC BY 4.0
+
 **공식 데이터셋 카드:** [PhysicalAI-Robotics-PhysicalAssets-VoMP](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-PhysicalAssets-VoMP)
 
 <a id="physicalai-robotics-physicalassets-vomp-eval"></a>
 ### PhysicalAI-Robotics-PhysicalAssets-VoMP-Eval
 
-시각 기반 동작계획 평가용 자산.
+복셀별 물성 예측을 평가하는 3D 에셋입니다.
 
-**라이선스·접근:** 라이선스 미확인; 공개.  
+**라이선스·접근:** 공개 · CC BY 4.0
+
 **공식 데이터셋 카드:** [PhysicalAI-Robotics-PhysicalAssets-VoMP-Eval](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-PhysicalAssets-VoMP-Eval)

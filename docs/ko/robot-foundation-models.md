@@ -71,12 +71,13 @@ RoboLab v0.3.3에서는 물체의 초기 배치를 시드로 재현하고 조명
 
 ## 최근 월드 액션 연구
 
-**최근 자료 확인: 2026년 12월 11일.** 논문·코드·가중치·데이터의 공개 범위와 이용 조건은 각 항목의 공식 자료에 따릅니다.
+**최근 자료 확인: 2027년 1월 1일.** 논문·코드·가중치·데이터의 공개 범위와 이용 조건은 각 항목의 공식 자료에 따릅니다.
 
 먼저 바꾸고 싶은 단계를 고르세요. 새 카메라 영상을 만들려면 BirdDreams나 OmniDreams, 시연 영상에 라벨을 붙이려면 FLORA, 로봇 작업이 어디까지 끝났는지 평가하려면 Grana부터 볼 수 있습니다. 각 행의 마지막 열에서 논문과 시연, 다운로드 가능한 자료를 찾을 수 있습니다.
 
 | 연구 | 파이프라인에서 하는 일 | 확인하거나 활용할 수 있는 자료 |
 |---|---|---|
+| **[WorldRW](https://worldrw.github.io/)** (2026-12-31) | 이미지 한 장과 카메라 경로를 주면 3D 가우시안 장면에서 깊이를 읽고 새 영상 구간을 만들 때마다 장면을 갱신합니다. | [논문 그림 2 · CC BY 4.0](https://arxiv.org/html/2612.51197v1#S1.F2) · [코드 공개 예정](https://github.com/Dongjiahua/worldrw). 가중치 공개 여부는 확인되지 않았습니다. <!-- research-events:b2b84ba32e3cdc5173a8774f --> |
 | **Dex-DAgger** (2026-12-07) | 실행 중인 GR00T 2 정책과 사람이 고친 손동작 → 보정한 로봇 손 궤적 기록 → 기존 시연과 보정 기록으로 정책 재학습 | [Method에서 드라이버 동작을 고치는 장면 보기](https://research.nvidia.com/labs/gear/dex-dagger/#method) · [논문 · CC BY 4.0](https://arxiv.org/html/2612.10550v1) · 하드웨어와 코드 공개 예정. <!-- research-events:571175dba3e35d66c47111d9 --> |
 | **MAWAM** (2026-11-20) | 작업 지시와 로봇별 카메라 영상·상태·역할 → 팀 전체의 다음 동작과 화면을 함께 예측 → 로봇별 실행 명령 시퀀스와 시간축을 맞춘 미래 영상 | [논문 3.1절 · 로봇들의 동작과 다음 화면](https://arxiv.org/html/2611.25105v2#S3.SS1) · [논문 · arXiv 비독점 배포 라이선스](https://info.arxiv.org/help/license/index.html#licenses-available) · [로봇 시연](https://research.nvidia.com/labs/lpr/mawam/#real). 코드 공개 예정, 가중치 배포 미확인. <!-- research-events:421de2cb44780c59613dc8c0,42595dfa6d01d5e4f3877d54 --> |
 | **Seoul World Model 2** (2026-12-03)   | 말로 설명한 가상의 상황을 실제 서울 배경에 그립니다. 지리 정보로 카메라 경로를 정하고, 같은 상황을 거리와 항공 시점에서 어떻게 보여주는지 데모에서 확인할 수 있습니다. | [논문](https://arxiv.org/abs/2612.05086) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)) · KAIST·네이버 등의 연구. [프로젝트와 시연](https://seoul-world-model-2.github.io/). 코드 공개 예정, 가중치·데이터 배포 여부 미확인 |

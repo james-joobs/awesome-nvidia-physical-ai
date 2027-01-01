@@ -71,10 +71,11 @@ For new RoboLab evaluations, v0.3.3 adds seeded object poses and lighting preset
 
 ## Recent world action research
 
-**Latest source review: December 11, 2026.** Each entry lists the availability and terms its publishers specify for the paper, code, weights, or data.
+**Latest source review: January 1, 2027.** Each entry lists the availability and terms its publishers specify for the paper, code, weights, or data.
 
 | Research | What it changes in the pipeline | What you can inspect or reuse |
 |---|---|---|
+| **[WorldRW](https://worldrw.github.io/)** (2026-12-31) | Given an image and a camera path, the model reads depth from a 3D Gaussian scene and updates that scene with each new video segment. | [Paper, Figure 2 · CC BY 4.0](https://arxiv.org/html/2612.51197v1#S1.F2) · [Code forthcoming](https://github.com/Dongjiahua/worldrw). Weights unverified. <!-- research-events:b2b84ba32e3cdc5173a8774f --> |
 | **Dex-DAgger** (2026-12-07) | Running GR00T 2 policy and operator corrections → Record corrected robot-hand trajectories → Retrain the policy on demonstrations and corrections | [Watch the screwdriver correction in Method](https://research.nvidia.com/labs/gear/dex-dagger/#method) · [Paper · CC BY 4.0](https://arxiv.org/html/2612.10550v1) · Hardware and code forthcoming. <!-- research-events:571175dba3e35d66c47111d9 --> |
 | **MAWAM** (2026-11-20) | Task instruction, per-robot camera observations and states, and task roles → Predict the team’s future together → Executable action sequences and synchronized future views for each robot | [Open §3.1 · Joint actions and future views](https://arxiv.org/html/2611.25105v2#S3.SS1) · [Paper · arXiv non-exclusive distribution license](https://info.arxiv.org/help/license/index.html#licenses-available) · [Robot demos](https://research.nvidia.com/labs/lpr/mawam/#real). Code forthcoming; weights unverified. <!-- research-events:421de2cb44780c59613dc8c0,42595dfa6d01d5e4f3877d54 --> |
 | **Seoul World Model 2** (2026-12-03) | Combines a language query and geospatial references to plan a camera path and synthesize a hypothetical event at street and aerial scales in real Seoul | [Paper](https://arxiv.org/abs/2612.05086) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)) · KAIST, NAVER and collaborators. [Project and demos](https://seoul-world-model-2.github.io/). Code listed as forthcoming. Weight and data distribution unverified |

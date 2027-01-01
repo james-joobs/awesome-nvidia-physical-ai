@@ -59,6 +59,9 @@ CAD 모델로 OpenUSD 장면을 만들면 카메라 영상에 라벨을 붙일 �
 
 ## 최근 업스트림 릴리스
 
+- **[NCore 21.0.0 RC1](https://github.com/NVIDIA/ncore/releases/tag/v21.0.0-rc.1)** · --camera-format video로 압축 영상을 가져오면 카메라 API로 각 프레임을 읽을 수 있습니다. [Apache-2.0](https://github.com/NVIDIA/ncore/blob/v21.0.0-rc.1/LICENSE) <!-- research-events:d8bd41829f3c18bc0ce58896 -->
+- **[Isaac Automator 5.0.2](https://github.com/isaac-sim/IsaacAutomator/releases/tag/v5.0.2)** · 실행 스크립트가 터미널 연결 여부를 확인하고 Azure 로그인에 필요한 설정 폴더를 미리 만듭니다. [Apache-2.0](https://github.com/isaac-sim/IsaacAutomator/blob/v5.0.2/LICENSE) <!-- research-events:2073bdde46ec5fe74f6b44c0 -->
+
 - **AlpaSim v2026.12** · [12월 10일 릴리스](https://github.com/NVlabs/alpasim/releases/tag/v2026.12). Alpamayo 2 Super·Edge를 지원하고, 후보 경로 점수 계산과 3D 충돌 판정을 추가했습니다. 기본 렌더러 NuRec 26.10은 드라이버 R580 이상이 필요합니다. [Apache-2.0 코드](https://github.com/NVlabs/alpasim/blob/v2026.12/LICENSE) <!-- research-events:38caa398f61af37b337ba089 -->
 
 **12월 5일에 확인한 릴리스**
@@ -269,8 +272,8 @@ NeMo는 데이터 준비부터 모델 후학습, 에이전트 운영까지 여�
 | **[PhysicalAI-SimReady-Warehouse-01](https://huggingface.co/datasets/nvidia/PhysicalAI-SimReady-Warehouse-01)** | OpenUSD 기반 창고 시뮬레이션 장면 | CC-BY-4.0; 공개 | [상세 보기](docs/ko/datasets-3d-assets.md#physicalai-simready-warehouse-01) |
 | **[PhysicalAI-DigitalCousin-Assets](https://huggingface.co/datasets/nvidia/PhysicalAI-DigitalCousin-Assets)** | GR1 탁상 작업 환경용 시뮬레이션 자산 | CC-BY-NC-4.0; 공개 | [상세 보기](docs/ko/datasets-3d-assets.md#physicalai-digitalcousin-assets) |
 | **[PhysicalAI-Robotics-Manipulation-Objects-Kitchen-MJCF](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Manipulation-Objects-Kitchen-MJCF)** | MJCF 형식의 주방 물체 자산 | CC-BY-4.0; 공개 | [상세 보기](docs/ko/datasets-3d-assets.md#physicalai-robotics-manipulation-objects-kitchen-mjcf) |
-| **[PhysicalAI-Robotics-PhysicalAssets-VoMP](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-PhysicalAssets-VoMP)** | 시각 기반 로봇 동작계획 연구용 자산 | 라이선스 미확인; 공개 | [상세 보기](docs/ko/datasets-3d-assets.md#physicalai-robotics-physicalassets-vomp) |
-| **[PhysicalAI-Robotics-PhysicalAssets-VoMP-Eval](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-PhysicalAssets-VoMP-Eval)** | 시각 기반 동작계획 평가용 자산 | 라이선스 미확인; 공개 | [상세 보기](docs/ko/datasets-3d-assets.md#physicalai-robotics-physicalassets-vomp-eval) |
+| **[PhysicalAI-Robotics-PhysicalAssets-VoMP](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-PhysicalAssets-VoMP)** | 복셀별 물성 예측을 위해 전처리한 3D 에셋 | 공개 · CC BY 4.0 | [상세 보기](docs/ko/datasets-3d-assets.md#physicalai-robotics-physicalassets-vomp) |
+| **[PhysicalAI-Robotics-PhysicalAssets-VoMP-Eval](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-PhysicalAssets-VoMP-Eval)** | 복셀별 물성 예측을 평가하는 3D 에셋 | 공개 · CC BY 4.0 | [상세 보기](docs/ko/datasets-3d-assets.md#physicalai-robotics-physicalassets-vomp-eval) |
 
 ### 로봇 시연과 동작
 
@@ -321,7 +324,7 @@ NeMo는 데이터 준비부터 모델 후학습, 에이전트 운영까지 여�
 | **[PhysicalAI-Autonomous-Vehicle-Cosmos-Synthetic](https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicle-Cosmos-Synthetic)** | 합성 주행 데이터; 데이터 카드에서 Cosmos Drive Dreams 참조 | CC-BY-4.0; 공개 | [상세 보기](docs/ko/datasets-driving-world-model.md#physicalai-autonomous-vehicle-cosmos-synthetic) |
 | **[PhysicalAI-SmartSpaces](https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces)** | 사람과 이동 장비 추적을 위한 다중 카메라 영상 | CC-BY-4.0; 공개 | [상세 보기](docs/ko/datasets-driving-world-model.md#physicalai-smartspaces) |
 | **[PhysicalAI-Traffic-Anomaly-Reasoning](https://huggingface.co/datasets/nvidia/PhysicalAI-Traffic-Anomaly-Reasoning)** | 교통 이상 상황 추론·평가 데이터 | CC-BY-4.0; 공개 | [상세 보기](docs/ko/datasets-driving-world-model.md#physicalai-traffic-anomaly-reasoning) |
-| **[PhysicalAI-Human-1M-100K](https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K)** | 동작·언어 주석이 포함된 사람의 1인칭 영상 | CC-BY-4.0; 공개 | [상세 보기](docs/ko/datasets-driving-world-model.md#physicalai-human-1m-100k) |
+| **[PhysicalAI-Human-1M-100K](https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K)** | 동작·언어 주석이 달린 1인칭 영상입니다. [촬영 간격이 불규칙할 때 프레임 번호로 읽기](https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K#shards-with-uneven-video-times) | CC-BY-4.0; 공개 | [상세 보기](docs/ko/datasets-driving-world-model.md#physicalai-human-1m-100k) <!-- research-events:1a209851736068a710d20891,b35ac5d6941e78029c2aa7e9,529ad7bbcc4aa984bcfca807 --> |
 | **[PhysicalAI-Spatial-Intelligence-Warehouse](https://huggingface.co/datasets/nvidia/PhysicalAI-Spatial-Intelligence-Warehouse)** | 창고 장면의 공간 지능 데이터 | CC-BY-4.0; 로그인·접근 동의 필요 | [상세 보기](docs/ko/datasets-driving-world-model.md#physicalai-spatial-intelligence-warehouse) |
 | **[PhysicalAI-Robotics-NuRec](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-NuRec)** | 로봇용 신경 재구성 데이터 | CC-BY-4.0; 로그인·접근 동의 필요 | [상세 보기](docs/ko/datasets-driving-world-model.md#physicalai-robotics-nurec) |
 | **[PhysicalAI-NuRec-PPISP](https://huggingface.co/datasets/nvidia/PhysicalAI-NuRec-PPISP)** | 재구성·이미지 처리를 위한 장면 촬영 데이터 | CC-BY-4.0; 공개 | [상세 보기](docs/ko/datasets-driving-world-model.md#physicalai-nurec-ppisp) |
@@ -407,6 +410,7 @@ NeMo는 데이터 준비부터 모델 후학습, 에이전트 운영까지 여�
 
 | 이름 | 역할·분류 | 공개·라이선스 상태 | 공식 출처 | 상세 설명 |
 |---|---|---|---|---|
+| **VoMP (PhysicalAI-Simulation-VoMP-Model)** | 복셀 그리드와 150개 시점의 이미지로 물체 내부의 영률, 푸아송비, 밀도를 복셀별로 추정합니다 | 가중치 공개 · [NVIDIA Open Model License](https://huggingface.co/nvidia/PhysicalAI-Simulation-VoMP-Model#licenseterms-of-use) | [모델 카드](https://huggingface.co/nvidia/PhysicalAI-Simulation-VoMP-Model) | [시연](https://huggingface.co/spaces/nvidia/PhysicalAI-Robotics-VoMP-Demo) <!-- research-events:b108e753025b41ff0cb1a5dc --> |
 | **FLORA (TempSeg / Captioner / Rewarder)** | 로봇과 사람의 시연 영상에 동작 구간과 지시문, 보상 라벨을 붙여 GR00T 학습 데이터를 준비합니다 | 추론 코드와 가중치 공개, 접근 동의 불필요. 코드 [NVIDIA License §3.3](https://github.com/NVlabs/Flora/blob/d8b755ec9a990418b1f31c7f48c75341c7229ea6/LICENSE); 가중치 [NVIDIA One-Way Noncommercial](https://huggingface.co/nvidia/Flora-TempSeg/blob/b6fa34c285da54b9c3e6550d93796a705e6faaf2/README.md) (다른 두 모델도 같은 조건). 비상업 연구·평가 전용; 학습 코드는 미공개 | [저장소](https://github.com/NVlabs/Flora) · [TempSeg](https://huggingface.co/nvidia/Flora-TempSeg) · [Captioner](https://huggingface.co/nvidia/Flora-Captioner) · [Rewarder](https://huggingface.co/nvidia/Flora-Rewarder) | [연구 아카이브](docs/ko/robot-foundation-models.md#recent-world-action-research) |
 | **WorldTrace** | 영상 월드 모델이 오래전에 본 장면을 다시 그릴 수 있도록 KV 캐시의 위치 지정 방식과 압축 방식을 개선한 연구 | 논문·데모 공개. 코드·가중치 배포 링크와 해당 라이선스는 공식 페이지에서 확인되지 않음. 논문 조건은 연구 아카이브 참고 | [공식 프로젝트](https://research.nvidia.com/labs/sil/projects/WorldTrace/) | [연구 아카이브](docs/ko/robot-foundation-models.md#recent-world-action-research) |
 | **cuVSLAM** | CUDA 가속 시각 위치 추정·SLAM 라이브러리 | NVIDIA Community License; NVIDIA 플랫폼 제한이 있는 공개 코드, ROS 래퍼와 별도 | [저장소](https://github.com/nvidia-isaac/cuVSLAM) | [상세 보기](docs/ko/cuvslam.md) |
