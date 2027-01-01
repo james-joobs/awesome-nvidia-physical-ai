@@ -1,6 +1,7 @@
 """Regression coverage for the normal and fallback Friday review slots."""
 
 import importlib.util
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -17,6 +18,17 @@ FALLBACK = "2026-12-18T04:37:00+00:00"
 
 
 class WeeklyReviewScheduleTests(unittest.TestCase):
+    def test_all_friday_slots_share_the_year_boundary_edition(self):
+        workflow = (Path(__file__).parents[1] / ".github/workflows/collect-research.yml").read_text()
+        slots = re.findall(r"- cron: '([^']+)'\s+timezone: Asia/Seoul", workflow)
+        self.assertIn("endsWith(github.event.schedule, ' * * 5')", workflow)
+        self.assertEqual([s for s in slots if s.endswith(" * * 5")],
+                         ["11 3 * * 5", "17 9 * * 5", "37 13 * * 5"])
+        self.assertIn("17 9 * * 0-4,6", slots)
+        for ts in ("2026-12-31T18:11:00Z", "2027-01-01T00:17:00Z", "2027-01-01T04:37:00Z",
+                   "2027-01-01T16:41:00Z"):
+            self.assertEqual(review_plan.edition_for(ts), "2027-01-01")
+
     def test_slots_and_delivery_after_midnight_use_same_edition(self):
         for timestamp in (PRIMARY, FALLBACK, "2026-12-18T17:00:00+00:00", "2026-12-24T14:00:00+00:00"):
             self.assertEqual(review_plan.edition_for(timestamp), FRIDAY)

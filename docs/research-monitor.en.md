@@ -4,9 +4,9 @@ English · [한국어](research-monitor.md)
 
 [Workflow runs](https://github.com/james-joobs/awesome-nvidia-physical-ai/actions/workflows/collect-research.yml) · [Latest report](https://github.com/james-joobs/awesome-nvidia-physical-ai/blob/research-reports/latest.md)
 
-GitHub Actions checks upstream sources daily at 09:17 Asia/Seoul. On Fridays, it verifies queued candidates and prepares a bilingual draft PR. A maintainer reviews and merges the PR before Pages publishes the changes.
+GitHub Actions checks upstream sources at 09:17 KST on Saturday through Thursday. On Friday, the first check is scheduled for 03:11 KST to allow for delayed starts. Reports are saved on the `research-reports` branch. A maintainer reviews the bilingual draft before merging it for publication.
 
-A second Friday slot at 13:37 Asia/Seoul retries the review if the edition still needs attention. An existing PR or a completed review, including one with no eligible updates, skips the retry. Overlapping runs wait in the same queue and check the same Friday edition before starting work.
+Friday retries are scheduled for 09:17 and 13:37 KST. All runs share a queue and use the same Friday date in Seoul. An existing review PR or a completion record skips the remaining attempts. If no candidate passes verification, the run reports a failure and the next slot checks more candidates.
 
 ## Sources and evidence
 

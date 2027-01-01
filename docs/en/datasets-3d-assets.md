@@ -82,15 +82,17 @@ Image source: [PhysicalAI-Robotics-Manipulation-Objects-Kitchen-MJCF](https://hu
 <a id="physicalai-robotics-physicalassets-vomp"></a>
 ### PhysicalAI-Robotics-PhysicalAssets-VoMP
 
-Assets for vision-based robot motion planning research.
+Preprocessed 3D assets for predicting material properties per voxel.
 
-**License and access:** License unverified; public.  
+**License and access:** Public · CC BY 4.0
+
 **Official dataset card:** [PhysicalAI-Robotics-PhysicalAssets-VoMP](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-PhysicalAssets-VoMP)
 
 <a id="physicalai-robotics-physicalassets-vomp-eval"></a>
 ### PhysicalAI-Robotics-PhysicalAssets-VoMP-Eval
 
-Evaluation assets for vision-based motion planning.
+3D assets for evaluating voxel-level material predictions.
 
-**License and access:** License unverified; public.  
+**License and access:** Public · CC BY 4.0
+
 **Official dataset card:** [PhysicalAI-Robotics-PhysicalAssets-VoMP-Eval](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-PhysicalAssets-VoMP-Eval)
