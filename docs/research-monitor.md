@@ -4,9 +4,9 @@
 
 [GitHub Actions 실행 기록](https://github.com/james-joobs/awesome-nvidia-physical-ai/actions/workflows/collect-research.yml) · [최신 수집 보고서](https://github.com/james-joobs/awesome-nvidia-physical-ai/blob/research-reports/latest.md)
 
-GitHub Actions는 매일 09:17 KST에 공식 출처에서 변경 후보를 수집합니다. Actions에서 **Run workflow**를 선택해 수동으로 실행할 수도 있습니다. 보고서는 `research-reports` 브랜치에 저장됩니다.
+GitHub Actions는 토요일부터 목요일까지 한국 시간 오전 9시 17분에 공식 자료를 수집하도록 예약돼 있습니다. 금요일에는 실행이 늦어질 때를 대비해 오전 3시 11분에 첫 수집을 예약합니다. 보고서는 `research-reports` 브랜치에 저장하고, 영문·한국어 초안은 검토 후 머지하면 공개됩니다.
 
-금요일 13:37 KST에는 예비 예약이 한 번 더 실행됩니다. 그 주의 검토 PR이 이미 있거나 검토를 마친 기록이 있으면 건너뜁니다. 반영할 후보가 없어서 PR을 열지 않은 정상 검토도 완료로 기록합니다. 본 실행이 늦어져 예비 실행과 겹치면 GitHub Actions가 순서대로 처리하고, 실행마다 같은 금요일의 PR과 완료 기록을 확인합니다.
+금요일 오전 9시 17분과 오후 1시 37분에는 다시 시도합니다. 예약이 겹치면 차례로 실행합니다. 서울 시간으로 같은 금요일에 해당하는 검토 PR이나 완료 기록이 있으면 건너뜁니다. 검증을 통과한 후보가 없으면 실행을 실패로 표시하고 다음 예약에서 다른 후보를 검토합니다.
 
 - `latest.md`에는 최근 발견·변경, 누적 검토 대기열, 출처별 확인 상태가 나옵니다. 금요일 스냅샷은 `weekly.md`에 저장됩니다. `state.json`은 수집 근거와 대기열을, `review-state.json`은 주간 검토 결정을 보관합니다.
 - 카탈로그에서 찾은 공식 저장소와 지정 저장소의 릴리스·라이선스, NVIDIA 관련 조직의 새 공개 저장소, Hugging Face 모델·데이터셋·Papers, NVIDIA 기술 블로그와 Research 사이트맵, SIL·GEAR·Seattle Robotics Lab의 연구 목록을 확인합니다. arXiv는 `cs.RO`·`cs.CV`·`cs.LG`의 관련 연구를 조회합니다.
