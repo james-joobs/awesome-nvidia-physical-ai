@@ -126,6 +126,51 @@ class EditorialTests(unittest.TestCase):
                     editorial, "complete", side_effect=[{"en": en, "summary_evidence": 2}, en]):
                 editorial.draft_entry({"kind": "repo", "title": "Example"}, [(CARD, "About", EXCERPT)], 8097)
 
+    def test_robot_handoff_translation_retries_after_bad_terms(self):
+        en = {"summary": "A bimanual YAM robot passes a reel between its grippers."}
+        bad = {"summary": "이중 손으로 구성된 YAM 로봇이 리엘을 그린 간에 이동시킵니다."}
+        good = {"summary": "YAM 로봇의 양팔이 그리퍼로 릴을 주고받습니다."}
+        with patch.object(editorial, "complete", side_effect=[bad, bad, good, good]) as api:
+            self.assertEqual(editorial.translate(en, 8097), good)
+            self.assertIn("그리퍼", api.call_args_list[0].args[1])
+        for old, new in [("그리퍼", "그린"), ("양팔", "이중 손"), ("릴", "리엘")]:
+            ko = {"summary": good["summary"].replace(old, new)}
+            with self.subTest(term=old), patch.object(editorial, "complete", return_value=ko) as api:
+                with self.assertRaisesRegex(ValueError, "Missing robotics term"):
+                    editorial.translate(en, 8097)
+                self.assertEqual(api.call_count, 4)
+
+    def test_terms_are_checked_per_field_and_in_context(self):
+        self.assertFalse(editorial.term_hints({"summary": "Watch the highlight reel."}))
+        en = {"input": "wrist camera", "output": "joint state", "summary": "It uses egocentric video."}
+        ko = {"input": "손목 카메라", "output": "관절 상태", "summary": "1인칭 영상을 사용합니다."}
+        editorial.check_translation(en, ko, editorial.term_hints(en))
+        with self.assertRaises(ValueError):
+            editorial.check_translation(en, dict(ko, input="관절 상태"), editorial.term_hints(en))
+
+    def test_missing_labels_cannot_become_provided_labels(self):
+        en = {"summary": "Failure annotations are not distributed."}
+        editorial.check_translation(en, {"summary": "실패 라벨은 제공하지 않습니다."}, {})
+        with self.assertRaisesRegex(ValueError, "annotation exclusion"):
+            editorial.check_translation(en, {"summary": "실패 라벨을 제공합니다."}, {})
+        false = {"summary": "Failure annotations are distributed."}
+        with patch.object(editorial, "complete", side_effect=[{"en": false, "summary_evidence": 1}, false]):
+            with self.assertRaisesRegex(ValueError, "label availability"):
+                editorial.draft_entry({"kind": "dataset", "title": "Example"},
+                                      [(CARD, "Description", en["summary"])], 8097)
+
+    def test_incomplete_summary_stops_before_translation(self):
+        for suffix in ("covers", "includes.", "contains..."):
+            en = {"summary": "The robot passes the reel. The collection " + suffix}
+            with self.subTest(suffix=suffix), patch.object(editorial, "complete",
+                    side_effect=[{"en": en, "summary_evidence": 1}, en]):
+                with self.assertRaisesRegex(ValueError, "Incomplete English"):
+                    editorial.draft_entry({"kind": "dataset", "title": "Example"},
+                                          [(CARD, "Overview", en["summary"])], 8097)
+        with self.assertRaisesRegex(ValueError, "Dangling list"):
+            editorial.check_translation({"summary": "It records motion."},
+                                        {"summary": "다음과 같은 내용을 포함합니다."}, {})
+
     def test_translation_retry_is_bounded_and_cannot_bypass_checks(self):
         en = {"summary": "The GPU processes 24 clips."}
         ko = {"summary": "GPU로 영상 24개를 처리합니다."}

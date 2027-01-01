@@ -20,6 +20,8 @@ Paper, code, weights and dataset availability are checked independently. A paper
 
 New research and model drafts explain the input, output and what to inspect in the cited source. The Actions runner uses a pinned public model with excerpts from verified papers, projects and model cards. License and access statements come from the upstream verification step. Candidates that lack evidence or a complete bilingual draft stay in the review queue.
 
+The editor checks the English summary for a cut-off ending and compares the Korean draft with the English text field by field. Checks cover numbers, acronyms, selected robotics terms and missing label warnings. A failed Korean translation gets one retry. If it still fails, the candidate stays in the queue for review.
+
 ## Persistent review queue
 
 `research-reports` stores these files:

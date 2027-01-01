@@ -8,6 +8,7 @@
 
 | 카드 | 제공 데이터 | 통합 시 확인 |
 |---|---|---|
+| [YAM FailureGen](#yam-bimanual) | 세 시점의 RGB 영상과 프레임마다 기록한 상태값 14개, 명령값 14개 | 릴을 건네는 순간의 두 그리퍼 값을 비교하세요. 종료 표시만으로 성공 여부를 알 수 없습니다 |
 | [GR00T Teleop G1](#physicalai-robotics-gr00t-teleop-g1) | MP4, HDF5에 관측 및 행동 벡터 43차원. 카드 기준 640 × 480 RGB, 20 FPS | 전신과 손 관절의 순서를 확인하고 영상과 궤적을 짝지음 |
 | [Manipulation Kitchen](#physicalai-robotics-manipulation-kitchen) | 서랍과 식기세척기 열기 등 시뮬레이션 작업의 LeRobot 형식. 카드에 행동 34차원, 물체 상태 관측 13차원과 카메라 스트림 명시 | 머리, 손목, 외부 카메라 중 정책에 쓸 시점을 고르고 관절 및 관측 정의를 맞춤 |
 | [GraspGen](#physicalai-robotics-graspgen) | 물체 자산과 파지 데이터 | 그리퍼 형상, 물체 좌표계와 단위 확인 |
@@ -22,6 +23,17 @@
 G1의 물체 옮기기 궤적 하나를 읽고 대응하는 MP4를 디코딩합니다. 접촉 프레임을 기준으로 주요 관절의 행동과 관측을 그려 보거나 재생합니다. 차원, 관절 순서, 단위, 샘플링 시점과 제어기에 맞는 행동 표현인지 확인합니다. 실측과 합성을 섞을 때는 로봇 기종와 출처를 남기고 원본 에피소드 또는 수집 세션 단위로 분할합니다. [공식 G1 카드](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-GR00T-Teleop-G1) · [GR00T 모델](groot-model.md)
 
 ## 데이터셋 상세
+
+<a id="yam-bimanual"></a>
+### YAM Bimanual FailureGen (Unannotated)
+
+[에피소드 0의 영상](https://huggingface.co/datasets/nvidia/yam-bimanual-failuregen-unannotated/blob/2a561788b790b95742c5fae986933d1b36e2fa77/videos/chunk-000/observation.images.overhead/episode_000000.mp4)에서 16.33초로 이동해 보세요. 490번 프레임에서 두 그리퍼가 릴을 사이에 두고 만납니다. 위에서 촬영한 영상과 양쪽 손목 영상을 같은 프레임 번호로 비교해 보세요. 이 에피소드의 영상 세 개는 각각 859프레임이고, [Parquet 파일](https://huggingface.co/datasets/nvidia/yam-bimanual-failuregen-unannotated/blob/2a561788b790b95742c5fae986933d1b36e2fa77/data/chunk-000/episode_000000.parquet)도 859행입니다.
+
+팔 하나에 관절값 6개와 그리퍼 값 1개가 있습니다. [항목 순서](https://huggingface.co/datasets/nvidia/yam-bimanual-failuregen-unannotated/blob/2a561788b790b95742c5fae986933d1b36e2fa77/meta/info.json)를 보면 0부터 셀 때 오른쪽 그리퍼는 13번입니다. 490번 프레임에서 오른쪽 그리퍼의 상태값은 0.751, 명령값은 0.746입니다. 소수점 셋째 자리까지 반올림한 값입니다. 상태값은 로봇이 실제로 측정한 값이고, 명령값은 제어기가 요청한 값입니다.
+
+작업 설명은 있지만 실패 시점이나 작업 단계, 성공 여부를 표시한 라벨은 없습니다. 에피소드 0에서 `next.done`은 마지막 858번 프레임에서만 참이고 `next.reward`는 내내 0입니다. 성공 여부를 판정하려면 ‘그리퍼가 놓은 뒤에도 릴이 통 안에 남아 있는가’처럼 기준을 따로 정해야 합니다. FailureGen의 YAM 동역학 모델을 쓰려면 관절과 그리퍼 명령값 14개를 그대로 넣을 수 없습니다. [입력 준비 안내](https://huggingface.co/datasets/nvidia/yam-bimanual-failuregen-unannotated#intended-use-and-preparation)에 따라 로봇 팔 끝의 상대적인 움직임을 나타내는 20차원 명령으로 변환하고 정규화해야 합니다.
+
+[NVIDIA Corporation · YAM Bimanual FailureGen](https://huggingface.co/datasets/nvidia/yam-bimanual-failuregen-unannotated) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 <a id="physicalai-robotics-gr00t-x-embodiment-sim"></a>
 ### PhysicalAI-Robotics-GR00T-X-Embodiment-Sim

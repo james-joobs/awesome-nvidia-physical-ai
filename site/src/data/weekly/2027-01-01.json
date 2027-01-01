@@ -238,6 +238,72 @@
           "ko": "공식 데모"
         }
       ]
+    },
+    {
+      "id": "yam-bimanual",
+      "kind": "dataset",
+      "title": "YAM Bimanual FailureGen (Unannotated)",
+      "source": "https://huggingface.co/datasets/nvidia/yam-bimanual-failuregen-unannotated#contents-and-format",
+      "sourceLabel": {
+        "en": "Inspect the three camera streams and action format",
+        "ko": "카메라 구성과 동작 데이터 형식 보기"
+      },
+      "related": "labs/gr00t-placement#decision-data",
+      "en": {
+        "summary": "Watch one YAM arm pass a reel to the other, then follow it into the yellow bin from three camera angles.",
+        "flow": [
+          "Open episode 0 at frame 490 (16.33 s)",
+          "Compare the overhead view with both wrist cameras",
+          "Match the images to the 14 state values and 14 commanded values in the same row"
+        ],
+        "detail": "NVIDIA recorded 80 real robot episodes at 30 FPS in LeRobot v2.1 format. Task descriptions remain, but the release omits failure events, task phases and success labels. A true next.done marks the end of a recording. The zero reward is a placeholder. The dataset contains no Cosmos-generated continuations.",
+        "related": "Related lab · Check how GR00T placement is scored",
+        "caption": "NVIDIA Corporation, YAM Bimanual FailureGen · Episode 0, frame 490, extracted as JPEG",
+        "previewAlt": "Two YAM grippers meet at the reel between a cardboard box and a yellow bin."
+      },
+      "ko": {
+        "summary": "YAM 로봇이 한쪽 팔로 릴을 집어 다른 쪽 팔에 건넨 뒤 노란 통에 넣습니다. 같은 순간을 위에서, 또 양쪽 손목에서 살펴보세요.",
+        "flow": [
+          "첫 에피소드의 490번 프레임 열기(16.33초)",
+          "위에서 본 영상과 양쪽 손목 영상 비교",
+          "같은 시점의 상태값 14개와 동작 명령값 14개 확인"
+        ],
+        "detail": "NVIDIA가 실제 로봇의 작업 80회를 초당 30프레임으로 촬영해 LeRobot v2.1 형식으로 공개했습니다. 작업 설명은 있지만 실패 시점, 작업 단계, 성공 여부를 표시한 라벨은 없습니다. next.done은 녹화가 끝났다는 뜻이고 next.reward는 항상 0으로 채워져 있습니다. Cosmos로 생성해 이어 붙인 영상은 포함하지 않습니다.",
+        "related": "관련 실습 · GR00T가 물체를 제대로 놓았는지 판정하기",
+        "caption": "NVIDIA Corporation, YAM Bimanual FailureGen · 에피소드 0의 490번 프레임을 JPEG로 추출",
+        "previewAlt": "종이 상자와 노란 통 사이에서 두 그리퍼가 맞닿아 릴을 주고받는 모습"
+      },
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/datasets/nvidia/yam-bimanual-failuregen-unannotated/blob/2a561788b790b95742c5fae986933d1b36e2fa77/videos/chunk-000/observation.images.overhead/episode_000000.mp4",
+          "en": "Episode 0 · Overhead video",
+          "ko": "에피소드 0 · 위에서 촬영한 영상"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/yam-bimanual-failuregen-unannotated/blob/2a561788b790b95742c5fae986933d1b36e2fa77/meta/info.json",
+          "en": "Field names and shapes",
+          "ko": "데이터 항목과 배열 크기"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/yam-bimanual-failuregen-unannotated#intended-use-and-preparation",
+          "en": "Prepare actions for FailureGen",
+          "ko": "FailureGen에 입력할 동작 데이터 준비"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/yam-bimanual-failuregen-unannotated/blob/2a561788b790b95742c5fae986933d1b36e2fa77/README.md#license-and-attribution",
+          "en": "Dataset card · CC BY 4.0",
+          "ko": "데이터셋 카드 · CC BY 4.0"
+        }
+      ],
+      "preview": {
+        "file": "weekly-media/2027-01-01/yam-handoff.jpg",
+        "source": "https://huggingface.co/datasets/nvidia/yam-bimanual-failuregen-unannotated/blob/2a561788b790b95742c5fae986933d1b36e2fa77/videos/chunk-000/observation.images.overhead/episode_000000.mp4",
+        "fit": "contain",
+        "license": {
+          "name": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      }
     }
   ]
 }
